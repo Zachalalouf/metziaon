@@ -1,0 +1,76 @@
+name: סוכן יומי – מוצרים, כתבות ופרסום
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # כל יום ב־05:17 UTC (בערך 07:17 שעון ישראל)
+  workflow_dispatch:
+    inputs:
+      links:
+        description: "קישורי אליאקספרס או מספרי מוצר להוספה (מופרדים בפסיק). אפשר להשאיר ריק"
+        required: false
+        default: ""
+      products:
+        description: "כמה מוצרים חדשים להוסיף אוטומטית (ריק = לפי config.json)"
+        required: false
+        default: ""
+      articles:
+        description: "כמה כתבות לכתוב (ריק = לפי config.json)"
+        required: false
+        default: ""
+  push:
+    branches: [main]
+    paths: ["data/**", "site/**", "config.json"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-agent
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: הרצת הסוכן
+        if: github.event_name != 'push'
+        env:
+          ALI_APP_KEY: ${{ secrets.ALI_APP_KEY }}
+          ALI_APP_SECRET: ${{ secrets.ALI_APP_SECRET }}
+          ALI_TRACKING_ID: ${{ secrets.ALI_TRACKING_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LINKS: ${{ github.event.inputs.links }}
+          NPROD: ${{ github.event.inputs.products }}
+          NART: ${{ github.event.inputs.articles }}
+        run: |
+          ARGS=()
+          [ -n "$LINKS" ] && ARGS+=(--links "$LINKS")
+          [ -n "$NPROD" ] && ARGS+=(--products "$NPROD")
+          [ -n "$NART" ] && ARGS+=(--articles "$NART")
+          python agent/run.py "${ARGS[@]}"
+
+      - name: שמירת הנתונים
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "metziaon-agent"
+          git config user.email "agent@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "עדכון יומי $(date +%F)"
+          git push
+
+      - name: בניית האתר
+        run: python site/build.py
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
