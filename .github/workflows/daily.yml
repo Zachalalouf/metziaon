@@ -19,7 +19,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ["data/**", "site/**", "config.json"]
+    paths: ["data/**", "site/**", "config.json", "trigger/**"]
 
 permissions:
   contents: write
@@ -40,7 +40,7 @@ jobs:
           python-version: "3.12"
 
       - name: הרצת הסוכן
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-agent')
         env:
           ALI_APP_KEY: ${{ secrets.ALI_APP_KEY }}
           ALI_APP_SECRET: ${{ secrets.ALI_APP_SECRET }}
@@ -49,7 +49,11 @@ jobs:
           LINKS: ${{ github.event.inputs.links }}
           NPROD: ${{ github.event.inputs.products }}
           NART: ${{ github.event.inputs.articles }}
+          MSG: ${{ github.event.head_commit.message }}
         run: |
+          # a commit message like "[run-agent products=40 articles=3]" also runs the agent
+          [ -z "$NPROD" ] && NPROD=$(echo "$MSG" | grep -oP 'products=\K[0-9]+' | head -1)
+          [ -z "$NART" ] && NART=$(echo "$MSG" | grep -oP 'articles=\K[0-9]+' | head -1)
           ARGS=()
           [ -n "$LINKS" ] && ARGS+=(--links "$LINKS")
           [ -n "$NPROD" ] && ARGS+=(--products "$NPROD")
@@ -57,7 +61,7 @@ jobs:
           python agent/run.py "${ARGS[@]}"
 
       - name: שמירת הנתונים
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-agent')
         run: |
           git config user.name "metziaon-agent"
           git config user.email "agent@users.noreply.github.com"
