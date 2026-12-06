@@ -1,1 +1,158 @@
-{}
+{
+ "kw": {
+  "office": {
+   "extra": [],
+   "used": [
+    "desk organizer",
+    "laptop stand",
+    "cable management",
+    "planner notebook",
+    "pencil case",
+    "monitor light bar",
+    "ergonomic mouse",
+    "sticky notes"
+   ]
+  },
+  "pets": {
+   "extra": [],
+   "used": [
+    "dog harness",
+    "cat toys interactive",
+    "pet grooming brush",
+    "automatic pet feeder",
+    "dog poop bag holder",
+    "cat scratcher",
+    "pet hair remover",
+    "dog water bottle portable"
+   ]
+  },
+  "sport": {
+   "extra": [],
+   "used": [
+    "camping lantern",
+    "resistance bands",
+    "yoga mat",
+    "insulated water bottle",
+    "bike light",
+    "hiking backpack",
+    "camping chair",
+    "jump rope"
+   ]
+  },
+  "beauty": {
+   "extra": [],
+   "used": [
+    "makeup brush set",
+    "hair curler",
+    "nail art kit",
+    "facial cleansing brush",
+    "makeup organizer",
+    "hair clips",
+    "scalp massager",
+    "heatless curls"
+   ]
+  },
+  "car": {
+   "extra": [],
+   "used": [
+    "car phone holder",
+    "car seat organizer",
+    "car vacuum cleaner",
+    "dash cam",
+    "car charger fast",
+    "car trunk organizer",
+    "tire inflator portable",
+    "car sun shade"
+   ]
+  },
+  "kitchen": {
+   "extra": [],
+   "used": [
+    "kitchen gadgets",
+    "kitchen organizer",
+    "coffee accessories",
+    "silicone kitchen utensils",
+    "vegetable chopper",
+    "spice rack",
+    "baking tools",
+    "food storage containers"
+   ]
+  },
+  "tools": {
+   "extra": [],
+   "used": [
+    "electric screwdriver",
+    "precision screwdriver set",
+    "laser measure",
+    "tool box organizer",
+    "cordless glue gun",
+    "multimeter",
+    "wall mount bracket",
+    "drill bit set"
+   ]
+  },
+  "tech": {
+   "extra": [],
+   "used": [
+    "wireless earbuds",
+    "power bank",
+    "usb c charger gan",
+    "phone stand",
+    "smart plug",
+    "bluetooth tracker",
+    "mini projector",
+    "mechanical keyboard"
+   ]
+  },
+  "home": {
+   "extra": [],
+   "used": [
+    "closet organizer",
+    "drawer organizer",
+    "bathroom accessories",
+    "led night light motion sensor",
+    "cleaning brush set",
+    "vacuum storage bags",
+    "shoe rack",
+    "laundry accessories"
+   ]
+  },
+  "kids": {
+   "extra": [],
+   "used": [
+    "montessori toys",
+    "magnetic building tiles",
+    "lcd drawing tablet kids",
+    "kids puzzle",
+    "bath toys",
+    "kids art supplies",
+    "stem toys",
+    "kids backpack"
+   ]
+  }
+ },
+ "cat_last": {
+  "office": 1796590736,
+  "pets": 1796590757,
+  "sport": 1796590778,
+  "beauty": 1796590801,
+  "car": 1796590821,
+  "kitchen": 1796590841,
+  "tools": 1796590868,
+  "tech": 1796590896,
+  "home": 1796590920,
+  "kids": 1796590937
+ },
+ "art_cat_last": {
+  "kitchen": 1796590969,
+  "pets": 1796590985,
+  "car": 1796591008
+ },
+ "style_i": 3,
+ "topics_used": [
+  "10 מציאות למטבח שעולות פחות מ־50 ש״ח",
+  "מוצרים שכל בעל כלב צריך",
+  "גאדג׳טים שימושיים לרכב לפני נסיעה ארוכה"
+ ],
+ "article_runs": 3
+}
