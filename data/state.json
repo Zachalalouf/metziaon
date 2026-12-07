@@ -10,7 +10,9 @@
     "pencil case",
     "monitor light bar",
     "ergonomic mouse",
-    "sticky notes"
+    "sticky notes",
+    "desk lamp",
+    "school backpack"
    ]
   },
   "pets": {
@@ -23,7 +25,9 @@
     "dog poop bag holder",
     "cat scratcher",
     "pet hair remover",
-    "dog water bottle portable"
+    "dog water bottle portable",
+    "pet bed",
+    "cat litter mat"
    ]
   },
   "sport": {
@@ -36,7 +40,9 @@
     "bike light",
     "hiking backpack",
     "camping chair",
-    "jump rope"
+    "jump rope",
+    "running belt",
+    "hammock camping"
    ]
   },
   "beauty": {
@@ -49,7 +55,9 @@
     "makeup organizer",
     "hair clips",
     "scalp massager",
-    "heatless curls"
+    "heatless curls",
+    "makeup mirror led",
+    "eyelash curler"
    ]
   },
   "car": {
@@ -62,7 +70,9 @@
     "car charger fast",
     "car trunk organizer",
     "tire inflator portable",
-    "car sun shade"
+    "car sun shade",
+    "car cleaning gel",
+    "backseat organizer kids"
    ]
   },
   "kitchen": {
@@ -75,7 +85,9 @@
     "vegetable chopper",
     "spice rack",
     "baking tools",
-    "food storage containers"
+    "food storage containers",
+    "kitchen scale digital",
+    "oil sprayer bottle"
    ]
   },
   "tools": {
@@ -132,12 +144,12 @@
   }
  },
  "cat_last": {
-  "office": 1796590736,
-  "pets": 1796590757,
-  "sport": 1796590778,
-  "beauty": 1796590801,
-  "car": 1796590821,
-  "kitchen": 1796590841,
+  "office": 1796621121,
+  "pets": 1796621145,
+  "sport": 1796621167,
+  "beauty": 1796621188,
+  "car": 1796621205,
+  "kitchen": 1796621227,
   "tools": 1796590868,
   "tech": 1796590896,
   "home": 1796590920,
@@ -146,13 +158,16 @@
  "art_cat_last": {
   "kitchen": 1796590969,
   "pets": 1796590985,
-  "car": 1796591008
+  "car": 1796591008,
+  "sport": 1796621268
  },
- "style_i": 3,
+ "style_i": 5,
  "topics_used": [
   "10 מציאות למטבח שעולות פחות מ־50 ש״ח",
   "מוצרים שכל בעל כלב צריך",
-  "גאדג׳טים שימושיים לרכב לפני נסיעה ארוכה"
+  "גאדג׳טים שימושיים לרכב לפני נסיעה ארוכה",
+  "ציוד בסיסי לטיול קמפינג משפחתי",
+  "מתנות עד 100 ש״ח לכל אחד במשפחה"
  ],
- "article_runs": 3
+ "article_runs": 5
 }
