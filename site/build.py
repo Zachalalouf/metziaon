@@ -16,7 +16,9 @@ except Exception:
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
-P = [p for p in json.loads((ROOT / "data/products.json").read_text("utf-8")) if not p.get("hidden")]
+# a product without a working image is never published
+P = [p for p in json.loads((ROOT / "data/products.json").read_text("utf-8"))
+     if not p.get("hidden") and str(p.get("img", "")).startswith("https://")]
 A = json.loads((ROOT / "data/articles.json").read_text("utf-8"))
 CATS = {c["id"]: c for c in cfg["categories"]}
 STORES = {"ali": ("אליאקספרס", "var(--ali)"), "amz": ("אמזון", "var(--amz)"), "ksp": ("KSP", "var(--ksp)")}
@@ -63,12 +65,9 @@ def orders_txt(n):
     return f"{n} הזמנות" if n else ""
 
 
-def thumb(u):
-    """AliExpress CDN serves resized copies; fall back to the original on error."""
-    u = https(u)
-    if u and re.search(r"\.(jpg|jpeg|png)$", u, re.I) and ("alicdn" in u or "aliexpress-media" in u):
-        return u + "_480x480.jpg"
-    return u
+def thumb(p):
+    """The agent stores a thumbnail it has verified; otherwise use the full image."""
+    return https(p.get("thumb")) or https(p.get("img"))
 
 
 def pimg(p, size="thumb", eager=False):
@@ -76,10 +75,10 @@ def pimg(p, size="thumb", eager=False):
     if not u:
         c = cat(p.get("cat"))
         return f'<span class="ini" style="color:{c["color"]};background:{c["color"]}18">{e(c["name"][0])}</span>'
-    src = thumb(u) if size == "thumb" else u
+    src = thumb(p) if size == "thumb" else u
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img src="{e(src)}" data-full="{e(u)}" alt="{e(p.get("title",""))}" {load} decoding="async" '
-            f'onerror="if(this.src!==this.dataset.full){{this.src=this.dataset.full}}">')
+            f'referrerpolicy="no-referrer" onerror="imgFail(this)">')
 
 
 def meta(p):
@@ -134,7 +133,7 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232e2be0'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='24' font-family='Arial' font-weight='700' fill='%23ffd43b'%3E{e(SITE[0])}%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Secular+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}style.css?v={int(time.time())}"></head><body{' class="has-mbar"' if mbar else ''}>
+<link rel="stylesheet" href="{r}style.css?v={int(time.time())}"><script>function imgFail(i){{if(i.dataset.full&&i.src!==i.dataset.full){{i.src=i.dataset.full;return}}var c=i.closest('.pc,.inl,.shelf a,.pics span,.col span');if(c)c.remove();else i.style.visibility='hidden'}}</script></head><body{' class="has-mbar"' if mbar else ''}>
 <header class="hd"><div class="wrap"><div class="hd-row"><a class="logo" href="{r}index.html" aria-label="{e(SITE)} – דף הבית"><b>{e(SITE[0])}</b>{e(SITE)}</a>
 <form class="search" action="{r}search.html" role="search">{ICON["search"]}<input name="q" type="search" placeholder="מה מחפשים? מארגן, פנס, מעמד לטלפון…" aria-label="חיפוש מוצרים"><button>חיפוש</button></form>
 <a class="hd-link" href="{r}guides.html">איך קונים?</a></div>
@@ -288,7 +287,7 @@ def build():
 
     # ---------- search ----------
     idx = [{"i": safe_id(p["id"]), "t": p["title"], "s": p.get("short", ""), "k": " ".join(p.get("keywords") or []) + " " + cat(p.get("cat"))["name"],
-            "p": nis(p.get("price")), "m": thumb(p.get("img")), "f": https(p.get("img")), "r": round(p.get("rating") or 0), "o": int(p.get("orders") or 0)} for p in P]
+            "p": nis(p.get("price")), "m": thumb(p), "f": https(p.get("img")), "r": round(p.get("rating") or 0), "o": int(p.get("orders") or 0)} for p in P]
     (OUT / "search.json").write_text(json.dumps(idx, ensure_ascii=False), "utf-8")
     page("search.html", f"חיפוש | {SITE}", "חיפוש מוצרים",
          '<section class="wrap" style="padding-block:32px 64px"><div class="lh"><h1 id="sh">חיפוש</h1></div><div id="res" class="grid"></div></section>', r)

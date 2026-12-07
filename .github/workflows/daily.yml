@@ -55,6 +55,7 @@ jobs:
           [ -z "$NPROD" ] && NPROD=$(echo "$MSG" | grep -oP 'products=\K[0-9]+' | head -1)
           [ -z "$NART" ] && NART=$(echo "$MSG" | grep -oP 'articles=\K[0-9]+' | head -1)
           ARGS=()
+          echo "$MSG" | grep -q 'fix-images' && ARGS+=(--fix-images)
           [ -n "$LINKS" ] && ARGS+=(--links "$LINKS")
           [ -n "$NPROD" ] && ARGS+=(--products "$NPROD")
           [ -n "$NART" ] && ARGS+=(--articles "$NART")

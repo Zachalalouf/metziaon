@@ -18,6 +18,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ali import Ali, AliError, rating, orders, price  # noqa: E402
 from writer import Writer  # noqa: E402
+from images import candidates as img_candidates, pick_image, probe  # noqa: E402
+
+REFERER = ""  # set from config in main()
+
+
+class NoImage(Exception):
+    pass
 
 DATA = ROOT / "data"
 
@@ -64,7 +71,17 @@ class FakeAli:
                  "promotion_link": "https://s.click.aliexpress.com/e/_demo"} for i in ids]
 
 
+def verified_image(raw):
+    """(img, thumb) that really load, or (None, None)."""
+    if raw.get("_img"):
+        return raw["_img"], raw.get("_thumb") or raw["_img"]
+    return pick_image(img_candidates(raw), REFERER)
+
+
 def make_product(raw, cat, writer):
+    img, thumb = verified_image(raw)
+    if not img:
+        raise NoImage(raw.get("product_id"))
     w = writer.product(raw, cat["name"])
     now = int(time.time() * 1000)
     return {
@@ -75,7 +92,7 @@ def make_product(raw, cat, writer):
         "specs": clean_list(w.get("specs"), 10), "tip": str(w.get("tip", "")),
         "keywords": clean_list(w.get("keywords"), 6),
         "url": https(raw.get("promotion_link")) or https(raw.get("product_detail_url")),
-        "img": https(raw.get("product_main_image_url")),
+        "img": img, "thumb": thumb,
         "price": price(raw), "rating": rating(raw), "orders": orders(raw),
         "ship": (f"בערך {raw['ship_to_days']} ימים" if str(raw.get("ship_to_days", "")).isdigit() else ""),
         "created": now, "checked": now, "hidden": False,
@@ -88,6 +105,7 @@ def refresh(ali, products, n):
         return
     got = {str(r["product_id"]): r for r in ali.details([p["ali_id"] for p in live])}
     now = int(time.time() * 1000)
+    no_img = []
     for p in live:
         r = got.get(p["ali_id"])
         p["checked"] = now
@@ -98,7 +116,16 @@ def refresh(ali, products, n):
         p["price"] = price(r) or p.get("price", 0)
         p["rating"], p["orders"] = rating(r) or p.get("rating"), orders(r) or p.get("orders")
         p["url"] = https(r.get("promotion_link")) or p.get("url")
-        p["img"] = https(r.get("product_main_image_url")) or p.get("img")
+        img, thumb = verified_image(r)
+        if img:
+            p["img"], p["thumb"] = img, thumb
+        elif not probe(p.get("img"), REFERER):
+            no_img.append(p)
+    # a burst of failures means a network problem on this run, not broken products
+    if no_img and len(no_img) <= max(3, len(live) // 2):
+        for p in no_img:
+            p["hidden"] = True
+            log(f"  hidden (no working image): {p['title']}")
     log(f"refreshed {len(live)} products, hidden now: {sum(1 for p in products if p.get('hidden'))}")
 
 
@@ -134,7 +161,7 @@ def passes(r, q, blocked):
     t = str(r.get("product_title", "")).lower()
     return (rating(r) >= q["min_rating_percent"] and orders(r) >= q["min_orders"]
             and q["min_price_ils"] <= price(r) <= q["max_price_ils"]
-            and https(r.get("promotion_link")) and https(r.get("product_main_image_url") or "https://x")
+            and https(r.get("promotion_link")) and img_candidates(r)
             and not blocked.search(t))
 
 
@@ -190,6 +217,11 @@ def add_new(ali, writer, cfg, products, state, n):
             if any(similar(r.get("product_title", ""), t) >= q["similarity_limit"] for t in cat_titles):
                 continue
             seen.add(pid)
+            img, thumb = verified_image(r)
+            if not img:
+                log(f"  skipped (image does not load): {pid}")
+                continue
+            r["_img"], r["_thumb"] = img, thumb
             cands.append(r)
             if len(cands) >= q["candidates_for_ai"]:
                 break
@@ -226,7 +258,11 @@ def add_links(ali, writer, cfg, products, links):
     added = []
     for r in ali.details(ids):
         cat = guess_cat(r, cfg["categories"])
-        p = make_product(r, cat, writer)
+        try:
+            p = make_product(r, cat, writer)
+        except NoImage:
+            log(f"  skipped manual product {r.get('product_id')}: image does not load")
+            continue
         products.append(p)
         added.append(p)
         log(f"+ manual product [{cat['id']}] {p['title']}")
@@ -305,17 +341,59 @@ def write_articles(writer, cfg, products, articles, state, n):
     return out
 
 
+def fix_images(ali, products):
+    """Check every product's image; repair from the gallery, otherwise hide it."""
+    bad = [p for p in products if not p.get("hidden") and not probe(p.get("img"), REFERER)]
+    log(f"image check: {len(bad)} of {len(products)} do not load")
+    report = {"checked": len(products), "broken": len(bad), "fixed": [], "hidden": []}
+    if products and len(bad) > 0.6 * len(products):
+        log("too many failures, probably a network problem on this run: changing nothing")
+        report["aborted"] = True
+        return report
+    got = {}
+    ids = [p["ali_id"] for p in bad if p.get("ali_id")]
+    if ids:
+        try:
+            got = {str(r["product_id"]): r for r in ali.details(ids)}
+        except AliError as e:
+            log("details failed:", e)
+    for p in bad:
+        r = got.get(p.get("ali_id"))
+        img, thumb = verified_image(r) if r else (None, None)
+        if img:
+            p["img"], p["thumb"] = img, thumb
+            report["fixed"].append(p["id"])
+        else:
+            p["hidden"] = True
+            report["hidden"].append(p["id"])
+    # make sure every visible product has a checked thumbnail
+    for p in products:
+        if not p.get("hidden") and not p.get("thumb"):
+            _, p["thumb"] = pick_image([p["img"]], REFERER)
+            p["thumb"] = p["thumb"] or p["img"]
+    log(f"fixed {len(report['fixed'])}, hidden {len(report['hidden'])}")
+    return report
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--links", default="")
     ap.add_argument("--products", type=int)
     ap.add_argument("--articles", type=int)
+    ap.add_argument("--fix-images", action="store_true")
     a = ap.parse_args()
     cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
     products, articles, state = load("products.json", []), load("articles.json", []), load("state.json", {})
     ali = FakeAli() if a.dry_run else Ali()
     writer = Writer(cfg["claude_model"], cfg["site_name"], dry=a.dry_run)
+    global REFERER, pick_image, probe
+    if a.dry_run:  # no network in tests: treat every image as working
+        pick_image = lambda urls, ref="": (urls[0], urls[0]) if urls else (None, None)
+        probe = lambda u, ref="": bool(u)
+    REFERER = cfg["site_url"].rstrip("/") + "/"
+    if a.fix_images:
+        save("image_report.json", fix_images(ali, products))
 
     try:
         refresh(ali, products, cfg["refresh_per_run"])
