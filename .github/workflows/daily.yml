@@ -80,5 +80,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
+        uses: actions/deploy-pages@v4
+      # GitHub sometimes cannot find the artifact for a moment: wait and try once more
+      - if: failure()
+        run: sleep 45
+      - id: deploy2
+        if: failure()
         uses: actions/deploy-pages@v4
