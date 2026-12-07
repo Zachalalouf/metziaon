@@ -458,10 +458,22 @@ def collect_coupons(ali, writer, cfg, products, coupons, state):
             titles = writer.coupon_titles([r for r, _, _, _ in fresh])
         except Exception as e:
             log("  coupon titles failed:", e)
+    added = 0
     for r, c, cat, thumb in fresh:
         pid = str(r["product_id"])
         mine = catalog.get(pid)
-        c.update(product_id=pid, title=titles.get(pid) or str(r.get("product_title", ""))[:60], img=thumb,
+        # a good product with a coupon joins the catalog, so the code shows on a real product page
+        if not mine and added < cc.get("add_as_products", 6) and rating(r) >= q["min_rating_percent"] and orders(r) >= cc.get("min_orders", 100):
+            try:
+                mine = make_product(r, cat, writer)
+                products.append(mine)
+                catalog[pid] = mine
+                added += 1
+                log(f"+ product with coupon [{cat['id']}] {mine['title']}")
+            except Exception as e:
+                log("  could not add coupon product:", e)
+                mine = None
+        c.update(product_id=pid, title=(mine or {}).get("title") or titles.get(pid) or str(r.get("product_title", ""))[:60], img=thumb,
                  link=https(r.get("promotion_link")) or c.get("url"), cat=cat["id"], price=price(r),
                  rating=rating(r), orders=orders(r), page=mine["id"] if mine else "")
         by_key[(pid, c["code"])] = c
@@ -484,6 +496,7 @@ def main():
     ap.add_argument("--products", type=int)
     ap.add_argument("--articles", type=int)
     ap.add_argument("--fix-images", action="store_true")
+    ap.add_argument("--refresh-all", action="store_true")
     a = ap.parse_args()
     cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
     products, articles, state = load("products.json", []), load("articles.json", []), load("state.json", {})
@@ -500,7 +513,7 @@ def main():
         save("image_report.json", fix_images(ali, products))
 
     try:
-        refresh(ali, products, cfg["refresh_per_run"])
+        refresh(ali, products, len(products) if a.refresh_all else cfg["refresh_per_run"])
     except AliError as e:
         log("refresh failed:", e)
     manual = add_links(ali, writer, cfg, products, a.links)
