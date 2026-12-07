@@ -29,10 +29,11 @@ class Writer:
         self.fast = cfg.get("claude_model_fast", "claude-haiku-5-5")
         self.key = api_key or os.environ.get("ANTHROPIC_API_KEY", "")
         self.usage = {"calls": 0, "input": 0, "output": 0}
+        self.last_bad = None
         if not dry and not self.key:
             raise RuntimeError("Missing ANTHROPIC_API_KEY")
 
-    def _ask(self, prompt, max_tokens=2000, fast=True):
+    def _call(self, prompt, max_tokens, fast):
         body = json.dumps({"model": self.fast if fast else self.main, "max_tokens": max_tokens,
                            "system": SYSTEM.format(site=self.site),
                            "messages": [{"role": "user", "content": prompt}]}).encode()
@@ -47,17 +48,39 @@ class Writer:
                 self.usage["calls"] += 1
                 self.usage["input"] += u.get("input_tokens", 0)
                 self.usage["output"] += u.get("output_tokens", 0)
-                text = "".join(b.get("text", "") for b in data.get("content", []))
-                m = re.search(r"\{.*\}", text, re.S)
-                return json.loads(m.group(0))
+                return "".join(b.get("text", "") for b in data.get("content", [])), data.get("stop_reason")
             except urllib.error.HTTPError as e:
                 err = f"HTTP {e.code}: {e.read(300).decode('utf-8', 'replace')}"
                 if e.code in (400, 401, 403, 404):
                     break
-            except Exception as e:
+            except Exception as e:  # network: try again
                 err = e
             time.sleep(6 * (attempt + 1))
         raise RuntimeError(f"Claude API failed: {err}")
+
+    def _ask(self, prompt, max_tokens=2000, fast=True):
+        """One call; the answer is parsed once. A bad answer is not retried (that would only burn tokens)."""
+        text, stop = self._call(prompt, max_tokens, fast)
+        m = re.search(r"\{.*\}", text, re.S)
+        try:
+            return json.loads(m.group(0))
+        except Exception:
+            self.last_bad = {"stop": stop, "text": text[-1500:]}
+            # salvage complete objects from a cut-off list (e.g. stop == "max_tokens")
+            items, dec, i = [], json.JSONDecoder(), 0
+            while True:
+                i = text.find('{"id"', i)
+                if i < 0:
+                    break
+                try:
+                    obj, end = dec.raw_decode(text, i)
+                    items.append(obj)
+                    i = end
+                except ValueError:
+                    i += 5
+            if items:
+                return {"products": items, "_salvaged": True}
+            raise RuntimeError(f"unreadable answer (stop={stop})")
 
     # ---------- planning ----------
     def plan(self, cats, recent_titles, styles, n):
@@ -111,11 +134,11 @@ JSON: {{"keywords": ["..."]}}"""
 מועמדים (id | כותרת | מחיר | דירוג | הזמנות):
 {chr(10).join(lines)}
 
-לכל מוצר שבחרת כתוב דף קצר. JSON:
+לכל מוצר שבחרת כתוב דף קצר. החזר JSON דחוס בשורה אחת, בלי רווחים מיותרים:
 {{"products": [{{"id": "...", "title": "שם בעברית עד 55 תווים", "short": "משפט אחד עד 90 תווים",
-"desc": "2 פסקאות קצרות (עד 60 מילים בסך הכול), מופרדות ב-\\n\\n", "pros": ["3 יתרונות"], "cons": ["1–2 דברים לשים לב"],
+"desc": "2 פסקאות קצרות (עד 50 מילים בסך הכול), מופרדות ב-\\n\\n", "pros": ["3 יתרונות קצרים"], "cons": ["1–2 דברים לשים לב"],
 "specs": ["עד 4, בפורמט 'שם: ערך', רק מה שידוע"], "tip": "משפט אחד", "keywords": ["3 מילות חיפוש בעברית"]}}]}}"""
-        res = self._ask(prompt, max_tokens=650 * k + 300)
+        res = self._ask(prompt, max_tokens=1100 * k + 400)
         valid = {str(c["product_id"]) for c in candidates}
         out = {}
         for p in res.get("products", []):

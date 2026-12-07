@@ -442,7 +442,8 @@ def main():
 
     state["last_run"] = {"at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "products": len(manual) + len(added),
                          "by_category": {c["id"]: sum(1 for p in added if p["cat"] == c["id"]) for c in cfg["categories"]},
-                         "articles": [x["title"] for x in arts], "coupons": len(coupons), "claude": writer.usage}
+                         "articles": [x["title"] for x in arts], "coupons": len(coupons), "claude": writer.usage,
+                         "last_bad_answer": writer.last_bad}
     save("coupons.json", coupons)
     save("products.json", products)
     save("articles.json", articles)
