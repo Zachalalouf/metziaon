@@ -31,7 +31,9 @@ def probe(url, referer=""):
             total = r.headers.get("Content-Range", "").rsplit("/", 1)[-1]
             size = int(total) if total.isdigit() else int(r.headers.get("Content-Length") or 0)
             head = r.read(16)
-            magic = head[:3] == b"\xff\xd8\xff" or head[:8] == b"\x89PNG\r\n\x1a\n" or head[8:12] == b"WEBP" or head[:4] == b"GIF8"
+            # the CDN may answer a .jpg address with WebP or AVIF, depending on Accept
+            magic = (head[:3] == b"\xff\xd8\xff" or head[:8] == b"\x89PNG\r\n\x1a\n" or head[8:12] == b"WEBP"
+                     or head[:4] == b"GIF8" or head[4:12] in (b"ftypavif", b"ftypavis"))
             ok = r.status in (200, 206) and (ctype.startswith("image/") or magic) and magic and size > 2000
     except Exception:
         ok = False
