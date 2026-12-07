@@ -29,6 +29,9 @@ C = [c for c in (json.loads(_cf.read_text("utf-8")) if _cf.exists() else [])
 C = list({c["code"]: c for c in reversed(C)}.values())
 C.sort(key=lambda c: (c.get("end") or 9e15))
 CP_BY_PAGE = {c["page"]: c for c in C if c.get("page")}
+_gf = ROOT / "data/coupons_general.json"
+GEN = [g for g in (json.loads(_gf.read_text("utf-8")).get("campaigns", []) if _gf.exists() else [])
+       if g.get("tiers") and (not g.get("end") or g["end"] > _now_ms)]
 STORES = {"ali": ("אליאקספרס", "var(--ali)"), "amz": ("אמזון", "var(--amz)"), "ksp": ("KSP", "var(--ksp)")}
 SITE, URL = cfg["site_name"], cfg["site_url"].rstrip("/")
 P.sort(key=lambda p: -p.get("created", 0))
@@ -134,6 +137,7 @@ def money(v):
         return t
     sym = "₪" if m.group(1) in ("₪", "ILS") else "$"
     n = float(m.group(2))
+    n = round(n) if n >= 10 else round(n, 1)
     return f"{sym}{n:g}"
 
 
@@ -168,6 +172,31 @@ def coupon_card(c, r):
             f'<a class="cp-t" href="{e(href)}"{ext}>{e(c.get("title",""))}</a>'
             f'<p class="cp-m">{mins}<br><span class="{"hot" if soon else ""}">{until(c.get("end"))}</span></p>'
             f'<div class="cp-code"><code>{e(c["code"])}</code><button type="button" data-copy="{e(c["code"])}">העתקה</button></div></div></article>')
+
+
+def general_block(compact=False):
+    """Site-wide codes, grouped by campaign: pick the tier that fits the cart total."""
+    if compact:
+        g = GEN[0]
+        items = "".join(
+            f'<div class="gm"><b>{e(t.get("currency","$"))}{t["off"]:g} הנחה</b><span>בקנייה מעל {e(t.get("currency","$"))}{t["min"]:g}</span>'
+            f'<div class="cp-code"><code>{e(t["code"])}</code><button type="button" data-copy="{e(t["code"])}">העתקה</button></div></div>' for t in g["tiers"][:4])
+        return (f'<div class="gen" data-end="{int(g.get("end") or 0)}"><div class="gen-h"><div><h3>{e(g["title"])}: קודים לכל האתר</h3>'
+                f'<p>בוחרים את המדרגה לפי סכום העגלה.</p></div><span class="gen-until">{until(g.get("end"))}</span></div><div class="gen-mini">{items}</div></div>')
+    out = ""
+    for g in GEN:
+        rows = "".join(
+            f'<tr data-end="{int(g.get("end") or 0)}"><td><b>{e(t.get("currency","$"))}{t["off"]:g}</b> הנחה</td>'
+            f'<td>בקנייה מעל {e(t.get("currency","$"))}{t["min"]:g}</td>'
+            f'<td><div class="cp-code"><code>{e(t["code"])}</code><button type="button" data-copy="{e(t["code"])}">העתקה</button></div>'
+            + (f'<small>קוד חלופי: <button type="button" class="alt" data-copy="{e(t["alt"])}">{e(t["alt"])}</button></small>' if t.get("alt") else "")
+            + "</td></tr>" for t in (g["tiers"][:4] if compact else g["tiers"]))
+        out += (f'<div class="gen" data-end="{int(g.get("end") or 0)}"><div class="gen-h"><div><h3>{e(g["title"])}</h3><p>{e(g.get("note",""))}</p></div>'
+                f'<span class="gen-until">{until(g.get("end"))}</span></div>'
+                f'<table class="gen-t stack"><thead><tr><th>הנחה</th><th>מינימום קנייה</th><th>קוד</th></tr></thead><tbody>{rows}</tbody></table>'
+                + (f'<p class="gen-src">הקודים נאספו ממקורות ציבוריים ({e(g.get("source",""))}) ונבדקו לאחרונה ב־{e(g.get("checked",""))}. לא כל קוד עובד על כל מוצר.</p>' if not compact else "")
+                + "</div>")
+    return out
 
 
 COUPON_HOW = """<ol class="cp-how">
@@ -332,7 +361,7 @@ def build():
     arts = [a for a in A if a.get("kind") != "guide"][:3]
     home = (hero
             + f'<section class="sec" id="new"><div class="wrap"><div class="sec-h"><div><h2>חדש על המדף</h2><p>המוצרים שהסוכן שלנו בחר בימים האחרונים.</p></div></div>{grid(P[:8], r)}</div></section>'
-            + (f'<section class="sec cp-band"><div class="wrap"><div class="sec-h"><div><h2>קופונים פעילים</h2><p>קודי הנחה שהסוכן מצא הבוקר על מוצרים עם דירוג גבוה. מעתיקים, ומדביקים בקופה.</p></div><a class="more" href="coupons.html">לכל הקופונים ({len(C)})</a></div><div class="cps">{"".join(coupon_card(c, r) for c in C[:4])}</div></div></section>' if C else "")
+            + (f'<section class="sec cp-band"><div class="wrap"><div class="sec-h"><div><h2>קופונים פעילים</h2><p>קודי הנחה שהסוכן מצא הבוקר על מוצרים עם דירוג גבוה. מעתיקים, ומדביקים בקופה.</p></div><a class="more" href="coupons.html">לכל הקופונים</a></div>{general_block(compact=True) if GEN else ""}<div class="cps">{"".join(coupon_card(c, r) for c in C[:3])}</div></div></section>' if C or GEN else "")
             + f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>מחלקות</h2></div><div class="cats">{cat_tiles}</div></div></section>'
             + (f'<section class="sec"><div class="wrap"><div class="sec-h"><div><h2>כתבות והמלצות</h2><p>רעיונות, רשימות ומדריכי בחירה סביב נושא אחד.</p></div><a class="more" href="guides.html">לכל הכתבות</a></div><div class="arts">{"".join(acard(a, r) for a in arts)}</div></div></section>' if arts else "")
             + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><div><h2>קונים מחו"ל בפעם הראשונה?</h2><p>שלושה מדריכים קצרים שעונים על כל מה שמלחיץ: הזמנה, משלוח, מכס והחזרים.</p></div></div>{guide_cards(r)}</div></section>'
@@ -431,8 +460,9 @@ def build():
     cbody = (f'<section class="sec cp-hero"><div class="wrap cp-hero-in"><div><h1>קופונים לאליאקספרס</h1>'
              f'<p class="lead">קוד קופון הוא קוד קצר שמוריד את המחיר בקופה. הסוכן שלנו בודק כל בוקר אילו מוצרים שווים מגיעים עם קוד הנחה, ומעלה אותם לכאן.</p></div>'
              f'<div class="cp-how-box"><b>איך משתמשים בקופון?</b>{COUPON_HOW}</div></div></section>'
-             f'<section class="wrap" style="padding-block:28px 64px"><div class="lh"><div><h2 style="font-size:28px">{len(C)} קופונים פעילים</h2>'
-             f'<p class="mute" style="margin:6px 0 0">מסודרים לפי מה שנגמר הכי מהר.</p></div><div class="sort cp-filter" role="group" aria-label="סינון לפי מחלקה">{chips}</div></div>'
+             + (f'<section class="wrap" style="padding-top:36px"><div class="sec-h"><div><h2>קודים לכל האתר</h2><p>עובדים על כמעט כל מוצר. בוחרים את המדרגה לפי סכום העגלה: למשל עגלה של $60 מקבלת את ההנחה של "מעל $59".</p></div></div>{general_block()}</section>' if GEN else "")
+             + f'<section class="wrap" style="padding-block:28px 64px"><div class="lh"><div><h2 style="font-size:28px">{len(C)} קופונים על מוצרים</h2>'
+             f'<p class="mute" style="margin:6px 0 0">קופונים של מוכרים, למוצר מסוים. מסודרים לפי מה שנגמר הכי מהר.</p></div><div class="sort cp-filter" role="group" aria-label="סינון לפי מחלקה">{chips}</div></div>'
              + (f'<div class="cps" id="cps">{"".join(coupon_card(c, r) for c in C)}</div>' if C else '<div class="empty"><b>אין כרגע קופונים פעילים</b>הסוכן בודק כל בוקר. שווה לחזור מחר.</div>')
              + '<div class="callout tip" style="margin-top:28px"><b>טוב לדעת</b><p>לכל קופון יש תאריך תפוגה, ולרובם גם סכום קנייה מינימלי. קופון של חנות עובד רק על מוצרים של אותה חנות. אם הקוד לא נקלט בקופה, כנראה שהוא נוצל או פג – נסו קופון אחר.</p></div></section>')
     page("coupons.html", f"קופונים לאליאקספרס | {SITE}", "קודי הנחה פעילים לאליאקספרס, מתעדכנים כל בוקר, עם הסבר פשוט איך משתמשים.", cbody, r)

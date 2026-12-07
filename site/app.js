@@ -12,6 +12,7 @@
       const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
       try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
     }
+    if (b.classList.contains('alt')) { b.textContent = ok ? code + ' ✓' : code; return; }
     b.textContent = ok ? 'הועתק ✓' : 'סמנו והעתיקו';
     b.classList.toggle('ok', ok);
     setTimeout(() => { b.textContent = 'העתקה'; b.classList.remove('ok'); }, 2200);
@@ -19,6 +20,7 @@
 
   // hide coupons that expired since the last build
   const now = Date.now();
+  document.querySelectorAll('.gen[data-end]').forEach(c => { const end = +c.dataset.end; if (end && end < now) c.remove(); });
   document.querySelectorAll('.cp[data-end]').forEach(c => { const end = +c.dataset.end; if (end && end < now) c.remove(); });
 
   // coupon category filter
