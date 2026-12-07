@@ -1,4 +1,6 @@
 """Image checks: a product is only published with an image that really loads."""
+import time
+import urllib.error
 import urllib.request
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -13,30 +15,47 @@ def https(u):
     return u if u.startswith("https://") else ""
 
 
+WHY = {}  # url -> reason of the last failure, for the report
+
+
+def _fetch(url, referer):
+    headers = {"User-Agent": UA, "Range": "bytes=0-4095", "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"}
+    if referer:
+        headers["Referer"] = referer
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=25) as r:
+        ctype = (r.headers.get("Content-Type") or "").lower()
+        total = (r.headers.get("Content-Range") or "").rsplit("/", 1)[-1]
+        size = int(total) if total.isdigit() else int(r.headers.get("Content-Length") or 0)
+        head = r.read(32)
+        return r.status, ctype, size, head
+
+
 def probe(url, referer=""):
-    """True when the URL answers with a real image (not an error page or a 1x1 pixel)."""
+    """True when the URL answers with a real image (not an error page or a tiny pixel)."""
     url = https(url)
     if not url:
         return False
     key = (url, referer)
     if key in _cache:
         return _cache[key]
-    ok = False
-    try:
-        headers = {"User-Agent": UA, "Range": "bytes=0-4095", "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"}
-        if referer:
-            headers["Referer"] = referer
-        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as r:
-            ctype = r.headers.get("Content-Type", "")
-            total = r.headers.get("Content-Range", "").rsplit("/", 1)[-1]
-            size = int(total) if total.isdigit() else int(r.headers.get("Content-Length") or 0)
-            head = r.read(16)
-            # the CDN may answer a .jpg address with WebP or AVIF, depending on Accept
-            magic = (head[:3] == b"\xff\xd8\xff" or head[:8] == b"\x89PNG\r\n\x1a\n" or head[8:12] == b"WEBP"
-                     or head[:4] == b"GIF8" or head[4:12] in (b"ftypavif", b"ftypavis"))
-            ok = r.status in (200, 206) and (ctype.startswith("image/") or magic) and magic and size > 2000
-    except Exception:
-        ok = False
+    ok, why = False, ""
+    for attempt in range(3):
+        try:
+            status, ctype, size, head = _fetch(url, referer)
+            looks_html = head.lstrip()[:1] == b"<" or "html" in ctype or "json" in ctype
+            is_image = ctype.startswith("image/") or head[:3] == b"\xff\xd8\xff" or head[:4] in (b"\x89PNG", b"RIFF", b"GIF8") or head[4:8] == b"ftyp"
+            ok = status in (200, 206) and is_image and not looks_html and (size == 0 or size > 1500)
+            why = "" if ok else f"status={status} type={ctype} size={size}"
+            break
+        except urllib.error.HTTPError as e:
+            why = f"http {e.code}"
+            if e.code in (403, 404, 410):
+                break
+        except Exception as e:  # timeouts, resets: try again
+            why = repr(e)[:120]
+        time.sleep(1.5 * (attempt + 1))
+    if not ok:
+        WHY[url] = why
     _cache[key] = ok
     return ok
 

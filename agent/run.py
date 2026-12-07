@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ali import Ali, AliError, rating, orders, price  # noqa: E402
 from writer import Writer  # noqa: E402
-from images import candidates as img_candidates, pick_image, probe  # noqa: E402
+from images import WHY, candidates as img_candidates, pick_image, probe  # noqa: E402
 
 REFERER = ""  # set from config in main()
 
@@ -110,9 +110,10 @@ def refresh(ali, products, n):
         r = got.get(p["ali_id"])
         p["checked"] = now
         if not r:
-            p["hidden"] = True
+            p["hidden"], p["hidden_reason"] = True, "stock"
             continue
         p["hidden"] = False
+        p.pop("hidden_reason", None)
         p["price"] = price(r) or p.get("price", 0)
         p["rating"], p["orders"] = rating(r) or p.get("rating"), orders(r) or p.get("orders")
         p["url"] = https(r.get("promotion_link")) or p.get("url")
@@ -124,7 +125,7 @@ def refresh(ali, products, n):
     # a burst of failures means a network problem on this run, not broken products
     if no_img and len(no_img) <= max(3, len(live) // 2):
         for p in no_img:
-            p["hidden"] = True
+            p["hidden"], p["hidden_reason"] = True, "image"
             log(f"  hidden (no working image): {p['title']}")
     log(f"refreshed {len(live)} products, hidden now: {sum(1 for p in products if p.get('hidden'))}")
 
@@ -342,14 +343,21 @@ def write_articles(writer, cfg, products, articles, state, n):
 
 
 def fix_images(ali, products):
-    """Check every product's image; repair from the gallery, otherwise hide it."""
-    bad = [p for p in products if not p.get("hidden") and not probe(p.get("img"), REFERER)]
-    log(f"image check: {len(bad)} of {len(products)} do not load")
-    report = {"checked": len(products), "broken": len(bad), "fixed": [], "hidden": []}
-    if products and len(bad) > 0.6 * len(products):
+    """Check every product's image (hidden ones too); repair from the gallery, otherwise hide it."""
+    pool = [p for p in products if p.get("hidden_reason") != "stock"]
+    bad = [p for p in pool if not probe(p.get("img"), REFERER)]
+    log(f"image check: {len(bad)} of {len(pool)} do not load")
+    report = {"checked": len(pool), "broken": len(bad), "fixed": [], "hidden": [], "restored": [],
+              "why": {p["id"]: WHY.get(p.get("img"), "") for p in bad}}
+    if pool and len(bad) > 0.6 * len(pool):
         log("too many failures, probably a network problem on this run: changing nothing")
         report["aborted"] = True
         return report
+    for p in pool:
+        if p not in bad and p.get("hidden"):
+            p["hidden"] = False
+            p.pop("hidden_reason", None)
+            report["restored"].append(p["id"])
     got = {}
     ids = [p["ali_id"] for p in bad if p.get("ali_id")]
     if ids:
@@ -362,16 +370,17 @@ def fix_images(ali, products):
         img, thumb = verified_image(r) if r else (None, None)
         if img:
             p["img"], p["thumb"] = img, thumb
+            p["hidden"] = False
+            p.pop("hidden_reason", None)
             report["fixed"].append(p["id"])
         else:
-            p["hidden"] = True
+            p["hidden"], p["hidden_reason"] = True, "image"
             report["hidden"].append(p["id"])
-    # make sure every visible product has a checked thumbnail
     for p in products:
         if not p.get("hidden") and not p.get("thumb"):
-            _, p["thumb"] = pick_image([p["img"]], REFERER)
-            p["thumb"] = p["thumb"] or p["img"]
-    log(f"fixed {len(report['fixed'])}, hidden {len(report['hidden'])}")
+            _, t = pick_image([p["img"]], REFERER)
+            p["thumb"] = t or p["img"]
+    log(f"fixed {len(report['fixed'])}, restored {len(report['restored'])}, hidden {len(report['hidden'])}")
     return report
 
 
