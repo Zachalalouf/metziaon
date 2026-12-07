@@ -1,24 +1,26 @@
-"""Diagnostic: re-test images that failed, with several header sets."""
-import json, urllib.request, urllib.error, time
+"""Diagnostic: what promo/coupon data does the affiliate API return for this account?"""
+import json, sys
 from pathlib import Path
-from images import UA
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ali import Ali, FIELDS
 ROOT = Path(__file__).resolve().parent.parent
-d = {p["id"]: p for p in json.loads((ROOT / "data/products.json").read_text("utf-8"))}
-rep = json.loads((ROOT / "data/image_report.json").read_text("utf-8"))
-ids = list(rep.get("why", {}))[:8]
-ok_ids = [i for i in d if i not in rep.get("why", {}) and not d[i].get("hidden")][:2]
-out = []
-for i in ids + ok_ids:
-    url = d[i]["img"]
-    for name, hdrs in (("bare", {}), ("ua", {"User-Agent": UA}), ("browser", {"User-Agent": UA, "Accept": "image/avif,image/webp,*/*", "Referer": "https://zachalalouf.github.io/", "Sec-Fetch-Dest": "image"})):
-        rec = {"id": i, "bad": i in ids, "url": url, "h": name}
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=hdrs), timeout=20) as r:
-                rec.update(status=r.status, ctype=r.headers.get("Content-Type"), size=len(r.read()))
-        except urllib.error.HTTPError as e:
-            rec.update(status=e.code, body=e.read(200).decode("utf-8", "replace"))
-        except Exception as e:
-            rec["error"] = repr(e)[:150]
-        out.append(rec)
-        time.sleep(0.5)
+ali = Ali()
+out = {}
+def run(name, method, **kw):
+    try:
+        res = ali.call(method, **kw)
+        prods = ali._products(res)
+        keys = sorted({k for p in prods for k in p})
+        promo = [p.get("promo_code_info") for p in prods if p.get("promo_code_info")]
+        out[name] = {"n": len(prods), "keys": keys, "with_promo": len(promo), "promo_samples": promo[:3],
+                     "other": {k: v for k, v in res.items() if k != "products"} if isinstance(res, dict) else str(res)[:300]}
+    except Exception as e:
+        out[name] = {"error": str(e)[:400]}
+run("query_default_fields", "aliexpress.affiliate.product.query", keywords="kitchen gadgets", page_size=50, target_currency="ILS", target_language="EN", ship_to_country="IL")
+run("query_with_fields", "aliexpress.affiliate.product.query", keywords="phone holder", page_size=50, target_currency="ILS", target_language="EN", ship_to_country="IL", fields=FIELDS)
+run("hotproduct", "aliexpress.affiliate.hotproduct.query", keywords="led light", page_size=50, target_currency="ILS", target_language="EN", ship_to_country="IL")
+run("featuredpromo_get", "aliexpress.affiliate.featuredpromo.get", fields="promo_name,promo_desc,product_num")
+for name in ("Hot Product", "Best Seller", "weeklydeals", "New Arrival"):
+    run("fp_" + name, "aliexpress.affiliate.featuredpromo.products.get", promotion_name=name, page_size=50, target_currency="ILS", target_language="EN", country="IL")
 (ROOT / "data/diag.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), "utf-8")
+print(json.dumps(out, indent=1, ensure_ascii=False)[:3000])
