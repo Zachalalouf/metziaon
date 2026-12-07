@@ -1,9 +1,13 @@
-"""Daily agent: refresh prices, add new AliExpress products, write articles.
+"""Agent: twice a day, refresh prices, add products in every category, write articles tied to them.
 
 Usage:
-  python agent/run.py                      # normal daily run
+  python agent/run.py                      # normal run
   python agent/run.py --links "URL1,URL2"  # add specific products (links or IDs)
   python agent/run.py --dry-run            # test without API keys (fake data)
+
+Order of a run (token-lean): plan articles -> search (article keywords + rotating keywords)
+-> one Claude call per category picks and writes 5 products -> coupons from those products
+-> articles written from the products just added.
 """
 import argparse
 import json
@@ -21,12 +25,7 @@ from writer import Writer  # noqa: E402
 from coupons import parse_promo, active as coupon_active  # noqa: E402
 from images import WHY, candidates as img_candidates, pick_image, probe  # noqa: E402
 
-REFERER = ""  # set from config in main()
-
-
-class NoImage(Exception):
-    pass
-
+REFERER = ""  # the site loads images without a referrer; checks do the same
 DATA = ROOT / "data"
 
 
@@ -45,7 +44,7 @@ def log(*a):
 
 
 def clean_list(v, n=6):
-    return [str(x).strip() for x in (v or []) if str(x).strip()][:n]
+    return [str(x).strip() for x in (v or []) if str(x).strip()][:n] if isinstance(v, list) else []
 
 
 def https(u):
@@ -57,20 +56,24 @@ def https(u):
 
 class FakeAli:
     """Stand-in for --dry-run."""
-    def search(self, keywords, **_):
-        rnd = random.Random(keywords)
-        base = abs(hash(keywords)) % 10**6
-        return [{"product_id": str(1005000000000 + base * 10 + i), "product_title": f"{keywords} {rnd.choice(['pro','mini','set','2pcs','new'])} model {i}",
-                 "product_main_image_url": "https://ae01.alicdn.com/demo.jpg", "target_sale_price": str(rnd.randint(5, 500)),
-                 "evaluate_rate": f"{rnd.uniform(85, 99):.1f}%", "discount": f"{rnd.randint(0, 70)}%",
-                 "lastest_volume": rnd.randint(50, 20000), "promotion_link": f"https://s.click.aliexpress.com/e/_demo{i}",
-                 "promo_code_info": ({"promo_code": f"DEMO{i}{base % 97}", "code_value": f"US ${rnd.randint(1, 8)}.00", "code_mini_spend": f"US ${rnd.randint(10, 40)}.00",
-                                      "code_availability_end_time_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(time.time() + rnd.randint(1, 20) * 86400))} if i % 3 == 0 else None)}
-                for i in range(20)]
+    seen = []
+
+    def search(self, keywords, page=1, **_):
+        rnd = random.Random(keywords + str(page))
+        base = abs(hash(keywords + str(page))) % 10**6
+        out = [{"product_id": str(1005000000000 + base * 100 + i), "product_title": f"{keywords} {rnd.choice(['pro','mini','set','2pcs','new'])} model {i}",
+                "product_main_image_url": "https://ae01.alicdn.com/demo.jpg", "target_sale_price": str(rnd.randint(5, 380)),
+                "evaluate_rate": f"{rnd.uniform(90, 99):.1f}%", "discount": f"{rnd.randint(0, 70)}%",
+                "lastest_volume": rnd.randint(200, 20000), "promotion_link": f"https://s.click.aliexpress.com/e/_demo{i}",
+                "promo_code_info": ({"promo_code": f"DEMO{i}{base % 97}", "code_value": f"On order over ILS 30 , get ILS {rnd.randint(4, 20)} off",
+                                     "code_mini_spend": "30", "code_availabletime_end": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(time.time() + rnd.randint(2, 20) * 86400))} if i % 4 == 0 else None)}
+               for i in range(50)]
+        FakeAli.seen += out
+        return out
 
     def details(self, ids):
         return [{"product_id": str(i), "product_title": f"detail {i}", "target_sale_price": "33",
-                 "evaluate_rate": "96%", "lastest_volume": 900,
+                 "evaluate_rate": "96%", "lastest_volume": 900, "product_main_image_url": "https://ae01.alicdn.com/x.jpg",
                  "promotion_link": "https://s.click.aliexpress.com/e/_demo"} for i in ids]
 
 
@@ -81,23 +84,20 @@ def verified_image(raw):
     return pick_image(img_candidates(raw), REFERER)
 
 
-def make_product(raw, cat, writer):
-    img, thumb = verified_image(raw)
-    if not img:
-        raise NoImage(raw.get("product_id"))
-    w = writer.product(raw, cat["name"])
+def build_product(raw, cat, w):
+    """A catalog entry from the API data and the written page (w)."""
     now = int(time.time() * 1000)
     return {
-        "id": "ae-" + str(raw["product_id"]), "raw_title": str(raw.get("product_title", ""))[:200], "ali_id": str(raw["product_id"]), "store": "ali", "cat": cat["id"],
+        "id": "ae-" + str(raw["product_id"]), "raw_title": str(raw.get("product_title", ""))[:200], "ali_id": str(raw["product_id"]),
+        "store": "ali", "cat": cat["id"],
         "title": str(w.get("title") or raw.get("product_title", ""))[:90],
         "short": str(w.get("short", ""))[:140], "desc": str(w.get("desc", "")),
         "pros": clean_list(w.get("pros")), "cons": clean_list(w.get("cons"), 3),
-        "specs": clean_list(w.get("specs"), 10), "tip": str(w.get("tip", "")),
+        "specs": clean_list(w.get("specs"), 8), "tip": str(w.get("tip", "")),
         "keywords": clean_list(w.get("keywords"), 6),
         "url": https(raw.get("promotion_link")) or https(raw.get("product_detail_url")),
-        "img": img, "thumb": thumb,
-        "price": price(raw), "rating": rating(raw), "orders": orders(raw),
-        "ship": (f"בערך {raw['ship_to_days']} ימים" if str(raw.get("ship_to_days", "")).isdigit() else ""),
+        "img": raw["_img"], "thumb": raw.get("_thumb") or raw["_img"],
+        "price": price(raw), "rating": rating(raw), "orders": orders(raw), "ship": "",
         "created": now, "checked": now, "hidden": False, "coupon": parse_promo(raw),
     }
 
@@ -134,10 +134,12 @@ def refresh(ali, products, n):
     log(f"refreshed {len(live)} products, hidden now: {sum(1 for p in products if p.get('hidden'))}")
 
 
+
 def guess_cat(raw, cats):
     text = " ".join(str(raw.get(k, "")) for k in ("product_title", "first_level_category_name", "second_level_category_name")).lower()
     best = max(cats, key=lambda c: sum(w in text for k in c["keywords"] for w in k.split()))
     return best
+
 
 
 WORD = re.compile(r"[a-z0-9]+")
@@ -161,189 +163,6 @@ def score(r):
         pass
     return (rating(r) - 90) * 0.6 + math.log10(max(orders(r), 1)) * 2 + min(disc, 0.6) * 2
 
-
-def passes(r, q, blocked):
-    t = str(r.get("product_title", "")).lower()
-    return (rating(r) >= q["min_rating_percent"] and orders(r) >= q["min_orders"]
-            and q["min_price_ils"] <= price(r) <= q["max_price_ils"]
-            and https(r.get("promotion_link")) and img_candidates(r)
-            and not blocked.search(t))
-
-
-def next_keywords(cat, state, writer, k=2):
-    """Rotate through keywords in order; when all are used, ask Claude for fresh ones."""
-    kw = state.setdefault("kw", {}).setdefault(cat["id"], {"extra": [], "used": []})
-    pool = [x for x in cat["keywords"] + kw["extra"] if x not in kw["used"]]
-    if len(pool) < k:
-        try:
-            fresh = [x for x in writer.keywords(cat["name"], cat["keywords"] + kw["extra"]) if x not in kw["extra"]]
-            kw["extra"] += fresh
-            log(f"  new keywords for {cat['id']}: {fresh}")
-        except Exception as e:
-            log("  keyword ideas failed:", e)
-        kw["used"] = []
-        pool = [x for x in cat["keywords"] + kw["extra"]]
-    pick = pool[:k]
-    kw["used"] += pick
-    return pick
-
-
-def category_order(cfg, products, state):
-    """Categories with the fewest products and the longest wait go first."""
-    count = {c["id"]: 0 for c in cfg["categories"]}
-    for p in products:
-        if not p.get("hidden") and p.get("cat") in count:
-            count[p["cat"]] += 1
-    last = state.get("cat_last", {})
-    return sorted(cfg["categories"], key=lambda c: (count[c["id"]], last.get(c["id"], 0), random.random()))
-
-
-def add_new(ali, writer, cfg, products, state, n):
-    q = cfg["quality"]
-    blocked = re.compile(r"\b(" + "|".join(re.escape(w) for w in q["blocked_words"]) + r")\b", re.I)
-    have = {p.get("ali_id") for p in products}
-    order = category_order(cfg, products, state)
-    # one product per category per round, so every run spreads across categories
-    plan = [order[i % len(order)] for i in range(n)]
-    added = []
-    for cat in plan:
-        cat_titles = [p.get("raw_title") or p.get("title", "") for p in products if p.get("cat") == cat["id"]]
-        found = []
-        for kw in next_keywords(cat, state, writer):
-            try:
-                found += ali.search(kw, max_price_ils=q["max_price_ils"])
-            except AliError as e:
-                log("  search failed:", kw, e)
-        seen, cands = set(), []
-        for r in sorted(found, key=score, reverse=True):
-            pid = str(r.get("product_id"))
-            if pid in have or pid in seen or not passes(r, q, blocked):
-                continue
-            if any(similar(r.get("product_title", ""), t) >= q["similarity_limit"] for t in cat_titles):
-                continue
-            seen.add(pid)
-            img, thumb = verified_image(r)
-            if not img:
-                log(f"  skipped (image does not load): {pid}")
-                continue
-            r["_img"], r["_thumb"] = img, thumb
-            cands.append(r)
-            if len(cands) >= q["candidates_for_ai"]:
-                break
-        state.setdefault("cat_last", {})[cat["id"]] = int(time.time())
-        if not cands:
-            log(f"  no good candidates in {cat['id']}")
-            continue
-        try:
-            picks = writer.pick(cat["name"], cands, [p["title"] for p in products if p.get("cat") == cat["id"]], 1)
-        except Exception as e:
-            log("  picker failed, using top score:", e)
-            picks = [str(cands[0]["product_id"])]
-        for r in cands:
-            if str(r["product_id"]) not in picks:
-                continue
-            try:
-                p = make_product(r, cat, writer)
-            except Exception as e:
-                log("  writer failed:", e)
-                continue
-            products.append(p)
-            have.add(p["ali_id"])
-            added.append(p)
-            log(f"+ product [{cat['id']}] {p['title']}  (score {score(r):.1f})")
-    return added
-
-
-def add_links(ali, writer, cfg, products, links):
-    ids = re.findall(r"(\d{9,})", links or "")
-    have = {p.get("ali_id") for p in products}
-    ids = [i for i in dict.fromkeys(ids) if i not in have]
-    if not ids:
-        return []
-    added = []
-    for r in ali.details(ids):
-        cat = guess_cat(r, cfg["categories"])
-        try:
-            p = make_product(r, cat, writer)
-        except NoImage:
-            log(f"  skipped manual product {r.get('product_id')}: image does not load")
-            continue
-        products.append(p)
-        added.append(p)
-        log(f"+ manual product [{cat['id']}] {p['title']}")
-    return added
-
-
-def write_articles(writer, cfg, products, articles, state, n):
-    visible = [p for p in products if not p.get("hidden")]
-    cats = {c["id"]: c for c in cfg["categories"]}
-    used_topics = set(state.get("topics_used", []))
-    titles = [a.get("title", "") for a in articles]
-    appear = {}
-    for a in articles:
-        for i in a.get("products") or []:
-            appear[i] = appear.get(i, 0) + 1
-    styles = cfg["article_styles"]
-    last = state.setdefault("art_cat_last", {})
-    by_cat = {}
-    for p in visible:
-        by_cat.setdefault(p["cat"], []).append(p)
-    # categories ready for an article (4+ products), least recently written first
-    ready = sorted([c for c in by_cat if len(by_cat[c]) >= 4 and c in cats], key=lambda c: (last.get(c, 0), random.random()))
-    runs = state.get("article_runs", 0)
-    out = []
-    for i in range(n):
-        # every 5th article spans categories; also used while no category has 4 products yet
-        general = len(visible) >= 6 and ((runs + i) % 5 == 4 or (not ready and i == 0))
-        if general:
-            cid, cname = "", "כללי"
-            pool = visible
-            topics = [t for t in cfg.get("general_topics", []) if t not in used_topics]
-        else:
-            if not ready:
-                break
-            cid = ready.pop(0)
-            cname = cats[cid]["name"]
-            pool = by_cat[cid]
-            topics = [t for t in cats[cid].get("topics", []) if t not in used_topics]
-        style = styles[(state.get("style_i", 0)) % len(styles)]
-        state["style_i"] = state.get("style_i", 0) + 1
-        try:
-            topic = topics[0] if topics else writer.topic(cname, style, titles)
-        except Exception as e:
-            log("topic failed:", e)
-            continue
-        # products not yet featured in articles first, then by newest
-        cands = sorted(pool, key=lambda p: (appear.get(p["id"], 0), -p.get("created", 0)))[:20]
-        try:
-            a = writer.article(topic, cname, cands, style)
-        except Exception as e:
-            log("article failed:", e)
-            continue
-        valid = {p["id"] for p in cands}
-        body = str(a.get("body", ""))
-        ids = [x for x in dict.fromkeys(re.findall(r"\[\[([\w-]+)\]\]", body)) if x in valid]
-        body = re.sub(r"\[\[([\w-]+)\]\]", lambda m: m.group(0) if m.group(1) in valid else "", body)
-        if len(ids) < 2:
-            log("article skipped (too few products):", topic)
-            continue
-        pc = [next(p["cat"] for p in cands if p["id"] == x) for x in ids]
-        art = {"id": "a-" + time.strftime("%Y%m%d") + "-" + format(random.randrange(36**4), "x"),
-               "kind": "article", "store": "", "cat": cid or max(set(pc), key=pc.count),
-               "title": str(a.get("title") or topic)[:120], "excerpt": str(a.get("excerpt", ""))[:220],
-               "body": body, "products": ids, "style": style, "created": int(time.time() * 1000)}
-        articles.insert(0, art)
-        titles.append(art["title"])
-        for x in ids:
-            appear[x] = appear.get(x, 0) + 1
-        state.setdefault("topics_used", []).append(topic)
-        used_topics.add(topic)
-        if cid:
-            last[cid] = int(time.time())
-        out.append(art)
-        log(f"+ article [{cid or 'general'}] {art['title']}")
-    state["article_runs"] = runs + len(out)
-    return out
 
 
 def fix_images(ali, products):
@@ -388,112 +207,212 @@ def fix_images(ali, products):
     return report
 
 
-def collect_coupons(ali, writer, cfg, products, coupons, state):
-    """Scan a keyword per category for products that carry a promo code; keep the good ones."""
-    q = cfg["quality"]
-    cc = cfg.get("coupons", {})
-    now = int(time.time() * 1000)
-    by_key = {(c["product_id"], c["code"]): c for c in coupons}
-    catalog = {p.get("ali_id"): p for p in products if not p.get("hidden")}
-    blocked = re.compile(r"\b(" + "|".join(re.escape(w) for w in q["blocked_words"]) + r")\b", re.I)
-    # codes already attached to catalog products
-    for p in catalog.values():
-        c = p.get("coupon")
-        if c and c.get("code"):
-            k = (p["ali_id"], c["code"])
-            by_key[k] = {**by_key.get(k, {}), **c, "product_id": p["ali_id"], "title": p["title"], "img": p.get("thumb") or p["img"],
-                         "link": p.get("url"), "cat": p["cat"], "price": p.get("price", 0), "page": p["id"], "seen": now}
-    fresh = []
-    idx = state.get("coupon_kw", 0)
-    pool = []
-    for cat in cfg["categories"]:
-        for j in range(cc.get("keywords_per_category", 2)):
-            kw = cat["keywords"][(idx * 2 + j) % len(cat["keywords"])]
-            for page in range(1, cc.get("pages", 2) + 1):
-                try:
-                    pool += [(r, cat) for r in ali.search(kw, max_price_ils=q["max_price_ils"], page=page)]
-                except AliError as e:
-                    log("  coupon search failed:", kw, e)
-    # products seen earlier in this run (new-product searches) count too
-    for r in getattr(ali, "seen", []):
-        pool.append((r, guess_cat(r, cfg["categories"])))
-    log(f"  scanning {len(pool)} products for coupons, {sum(1 for r, _ in pool if r.get('promo_code_info'))} carry a code")
-    for r, cat in pool:
-        if True:
-            c = parse_promo(r)
-            if not c:
-                continue
-            if not state.get("coupon_sample"):
-                state["coupon_sample"] = r.get("promo_code_info")
-            pid = str(r.get("product_id"))
-            if (pid, c["code"]) in by_key:
-                by_key[(pid, c["code"])]["seen"] = now
-                continue
-            if rating(r) < cc.get("min_rating_percent", 90) or orders(r) < cc.get("min_orders", 100) or blocked.search(str(r.get("product_title", "")).lower()):
-                continue
-            # a coupon worth showing: real saving, and not almost the whole price of a tiny item
-            if c.get("value_ils") and c["value_ils"] < cc.get("min_value_ils", 3):
-                continue
-            c.update(seen=now, created=now)
-            if not coupon_active(c, now):
-                continue
-            img, thumb = verified_image(r)
-            if not img:
-                continue
-            fresh.append((r, c, cat, thumb))
-    state["coupon_kw"] = idx + 1
-    # spread new coupons across categories (round robin), then cap
-    groups = {}
-    for item in fresh:
-        groups.setdefault(item[2]["id"], []).append(item)
-    mixed = []
-    while any(groups.values()):
-        for k in list(groups):
-            if groups[k]:
-                mixed.append(groups[k].pop(0))
-    fresh = mixed[: cc.get("new_per_run", 12)]
-    titles = {}
-    if fresh:
+def next_keywords(cat, state, writer, k):
+    """Rotate through a category's search terms; ask Claude for more only when the list runs out."""
+    kw = state.setdefault("kw", {}).setdefault(cat["id"], {"extra": [], "used": []})
+    allk = cat["keywords"] + kw["extra"]
+    pool = [x for x in allk if x not in kw["used"]]
+    if len(pool) < k:
         try:
-            titles = writer.coupon_titles([r for r, _, _, _ in fresh])
+            fresh = [x for x in writer.keywords(cat["name"], allk) if x not in allk]
+            kw["extra"] = (kw["extra"] + fresh)[-40:]
+            log(f"  new keywords for {cat['id']}: {fresh}")
         except Exception as e:
-            log("  coupon titles failed:", e)
-    added = 0
-    for r, c, cat, thumb in fresh:
-        pid = str(r["product_id"])
-        mine = catalog.get(pid)
-        # a good product with a coupon joins the catalog, so the code shows on a real product page
-        if not mine and added < cc.get("add_as_products", 6) and rating(r) >= q["min_rating_percent"] and orders(r) >= cc.get("min_orders", 100):
-            try:
-                mine = make_product(r, cat, writer)
-                products.append(mine)
-                catalog[pid] = mine
-                added += 1
-                log(f"+ product with coupon [{cat['id']}] {mine['title']}")
-            except Exception as e:
-                log("  could not add coupon product:", e)
-                mine = None
-        c.update(product_id=pid, title=(mine or {}).get("title") or titles.get(pid) or str(r.get("product_title", ""))[:60], img=thumb,
-                 link=https(r.get("promotion_link")) or c.get("url"), cat=cat["id"], price=price(r),
-                 rating=rating(r), orders=orders(r), page=mine["id"] if mine else "")
-        by_key[(pid, c["code"])] = c
-        log(f"+ coupon {c['code']} ({c['value']}) {c['title']}")
-    live, codes = [], set()
-    for c in sorted(by_key.values(), key=lambda c: (not c.get("page"), -(c.get("value_ils") or 0))):
-        # one card per code: a store coupon shows once, preferably on a product from our catalog
-        if coupon_active(c, now) and c["code"] not in codes:
-            codes.add(c["code"])
-            live.append(c)
-    # newest first, capped
-    live.sort(key=lambda c: -(c.get("seen") or 0))
-    return live[: cc.get("max_active", 80)]
+            log("  keyword ideas failed:", e)
+        kw["used"] = []
+        pool = cat["keywords"] + kw["extra"]
+    pick = pool[:k]
+    kw["used"] += pick
+    return pick
+
+
+def blocked_re(q):
+    return re.compile(r"\b(" + "|".join(re.escape(w) for w in q["blocked_words"]) + r")\b", re.I)
+
+
+def candidates_for(cat, raws, products, q, blocked, have, limit):
+    """Best unseen, good-quality products for a category: scored, de-duplicated, with a working image."""
+    titles = [p.get("raw_title") or p.get("title", "") for p in products if p.get("cat") == cat["id"]]
+    seen, out = set(), []
+    for r in sorted(raws, key=lambda r: score(r) + (3 if (parse_promo(r) or {}).get("value_ils", 0) >= 3 else 0), reverse=True):
+        pid = str(r.get("product_id"))
+        t = str(r.get("product_title", ""))
+        if pid in have or pid in seen or not https(r.get("promotion_link")):
+            continue
+        if rating(r) < q["min_rating_percent"] or orders(r) < q["min_orders"] or not (q["min_price_ils"] <= price(r) <= q["max_price_ils"]):
+            continue
+        if blocked.search(t.lower()) or any(similar(t, x) >= q["similarity_limit"] for x in titles):
+            continue
+        seen.add(pid)
+        img, thumb = verified_image(r)
+        if not img:
+            continue
+        r["_img"], r["_thumb"] = img, thumb
+        r["_coupon"] = bool(parse_promo(r))
+        out.append(r)
+        titles.append(t)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def add_products(ali, writer, cfg, products, state, plan, per_cat):
+    q = cfg["quality"]
+    blocked = blocked_re(q)
+    have = {p.get("ali_id") for p in products}
+    topic_by_cat = {a["cat"]: a for a in plan}
+    added = []
+    for cat in cfg["categories"]:
+        kws = list(topic_by_cat.get(cat["id"], {}).get("keywords", []))
+        kws += next_keywords(cat, state, writer, max(1, cfg.get("keywords_per_category", 3) - len(kws)))
+        raws = []
+        for kw in kws:
+            for page in range(1, cfg.get("pages_per_keyword", 2) + 1):
+                try:
+                    raws += ali.search(kw, max_price_ils=q["max_price_ils"], page=page)
+                except AliError as e:
+                    log("  search failed:", kw, e)
+        cands = candidates_for(cat, raws, products, q, blocked, have, q["candidates_for_ai"])
+        # too few good candidates for a full quota: try up to 2 more search terms
+        for _ in range(2):
+            if len(cands) >= per_cat + 3:
+                break
+            for kw in next_keywords(cat, state, writer, 1):
+                try:
+                    raws += ali.search(kw, max_price_ils=q["max_price_ils"], page=1)
+                except AliError as e:
+                    log("  search failed:", kw, e)
+            cands = candidates_for(cat, raws, products, q, blocked, have, q["candidates_for_ai"])
+        if not cands:
+            log(f"  {cat['id']}: no good candidates ({len(raws)} scanned)")
+            continue
+        topic = topic_by_cat.get(cat["id"], {}).get("topic", "")
+        try:
+            pages = writer.pick_and_write(cat["name"], cands, [p["title"] for p in products if p.get("cat") == cat["id"]], per_cat, topic)
+        except Exception as e:
+            log(f"  {cat['id']}: writer failed:", e)
+            continue
+        n = 0
+        for r in cands:
+            w = pages.get(str(r["product_id"]))
+            if not w:
+                continue
+            p = build_product(r, cat, w)
+            products.append(p)
+            have.add(p["ali_id"])
+            added.append(p)
+            n += 1
+        log(f"+ {cat['id']}: {n} products ({len(raws)} scanned, {len(cands)} candidates)")
+    return added
+
+
+def add_links(ali, writer, cfg, products, links):
+    ids = re.findall(r"(\d{9,})", links or "")
+    have = {p.get("ali_id") for p in products}
+    ids = [i for i in dict.fromkeys(ids) if i not in have]
+    if not ids:
+        return []
+    by_cat = {}
+    for r in ali.details(ids):
+        img, thumb = verified_image(r)
+        if not img:
+            log(f"  skipped manual product {r.get('product_id')}: image does not load")
+            continue
+        r["_img"], r["_thumb"] = img, thumb
+        by_cat.setdefault(guess_cat(r, cfg["categories"])["id"], []).append(r)
+    added = []
+    cats = {c["id"]: c for c in cfg["categories"]}
+    for cid, raws in by_cat.items():
+        pages = writer.pick_and_write(cats[cid]["name"], raws, [], len(raws))
+        for r in raws:
+            w = pages.get(str(r["product_id"]))
+            if w:
+                p = build_product(r, cats[cid], w)
+                products.append(p)
+                added.append(p)
+                log(f"+ manual product [{cid}] {p['title']}")
+    return added
+
+
+def build_coupons(products):
+    """Coupons shown on the site: active codes on visible catalog products, one card per code."""
+    now = int(time.time() * 1000)
+    out, codes = [], set()
+    for p in sorted(products, key=lambda p: -((p.get("coupon") or {}).get("value_ils") or 0)):
+        c = p.get("coupon")
+        if p.get("hidden") or not c or not c.get("code") or c["code"] in codes:
+            continue
+        c = {**c, "seen": now}
+        if (c.get("value_ils") or 3) < 3 or not coupon_active(c, now):
+            continue
+        codes.add(c["code"])
+        out.append({**c, "product_id": p.get("ali_id"), "title": p["title"], "img": p.get("thumb") or p["img"],
+                    "link": p.get("url"), "cat": p["cat"], "price": p.get("price", 0), "page": p["id"]})
+    return out
+
+
+def write_articles(writer, cfg, products, articles, plan, added):
+    """One article per planned topic, built on products from its category (this run's first)."""
+    cats = {c["id"]: c for c in cfg["categories"]}
+    appear = {}
+    for a in articles:
+        for i in a.get("products") or []:
+            appear[i] = appear.get(i, 0) + 1
+    new_ids = {p["id"] for p in added}
+    out = []
+    for item in plan:
+        cid = item["cat"]
+        pool = [p for p in products if p.get("cat") == cid and not p.get("hidden")]
+        if len(pool) < 3:
+            continue
+        cands = sorted(pool, key=lambda p: (p["id"] not in new_ids, appear.get(p["id"], 0), -p.get("created", 0)))[:14]
+        try:
+            a = writer.article(item["topic"], cats[cid]["name"], cands, item.get("style", ""))
+        except Exception as e:
+            log("article failed:", e)
+            continue
+        valid = {p["id"] for p in cands}
+        body = str(a.get("body", ""))
+        ids = [x for x in dict.fromkeys(re.findall(r"\[\[([\w-]+)\]\]", body)) if x in valid]
+        body = re.sub(r"\[\[([\w-]+)\]\]", lambda m: m.group(0) if m.group(1) in valid else "", body)
+        if len(ids) < 2:
+            log("article skipped (too few products):", item["topic"])
+            continue
+        art = {"id": "a-" + time.strftime("%Y%m%d") + "-" + format(random.randrange(36**4), "x"),
+               "kind": "article", "store": "", "cat": cid,
+               "title": str(a.get("title") or item["topic"])[:120], "excerpt": str(a.get("excerpt", ""))[:220],
+               "body": body, "products": ids, "style": item.get("style", ""), "created": int(time.time() * 1000)}
+        articles.insert(0, art)
+        for x in ids:
+            appear[x] = appear.get(x, 0) + 1
+        out.append(art)
+        log(f"+ article [{cid}] {art['title']}")
+    return out
+
+
+def plan_articles(writer, cfg, articles, state, n):
+    """Pick n categories (least recently written first), then let Claude plan topics there."""
+    if n <= 0:
+        return []
+    last = state.setdefault("art_cat_last", {})
+    order = sorted(cfg["categories"], key=lambda c: (last.get(c["id"], 0), random.random()))[: max(n + 2, 5)]
+    try:
+        plan = writer.plan(order, [a.get("title", "") for a in articles if a.get("kind") != "guide"], cfg["article_styles"], n)
+    except Exception as e:
+        log("planning failed:", e)
+        return []
+    for a in plan:
+        last[a["cat"]] = int(time.time())
+    for a in plan:
+        log(f"  plan [{a['cat']}] {a['topic']} {a['keywords']}")
+    return plan
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--links", default="")
-    ap.add_argument("--products", type=int)
+    ap.add_argument("--products", type=int, help="products per category")
     ap.add_argument("--articles", type=int)
     ap.add_argument("--fix-images", action="store_true")
     ap.add_argument("--refresh-all", action="store_true")
@@ -501,14 +420,11 @@ def main():
     cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
     products, articles, state = load("products.json", []), load("articles.json", []), load("state.json", {})
     ali = FakeAli() if a.dry_run else Ali()
-    writer = Writer(cfg["claude_model"], cfg["site_name"], dry=a.dry_run)
-    global REFERER, pick_image, probe
+    writer = Writer(cfg, dry=a.dry_run)
+    global pick_image, probe
     if a.dry_run:  # no network in tests: treat every image as working
         pick_image = lambda urls, ref="": (urls[0], urls[0]) if urls else (None, None)
         probe = lambda u, ref="": bool(u)
-    # the site sends no Referer for images: the AliExpress CDN refuses some images
-    # when another site is named as referer (hotlink protection), so test the same way
-    REFERER = ""
     if a.fix_images:
         save("image_report.json", fix_images(ali, products))
 
@@ -517,22 +433,20 @@ def main():
     except AliError as e:
         log("refresh failed:", e)
     manual = add_links(ali, writer, cfg, products, a.links)
-    n = cfg["products_per_run"] if a.products is None else a.products
-    new = add_new(ali, writer, cfg, products, state, n) if n > 0 else []
-    na = cfg["articles_per_run"] if a.articles is None else a.articles
-    arts = write_articles(writer, cfg, products, articles, state, na) if na > 0 else []
+    n_art = cfg["articles_per_run"] if a.articles is None else a.articles
+    per_cat = cfg["products_per_category"] if a.products is None else a.products
+    plan = plan_articles(writer, cfg, articles, state, n_art)
+    added = add_products(ali, writer, cfg, products, state, plan, per_cat) if per_cat > 0 else []
+    arts = write_articles(writer, cfg, products, articles, plan, added) if n_art > 0 else []
+    coupons = build_coupons(products)
 
-    coupons = load("coupons.json", [])
-    try:
-        coupons = collect_coupons(ali, writer, cfg, products, coupons, state)
-        log(f"coupons active: {len(coupons)}")
-    except Exception as e:
-        log("coupons failed:", e)
     save("coupons.json", coupons)
     save("products.json", products)
     save("articles.json", articles)
     save("state.json", state)
-    log(f"done: {len(manual) + len(new)} new products, {len(arts)} new articles, total {len(products)} / {len(articles)}")
+    u = writer.usage
+    log(f"done: {len(manual) + len(added)} new products, {len(arts)} new articles, {len(coupons)} coupons, "
+        f"total {len(products)} / {len(articles)}. Claude: {u['calls']} calls, {u['input']} in / {u['output']} out tokens")
 
 
 if __name__ == "__main__":

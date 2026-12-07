@@ -1,8 +1,9 @@
-name: סוכן יומי – מוצרים, כתבות ופרסום
+name: סוכן – מוצרים, כתבות ופרסום (פעמיים ביום)
 
 on:
   schedule:
-    - cron: "17 5 * * *"   # כל יום ב־05:17 UTC (בערך 07:17 שעון ישראל)
+    - cron: "17 5 * * *"    # בוקר: 05:17 UTC (בערך 07:17 שעון ישראל)
+    - cron: "17 15 * * *"   # ערב: 15:17 UTC (בערך 17:17 שעון ישראל)
   workflow_dispatch:
     inputs:
       links:
@@ -10,7 +11,7 @@ on:
         required: false
         default: ""
       products:
-        description: "כמה מוצרים חדשים להוסיף אוטומטית (ריק = לפי config.json)"
+        description: "כמה מוצרים חדשים להוסיף בכל קטגוריה (ריק = לפי config.json)"
         required: false
         default: ""
       articles:

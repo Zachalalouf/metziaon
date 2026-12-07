@@ -2,10 +2,13 @@
   "site_name": "מציאון",
   "site_url": "https://zachalalouf.github.io/metziaon",
   "tagline": "אלפי מציאות מאליאקספרס, בעברית ובלי לחץ",
-  "products_per_run": 6,
-  "articles_per_run": 2,
-  "refresh_per_run": 40,
+  "products_per_category": 5,
+  "articles_per_run": 3,
+  "refresh_per_run": 120,
   "claude_model": "claude-sonnet-5-5",
+  "claude_model_fast": "claude-haiku-5-5",
+  "keywords_per_category": 3,
+  "pages_per_keyword": 2,
   "quality": {
     "min_rating_percent": 92,
     "min_orders": 300,
@@ -271,20 +274,5 @@
         "ארגונומיה בשולחן העבודה"
       ]
     }
-  ],
-  "general_topics": [
-    "מתנות עד 100 ש״ח לכל אחד במשפחה",
-    "המוצרים הכי שימושיים שגילינו החודש",
-    "מציאות לבית חדש: רשימה מסודרת"
-  ],
-  "coupons": {
-    "min_rating_percent": 90,
-    "min_orders": 100,
-    "new_per_run": 12,
-    "max_active": 80,
-    "keywords_per_category": 3,
-    "pages": 3,
-    "min_value_ils": 3,
-    "add_as_products": 6
-  }
+  ]
 }
