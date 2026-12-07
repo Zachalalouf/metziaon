@@ -2,12 +2,10 @@
   "site_name": "מציאון",
   "site_url": "https://zachalalouf.github.io/metziaon",
   "tagline": "אלפי מציאות מאליאקספרס, בעברית ובלי לחץ",
-
   "products_per_run": 6,
   "articles_per_run": 2,
   "refresh_per_run": 40,
   "claude_model": "claude-sonnet-5-5",
-
   "quality": {
     "min_rating_percent": 92,
     "min_orders": 300,
@@ -15,9 +13,34 @@
     "max_price_ils": 400,
     "candidates_for_ai": 12,
     "similarity_limit": 0.55,
-    "blocked_words": ["replica", "copy", "knife", "dagger", "gun", "airsoft", "vape", "e-cigarette", "sexy", "adult", "pill", "supplement", "medicine", "weight loss", "nike", "adidas", "disney", "marvel", "pokemon", "lego", "gucci", "chanel", "louis vuitton", "rolex", "harry potter"]
+    "blocked_words": [
+      "replica",
+      "copy",
+      "knife",
+      "dagger",
+      "gun",
+      "airsoft",
+      "vape",
+      "e-cigarette",
+      "sexy",
+      "adult",
+      "pill",
+      "supplement",
+      "medicine",
+      "weight loss",
+      "nike",
+      "adidas",
+      "disney",
+      "marvel",
+      "pokemon",
+      "lego",
+      "gucci",
+      "chanel",
+      "louis vuitton",
+      "rolex",
+      "harry potter"
+    ]
   },
-
   "article_styles": [
     "רשימת המלצות: 5–7 מוצרים שווים סביב הנושא",
     "פתרון לבעיה: מתחילים מבעיה יומיומית ומראים מוצרים שפותרים אותה",
@@ -25,43 +48,239 @@
     "רעיונות למתנה: למי כל מוצר מתאים ובאיזה תקציב",
     "מתחת ל־50 ש\"ח: מציאות זולות שבאמת שימושיות"
   ],
-
   "categories": [
-    {"id": "kitchen", "name": "מטבח", "color": "#e43225",
-     "keywords": ["kitchen gadgets", "kitchen organizer", "coffee accessories", "silicone kitchen utensils", "vegetable chopper", "spice rack", "baking tools", "food storage containers", "kitchen scale digital", "oil sprayer bottle"],
-     "topics": ["10 מציאות למטבח שעולות פחות מ־50 ש״ח", "איך לארגן מטבח קטן", "כלים שיחסכו לכם זמן בבישול", "פינת קפה ביתית במחיר קטן"]},
-    {"id": "home", "name": "בית ואחסון", "color": "#0e9384",
-     "keywords": ["closet organizer", "drawer organizer", "bathroom accessories", "led night light motion sensor", "cleaning brush set", "vacuum storage bags", "shoe rack", "laundry accessories", "wall hooks adhesive", "home decor lamp"],
-     "topics": ["איך לסדר ארון קטן: מוצרים שעושים סדר", "מציאות לחדר האמבטיה", "ניקיון חכם: כלים שהופכים את זה לקל", "תאורה קטנה שמשנה את הבית"]},
-    {"id": "tools", "name": "כלי עבודה", "color": "#5b4636",
-     "keywords": ["electric screwdriver", "precision screwdriver set", "laser measure", "tool box organizer", "cordless glue gun", "multimeter", "wall mount bracket", "drill bit set", "stud finder", "work gloves"],
-     "topics": ["כלי עבודה בסיסיים לכל בית", "תיקונים קטנים בבית: הערכה שצריך", "מתנה לחובב עשה זאת בעצמך"]},
-    {"id": "tech", "name": "גאדג׳טים", "color": "#1f5fbf",
-     "keywords": ["wireless earbuds", "power bank", "usb c charger gan", "phone stand", "smart plug", "bluetooth tracker", "mini projector", "mechanical keyboard", "webcam", "smart watch"],
-     "topics": ["גאדג׳טים לטלפון שלא ידעתם שאתם צריכים", "בית חכם בתקציב קטן", "מטענים וכבלים: מה באמת שווה לקנות"]},
-    {"id": "car", "name": "רכב", "color": "#2c2c34",
-     "keywords": ["car phone holder", "car seat organizer", "car vacuum cleaner", "dash cam", "car charger fast", "car trunk organizer", "tire inflator portable", "car sun shade", "car cleaning gel", "backseat organizer kids"],
-     "topics": ["גאדג׳טים שימושיים לרכב לפני נסיעה ארוכה", "רכב נקי ומסודר עם ילדים", "בטיחות ונוחות בדרך: מה כדאי שיהיה ברכב"]},
-    {"id": "kids", "name": "ילדים ומשחקים", "color": "#ff9900",
-     "keywords": ["montessori toys", "magnetic building tiles", "lcd drawing tablet kids", "kids puzzle", "bath toys", "kids art supplies", "stem toys", "kids backpack", "baby feeding", "outdoor toys kids"],
-     "topics": ["מתנות לילדים שמפתחות חשיבה", "פעילויות לבית ביום גשום", "ציוד שמקל על הורים לתינוקות"]},
-    {"id": "beauty", "name": "טיפוח ויופי", "color": "#c2417c",
-     "keywords": ["makeup brush set", "hair curler", "nail art kit", "facial cleansing brush", "makeup organizer", "hair clips", "scalp massager", "heatless curls", "makeup mirror led", "eyelash curler"],
-     "topics": ["מוצרי טיפוח שכדאי להזמין מחו״ל", "שגרת שיער בלי לבזבז הון", "ארגון שולחן האיפור"]},
-    {"id": "sport", "name": "ספורט ושטח", "color": "#6a3fc7",
-     "keywords": ["camping lantern", "resistance bands", "yoga mat", "insulated water bottle", "bike light", "hiking backpack", "camping chair", "jump rope", "running belt", "hammock camping"],
-     "topics": ["ציוד בסיסי לטיול קמפינג משפחתי", "אימון בבית בלי חדר כושר", "אביזרים לרוכבי אופניים"]},
-    {"id": "pets", "name": "חיות מחמד", "color": "#8a5a2b",
-     "keywords": ["dog harness", "cat toys interactive", "pet grooming brush", "automatic pet feeder", "dog poop bag holder", "cat scratcher", "pet hair remover", "dog water bottle portable", "pet bed", "cat litter mat"],
-     "topics": ["מוצרים שכל בעל כלב צריך", "לשמח חתול שגר בדירה", "סוף לשערות על הספה"]},
-    {"id": "office", "name": "משרד ולימודים", "color": "#0b7a3e",
-     "keywords": ["desk organizer", "laptop stand", "cable management", "planner notebook", "pencil case", "monitor light bar", "ergonomic mouse", "sticky notes", "desk lamp", "school backpack"],
-     "topics": ["חזרה ללימודים: ציוד שווה במחיר קטן", "פינת עבודה מסודרת בבית", "ארגונומיה בשולחן העבודה"]}
+    {
+      "id": "kitchen",
+      "name": "מטבח",
+      "color": "#e43225",
+      "keywords": [
+        "kitchen gadgets",
+        "kitchen organizer",
+        "coffee accessories",
+        "silicone kitchen utensils",
+        "vegetable chopper",
+        "spice rack",
+        "baking tools",
+        "food storage containers",
+        "kitchen scale digital",
+        "oil sprayer bottle"
+      ],
+      "topics": [
+        "10 מציאות למטבח שעולות פחות מ־50 ש״ח",
+        "איך לארגן מטבח קטן",
+        "כלים שיחסכו לכם זמן בבישול",
+        "פינת קפה ביתית במחיר קטן"
+      ]
+    },
+    {
+      "id": "home",
+      "name": "בית ואחסון",
+      "color": "#0e9384",
+      "keywords": [
+        "closet organizer",
+        "drawer organizer",
+        "bathroom accessories",
+        "led night light motion sensor",
+        "cleaning brush set",
+        "vacuum storage bags",
+        "shoe rack",
+        "laundry accessories",
+        "wall hooks adhesive",
+        "home decor lamp"
+      ],
+      "topics": [
+        "איך לסדר ארון קטן: מוצרים שעושים סדר",
+        "מציאות לחדר האמבטיה",
+        "ניקיון חכם: כלים שהופכים את זה לקל",
+        "תאורה קטנה שמשנה את הבית"
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "כלי עבודה",
+      "color": "#5b4636",
+      "keywords": [
+        "electric screwdriver",
+        "precision screwdriver set",
+        "laser measure",
+        "tool box organizer",
+        "cordless glue gun",
+        "multimeter",
+        "wall mount bracket",
+        "drill bit set",
+        "stud finder",
+        "work gloves"
+      ],
+      "topics": [
+        "כלי עבודה בסיסיים לכל בית",
+        "תיקונים קטנים בבית: הערכה שצריך",
+        "מתנה לחובב עשה זאת בעצמך"
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "גאדג׳טים",
+      "color": "#1f5fbf",
+      "keywords": [
+        "wireless earbuds",
+        "power bank",
+        "usb c charger gan",
+        "phone stand",
+        "smart plug",
+        "bluetooth tracker",
+        "mini projector",
+        "mechanical keyboard",
+        "webcam",
+        "smart watch"
+      ],
+      "topics": [
+        "גאדג׳טים לטלפון שלא ידעתם שאתם צריכים",
+        "בית חכם בתקציב קטן",
+        "מטענים וכבלים: מה באמת שווה לקנות"
+      ]
+    },
+    {
+      "id": "car",
+      "name": "רכב",
+      "color": "#2c2c34",
+      "keywords": [
+        "car phone holder",
+        "car seat organizer",
+        "car vacuum cleaner",
+        "dash cam",
+        "car charger fast",
+        "car trunk organizer",
+        "tire inflator portable",
+        "car sun shade",
+        "car cleaning gel",
+        "backseat organizer kids"
+      ],
+      "topics": [
+        "גאדג׳טים שימושיים לרכב לפני נסיעה ארוכה",
+        "רכב נקי ומסודר עם ילדים",
+        "בטיחות ונוחות בדרך: מה כדאי שיהיה ברכב"
+      ]
+    },
+    {
+      "id": "kids",
+      "name": "ילדים ומשחקים",
+      "color": "#ff9900",
+      "keywords": [
+        "montessori toys",
+        "magnetic building tiles",
+        "lcd drawing tablet kids",
+        "kids puzzle",
+        "bath toys",
+        "kids art supplies",
+        "stem toys",
+        "kids backpack",
+        "baby feeding",
+        "outdoor toys kids"
+      ],
+      "topics": [
+        "מתנות לילדים שמפתחות חשיבה",
+        "פעילויות לבית ביום גשום",
+        "ציוד שמקל על הורים לתינוקות"
+      ]
+    },
+    {
+      "id": "beauty",
+      "name": "טיפוח ויופי",
+      "color": "#c2417c",
+      "keywords": [
+        "makeup brush set",
+        "hair curler",
+        "nail art kit",
+        "facial cleansing brush",
+        "makeup organizer",
+        "hair clips",
+        "scalp massager",
+        "heatless curls",
+        "makeup mirror led",
+        "eyelash curler"
+      ],
+      "topics": [
+        "מוצרי טיפוח שכדאי להזמין מחו״ל",
+        "שגרת שיער בלי לבזבז הון",
+        "ארגון שולחן האיפור"
+      ]
+    },
+    {
+      "id": "sport",
+      "name": "ספורט ושטח",
+      "color": "#6a3fc7",
+      "keywords": [
+        "camping lantern",
+        "resistance bands",
+        "yoga mat",
+        "insulated water bottle",
+        "bike light",
+        "hiking backpack",
+        "camping chair",
+        "jump rope",
+        "running belt",
+        "hammock camping"
+      ],
+      "topics": [
+        "ציוד בסיסי לטיול קמפינג משפחתי",
+        "אימון בבית בלי חדר כושר",
+        "אביזרים לרוכבי אופניים"
+      ]
+    },
+    {
+      "id": "pets",
+      "name": "חיות מחמד",
+      "color": "#8a5a2b",
+      "keywords": [
+        "dog harness",
+        "cat toys interactive",
+        "pet grooming brush",
+        "automatic pet feeder",
+        "dog poop bag holder",
+        "cat scratcher",
+        "pet hair remover",
+        "dog water bottle portable",
+        "pet bed",
+        "cat litter mat"
+      ],
+      "topics": [
+        "מוצרים שכל בעל כלב צריך",
+        "לשמח חתול שגר בדירה",
+        "סוף לשערות על הספה"
+      ]
+    },
+    {
+      "id": "office",
+      "name": "משרד ולימודים",
+      "color": "#0b7a3e",
+      "keywords": [
+        "desk organizer",
+        "laptop stand",
+        "cable management",
+        "planner notebook",
+        "pencil case",
+        "monitor light bar",
+        "ergonomic mouse",
+        "sticky notes",
+        "desk lamp",
+        "school backpack"
+      ],
+      "topics": [
+        "חזרה ללימודים: ציוד שווה במחיר קטן",
+        "פינת עבודה מסודרת בבית",
+        "ארגונומיה בשולחן העבודה"
+      ]
+    }
   ],
-
   "general_topics": [
     "מתנות עד 100 ש״ח לכל אחד במשפחה",
     "המוצרים הכי שימושיים שגילינו החודש",
     "מציאות לבית חדש: רשימה מסודרת"
-  ]
+  ],
+  "coupons": {
+    "min_rating_percent": 90,
+    "min_orders": 100,
+    "new_per_run": 12,
+    "max_active": 80
+  }
 }

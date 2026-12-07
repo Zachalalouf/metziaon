@@ -2,6 +2,34 @@
 (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // copy coupon codes
+  document.addEventListener('click', async ev => {
+    const b = ev.target.closest('[data-copy]');
+    if (!b) return;
+    const code = b.dataset.copy;
+    let ok = false;
+    try { await navigator.clipboard.writeText(code); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {} t.remove();
+    }
+    b.textContent = ok ? 'הועתק ✓' : 'סמנו והעתיקו';
+    b.classList.toggle('ok', ok);
+    setTimeout(() => { b.textContent = 'העתקה'; b.classList.remove('ok'); }, 2200);
+  });
+
+  // hide coupons that expired since the last build
+  const now = Date.now();
+  document.querySelectorAll('.cp[data-end]').forEach(c => { const end = +c.dataset.end; if (end && end < now) c.remove(); });
+
+  // coupon category filter
+  const cf = document.querySelector('.cp-filter');
+  if (cf) cf.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-cat]');
+    if (!b) return;
+    cf.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    document.querySelectorAll('#cps .cp').forEach(c => { c.style.display = !b.dataset.cat || c.dataset.cat === b.dataset.cat ? '' : 'none'; });
+  });
+
   // sort buttons on category pages
   const sortBox = document.querySelector('.sort');
   const grid = document.querySelector('.lh ~ .grid');

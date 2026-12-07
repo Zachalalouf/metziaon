@@ -21,6 +21,13 @@ P = [p for p in json.loads((ROOT / "data/products.json").read_text("utf-8"))
      if not p.get("hidden") and str(p.get("img", "")).startswith("https://")]
 A = json.loads((ROOT / "data/articles.json").read_text("utf-8"))
 CATS = {c["id"]: c for c in cfg["categories"]}
+_cf = ROOT / "data/coupons.json"
+_now_ms = time.time() * 1000
+C = [c for c in (json.loads(_cf.read_text("utf-8")) if _cf.exists() else [])
+     if str(c.get("img", "")).startswith("https://") and str(c.get("link", "")).startswith("https://")
+     and (not c.get("end") or c["end"] > _now_ms + 6 * 3600 * 1000)]
+C.sort(key=lambda c: (c.get("end") or 9e15))
+CP_BY_PAGE = {c["page"]: c for c in C if c.get("page")}
 STORES = {"ali": ("אליאקספרס", "var(--ali)"), "amz": ("אמזון", "var(--amz)"), "ksp": ("KSP", "var(--ksp)")}
 SITE, URL = cfg["site_name"], cfg["site_url"].rstrip("/")
 P.sort(key=lambda p: -p.get("created", 0))
@@ -93,6 +100,9 @@ def meta(p):
 def card(p, r):
     st = STORES.get(p.get("store"), STORES["ali"])
     new = '<span class="new">חדש</span>' if p.get("created", 0) >= NEW_MS else ""
+    cpn = CP_BY_PAGE.get(p["id"])
+    if cpn:
+        new += f'<span class="cpb">קופון {e(money(cpn.get("value")) or "")}</span>'
     return (f'<a class="pc" href="{r}p/{safe_id(p["id"])}.html" data-price="{nis(p.get("price"))}" data-orders="{int(p.get("orders") or 0)}" data-new="{int(p.get("created") or 0)}">'
             f'<div class="ph">{pimg(p)}{new}{f'<i class="st" style="background:{st[1]}" title="{st[0]}"></i>' if p.get("store") not in (None, "ali") else ""}{ptag(p)}</div>'
             f'<h3>{e(p.get("title",""))}</h3>{meta(p)}</a>')
@@ -113,6 +123,56 @@ def acard(a, r):
     kind = "מדריך קנייה" if a.get("kind") == "guide" else cat(a.get("cat"))["name"]
     return (f'<a class="ac" href="{r}a/{safe_id(a["id"])}.html">{collage(a.get("products") or [], r)}'
             f'<span class="kind">{e(kind)}</span><h3>{e(a.get("title",""))}</h3><p>{e(a.get("excerpt",""))}</p></a>')
+
+
+def money(v):
+    """'US $3.00' -> '$3', '₪10.00' -> '₪10'; other text unchanged."""
+    t = str(v or "").strip()
+    m = re.search(r"(US\s*\$|\$|₪|ILS|USD)\s*([0-9]+(?:\.[0-9]+)?)", t)
+    if not m:
+        return t
+    sym = "₪" if m.group(1) in ("₪", "ILS") else "$"
+    n = float(m.group(2))
+    return f"{sym}{n:g}"
+
+
+def until(ms):
+    if not ms:
+        return "בדקו את התוקף בקופה"
+    d = datetime.fromtimestamp(ms / 1000)
+    left = (ms - _now_ms) / 3600000
+    if left < 48:
+        return f"נגמר בעוד {max(1, int(left))} שעות"
+    return f"בתוקף עד {d.day}.{d.month}"
+
+
+def coupon_box(p):
+    c = next((x for x in C if x.get("page") == p["id"]), None)
+    if not c:
+        return ""
+    return (f'<div class="cp-inline"><div><b>קופון: {e(money(c.get("value")) or "הנחה")} הנחה</b>'
+            f'<span>{until(c.get("end"))}. מדביקים את הקוד בעמוד התשלום.</span></div>'
+            f'<div class="cp-code"><code>{e(c["code"])}</code><button type="button" data-copy="{e(c["code"])}">העתקה</button></div></div>')
+
+
+def coupon_card(c, r):
+    href = f"{r}p/{safe_id(c['page'])}.html" if c.get("page") else c["link"]
+    ext = "" if c.get("page") else ' target="_blank" rel="sponsored nofollow noopener"'
+    soon = c.get("end") and c["end"] - _now_ms < 48 * 3600000
+    val = money(c.get("value")) or "הנחה"
+    mins = f'בקנייה מעל {e(money(c["min_spend"]))}' if c.get("min_spend") and money(c["min_spend"]) not in ("$0", "₪0") else "בלי מינימום"
+    return (f'<article class="cp" data-end="{int(c.get("end") or 0)}" data-cat="{e(c.get("cat",""))}"><a class="cp-ph" href="{e(href)}"{ext}>'
+            f'<img src="{e(c["img"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)"></a>'
+            f'<div class="cp-b"><div class="cp-val"><b>{e(val)}</b><span>הנחה</span></div>'
+            f'<a class="cp-t" href="{e(href)}"{ext}>{e(c.get("title",""))}</a>'
+            f'<p class="cp-m">{mins}<br><span class="{"hot" if soon else ""}">{until(c.get("end"))}</span></p>'
+            f'<div class="cp-code"><code>{e(c["code"])}</code><button type="button" data-copy="{e(c["code"])}">העתקה</button></div></div></article>')
+
+
+COUPON_HOW = """<ol class="cp-how">
+<li><b>מעתיקים את הקוד</b><span>לוחצים "העתקה" ליד הקופון.</span></li>
+<li><b>נכנסים למוצר</b><span>הקופון שייך למוצר הזה או לחנות שמוכרת אותו.</span></li>
+<li><b>מדביקים בקופה</b><span>בעמוד התשלום, בשדה "קוד קופון" או "Promo code", ולוחצים "החלה".</span></li></ol>"""
 
 
 def guides_sorted():
@@ -140,7 +200,7 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
 <link rel="stylesheet" href="{r}style.css?v={int(time.time())}"><script>function imgFail(i){{if(i.dataset.full&&i.src!==i.dataset.full){{i.src=i.dataset.full;return}}var c=i.closest('.pc,.inl,.shelf a,.pics span,.col span');if(c)c.remove();else i.style.visibility='hidden'}}</script></head><body{' class="has-mbar"' if mbar else ''}>
 <header class="hd"><div class="wrap"><div class="hd-row"><a class="logo" href="{r}index.html" aria-label="{e(SITE)} – דף הבית"><b>{e(SITE[0])}</b>{e(SITE)}</a>
 <form class="search" action="{r}search.html" role="search">{ICON["search"]}<input name="q" type="search" placeholder="מה מחפשים? מארגן, פנס, מעמד לטלפון…" aria-label="חיפוש מוצרים"><button>חיפוש</button></form>
-<a class="hd-link" href="{r}guides.html">איך קונים?</a></div>
+<nav class="hd-links"><a class="hd-link" href="{r}coupons.html">קופונים</a><a class="hd-link" href="{r}guides.html">איך קונים?</a></nav></div>
 <nav class="rail" aria-label="קטגוריות">{rail}</nav></div></header>
 <main>{body}</main>
 <footer class="ft"><div class="wrap"><div class="ft-in"><div><a class="logo" href="{r}index.html"><b>{e(SITE[0])}</b>{e(SITE)}</a>
@@ -271,6 +331,7 @@ def build():
     arts = [a for a in A if a.get("kind") != "guide"][:3]
     home = (hero
             + f'<section class="sec" id="new"><div class="wrap"><div class="sec-h"><div><h2>חדש על המדף</h2><p>המוצרים שהסוכן שלנו בחר בימים האחרונים.</p></div></div>{grid(P[:8], r)}</div></section>'
+            + (f'<section class="sec cp-band"><div class="wrap"><div class="sec-h"><div><h2>קופונים פעילים</h2><p>קודי הנחה שהסוכן מצא הבוקר על מוצרים עם דירוג גבוה. מעתיקים, ומדביקים בקופה.</p></div><a class="more" href="coupons.html">לכל הקופונים ({len(C)})</a></div><div class="cps">{"".join(coupon_card(c, r) for c in C[:4])}</div></div></section>' if C else "")
             + f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>מחלקות</h2></div><div class="cats">{cat_tiles}</div></div></section>'
             + (f'<section class="sec"><div class="wrap"><div class="sec-h"><div><h2>כתבות והמלצות</h2><p>רעיונות, רשימות ומדריכי בחירה סביב נושא אחד.</p></div><a class="more" href="guides.html">לכל הכתבות</a></div><div class="arts">{"".join(acard(a, r) for a in arts)}</div></div></section>' if arts else "")
             + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><div><h2>קונים מחו"ל בפעם הראשונה?</h2><p>שלושה מדריכים קצרים שעונים על כל מה שמלחיץ: הזמנה, משלוח, מכס והחזרים.</p></div></div>{guide_cards(r)}</div></section>'
@@ -307,7 +368,7 @@ def build():
 <span class="store"><i style="background:{st[1]}"></i>נמכר ב{st[0]}</span>
 <h1>{e(p["title"])}</h1><p class="lead">{e(p.get("short",""))}</p>
 <div class="buy"><div class="buy-top">{ptag(p, "big")}<div class="stats">{stats}</div></div>{cta}
-<p class="fine">המחיר משוער ונבדק לאחרונה ב{datetime.fromtimestamp(p.get("checked", p.get("created", 0)) / 1000).strftime("%d.%m")}. הקנייה, התשלום והמשלוח מתבצעים באתר {st[0]}.</p></div>
+{coupon_box(p)}<p class="fine">המחיר משוער ונבדק לאחרונה ב{datetime.fromtimestamp(p.get("checked", p.get("created", 0)) / 1000).strftime("%d.%m")}. הקנייה, התשלום והמשלוח מתבצעים באתר {st[0]}.</p></div>
 {f'<div class="blk"><h2>למה זה שווה</h2>{desc}</div>' if desc else ''}
 {f'<div class="blk pc2"><div><h3>יתרונות</h3><ul>{pros}</ul></div><div class="cons"><h3>כדאי לשים לב</h3><ul>{cons}</ul></div></div>' if pros or cons else ''}
 {f'<div class="blk"><h2>מפרט</h2><table class="specs">{specs}</table></div>' if specs else ''}
@@ -362,6 +423,19 @@ def build():
          f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><div><h1 style="font-size:clamp(34px,4.6vw,56px)">איך קונים מחו"ל בלי לחץ</h1><p>כל מה שצריך לדעת לפני ההזמנה הראשונה, ואחריה.</p></div></div>{guide_cards(r)}</div></section>'
          f'<section class="sec"><div class="wrap"><div class="sec-h"><h2>כתבות והמלצות</h2></div><div class="arts">{"".join(acard(a, r) for a in arts)}</div></div></section>', r)
 
+    # ---------- coupons ----------
+    r = ""
+    chips = '<button aria-pressed="true" data-cat="">הכול</button>' + "".join(
+        f'<button aria-pressed="false" data-cat="{cid}">{e(CATS[cid]["name"])}</button>' for cid in CATS if any(c.get("cat") == cid for c in C))
+    cbody = (f'<section class="sec cp-hero"><div class="wrap cp-hero-in"><div><h1>קופונים לאליאקספרס</h1>'
+             f'<p class="lead">קוד קופון הוא קוד קצר שמוריד את המחיר בקופה. הסוכן שלנו בודק כל בוקר אילו מוצרים שווים מגיעים עם קוד הנחה, ומעלה אותם לכאן.</p></div>'
+             f'<div class="cp-how-box"><b>איך משתמשים בקופון?</b>{COUPON_HOW}</div></div></section>'
+             f'<section class="wrap" style="padding-block:28px 64px"><div class="lh"><div><h2 style="font-size:28px">{len(C)} קופונים פעילים</h2>'
+             f'<p class="mute" style="margin:6px 0 0">מסודרים לפי מה שנגמר הכי מהר.</p></div><div class="sort cp-filter" role="group" aria-label="סינון לפי מחלקה">{chips}</div></div>'
+             + (f'<div class="cps" id="cps">{"".join(coupon_card(c, r) for c in C)}</div>' if C else '<div class="empty"><b>אין כרגע קופונים פעילים</b>הסוכן בודק כל בוקר. שווה לחזור מחר.</div>')
+             + '<div class="callout tip" style="margin-top:28px"><b>טוב לדעת</b><p>לכל קופון יש תאריך תפוגה, ולרובם גם סכום קנייה מינימלי. קופון של חנות עובד רק על מוצרים של אותה חנות. אם הקוד לא נקלט בקופה, כנראה שהוא נוצל או פג – נסו קופון אחר.</p></div></section>')
+    page("coupons.html", f"קופונים לאליאקספרס | {SITE}", "קודי הנחה פעילים לאליאקספרס, מתעדכנים כל בוקר, עם הסבר פשוט איך משתמשים.", cbody, r)
+
     # ---------- search ----------
     idx = [{"i": safe_id(p["id"]), "t": p["title"], "s": p.get("short", ""), "k": " ".join(p.get("keywords") or []) + " " + cat(p.get("cat"))["name"],
             "p": nis(p.get("price")), "m": thumb(p), "f": https(p.get("img")), "r": round(p.get("rating") or 0), "o": int(p.get("orders") or 0)} for p in P]
@@ -369,7 +443,7 @@ def build():
     page("search.html", f"חיפוש | {SITE}", "חיפוש מוצרים",
          '<section class="wrap" style="padding-block:32px 64px"><div class="lh"><h1 id="sh">חיפוש</h1></div><div id="res" class="grid"></div></section>', r)
 
-    urls = ["", "guides.html"] + [f"c/{c}.html" for c in CATS] + [f"p/{safe_id(p['id'])}.html" for p in P] + [f"a/{safe_id(a['id'])}.html" for a in A]
+    urls = ["", "guides.html", "coupons.html"] + [f"c/{c}.html" for c in CATS] + [f"p/{safe_id(p['id'])}.html" for p in P] + [f"a/{safe_id(a['id'])}.html" for a in A]
     day = NOW.strftime("%Y-%m-%d")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{e(URL + '/' + u)}</loc><lastmod>{day}</lastmod></url>" for u in urls) + "</urlset>", "utf-8")

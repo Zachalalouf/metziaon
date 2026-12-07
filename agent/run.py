@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ali import Ali, AliError, rating, orders, price  # noqa: E402
 from writer import Writer  # noqa: E402
+from coupons import parse_promo, active as coupon_active  # noqa: E402
 from images import WHY, candidates as img_candidates, pick_image, probe  # noqa: E402
 
 REFERER = ""  # set from config in main()
@@ -62,7 +63,9 @@ class FakeAli:
         return [{"product_id": str(1005000000000 + base * 10 + i), "product_title": f"{keywords} {rnd.choice(['pro','mini','set','2pcs','new'])} model {i}",
                  "product_main_image_url": "https://ae01.alicdn.com/demo.jpg", "target_sale_price": str(rnd.randint(5, 500)),
                  "evaluate_rate": f"{rnd.uniform(85, 99):.1f}%", "discount": f"{rnd.randint(0, 70)}%",
-                 "lastest_volume": rnd.randint(50, 20000), "promotion_link": f"https://s.click.aliexpress.com/e/_demo{i}"}
+                 "lastest_volume": rnd.randint(50, 20000), "promotion_link": f"https://s.click.aliexpress.com/e/_demo{i}",
+                 "promo_code_info": ({"promo_code": f"DEMO{i}{base % 97}", "code_value": f"US ${rnd.randint(1, 8)}.00", "code_mini_spend": f"US ${rnd.randint(10, 40)}.00",
+                                      "code_availability_end_time_utc": time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(time.time() + rnd.randint(1, 20) * 86400))} if i % 3 == 0 else None)}
                 for i in range(20)]
 
     def details(self, ids):
@@ -95,7 +98,7 @@ def make_product(raw, cat, writer):
         "img": img, "thumb": thumb,
         "price": price(raw), "rating": rating(raw), "orders": orders(raw),
         "ship": (f"בערך {raw['ship_to_days']} ימים" if str(raw.get("ship_to_days", "")).isdigit() else ""),
-        "created": now, "checked": now, "hidden": False,
+        "created": now, "checked": now, "hidden": False, "coupon": parse_promo(raw),
     }
 
 
@@ -116,6 +119,7 @@ def refresh(ali, products, n):
         p.pop("hidden_reason", None)
         p["price"] = price(r) or p.get("price", 0)
         p["rating"], p["orders"] = rating(r) or p.get("rating"), orders(r) or p.get("orders")
+        p["coupon"] = parse_promo(r)
         p["url"] = https(r.get("promotion_link")) or p.get("url")
         img, thumb = verified_image(r)
         if img:
@@ -384,6 +388,80 @@ def fix_images(ali, products):
     return report
 
 
+def collect_coupons(ali, writer, cfg, products, coupons, state):
+    """Scan a keyword per category for products that carry a promo code; keep the good ones."""
+    q = cfg["quality"]
+    cc = cfg.get("coupons", {})
+    now = int(time.time() * 1000)
+    by_key = {(c["product_id"], c["code"]): c for c in coupons}
+    catalog = {p.get("ali_id"): p for p in products if not p.get("hidden")}
+    blocked = re.compile(r"\b(" + "|".join(re.escape(w) for w in q["blocked_words"]) + r")\b", re.I)
+    # codes already attached to catalog products
+    for p in catalog.values():
+        c = p.get("coupon")
+        if c and c.get("code"):
+            k = (p["ali_id"], c["code"])
+            by_key[k] = {**by_key.get(k, {}), **c, "product_id": p["ali_id"], "title": p["title"], "img": p.get("thumb") or p["img"],
+                         "link": p.get("url"), "cat": p["cat"], "price": p.get("price", 0), "page": p["id"], "seen": now}
+    fresh = []
+    idx = state.get("coupon_kw", 0)
+    for cat in cfg["categories"]:
+        kw = cat["keywords"][idx % len(cat["keywords"])]
+        try:
+            found = ali.search(kw, max_price_ils=q["max_price_ils"])
+        except AliError as e:
+            log("  coupon search failed:", kw, e)
+            continue
+        for r in found:
+            c = parse_promo(r)
+            if not c:
+                continue
+            if not state.get("coupon_sample"):
+                state["coupon_sample"] = r.get("promo_code_info")
+            pid = str(r.get("product_id"))
+            if (pid, c["code"]) in by_key:
+                by_key[(pid, c["code"])]["seen"] = now
+                continue
+            if rating(r) < cc.get("min_rating_percent", 90) or orders(r) < cc.get("min_orders", 100) or blocked.search(str(r.get("product_title", "")).lower()):
+                continue
+            c.update(seen=now, created=now)
+            if not coupon_active(c, now):
+                continue
+            img, thumb = verified_image(r)
+            if not img:
+                continue
+            fresh.append((r, c, cat, thumb))
+    state["coupon_kw"] = idx + 1
+    # spread new coupons across categories (round robin), then cap
+    groups = {}
+    for item in fresh:
+        groups.setdefault(item[2]["id"], []).append(item)
+    mixed = []
+    while any(groups.values()):
+        for k in list(groups):
+            if groups[k]:
+                mixed.append(groups[k].pop(0))
+    fresh = mixed[: cc.get("new_per_run", 12)]
+    titles = {}
+    if fresh:
+        try:
+            titles = writer.coupon_titles([r for r, _, _, _ in fresh])
+        except Exception as e:
+            log("  coupon titles failed:", e)
+    for r, c, cat, thumb in fresh:
+        pid = str(r["product_id"])
+        mine = catalog.get(pid)
+        c.update(product_id=pid, title=titles.get(pid) or str(r.get("product_title", ""))[:60], img=thumb,
+                 link=https(r.get("promotion_link")) or c.get("url"), cat=cat["id"], price=price(r),
+                 rating=rating(r), orders=orders(r), page=mine["id"] if mine else "")
+        by_key[(pid, c["code"])] = c
+        log(f"+ coupon {c['code']} ({c['value']}) {c['title']}")
+    live = [c for c in by_key.values() if coupon_active(c, now)]
+    # newest first, capped
+    live.sort(key=lambda c: -(c.get("seen") or 0))
+    return live[: cc.get("max_active", 80)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -416,6 +494,13 @@ def main():
     na = cfg["articles_per_run"] if a.articles is None else a.articles
     arts = write_articles(writer, cfg, products, articles, state, na) if na > 0 else []
 
+    coupons = load("coupons.json", [])
+    try:
+        coupons = collect_coupons(ali, writer, cfg, products, coupons, state)
+        log(f"coupons active: {len(coupons)}")
+    except Exception as e:
+        log("coupons failed:", e)
+    save("coupons.json", coupons)
     save("products.json", products)
     save("articles.json", articles)
     save("state.json", state)

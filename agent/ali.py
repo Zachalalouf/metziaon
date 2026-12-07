@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 GATEWAY = "https://api-sg.aliexpress.com/sync"
 FIELDS = ("product_id,product_title,product_main_image_url,product_small_image_urls,"
           "target_sale_price,target_original_price,discount,evaluate_rate,lastest_volume,"
-          "first_level_category_name,second_level_category_name,promotion_link,product_detail_url,ship_to_days")
+          "first_level_category_name,second_level_category_name,promotion_link,product_detail_url,ship_to_days,promo_code_info")
 
 
 class AliError(Exception):

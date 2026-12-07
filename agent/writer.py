@@ -66,6 +66,18 @@ class Writer:
  "keywords": ["3–5 מילות חיפוש בעברית"]}}"""
         return self._ask(prompt)
 
+    def coupon_titles(self, items):
+        """Short Hebrew names for coupon products: {product_id: title}."""
+        if self.dry or not items:
+            return {str(i["product_id"]): "מוצר לדוגמה: " + str(i.get("product_title", ""))[:30] for i in items}
+        lst = "\n".join(f"- id={i['product_id']} | {str(i.get('product_title',''))[:140]}" for i in items)
+        prompt = f"""תרגם לעברית שם מוצר קצר וברור (עד 45 תווים) לכל אחד מהמוצרים. בלי שמות מותגים מומצאים ובלי מילים שיווקיות.
+{lst}
+החזר JSON: {{"titles": {{"id": "שם בעברית"}}}}"""
+        res = self._ask(prompt, max_tokens=1500)
+        t = res.get("titles", {})
+        return {str(k): str(v)[:60] for k, v in t.items()} if isinstance(t, dict) else {}
+
     def pick(self, cat_name, candidates, existing_titles, k):
         """Ask Claude to choose the k best candidates for an Israeli audience."""
         if self.dry:
