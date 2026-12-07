@@ -246,20 +246,20 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
     flegal = "".join(f'<a href="{r}{k}.html">{e(v)}</a>' for k, v in LEGAL_NAV)
     fguides = "".join(f'<a href="{r}a/{safe_id(a["id"])}.html">{e(a["title"])}</a>' for a in guides_sorted())
     html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}"><meta name="theme-color" content="#2e2be0"><meta name="referrer" content="no-referrer">
+<title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}"><meta name="theme-color" content="#174a3c"><meta name="referrer" content="no-referrer">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232e2be0'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='24' font-family='Arial' font-weight='700' fill='%23ffd43b'%3E{e(SITE[0])}%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23174a3c'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='22' font-family='Arial' font-weight='700' fill='%23ffffff'%3E{e(SITE[0])}%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Secular+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}style.css?v={int(time.time())}"><script>function imgFail(i){{if(i.dataset.full&&i.src!==i.dataset.full){{i.src=i.dataset.full;return}}var c=i.closest('.pc,.inl,.shelf a,.pics span,.col span');if(c)c.remove();else i.style.visibility='hidden'}}</script></head><body{' class="has-mbar"' if mbar else ''}>
 <a class="skip" href="#main">דילוג לתוכן</a>
-<header class="hd"><div class="wrap"><div class="hd-row"><a class="logo" href="{r}index.html" aria-label="{e(SITE)} – דף הבית"><b>{e(SITE[0])}</b>{e(SITE)}</a>
+<header class="hd"><div class="wrap"><div class="hd-row"><a class="logo" href="{r}index.html" aria-label="{e(SITE)} – דף הבית"><b>{e(SITE)}</b><small>SHAVE</small></a>
 <form class="search" action="{r}search.html" role="search">{ICON["search"]}<input name="q" type="search" placeholder="מה מחפשים? מארגן, פנס, מעמד לטלפון…" aria-label="חיפוש מוצרים"><button>חיפוש</button></form>
 <nav class="hd-links"><a class="hd-link" href="{r}coupons.html">קופונים</a><a class="hd-link" href="{r}guides.html">איך קונים?</a></nav></div>
 <nav class="rail" aria-label="קטגוריות">{rail}</nav></div></header>
 <main id="main" tabindex="-1">{body}</main>
-<footer class="ft"><div class="wrap"><div class="ft-in"><div><a class="logo" href="{r}index.html"><b>{e(SITE[0])}</b>{e(SITE)}</a>
-<p>מציאות שימושיות מאליאקספרס, עם הסבר בעברית ומדריכים למי שקונה מחו"ל בפעם הראשונה. מתעדכן פעמיים ביום.</p></div>
+<footer class="ft"><div class="wrap"><div class="ft-in"><div><a class="logo" href="{r}index.html"><b>{e(SITE)}</b><small>SHAVE</small></a>
+<p>מוצרים ששווה להכיר מאליאקספרס, עם הסבר בעברית ומדריכים למי שקונה מחו"ל בפעם הראשונה. מתעדכן פעמיים ביום.</p></div>
 <div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a><a href="{r}coupons.html">קופונים</a></div>
 <div><h3>מידע משפטי</h3>{flegal}</div></div>
 <div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם (<a href="{r}disclosure.html">פרטים</a>). המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות. האתר עצמאי ואינו קשור רשמית לאליאקספרס. © {NOW.year} צח אללוף.</div></div></footer>
@@ -361,10 +361,10 @@ def build():
     shelf = "".join(f'<a href="p/{safe_id(p["id"])}.html">{pimg(p, eager=i == 0)}{ptag(p)}<span class="nm">{e(p["title"])}</span></a>'
                     for i, p in enumerate(with_img[:6]))
     hero = f'''<section class="hero"><div class="wrap hero-in"><div>
-<span class="today"><i></i>{TODAY}: {len(fresh) or len(P[:6])} מציאות חדשות על המדף</span>
-<h1>מציאות מאליאקספרס, נבחרות מחדש כל בוקר</h1>
-<p class="lead lede">אנחנו סורקים כל יום אלפי מוצרים ומשאירים רק את אלה עם דירוג גבוה ואלפי קונים מרוצים. אתם בוחרים, וקונים ישירות בחנות.</p>
-<div class="hero-cta"><a class="btn light" href="#new">למציאות של היום</a><a class="btn line" href="guides.html">קונים בפעם הראשונה?</a></div></div>
+<span class="today"><i></i>{TODAY}: {len(fresh) or len(P[:6])} מוצרים חדשים על המדף</span>
+<h1>מוצרים ששווה להכיר, מאליאקספרס ובעברית</h1>
+<p class="lead lede">פעמיים ביום אנחנו סורקים אלפי מוצרים ומשאירים רק את אלה עם דירוג גבוה ואלפי קונים מרוצים. אתם בוחרים, וקונים ישירות בחנות.</p>
+<div class="hero-cta"><a class="btn light" href="#new">למוצרים של היום</a><a class="btn line" href="guides.html">קונים בפעם הראשונה?</a></div></div>
 <div class="shelf">{shelf}</div></div></section>
 <section class="how"><div class="wrap"><ol>
 <li><div><b>בוחרים כאן</b><span>כל מוצר עם הסבר, יתרונות ומה לשים לב</span></div></li>

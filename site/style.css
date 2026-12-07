@@ -1,10 +1,10 @@
-/* מציאון – design tokens
-   Brand: ultramarine field + price-tag yellow. The tag is the signature element.
+/* שווה – design tokens
+   Brand: deep forest green (the SHAVE mark) + price-tag yellow. The tag is the signature element.
    Type: Secular One (display, prices) + IBM Plex Sans Hebrew (text). */
 :root{
-  --ultra:#2e2be0;--ultra-d:#1f1cb0;--ultra-l:#ecebff;
-  --ink:#15142b;--mute:#66657f;--line:#e4e4ee;--shelf:#f3f3f7;--paper:#fff;
-  --tag:#ffd43b;--tag-ink:#2a2200;--good:#0e9f6e;--hot:#ff4d3d;
+  --ultra:#174a3c;--ultra-d:#0f3a2e;--ultra-l:#e7f1ec;
+  --ink:#14201b;--mute:#5d6964;--line:#e1e7e3;--shelf:#f2f5f2;--paper:#fff;
+  --tag:#ffd43b;--tag-ink:#2a2200;--good:#1f8a5b;--hot:#ff4d3d;
   --ali:#e43225;--amz:#ff9900;--ksp:#1f5fbf;
   --disp:"Secular One","IBM Plex Sans Hebrew",Arial,sans-serif;
   --text:"IBM Plex Sans Hebrew",Arial,sans-serif;
@@ -53,7 +53,8 @@ button,input,select{font:inherit;color:inherit}
 .hd{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
 .hd-row{display:flex;align-items:center;gap:20px;min-height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 28px/1 var(--disp);color:var(--ink);flex:none}
-.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ultra);color:var(--tag);font-weight:400;transform:rotate(-6deg)}
+.logo b{display:grid;place-items:center;height:44px;padding:0 14px 2px;border-radius:13px;background:var(--ultra);color:#fff;font-weight:400;font-size:26px;line-height:1}
+.logo small{font:600 13px/1 var(--text);letter-spacing:.14em;color:var(--mute);direction:ltr}
 .search{flex:1;display:flex;align-items:center;max-width:620px;margin-inline:auto;background:var(--shelf);border-radius:999px;padding-inline:18px 6px;transition:box-shadow .15s}
 .search:focus-within{box-shadow:0 0 0 2px var(--ultra);background:#fff}
 .search svg{width:20px;height:20px;color:var(--mute);flex:none}
@@ -78,7 +79,7 @@ button,input,select{font:inherit;color:inherit}
 .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:14px;background:var(--ultra-d)}
 .hero-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(40px,6vw,88px) clamp(54px,7vw,100px)}
 .hero h1{font-size:clamp(36px,4.6vw,62px);line-height:1.04}
-.hero .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:#dcdcff;max-width:36ch;margin:18px 0 28px}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:#d4e6dd;max-width:36ch;margin:18px 0 28px}
 .today{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px 6px 8px;font-size:14.5px;margin-bottom:22px}
 .today i{width:8px;height:8px;border-radius:50%;background:var(--tag);box-shadow:0 0 0 4px rgba(255,212,59,.25);flex:none}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -94,7 +95,7 @@ button,input,select{font:inherit;color:inherit}
 .shelf a:hover img{transform:scale(1.05)}
 .shelf .tag{position:absolute;top:12px;right:12px;font-size:16px}
 .shelf a:nth-child(1) .tag{font-size:22px;top:16px;right:16px}
-.shelf .nm{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;font-size:14px;font-weight:600;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(10,10,40,.78));opacity:0;transition:opacity .2s}
+.shelf .nm{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;font-size:14px;font-weight:600;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(8,30,24,.8));opacity:0;transition:opacity .2s}
 .shelf a:hover .nm,.shelf a:focus-visible .nm{opacity:1}
 @media(max-width:900px){
   .hero-in{grid-template-columns:1fr}
@@ -150,7 +151,7 @@ button,input,select{font:inherit;color:inherit}
 /* ---------- bands ---------- */
 .band-shelf{background:var(--shelf)}
 .band-ultra{background:var(--ultra);color:#fff}
-.band-ultra .sec-h p{color:#dcdcff}
+.band-ultra .sec-h p{color:#d4e6dd}
 .band-ink{background:var(--ink);color:#fff}
 
 /* ---------- articles ---------- */
@@ -175,7 +176,7 @@ button,input,select{font:inherit;color:inherit}
 .gd:hover{background:rgba(255,255,255,.16)}
 .gd svg{flex:none;width:40px;height:40px;color:var(--tag)}
 .gd h3{font-size:20px;margin-bottom:6px}
-.gd p{margin:0;color:#dcdcff;font-size:15px}
+.gd p{margin:0;color:#d4e6dd;font-size:15px}
 @media(max-width:900px){.guides{grid-template-columns:1fr}}
 
 /* ---------- product page ---------- */
@@ -272,7 +273,7 @@ button,input,select{font:inherit;color:inherit}
 /* ---------- guides ---------- */
 .gmeta{margin:14px 0 0;color:var(--mute);font-size:15px}
 .ah-phone{display:flex;justify-content:center;align-items:flex-end;background:var(--ultra);border-radius:24px;aspect-ratio:4/3;overflow:hidden;padding-top:28px}
-.ah-phone img{width:min(62%,240px);height:auto;margin-bottom:-38%;filter:drop-shadow(0 18px 30px rgba(10,8,60,.35))}
+.ah-phone img{width:min(62%,240px);height:auto;margin-bottom:-38%;filter:drop-shadow(0 18px 30px rgba(5,30,22,.35))}
 .prose a{color:var(--ultra);font-weight:600;text-underline-offset:3px}
 .prose b{font-weight:700}
 .needs{background:var(--shelf);border-radius:18px;padding:18px 22px;margin-bottom:18px}
@@ -300,7 +301,7 @@ button,input,select{font:inherit;color:inherit}
 .shot figcaption{font-size:14.5px;color:var(--mute);margin-top:12px;line-height:1.6;max-width:52ch;margin-inline:auto}
 .figs-note{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px;margin-top:36px}
 .gnext{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--ultra);color:#fff!important;border-radius:20px;padding:20px 24px;margin-top:24px}
-.gnext span{font-size:14px;color:#dcdcff;font-weight:500}
+.gnext span{font-size:14px;color:#d4e6dd;font-weight:500}
 .gnext b{font:400 22px/1.2 var(--disp)}
 .gnext:hover{background:var(--ultra-d)}
 @media(max-width:600px){.prose h3.st+p,.prose h3.st+ul{margin-inline-start:0}.prose h3.st{font-size:20px}}

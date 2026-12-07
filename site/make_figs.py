@@ -6,7 +6,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent / "figs"
 W, H = 320, 640
 FONT = "IBM Plex Sans Hebrew, Arial, sans-serif"
-INK, MUTE, LINE, SOFT, ULTRA, TAG = "#15142b", "#7a7990", "#e4e4ee", "#f3f3f7", "#2e2be0", "#ffd43b"
+INK, MUTE, LINE, SOFT, ULTRA, TAG = "#14201b", "#6f7a75", "#e1e7e3", "#f2f5f2", "#174a3c", "#ffd43b"
 X0, X1 = 28, 292  # content edges inside the phone
 
 
@@ -36,10 +36,10 @@ def button(y, label, primary=True, h=44):
     return box(X0, y, X1 - X0, h, fill, ULTRA if primary else LINE, 22) + t((X0 + X1) / 2, y + h / 2 + 5, label, 14, color, 600, "middle")
 
 
-def photo(x, y, w, h, hue="#dcd8f0"):
+def photo(x, y, w, h, hue="#d3e6dc"):
     return (box(x, y, w, h, SOFT, "none", 12)
             + f'<circle cx="{x + w*0.42}" cy="{y + h*0.55}" r="{min(w, h)*0.22}" fill="{hue}"/>'
-            + f'<rect x="{x + w*0.5}" y="{y + h*0.3}" width="{w*0.25}" height="{h*0.35}" rx="6" fill="#c9c4e6"/>')
+            + f'<rect x="{x + w*0.5}" y="{y + h*0.3}" width="{w*0.25}" height="{h*0.35}" rx="6" fill="#b9d6c7"/>')
 
 
 def phone(title, body, back=True):
@@ -160,7 +160,7 @@ FIGS["order-detail"] = phone("פרטי ההזמנה", body)
 
 # 8. dispute form
 body = t(X1, 122, "מה תרצו לבקש?", 14, INK, 700)
-body += box(X0, 134, X1 - X0, 52, "#ecebff", ULTRA, 12) + t(X1 - 14, 156, "החזר כספי בלבד", 13, INK, 700) + t(X1 - 14, 175, "המוצר לא הגיע או לא שווה החזרה", 11, MUTE)
+body += box(X0, 134, X1 - X0, 52, "#e7f1ec", ULTRA, 12) + t(X1 - 14, 156, "החזר כספי בלבד", 13, INK, 700) + t(X1 - 14, 175, "המוצר לא הגיע או לא שווה החזרה", 11, MUTE)
 body += box(X0, 194, X1 - X0, 52) + t(X1 - 14, 216, "החזרת המוצר והחזר כספי", 13, INK, 600) + t(X1 - 14, 235, "שולחים את המוצר בחזרה", 11, MUTE)
 body += ring(X0, 134, X1 - X0, 112, 1)
 body += field(274, "סיבה", "המוצר שונה מהתיאור") + ring(X0, 288, X1 - X0, 36, 2)
@@ -168,7 +168,7 @@ body += field(344, "סכום ההחזר המבוקש", "₪29.00 (מלא)")
 body += t(X1, 418, "תמונות או סרטון (חובה כמעט תמיד)", 11.5, MUTE)
 for i in range(3):
     x = X1 - 64 - i * 72
-    body += box(x, 426, 64, 56, SOFT, LINE, 10) + (f'<path d="M{x+32} {440}v28M{x+18} {454}h28" stroke="{MUTE}" stroke-width="2.4"/>' if i == 2 else f'<circle cx="{x+30}" cy="454" r="13" fill="#d6d2ec"/>')
+    body += box(x, 426, 64, 56, SOFT, LINE, 10) + (f'<path d="M{x+32} {440}v28M{x+18} {454}h28" stroke="{MUTE}" stroke-width="2.4"/>' if i == 2 else f'<circle cx="{x+30}" cy="454" r="13" fill="#cfe2d8"/>')
 body += ring(X1 - 208, 426, 208, 56, 3)
 body += t(X1, 508, "תיאור קצר באנגלית פשוטה", 11.5, MUTE) + box(X0, 516, X1 - X0, 32) + t(X1 - 12, 537, "Item is broken, see photos", 12)
 body += button(566, "שליחה", h=40) + ring(X0, 566, X1 - X0, 40, 4)
