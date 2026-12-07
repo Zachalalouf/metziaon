@@ -373,3 +373,22 @@ button,input,select{font:inherit;color:inherit}
 .cps{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
 .cp .cp-code code{font-size:12.5px;letter-spacing:0}
 .cp .cp-code button{padding:0 10px}
+
+/* ---------- accessibility + legal ---------- */
+.skip{position:absolute;top:-60px;right:12px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+main:focus{outline:none}
+.ft-in{grid-template-columns:1.4fr 1fr 1fr 1fr}
+.ft .legal a{display:inline;color:#fff;padding:0;text-decoration:underline}
+@media(max-width:900px){.ft-in{grid-template-columns:1fr 1fr}}
+.lg-h{align-items:start}
+.lg-nav{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:20px;padding:16px}
+.lg-nav a{text-decoration:none;font-weight:600;padding:10px 14px;border-radius:12px}
+.lg-nav a:hover{background:var(--shelf)}
+.lg-nav a[aria-current]{background:var(--ultra);color:#fff}
+.legal-doc h2{font-size:24px;margin:34px 0 10px}
+.legal-doc p,.legal-doc li{font-size:17px}
+.prose a[href^="mailto:"]{white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.ft a.logo{display:flex;padding:0}
+@media(max-width:860px){.lg-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:8px;border-radius:16px}.lg-nav a{flex:none;white-space:nowrap;padding:8px 12px}}
+.ft a.logo{font-size:26px}

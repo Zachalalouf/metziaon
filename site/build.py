@@ -199,6 +199,29 @@ def general_block(compact=False):
     return out
 
 
+LEGAL_NAV = [("disclosure", "גילוי נאות ושותפות"), ("terms", "תנאי שימוש"), ("privacy", "מדיניות פרטיות"), ("accessibility", "הצהרת נגישות")]
+
+
+def legal_pages():
+    """Renders site/legal/*.md: a 'title:' and 'lead:' header, '---', then the usual body markup."""
+    for key, _ in LEGAL_NAV:
+        f = ROOT / "site" / "legal" / f"{key}.md"
+        if not f.exists():
+            continue
+        head, _, text = f.read_text("utf-8").partition("\n---\n")
+        meta = dict(line.split(": ", 1) for line in head.splitlines() if ": " in line)
+        toc = []
+        content = body_html(text, "", toc)
+        nav = "".join(f'<a href="{k}.html"{" aria-current=page" if k == key else ""}>{e(v)}</a>' for k, v in LEGAL_NAV)
+        body = (f'<header class="ah"><div class="wrap ah-in lg-h"><div><span class="kind" style="color:var(--ultra);font-weight:600">מידע משפטי</span>'
+                f'<h1>{e(meta.get("title", ""))}</h1><p class="lead">{e(meta.get("lead", ""))}</p>'
+                f'<p class="gmeta">עודכן לאחרונה: {LEGAL_DATE}</p></div><nav class="lg-nav" aria-label="מסמכים משפטיים">{nav}</nav></div></header>'
+                f'<article class="wrap"><div class="prose legal-doc">{content}</div></article>')
+        page(f"{key}.html", f"{meta.get('title', '')} | {SITE}", meta.get("lead", ""), body, "")
+
+
+LEGAL_DATE = "7.12.2026"
+
 COUPON_HOW = """<ol class="cp-how">
 <li><b>מעתיקים את הקוד</b><span>לוחצים "העתקה" ליד הקופון.</span></li>
 <li><b>נכנסים למוצר</b><span>הקופון שייך למוצר הזה או לחנות שמוכרת אותו.</span></li>
@@ -220,6 +243,7 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
     canon = f"{URL}/{path}".replace("/index.html", "/")
     rail = "".join(f'<a href="{r}c/{c}.html"{" class=on" if on == c else ""}>{e(v["name"])}</a>' for c, v in CATS.items())
     fcats = "".join(f'<a href="{r}c/{c}.html">{e(v["name"])}</a>' for c, v in CATS.items())
+    flegal = "".join(f'<a href="{r}{k}.html">{e(v)}</a>' for k, v in LEGAL_NAV)
     fguides = "".join(f'<a href="{r}a/{safe_id(a["id"])}.html">{e(a["title"])}</a>' for a in guides_sorted())
     html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}"><meta name="theme-color" content="#2e2be0"><meta name="referrer" content="no-referrer">
@@ -228,15 +252,17 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Secular+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}style.css?v={int(time.time())}"><script>function imgFail(i){{if(i.dataset.full&&i.src!==i.dataset.full){{i.src=i.dataset.full;return}}var c=i.closest('.pc,.inl,.shelf a,.pics span,.col span');if(c)c.remove();else i.style.visibility='hidden'}}</script></head><body{' class="has-mbar"' if mbar else ''}>
+<a class="skip" href="#main">דילוג לתוכן</a>
 <header class="hd"><div class="wrap"><div class="hd-row"><a class="logo" href="{r}index.html" aria-label="{e(SITE)} – דף הבית"><b>{e(SITE[0])}</b>{e(SITE)}</a>
 <form class="search" action="{r}search.html" role="search">{ICON["search"]}<input name="q" type="search" placeholder="מה מחפשים? מארגן, פנס, מעמד לטלפון…" aria-label="חיפוש מוצרים"><button>חיפוש</button></form>
 <nav class="hd-links"><a class="hd-link" href="{r}coupons.html">קופונים</a><a class="hd-link" href="{r}guides.html">איך קונים?</a></nav></div>
 <nav class="rail" aria-label="קטגוריות">{rail}</nav></div></header>
-<main>{body}</main>
+<main id="main" tabindex="-1">{body}</main>
 <footer class="ft"><div class="wrap"><div class="ft-in"><div><a class="logo" href="{r}index.html"><b>{e(SITE[0])}</b>{e(SITE)}</a>
-<p>מציאות שימושיות מאליאקספרס, עם הסבר בעברית ומדריכים למי שקונה מחו"ל בפעם הראשונה. מתעדכן כל בוקר.</p></div>
-<div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a></div></div>
-<div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם. המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות.</div></div></footer>
+<p>מציאות שימושיות מאליאקספרס, עם הסבר בעברית ומדריכים למי שקונה מחו"ל בפעם הראשונה. מתעדכן פעמיים ביום.</p></div>
+<div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a><a href="{r}coupons.html">קופונים</a></div>
+<div><h3>מידע משפטי</h3>{flegal}</div></div>
+<div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם (<a href="{r}disclosure.html">פרטים</a>). המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות. האתר עצמאי ואינו קשור רשמית לאליאקספרס. © {NOW.year} צח אללוף.</div></div></footer>
 {mbar}<script src="{r}app.js" defer></script></body></html>'''
     f = OUT / path
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -252,6 +278,10 @@ def fmt(text, r):
         label, target = m.group(1), m.group(2)
         if target.startswith("guide:"):
             return f'<a href="{r}a/{safe_id(target[6:])}.html">{label}</a>'
+        if target.startswith("page:"):
+            return f'<a href="{r}{safe_id(target[5:])}.html">{label}</a>'
+        if target.startswith("mailto:"):
+            return f'<a href="{target}">{label}</a>'
         if target.startswith("https://"):
             return f'<a href="{target}" target="_blank" rel="noopener">{label}</a>'
         return label
@@ -398,7 +428,7 @@ def build():
 <span class="store"><i style="background:{st[1]}"></i>נמכר ב{st[0]}</span>
 <h1>{e(p["title"])}</h1><p class="lead">{e(p.get("short",""))}</p>
 <div class="buy"><div class="buy-top">{ptag(p, "big")}<div class="stats">{stats}</div></div>{cta}
-{coupon_box(p)}<p class="fine">המחיר משוער ונבדק לאחרונה ב{datetime.fromtimestamp(p.get("checked", p.get("created", 0)) / 1000).strftime("%d.%m")}. הקנייה, התשלום והמשלוח מתבצעים באתר {st[0]}.</p></div>
+{coupon_box(p)}<p class="fine">קישור שותפים: אם תקנו דרכו, אנחנו עשויים לקבל עמלה, בלי עלות נוספת לכם. המחיר משוער ונבדק לאחרונה ב{datetime.fromtimestamp(p.get("checked", p.get("created", 0)) / 1000).strftime("%d.%m")}. הקנייה, התשלום והמשלוח מתבצעים באתר {st[0]}.</p></div>
 {f'<div class="blk"><h2>למה זה שווה</h2>{desc}</div>' if desc else ''}
 {f'<div class="blk pc2"><div><h3>יתרונות</h3><ul>{pros}</ul></div><div class="cons"><h3>כדאי לשים לב</h3><ul>{cons}</ul></div></div>' if pros or cons else ''}
 {f'<div class="blk"><h2>מפרט</h2><table class="specs">{specs}</table></div>' if specs else ''}
@@ -435,7 +465,7 @@ def build():
                     + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><h2>כל מדריכי הקנייה</h2></div>{guide_cards(r)}</div></section>')
         else:
             visual = collage(a.get("products") or [], r) if prods else f'<div class="col" style="background:var(--ultra);display:grid;place-items:center;color:var(--tag)">{ICON["book"].replace("<svg", "<svg width=96 height=96")}</div>'
-            body = (f'<header class="ah">' + crumb(r, '<a href="../guides.html">מדריכים וכתבות</a>') + f'<div class="wrap ah-in"><div><span class="kind" style="color:var(--ultra);font-weight:600">{e(cat(a.get("cat"))["name"])}</span><h1>{e(a["title"])}</h1><p class="lead">{e(a.get("excerpt",""))}</p></div>{visual}</div></header>'
+            body = (f'<header class="ah">' + crumb(r, '<a href="../guides.html">מדריכים וכתבות</a>') + f'<div class="wrap ah-in"><div><span class="kind" style="color:var(--ultra);font-weight:600">{e(cat(a.get("cat"))["name"])}</span><h1>{e(a["title"])}</h1><p class="lead">{e(a.get("excerpt",""))}</p><p class="gmeta">הכתבה כוללת קישורי שותפים (<a href="../disclosure.html">מה זה אומר</a>).</p></div>{visual}</div></header>'
                     + f'<article class="wrap"><div class="prose">{content}</div></article>'
                     + (f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>המוצרים מהכתבה</h2></div>{grid(rest, r)}</div></section>' if rest else "")
                     + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><h2>עוד מדריכים</h2></div>{guide_cards(r)}</div></section>')
@@ -467,6 +497,8 @@ def build():
              + '<div class="callout tip" style="margin-top:28px"><b>טוב לדעת</b><p>לכל קופון יש תאריך תפוגה, ולרובם גם סכום קנייה מינימלי. קופון של חנות עובד רק על מוצרים של אותה חנות. אם הקוד לא נקלט בקופה, כנראה שהוא נוצל או פג – נסו קופון אחר.</p></div></section>')
     page("coupons.html", f"קופונים לאליאקספרס | {SITE}", "קודי הנחה פעילים לאליאקספרס, מתעדכנים כל בוקר, עם הסבר פשוט איך משתמשים.", cbody, r)
 
+    legal_pages()
+
     # ---------- search ----------
     idx = [{"i": safe_id(p["id"]), "t": p["title"], "s": p.get("short", ""), "k": " ".join(p.get("keywords") or []) + " " + cat(p.get("cat"))["name"],
             "p": nis(p.get("price")), "m": thumb(p), "f": https(p.get("img")), "r": round(p.get("rating") or 0), "o": int(p.get("orders") or 0)} for p in P]
@@ -474,7 +506,7 @@ def build():
     page("search.html", f"חיפוש | {SITE}", "חיפוש מוצרים",
          '<section class="wrap" style="padding-block:32px 64px"><div class="lh"><h1 id="sh">חיפוש</h1></div><div id="res" class="grid"></div></section>', r)
 
-    urls = ["", "guides.html", "coupons.html"] + [f"c/{c}.html" for c in CATS] + [f"p/{safe_id(p['id'])}.html" for p in P] + [f"a/{safe_id(a['id'])}.html" for a in A]
+    urls = ["", "guides.html", "coupons.html"] + [f"{k}.html" for k, _ in LEGAL_NAV] + [f"c/{c}.html" for c in CATS] + [f"p/{safe_id(p['id'])}.html" for p in P] + [f"a/{safe_id(a['id'])}.html" for a in A]
     day = NOW.strftime("%Y-%m-%d")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{e(URL + '/' + u)}</loc><lastmod>{day}</lastmod></url>" for u in urls) + "</urlset>", "utf-8")
