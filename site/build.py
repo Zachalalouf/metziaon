@@ -128,7 +128,7 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
     fcats = "".join(f'<a href="{r}c/{c}.html">{e(v["name"])}</a>' for c, v in CATS.items())
     fguides = "".join(f'<a href="{r}a/{safe_id(a["id"])}.html">{e(a["title"])}</a>' for a in A if a.get("kind") == "guide")
     html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}"><meta name="theme-color" content="#2e2be0">
+<title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}"><meta name="theme-color" content="#2e2be0"><meta name="referrer" content="no-referrer">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232e2be0'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='24' font-family='Arial' font-weight='700' fill='%23ffd43b'%3E{e(SITE[0])}%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

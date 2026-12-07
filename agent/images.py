@@ -19,7 +19,7 @@ WHY = {}  # url -> reason of the last failure, for the report
 
 
 def _fetch(url, referer):
-    headers = {"User-Agent": UA, "Range": "bytes=0-4095", "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"}
+    headers = {"User-Agent": UA, "Range": "bytes=0-4095", "Accept": "image/avif,image/webp,image/*,*/*;q=0.8", "Sec-Fetch-Dest": "image"}
     if referer:
         headers["Referer"] = referer
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=25) as r:
@@ -77,9 +77,9 @@ def thumb_of(url):
 
 
 def pick_image(urls, referer=""):
-    """First URL that loads (with the site's referer, like a visitor's browser). Returns (img, thumb) or (None, None)."""
+    """First URL that loads the way the site requests it (pages send no referrer). Returns (img, thumb) or (None, None)."""
     for u in urls:
-        if probe(u, referer) and probe(u):
+        if probe(u, referer):
             t = thumb_of(u)
             return u, (t if t and probe(t, referer) else u)
     return None, None

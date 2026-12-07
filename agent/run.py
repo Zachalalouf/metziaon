@@ -400,7 +400,9 @@ def main():
     if a.dry_run:  # no network in tests: treat every image as working
         pick_image = lambda urls, ref="": (urls[0], urls[0]) if urls else (None, None)
         probe = lambda u, ref="": bool(u)
-    REFERER = cfg["site_url"].rstrip("/") + "/"
+    # the site sends no Referer for images: the AliExpress CDN refuses some images
+    # when another site is named as referer (hotlink protection), so test the same way
+    REFERER = ""
     if a.fix_images:
         save("image_report.json", fix_images(ali, products))
 
