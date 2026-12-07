@@ -405,14 +405,21 @@ def collect_coupons(ali, writer, cfg, products, coupons, state):
                          "link": p.get("url"), "cat": p["cat"], "price": p.get("price", 0), "page": p["id"], "seen": now}
     fresh = []
     idx = state.get("coupon_kw", 0)
+    pool = []
     for cat in cfg["categories"]:
-        kw = cat["keywords"][idx % len(cat["keywords"])]
-        try:
-            found = ali.search(kw, max_price_ils=q["max_price_ils"])
-        except AliError as e:
-            log("  coupon search failed:", kw, e)
-            continue
-        for r in found:
+        for j in range(cc.get("keywords_per_category", 2)):
+            kw = cat["keywords"][(idx * 2 + j) % len(cat["keywords"])]
+            for page in range(1, cc.get("pages", 2) + 1):
+                try:
+                    pool += [(r, cat) for r in ali.search(kw, max_price_ils=q["max_price_ils"], page=page)]
+                except AliError as e:
+                    log("  coupon search failed:", kw, e)
+    # products seen earlier in this run (new-product searches) count too
+    for r in getattr(ali, "seen", []):
+        pool.append((r, guess_cat(r, cfg["categories"])))
+    log(f"  scanning {len(pool)} products for coupons, {sum(1 for r, _ in pool if r.get('promo_code_info'))} carry a code")
+    for r, cat in pool:
+        if True:
             c = parse_promo(r)
             if not c:
                 continue
@@ -423,6 +430,9 @@ def collect_coupons(ali, writer, cfg, products, coupons, state):
                 by_key[(pid, c["code"])]["seen"] = now
                 continue
             if rating(r) < cc.get("min_rating_percent", 90) or orders(r) < cc.get("min_orders", 100) or blocked.search(str(r.get("product_title", "")).lower()):
+                continue
+            # a coupon worth showing: real saving, and not almost the whole price of a tiny item
+            if c.get("value_ils") and c["value_ils"] < cc.get("min_value_ils", 3):
                 continue
             c.update(seen=now, created=now)
             if not coupon_active(c, now):

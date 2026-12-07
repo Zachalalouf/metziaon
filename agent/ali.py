@@ -62,19 +62,25 @@ class Ali:
         prods = (result.get("products") or {}).get("product") or []
         return prods if isinstance(prods, list) else [prods]
 
-    def search(self, keywords, page_size=40, max_price_ils=None):
-        r = self.call("aliexpress.affiliate.product.query", keywords=keywords, page_no=1,
+    # every product the API returned during this run (the coupon step scans them too)
+    seen = []
+
+    def search(self, keywords, page_size=50, max_price_ils=None, page=1):
+        # no "fields" parameter: with it the API leaves out promo_code_info
+        r = self.call("aliexpress.affiliate.product.query", keywords=keywords, page_no=page,
                       page_size=page_size, sort="LAST_VOLUME_DESC", target_currency="ILS",
-                      target_language="EN", ship_to_country="IL", fields=FIELDS,
+                      target_language="EN", ship_to_country="IL",
                       max_sale_price=int(max_price_ils * 100) if max_price_ils else None)
-        return self._products(r)
+        prods = self._products(r)
+        Ali.seen += prods
+        return prods
 
     def details(self, ids):
         out = []
         ids = [str(i) for i in ids]
         for i in range(0, len(ids), 20):
             r = self.call("aliexpress.affiliate.productdetail.get", product_ids=",".join(ids[i:i + 20]),
-                          target_currency="ILS", target_language="EN", country="IL", fields=FIELDS)
+                          target_currency="ILS", target_language="EN", country="IL")
             out += self._products(r)
         return out
 

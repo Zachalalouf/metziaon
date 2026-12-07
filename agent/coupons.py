@@ -47,20 +47,46 @@ def parse_promo(raw):
     code = str(info.get("promo_code") or info.get("code") or "").strip()
     if not code or len(code) > 40 or not re.fullmatch(r"[A-Za-z0-9_\-]+", code):
         return None
-    end = (parse_time(info.get("code_availability_end_time_utc"))
+    end = (parse_time(info.get("code_availabletime_end"))
+           or parse_time(info.get("code_availability_end_time_utc"))
            or parse_time(info.get("code_availability_end_time_pst"), pst=True)
            or parse_time(info.get("code_availability_end_time")))
-    start = (parse_time(info.get("code_availability_start_time_utc"))
-             or parse_time(info.get("code_availability_start_time_pst"), pst=True)
-             or parse_time(info.get("code_availability_start_time")))
+    start = (parse_time(info.get("code_availabletime_start"))
+             or parse_time(info.get("code_availability_start_time_utc"))
+             or parse_time(info.get("code_availability_start_time_pst"), pst=True))
+    raw_value = str(info.get("code_value") or "").strip()
+    off, over = value_parts(raw_value)
+    mini = str(info.get("code_mini_spend") or "").strip()
     return {
         "code": code,
-        "value": str(info.get("code_value") or "").strip(),
-        "min_spend": str(info.get("code_mini_spend") or "").strip(),
+        "value": off or raw_value,
+        "value_ils": amount_ils(off),
+        "min_spend": over or (f"ILS {mini}" if re.fullmatch(r"[0-9.]+", mini) else mini),
+        "raw_value": raw_value,
         "start": start, "end": end,
         "kind": str(info.get("code_campaigntype") or "").strip(),
+        "qty": str(info.get("code_quantity") or ""),
         "url": https(info.get("code_promotionurl")),
     }
+
+
+def value_parts(text):
+    """'On order over ILS 3.0 , get ILS 2.99 off' -> ('ILS 2.99', 'ILS 3.0'); '10% off' -> ('10%', '')."""
+    t = re.sub(r"\s+", " ", text or "")
+    over = re.search(r"over\s+((?:ILS|US\s?\$|USD|\$|₪)\s?[0-9.,]+)", t, re.I)
+    off = re.search(r"get\s+((?:ILS|US\s?\$|USD|\$|₪)\s?[0-9.,]+|[0-9]+(?:\.[0-9]+)?\s?%)\s*off", t, re.I)
+    if not off:
+        off = re.search(r"((?:ILS|US\s?\$|USD|\$|₪)\s?[0-9.,]+|[0-9]+\s?%)\s*off", t, re.I)
+    return (off.group(1).strip() if off else ""), (over.group(1).strip() if over else "")
+
+
+def amount_ils(v, usd_rate=3.6):
+    """Approximate value in ILS, for filtering only."""
+    m = re.search(r"([0-9]+(?:\.[0-9]+)?)", v or "")
+    if not m or "%" in (v or ""):
+        return 0
+    n = float(m.group(1))
+    return round(n * usd_rate, 2) if re.search(r"\$|USD", v) else n
 
 
 def active(c, now_ms=None, margin_hours=6):

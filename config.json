@@ -281,6 +281,9 @@
     "min_rating_percent": 90,
     "min_orders": 100,
     "new_per_run": 12,
-    "max_active": 80
+    "max_active": 80,
+    "keywords_per_category": 2,
+    "pages": 2,
+    "min_value_ils": 3
   }
 }
