@@ -3,8 +3,15 @@ import json
 import re
 import shutil
 import time
+from datetime import datetime
 from html import escape as e
 from pathlib import Path
+
+try:
+    from zoneinfo import ZoneInfo
+    NOW = datetime.now(ZoneInfo("Asia/Jerusalem"))
+except Exception:
+    NOW = datetime.now()
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
@@ -12,13 +19,25 @@ cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
 P = [p for p in json.loads((ROOT / "data/products.json").read_text("utf-8")) if not p.get("hidden")]
 A = json.loads((ROOT / "data/articles.json").read_text("utf-8"))
 CATS = {c["id"]: c for c in cfg["categories"]}
-STORES = {"ali": ("אליאקספרס", "t-ali", "var(--ali)"), "amz": ("אמזון", "t-amz", "var(--amz)"), "ksp": ("KSP", "t-ksp", "var(--ksp)")}
+STORES = {"ali": ("אליאקספרס", "var(--ali)"), "amz": ("אמזון", "var(--amz)"), "ksp": ("KSP", "var(--ksp)")}
 SITE, URL = cfg["site_name"], cfg["site_url"].rstrip("/")
 P.sort(key=lambda p: -p.get("created", 0))
 A.sort(key=lambda a: -a.get("created", 0))
 PID = {p["id"]: p for p in P}
+NEW_MS = max([p.get("created", 0) for p in P] or [0]) - 12 * 3600 * 1000  # the latest daily batch
+MONTHS = ["ינואר", "פברואר", "מרץ", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"]
+DAYS = ["שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון"]
+TODAY = f"יום {DAYS[NOW.weekday()]}, {NOW.day} ב{MONTHS[NOW.month - 1]}"
+
 safe_id = lambda s: re.sub(r"[^\w-]", "", str(s))
 https = lambda u: u if isinstance(u, str) and u.startswith("https://") else ""
+
+ICON = {
+    "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    "out": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    "bulb": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+    "book": '<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c-3-2.5-8-3-13-2v22c5-1 10-.5 13 2 3-2.5 8-3 13-2V8c-5-1-10-.5-13 2zM20 10v22"/></svg>',
+}
 
 
 def cat(cid):
@@ -27,75 +46,108 @@ def cat(cid):
 
 def nis(n):
     try:
-        return f"₪{round(float(n))}" if float(n) > 0 else ""
+        return round(float(n)) if float(n) > 0 else 0
     except (TypeError, ValueError):
-        return ""
+        return 0
 
 
-def img(p, r, big=False):
-    c = cat(p.get("cat"))
-    if https(p.get("img")):
-        return f'<div class="pimg" style="background:var(--soft)"><img src="{e(p["img"])}" alt="{e(p.get("title",""))}" loading="lazy"></div>'
-    return f'<div class="pimg" style="background:{c["color"]}22"><span style="font:800 {"72" if big else "40"}px Rubik;color:{c["color"]}">{e(c["name"][0])}</span></div>'
+def ptag(p, cls=""):
+    n = nis(p.get("price"))
+    return f'<span class="tag {cls}">₪{n}</span>' if n else ""
 
 
-def tag(s):
-    t = STORES.get(s, STORES["ali"])
-    return f'<span class="tag {t[1]}">{t[0]}</span>'
+def orders_txt(n):
+    n = int(n or 0)
+    if n >= 1000:
+        return f"{n // 1000} אלף+ הזמנות"
+    return f"{n} הזמנות" if n else ""
+
+
+def thumb(u):
+    """AliExpress CDN serves resized copies; fall back to the original on error."""
+    u = https(u)
+    if u and re.search(r"\.(jpg|jpeg|png)$", u, re.I) and ("alicdn" in u or "aliexpress-media" in u):
+        return u + "_480x480.jpg"
+    return u
+
+
+def pimg(p, size="thumb", eager=False):
+    u = https(p.get("img"))
+    if not u:
+        c = cat(p.get("cat"))
+        return f'<span class="ini" style="color:{c["color"]};background:{c["color"]}18">{e(c["name"][0])}</span>'
+    src = thumb(u) if size == "thumb" else u
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    return (f'<img src="{e(src)}" data-full="{e(u)}" alt="{e(p.get("title",""))}" {load} decoding="async" '
+            f'onerror="if(this.src!==this.dataset.full){{this.src=this.dataset.full}}">')
+
+
+def meta(p):
+    bits = []
+    if p.get("rating"):
+        bits.append(f'<span class="star">★ {p["rating"]:.0f}%</span>')
+    if p.get("orders"):
+        bits.append(f"<span>{orders_txt(p['orders'])}</span>")
+    return f'<div class="meta">{"".join(bits)}</div>' if bits else ""
 
 
 def card(p, r):
-    return (f'<a class="pc" href="{r}p/{safe_id(p["id"])}.html">{img(p, r)}<div class="b"><h3>{e(p.get("title",""))}</h3>'
-            f'<div class="s">{e(p.get("short",""))}</div><div class="row"><span class="price">{nis(p.get("price")) or "למחיר"}</span>{tag(p.get("store"))}</div></div></a>')
+    st = STORES.get(p.get("store"), STORES["ali"])
+    new = '<span class="new">חדש</span>' if p.get("created", 0) >= NEW_MS else ""
+    return (f'<a class="pc" href="{r}p/{safe_id(p["id"])}.html" data-price="{nis(p.get("price"))}" data-orders="{int(p.get("orders") or 0)}" data-new="{int(p.get("created") or 0)}">'
+            f'<div class="ph">{pimg(p)}{new}{f'<i class="st" style="background:{st[1]}" title="{st[0]}"></i>' if p.get("store") not in (None, "ali") else ""}{ptag(p)}</div>'
+            f'<h3>{e(p.get("title",""))}</h3>{meta(p)}</a>')
 
 
-def grid(lst, r):
-    return f'<div class="grid">{"".join(card(p, r) for p in lst)}</div>' if lst else '<div class="empty">בקרוב יעלו לכאן מוצרים.</div>'
-
-
-def glist(lst, r):
+def grid(lst, r, cls="grid"):
     if not lst:
-        return '<div class="empty">בקרוב.</div>'
-    return '<div class="glist">' + "".join(
-        f'<a class="gc {"guide" if a.get("kind")=="guide" else ""}" href="{r}a/{safe_id(a["id"])}.html"><span class="note">'
-        f'{"מדריך קנייה" if a.get("kind")=="guide" else "כתבה · " + e(cat(a.get("cat"))["name"])}</span><h3>{e(a.get("title",""))}</h3>'
-        f'<div style="color:var(--mute)">{e(a.get("excerpt",""))}</div></a>' for a in lst) + '</div>'
+        return '<div class="empty"><b>עוד אין כאן מוצרים</b>הסוכן שלנו מוסיף מציאות חדשות כל בוקר.</div>'
+    return f'<div class="{cls}">{"".join(card(p, r) for p in lst)}</div>'
 
 
-def page(path, title, desc, body, r, hero=False, image=""):
+def collage(ids, r):
+    imgs = [PID[i] for i in ids if i in PID and https(PID[i].get("img"))][:3]
+    return '<div class="col">' + "".join(f"<span>{pimg(p)}</span>" for p in imgs) + "</div>"
+
+
+def acard(a, r):
+    kind = "מדריך קנייה" if a.get("kind") == "guide" else cat(a.get("cat"))["name"]
+    return (f'<a class="ac" href="{r}a/{safe_id(a["id"])}.html">{collage(a.get("products") or [], r)}'
+            f'<span class="kind">{e(kind)}</span><h3>{e(a.get("title",""))}</h3><p>{e(a.get("excerpt",""))}</p></a>')
+
+
+def guide_cards(r):
+    g = [a for a in A if a.get("kind") == "guide"]
+    return '<div class="guides">' + "".join(
+        f'<a class="gd" href="{r}a/{safe_id(a["id"])}.html">{ICON["book"]}<div><h3>{e(a["title"])}</h3><p>{e(a.get("excerpt",""))}</p></div></a>'
+        for a in g) + "</div>"
+
+
+def page(path, title, desc, body, r, image="", on="", mbar=""):
     canon = f"{URL}/{path}".replace("/index.html", "/")
-    nav = "".join(f'<a href="{r}c/{c}.html">{e(v["name"])}</a>' for c, v in CATS.items())
+    rail = "".join(f'<a href="{r}c/{c}.html"{" class=on" if on == c else ""}>{e(v["name"])}</a>' for c, v in CATS.items())
     fcats = "".join(f'<a href="{r}c/{c}.html">{e(v["name"])}</a>' for c, v in CATS.items())
     fguides = "".join(f'<a href="{r}a/{safe_id(a["id"])}.html">{e(a["title"])}</a>' for a in A if a.get("kind") == "guide")
-    html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}"><meta property="og:type" content="website">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}style.css"></head><body>
-<header><div class="wrap top"><a class="brand" href="{r}index.html"><i>{e(SITE[0])}</i>{e(SITE)}</a>
-<form class="search" action="{r}search.html" role="search"><input name="q" type="search" placeholder="מה מחפשים היום?" aria-label="חיפוש"><button>חיפוש</button></form>
-<nav class="toplinks"><a href="{r}guides.html">מדריכי קנייה</a></nav></div>
-<nav class="cats" aria-label="קטגוריות"><div class="wrap">{nav}</div></nav></header>
-{HERO.replace("{r}", r) if hero else ""}<main>{body}</main>
-<footer class="band"><div class="wrap"><div><div class="brand" style="font-size:26px;color:#fff">{e(SITE)}</div>
-<p style="font-size:14.5px">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם. המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות.</p></div>
-<div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}</div></div></footer></body></html>'''
+    html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}"><meta name="theme-color" content="#2e2be0">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232e2be0'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-size='24' font-family='Arial' font-weight='700' fill='%23ffd43b'%3E{e(SITE[0])}%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Secular+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}style.css?v={int(time.time())}"></head><body{' class="has-mbar"' if mbar else ''}>
+<header class="hd"><div class="wrap"><div class="hd-row"><a class="logo" href="{r}index.html" aria-label="{e(SITE)} – דף הבית"><b>{e(SITE[0])}</b>{e(SITE)}</a>
+<form class="search" action="{r}search.html" role="search">{ICON["search"]}<input name="q" type="search" placeholder="מה מחפשים? מארגן, פנס, מעמד לטלפון…" aria-label="חיפוש מוצרים"><button>חיפוש</button></form>
+<a class="hd-link" href="{r}guides.html">איך קונים?</a></div>
+<nav class="rail" aria-label="קטגוריות">{rail}</nav></div></header>
+<main>{body}</main>
+<footer class="ft"><div class="wrap"><div class="ft-in"><div><a class="logo" href="{r}index.html"><b>{e(SITE[0])}</b>{e(SITE)}</a>
+<p>מציאות שימושיות מאליאקספרס, עם הסבר בעברית ומדריכים למי שקונה מחו"ל בפעם הראשונה. מתעדכן כל בוקר.</p></div>
+<div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a></div></div>
+<div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם. המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות.</div></div></footer>
+{mbar}<script src="{r}app.js" defer></script></body></html>'''
     f = OUT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(html, "utf-8")
-
-
-HERO = f'''<section class="hero band"><div class="wrap"><div><h1>{e(cfg["tagline"])}</h1>
-<p>אנחנו בוחרים מוצרים שווים, מסבירים מה חשוב לדעת, ומלמדים צעד אחר צעד איך להזמין מחו"ל בבטחה. לא קונים אצלנו: כל כפתור מוביל ישר למוצר בחנות.</p>
-<a class="btn" href="{{r}}guides.html">איך קונים באליאקספרס?</a>
-<div class="trust"><div>✓ מוצרים עם דירוג גבוה</div><div>✓ מדריכים בעברית</div><div>✓ מתעדכן כל יום</div></div></div>
-<svg class="shelf" viewBox="0 0 520 380" aria-hidden="true"><rect x="20" y="20" width="480" height="340" rx="18" fill="#d62839"/><rect x="36" y="36" width="448" height="308" rx="10" fill="#fff6dc"/>
-<g fill="#b01e2e"><rect x="36" y="168" width="448" height="12"/><rect x="36" y="300" width="448" height="12"/></g>
-<rect x="60" y="92" width="70" height="76" rx="6" fill="#1f5fbf"/><rect x="142" y="60" width="54" height="108" rx="10" fill="#0e9384"/><rect x="208" y="110" width="96" height="58" rx="8" fill="#ff9900"/>
-<path d="M330 168v-62a34 34 0 0 1 68 0v62z" fill="#7b4fd6"/><rect x="412" y="78" width="48" height="90" rx="22" fill="#e43225"/>
-<rect x="62" y="236" width="110" height="64" rx="8" fill="#ffc93c"/><circle cx="222" cy="262" r="38" fill="#0e9384"/><rect x="276" y="212" width="40" height="88" rx="8" fill="#1d1416"/>
-<rect x="282" y="220" width="28" height="58" rx="3" fill="#6ec1ff"/><rect x="332" y="246" width="128" height="54" rx="27" fill="#1f5fbf"/>
-<g transform="rotate(-8 420 70)"><rect x="372" y="44" width="110" height="44" rx="8" fill="#ffc93c" stroke="#1d1416" stroke-width="3"/><text x="427" y="74" text-anchor="middle" font-family="Rubik,Arial" font-weight="800" font-size="22" fill="#1d1416">מציאה!</text></g></svg></div></section>'''
 
 
 def body_html(text, r):
@@ -106,8 +158,8 @@ def body_html(text, r):
         if m:
             p = PID.get(m.group(1))
             if p:
-                out.append(f'<a class="inl" href="{r}p/{safe_id(p["id"])}.html">{img(p, r)}<div><b>{e(p["title"])}</b>'
-                           f'<div class="note">{e(p.get("short",""))}</div></div><span class="btn">לפרטים</span></a>')
+                out.append(f'<a class="inl" href="{r}p/{safe_id(p["id"])}.html"><div class="ph">{pimg(p)}</div><div><b>{e(p["title"])}</b>'
+                           f'<span class="mute small">{e(p.get("short",""))}</span><div class="ln">{ptag(p)}{meta(p)}<span class="go">לפרטים</span></div></div></a>')
         elif bl.startswith("## "):
             out.append(f"<h2>{e(bl[3:])}</h2>")
         elif re.match(r"^- ", bl, re.M):
@@ -117,88 +169,138 @@ def body_html(text, r):
     return "".join(out)
 
 
+def crumb(r, *parts):
+    items = [f'<a href="{r}index.html">ראשי</a>'] + list(parts)
+    return '<nav class="crumb wrap" aria-label="מיקום">' + '<span aria-hidden="true">/</span>'.join(items) + "</nav>"
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copy(ROOT / "site/style.css", OUT / "style.css")
-    r = ""
-    cat_tiles = "".join(f'<a href="c/{c}.html"><span class="ic" style="background:{v["color"]}22;color:{v["color"]};font:800 30px Rubik">{e(v["name"][0])}</span>{e(v["name"])}</a>' for c, v in CATS.items())
-    home = (f'<section class="band"><div class="wrap"><div class="sec-h"><h2>קטגוריות</h2></div><div class="catgrid">{cat_tiles}</div></div></section>'
-            f'<section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h"><h2>חדש באתר</h2></div>{grid(P[:16], r)}</div></section>'
-            f'<section class="band"><div class="wrap"><div class="sec-h"><h2>כתבות והמלצות</h2><a class="btn ghost" href="guides.html">לכל הכתבות</a></div>{glist([a for a in A if a.get("kind")!="guide"][:6], r)}</div></section>'
-            f'<section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h"><h2>פעם ראשונה בחו"ל? נלמד אותך</h2></div>{glist([a for a in A if a.get("kind")=="guide"], r)}</div></section>')
-    page("index.html", f"{SITE} – {cfg['tagline']}", cfg["tagline"], home, r, hero=True)
+    shutil.copy(ROOT / "site/app.js", OUT / "app.js")
 
+    # ---------- home ----------
+    r = ""
+    with_img = [p for p in P if https(p.get("img"))]
+    fresh = [p for p in P if p.get("created", 0) >= NEW_MS]
+    shelf = "".join(f'<a href="p/{safe_id(p["id"])}.html">{pimg(p, eager=i == 0)}{ptag(p)}<span class="nm">{e(p["title"])}</span></a>'
+                    for i, p in enumerate(with_img[:6]))
+    hero = f'''<section class="hero"><div class="wrap hero-in"><div>
+<span class="today"><i></i>{TODAY}: {len(fresh) or len(P[:6])} מציאות חדשות על המדף</span>
+<h1>מציאות מאליאקספרס, נבחרות מחדש כל בוקר</h1>
+<p class="lead lede">אנחנו סורקים כל יום אלפי מוצרים ומשאירים רק את אלה עם דירוג גבוה ואלפי קונים מרוצים. אתם בוחרים, וקונים ישירות בחנות.</p>
+<div class="hero-cta"><a class="btn light" href="#new">למציאות של היום</a><a class="btn line" href="guides.html">קונים בפעם הראשונה?</a></div></div>
+<div class="shelf">{shelf}</div></div></section>
+<section class="how"><div class="wrap"><ol>
+<li><div><b>בוחרים כאן</b><span>כל מוצר עם הסבר, יתרונות ומה לשים לב</span></div></li>
+<li><div><b>קונים באליאקספרס</b><span>הכפתור מוביל ישר לדף המוצר בחנות</span></div></li>
+<li><div><b>מקבלים הביתה</b><span>עם מספר מעקב, ומדריך אם משהו משתבש</span></div></li></ol></div></section>'''
+
+    cat_tiles = ""
+    for cid, c in CATS.items():
+        lst = [p for p in with_img if p.get("cat") == cid][:3]
+        pics = "".join(f"<span>{pimg(p)}</span>" for p in lst) or f'<span style="background:{c["color"]}22"></span>'
+        n = sum(1 for p in P if p.get("cat") == cid)
+        cat_tiles += f'<a class="cat" href="c/{cid}.html"><div class="pics">{pics}</div><h3>{e(c["name"])}</h3><small>{n} מוצרים</small></a>'
+
+    rows = ""
+    order = sorted(CATS, key=lambda c: -max([p.get("created", 0) for p in P if p.get("cat") == c] or [0]))
+    for i, cid in enumerate(order):
+        lst = [p for p in P if p.get("cat") == cid][:10]
+        if len(lst) < 3:
+            continue
+        band = " band-shelf" if i % 2 == 0 else ""
+        rows += (f'<section class="sec{band}"><div class="wrap"><div class="sec-h"><h2>{e(CATS[cid]["name"])}</h2>'
+                 f'<a class="more" href="c/{cid}.html">לכל ה{e(CATS[cid]["name"])} ({sum(1 for p in P if p.get("cat")==cid)})</a></div>{grid(lst, r, "row")}</div></section>')
+
+    arts = [a for a in A if a.get("kind") != "guide"][:3]
+    home = (hero
+            + f'<section class="sec" id="new"><div class="wrap"><div class="sec-h"><div><h2>חדש על המדף</h2><p>המוצרים שהסוכן שלנו בחר בימים האחרונים.</p></div></div>{grid(P[:8], r)}</div></section>'
+            + f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>מחלקות</h2></div><div class="cats">{cat_tiles}</div></div></section>'
+            + (f'<section class="sec"><div class="wrap"><div class="sec-h"><div><h2>כתבות והמלצות</h2><p>רעיונות, רשימות ומדריכי בחירה סביב נושא אחד.</p></div><a class="more" href="guides.html">לכל הכתבות</a></div><div class="arts">{"".join(acard(a, r) for a in arts)}</div></div></section>' if arts else "")
+            + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><div><h2>קונים מחו"ל בפעם הראשונה?</h2><p>שלושה מדריכים קצרים שעונים על כל מה שמלחיץ: הזמנה, משלוח, מכס והחזרים.</p></div></div>{guide_cards(r)}</div></section>'
+            + rows)
+    page("index.html", f"{SITE} – {cfg['tagline']}", cfg["tagline"], home, r, image=https(with_img[0]["img"]) if with_img else "")
+
+    # ---------- categories ----------
     r = "../"
     for cid, c in CATS.items():
         lst = [p for p in P if p.get("cat") == cid]
-        page(f"c/{cid}.html", f"{c['name']} – מציאות מאליאקספרס | {SITE}", f"מוצרים שווים בקטגוריית {c['name']}, עם הסבר בעברית וקישור ישיר לחנות.",
-             f'<section class="band"><div class="wrap"><p class="crumb"><a href="../index.html">ראשי</a> › {e(c["name"])}</p><div class="sec-h"><h2>{e(c["name"])}</h2><span class="note">{len(lst)} מוצרים</span></div>{grid(lst, r)}</div></section>', r)
+        body = (crumb(r, e(c["name"])) + f'<section class="wrap" style="padding-bottom:64px"><div class="lh"><div><h1>{e(c["name"])}</h1><p class="mute" style="margin:8px 0 0">{len(lst)} מוצרים שנבחרו בקפידה</p></div>'
+                f'<div class="sort" role="group" aria-label="מיון"><button aria-pressed="true" data-sort="new">הכי חדש</button><button aria-pressed="false" data-sort="orders">הכי נמכר</button><button aria-pressed="false" data-sort="price">מחיר: מהזול</button></div></div>'
+                f'{grid(lst, r)}</section>')
+        page(f"c/{cid}.html", f"{c['name']} – מציאות מאליאקספרס | {SITE}", f"מוצרים שווים בקטגוריית {c['name']}, עם הסבר בעברית וקישור ישיר לחנות.", body, r, on=cid)
 
+    # ---------- products ----------
     for p in P:
         c, st = cat(p.get("cat")), STORES.get(p.get("store"), STORES["ali"])
         guide = next((a for a in A if a.get("kind") == "guide" and a.get("store") == p.get("store")), None)
         arts = [a for a in A if p["id"] in (a.get("products") or [])]
-        sim = [x for x in P if x.get("cat") == p.get("cat") and x["id"] != p["id"]][:8]
-        specs = "".join(f'<tr><td>{e(s.split(":",1)[0])}</td><td>{e(s.split(":",1)[1])}</td></tr>' if ":" in s else f'<tr><td colspan="2">{e(s)}</td></tr>' for s in p.get("specs") or [])
-        meta = " · ".join(x for x in [f"דירוג {p['rating']:.0f}%" if p.get("rating") else "", f"{p['orders']:,} הזמנות" if p.get("orders") else ""] if x)
+        sim = [x for x in P if x.get("cat") == p.get("cat") and x["id"] != p["id"]][:10]
+        url = https(p.get("url"))
+        specs = "".join(f'<tr><td>{e(s.split(":",1)[0].strip())}</td><td>{e(s.split(":",1)[1].strip())}</td></tr>' if ":" in s else f'<tr><td colspan="2">{e(s)}</td></tr>' for s in p.get("specs") or [])
         desc = "".join(f"<p>{e(x)}</p>" for x in re.split(r"\n{2,}", p.get("desc") or "") if x.strip())
         pros = "".join(f"<li>{e(x)}</li>" for x in p.get("pros") or [])
         cons = "".join(f"<li>{e(x)}</li>" for x in p.get("cons") or [])
-        url = https(p.get("url"))
-        body = f'''<section class="band"><div class="wrap"><p class="crumb"><a href="../index.html">ראשי</a> › <a href="../c/{e(c["id"])}.html">{e(c["name"])}</a> › {e(p["title"])}</p>
-<div class="pp"><div>{img(p, r, True)}</div><div>{tag(p.get("store"))}<h1>{e(p["title"])}</h1><p class="lead">{e(p.get("short",""))}</p>
-<div class="row"><span class="price" style="font-size:24px">{nis(p.get("price")) or "מחיר בחנות"}</span><span class="note">מחיר משוער · {e(meta)}</span></div>
-{f'<a class="btn cta" style="background:{st[2]}" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">לצפייה ורכישה ב{st[0]} ←</a>' if url else ''}
-<p class="note">הקנייה מתבצעת באתר {st[0]}. {f'פעם ראשונה? <a href="../a/{safe_id(guide["id"])}.html">מדריך קנייה צעד אחר צעד</a>' if guide else ''}</p>
-{f'<div class="box"><h3>למה זה שווה</h3>{desc}</div>' if desc else ''}
-{f'<div class="box pc2"><div><h3>יתרונות</h3><ul>{pros}</ul></div><div><h3>לשים לב</h3><ul>{cons}</ul></div></div>' if pros or cons else ''}
-{f'<div class="box"><h3>מפרט</h3><table>{specs}</table></div>' if specs else ''}
-{f'<div class="box">' + (f'<p style="margin:0 0 6px"><b>משלוח לישראל:</b> {e(p["ship"])}</p>' if p.get("ship") else '') + (f'<p style="margin:0"><b>טיפ:</b> {e(p["tip"])}</p>' if p.get("tip") else '') + '</div>' if p.get("ship") or p.get("tip") else ''}
-</div></div></div></section>
-{f'<section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h"><h2>כתבות שמדברות על המוצר</h2></div>{glist(arts, r)}</div></section>' if arts else ''}
-{f'<section class="band"><div class="wrap"><div class="sec-h"><h2>עוד ב{e(c["name"])}</h2></div>{grid(sim, r)}</div></section>' if sim else ''}'''
-        page(f"p/{safe_id(p['id'])}.html", f"{p['title']} | {SITE}", p.get("short") or p["title"], body, r, image=https(p.get("img")))
+        stats = "".join(x for x in [
+            f'<div><b>★ {p["rating"]:.0f}%</b><small>דירוג קונים</small></div>' if p.get("rating") else "",
+            f'<div><b>{int(p["orders"]):,}</b><small>הזמנות</small></div>' if p.get("orders") else "",
+            f'<div><b>{e(p["ship"])}</b><small>משלוח לישראל</small></div>' if p.get("ship") else ""])
+        cta = f'<a class="btn" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">לצפייה ורכישה ב{st[0]} {ICON["out"]}</a>' if url else ""
+        body = f'''{crumb(r, f'<a href="../c/{e(c["id"])}.html">{e(c["name"])}</a>', e(p["title"]))}
+<section class="wrap pp"><div class="pp-photo">{pimg(p, "full", eager=True)}</div><div>
+<span class="store"><i style="background:{st[1]}"></i>נמכר ב{st[0]}</span>
+<h1>{e(p["title"])}</h1><p class="lead">{e(p.get("short",""))}</p>
+<div class="buy"><div class="buy-top">{ptag(p, "big")}<div class="stats">{stats}</div></div>{cta}
+<p class="fine">המחיר משוער ונבדק לאחרונה ב{datetime.fromtimestamp(p.get("checked", p.get("created", 0)) / 1000).strftime("%d.%m")}. הקנייה, התשלום והמשלוח מתבצעים באתר {st[0]}.</p></div>
+{f'<div class="blk"><h2>למה זה שווה</h2>{desc}</div>' if desc else ''}
+{f'<div class="blk pc2"><div><h3>יתרונות</h3><ul>{pros}</ul></div><div class="cons"><h3>כדאי לשים לב</h3><ul>{cons}</ul></div></div>' if pros or cons else ''}
+{f'<div class="blk"><h2>מפרט</h2><table class="specs">{specs}</table></div>' if specs else ''}
+{f'<div class="blk"><div class="tip">{ICON["bulb"]}<p><b>טיפ לפני שקונים:</b> {e(p["tip"])}</p></div></div>' if p.get("tip") else ''}
+{f'<div class="blk"><div class="first"><div><b>פעם ראשונה ב{st[0]}?</b><span>מדריך קצר, צעד אחר צעד, מההרשמה ועד החבילה.</span></div><a class="btn line" href="../a/{safe_id(guide["id"])}.html">למדריך</a></div></div>' if guide else ''}
+</div></section>
+{f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>כתבות שמזכירות את המוצר</h2></div><div class="arts">{"".join(acard(a, r) for a in arts[:3])}</div></div></section>' if arts else ''}
+{f'<section class="sec"><div class="wrap"><div class="sec-h"><h2>עוד מ{e(c["name"])}</h2><a class="more" href="../c/{e(c["id"])}.html">לכל המחלקה</a></div>{grid(sim, r, "row")}</div></section>' if sim else ''}'''
+        mbar = f'<div class="mbar">{ptag(p)}<a class="btn" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">לרכישה ב{st[0]}</a></div>' if url else ""
+        page(f"p/{safe_id(p['id'])}.html", f"{p['title']} | {SITE}", p.get("short") or p["title"], body, r, image=https(p.get("img")), on=p.get("cat"), mbar=mbar)
 
+    # ---------- articles ----------
     for a in A:
         prods = [PID[i] for i in a.get("products") or [] if i in PID]
         inline = set(re.findall(r"\[\[([\w-]+)\]\]", a.get("body", "")))
         rest = [p for p in prods if p["id"] not in inline]
-        body = (f'<section class="band"><div class="wrap"><article class="art"><p class="crumb"><a href="../index.html">ראשי</a> › <a href="../guides.html">מדריכים וכתבות</a></p>'
-                f'<span class="note">{"מדריך קנייה" if a.get("kind")=="guide" else "כתבה"}</span><h1>{e(a["title"])}</h1><p class="lead" style="color:var(--mute)">{e(a.get("excerpt",""))}</p>'
-                f'{body_html(a.get("body"), r)}</article></div></section>'
-                + (f'<section class="band" style="background:var(--soft)"><div class="wrap"><div class="sec-h"><h2>המוצרים מהכתבה</h2></div>{grid(rest, r)}</div></section>' if rest else ""))
-        page(f"a/{safe_id(a['id'])}.html", f"{a['title']} | {SITE}", a.get("excerpt") or a["title"], body, r, image=https(prods[0].get("img")) if prods else "")
+        kind = "מדריך קנייה" if a.get("kind") == "guide" else cat(a.get("cat"))["name"]
+        visual = collage(a.get("products") or [], r) if prods else f'<div class="col" style="background:var(--ultra);display:grid;place-items:center;color:var(--tag)">{ICON["book"].replace("<svg", "<svg width=96 height=96")}</div>'
+        body = (f'<header class="ah">' + crumb(r, '<a href="../guides.html">מדריכים וכתבות</a>') + f'<div class="wrap ah-in"><div><span class="kind" style="color:var(--ultra);font-weight:600">{e(kind)}</span><h1>{e(a["title"])}</h1><p class="lead">{e(a.get("excerpt",""))}</p></div>{visual}</div></header>'
+                + f'<article class="wrap"><div class="prose">{body_html(a.get("body"), r)}</div></article>'
+                + (f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>המוצרים מהכתבה</h2></div>{grid(rest, r)}</div></section>' if rest else "")
+                + (f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><h2>עוד מדריכים</h2></div>{guide_cards(r)}</div></section>' if a.get("kind") != "guide" else ""))
+        page(f"a/{safe_id(a['id'])}.html", f"{a['title']} | {SITE}", a.get("excerpt") or a["title"], body, r, image=https(prods[0].get("img")) if prods else "", on=a.get("cat") if a.get("kind") != "guide" else "")
 
+    # ---------- guides index ----------
     r = ""
-    g = [a for a in A if a.get("kind") == "guide"]
-    page("guides.html", f"מדריכי קנייה וכתבות | {SITE}", "מדריכים בעברית לקנייה באליאקספרס ובאמזון, וכתבות המלצות.",
-         f'<section class="band"><div class="wrap"><div class="sec-h"><h2>מדריכי קנייה</h2></div>{glist(g, r)}<div class="sec-h" style="margin-top:40px"><h2>כתבות והמלצות</h2></div>{glist([a for a in A if a.get("kind")!="guide"], r)}</div></section>', r)
+    arts = [a for a in A if a.get("kind") != "guide"]
+    page("guides.html", f"מדריכי קנייה וכתבות | {SITE}", "מדריכים בעברית לקנייה באליאקספרס, וכתבות המלצות.",
+         f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><div><h1 style="font-size:clamp(34px,4.6vw,56px)">איך קונים מחו"ל בלי לחץ</h1><p>כל מה שצריך לדעת לפני ההזמנה הראשונה, ואחריה.</p></div></div>{guide_cards(r)}</div></section>'
+         f'<section class="sec"><div class="wrap"><div class="sec-h"><h2>כתבות והמלצות</h2></div><div class="arts">{"".join(acard(a, r) for a in arts)}</div></div></section>', r)
 
+    # ---------- search ----------
     idx = [{"i": safe_id(p["id"]), "t": p["title"], "s": p.get("short", ""), "k": " ".join(p.get("keywords") or []) + " " + cat(p.get("cat"))["name"],
-            "p": nis(p.get("price")), "m": https(p.get("img")), "st": p.get("store", "ali")} for p in P]
+            "p": nis(p.get("price")), "m": thumb(p.get("img")), "f": https(p.get("img")), "r": round(p.get("rating") or 0), "o": int(p.get("orders") or 0)} for p in P]
     (OUT / "search.json").write_text(json.dumps(idx, ensure_ascii=False), "utf-8")
-    page("search.html", f"חיפוש | {SITE}", "חיפוש מוצרים", SEARCH, r)
+    page("search.html", f"חיפוש | {SITE}", "חיפוש מוצרים",
+         '<section class="wrap" style="padding-block:32px 64px"><div class="lh"><h1 id="sh">חיפוש</h1></div><div id="res" class="grid"></div></section>', r)
 
     urls = ["", "guides.html"] + [f"c/{c}.html" for c in CATS] + [f"p/{safe_id(p['id'])}.html" for p in P] + [f"a/{safe_id(a['id'])}.html" for a in A]
-    day = time.strftime("%Y-%m-%d")
+    day = NOW.strftime("%Y-%m-%d")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{e(URL + '/' + u)}</loc><lastmod>{day}</lastmod></url>" for u in urls) + "</urlset>", "utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n", "utf-8")
     (OUT / ".nojekyll").write_text("")
     print(f"built {len(urls)} pages into {OUT}")
 
-
-SEARCH = '''<section class="band"><div class="wrap"><div class="sec-h"><h2 id="sh">חיפוש</h2></div><div id="res" class="grid"></div></div></section>
-<script>
-{const q=new URLSearchParams(location.search).get('q')||'',x=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const T={ali:['אליאקספרס','t-ali'],amz:['אמזון','t-amz'],ksp:['KSP','t-ksp']};
-document.querySelector('.search input').value=q;document.getElementById('sh').textContent=q?'תוצאות עבור "'+q+'"':'חיפוש';
-fetch('search.json').then(r=>r.json()).then(d=>{const w=q.toLowerCase().split(/\\s+/).filter(Boolean);
-const hit=d.filter(p=>w.every(t=>(p.t+' '+p.s+' '+p.k).toLowerCase().includes(t)));
-document.getElementById('res').innerHTML=hit.length?hit.map(p=>`<a class="pc" href="p/${x(p.i)}.html"><div class="pimg" style="background:var(--soft)">${/^https:\\/\\//.test(p.m)?`<img src="${x(p.m)}" alt="" loading="lazy">`:''}</div><div class="b"><h3>${x(p.t)}</h3><div class="s">${x(p.s)}</div><div class="row"><span class="price">${x(p.p||'למחיר')}</span><span class="tag ${(T[p.st]||T.ali)[1]}">${(T[p.st]||T.ali)[0]}</span></div></div></a>`).join(''):'<div class="empty">לא נמצאו מוצרים. נסו מילה אחרת.</div>'})}
-</script>'''
 
 if __name__ == "__main__":
     build()
