@@ -5,7 +5,10 @@
    "used": [
     "desk organizer",
     "laptop stand",
-    "cable management"
+    "cable management",
+    "planner notebook",
+    "pencil case",
+    "monitor light bar"
    ]
   },
   "pets": {
@@ -13,7 +16,10 @@
    "used": [
     "dog harness",
     "cat toys interactive",
-    "pet grooming brush"
+    "pet grooming brush",
+    "automatic pet feeder",
+    "dog poop bag holder",
+    "cat scratcher"
    ]
   },
   "sport": {
@@ -32,7 +38,10 @@
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat"
+    "yoga mat",
+    "insulated water bottle",
+    "bike light",
+    "hiking backpack"
    ]
   },
   "beauty": {
@@ -49,7 +58,10 @@
     "electric foot file"
    ],
    "used": [
-    "makeup brush set"
+    "makeup brush set",
+    "hair curler",
+    "nail art kit",
+    "facial cleansing brush"
    ]
   },
   "car": {
@@ -57,7 +69,10 @@
    "used": [
     "car phone holder",
     "car seat organizer",
-    "car vacuum cleaner"
+    "car vacuum cleaner",
+    "dash cam",
+    "car charger fast",
+    "car trunk organizer"
    ]
   },
   "kitchen": {
@@ -76,7 +91,10 @@
    "used": [
     "kitchen gadgets",
     "kitchen organizer",
-    "coffee accessories"
+    "coffee accessories",
+    "silicone kitchen utensils",
+    "vegetable chopper",
+    "spice rack"
    ]
   },
   "tools": {
@@ -84,21 +102,29 @@
    "used": [
     "electric screwdriver",
     "precision screwdriver set",
-    "laser measure"
+    "laser measure",
+    "tool box organizer",
+    "cordless glue gun",
+    "multimeter"
    ]
   },
   "tech": {
-   "extra": [],
+   "extra": [
+    "led strip lights",
+    "electric milk frother",
+    "magnetic cable organizer",
+    "portable neck fan",
+    "wall mounted phone charger",
+    "adjustable laptop riser",
+    "rechargeable mosquito zapper",
+    "under cabinet motion light",
+    "silicone food storage bags",
+    "retractable hose nozzle"
+   ],
    "used": [
     "wireless earbuds",
     "power bank",
-    "usb c charger gan",
-    "phone stand",
-    "smart plug",
-    "bluetooth tracker",
-    "mini projector",
-    "mechanical keyboard",
-    "webcam"
+    "usb c charger gan"
    ]
   },
   "home": {
@@ -117,7 +143,10 @@
    "used": [
     "closet organizer",
     "drawer organizer",
-    "bathroom accessories"
+    "bathroom accessories",
+    "led night light motion sensor",
+    "cleaning brush set",
+    "vacuum storage bags"
    ]
   },
   "kids": {
@@ -125,13 +154,7 @@
    "used": [
     "montessori toys",
     "magnetic building tiles",
-    "lcd drawing tablet kids",
-    "kids puzzle",
-    "bath toys",
-    "kids art supplies",
-    "stem toys",
-    "kids backpack",
-    "baby feeding"
+    "lcd drawing tablet kids"
    ]
   }
  },
@@ -176,7 +199,7 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-07 16:21 UTC",
+  "at": "2026-12-07 16:29 UTC",
   "products": 0,
   "by_category": {
    "kitchen": 0,
@@ -190,16 +213,16 @@
    "pets": 0,
    "office": 0
   },
-  "articles": [
-   "איך להפוך את שעת שיעורי הבית לפחות מתסכלת: 4 מוצרים שעוזרים לילדים להתרכז ולהירגע",
-   "מדריך בחירה לאוזניות לילדים: על מה לשים לב לפני הקנייה",
-   "4 מוצרי טיפוח שיעזרו לשגרת בוקר עמוסה במשפחה"
-  ],
+  "articles": [],
   "coupons": 8,
   "claude": {
-   "calls": 52,
-   "input": 68690,
-   "output": 117118
+   "calls": 12,
+   "input": 19757,
+   "output": 26412
+  },
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "{\"products\": [{\"id\": \"1005008558324090\","
   }
  }
 }
