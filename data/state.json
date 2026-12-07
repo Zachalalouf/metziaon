@@ -5,14 +5,7 @@
    "used": [
     "desk organizer",
     "laptop stand",
-    "cable management",
-    "planner notebook",
-    "pencil case",
-    "monitor light bar",
-    "ergonomic mouse",
-    "sticky notes",
-    "desk lamp",
-    "school backpack"
+    "cable management"
    ]
   },
   "pets": {
@@ -20,44 +13,43 @@
    "used": [
     "dog harness",
     "cat toys interactive",
-    "pet grooming brush",
-    "automatic pet feeder",
-    "dog poop bag holder",
-    "cat scratcher",
-    "pet hair remover",
-    "dog water bottle portable",
-    "pet bed",
-    "cat litter mat"
+    "pet grooming brush"
    ]
   },
   "sport": {
-   "extra": [],
+   "extra": [
+    "foldable camping table",
+    "portable gas stove",
+    "sleeping bag liner",
+    "trekking pole set",
+    "waterproof dry bag",
+    "headlamp rechargeable",
+    "picnic blanket waterproof",
+    "camping cookware set",
+    "water filter portable",
+    "mosquito net camping"
+   ],
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat",
-    "insulated water bottle",
-    "bike light",
-    "hiking backpack",
-    "camping chair",
-    "jump rope",
-    "running belt",
-    "hammock camping"
+    "yoga mat"
    ]
   },
   "beauty": {
-   "extra": [],
+   "extra": [
+    "travel toiletry bag",
+    "bathroom storage rack",
+    "shower caddy organizer",
+    "nail clippers set",
+    "hair dryer diffuser",
+    "facial steamer device",
+    "cotton pads reusable",
+    "hair straightener brush",
+    "silicone shower cap",
+    "electric foot file"
+   ],
    "used": [
-    "makeup brush set",
-    "hair curler",
-    "nail art kit",
-    "facial cleansing brush",
-    "makeup organizer",
-    "hair clips",
-    "scalp massager",
-    "heatless curls",
-    "makeup mirror led",
-    "eyelash curler"
+    "makeup brush set"
    ]
   },
   "car": {
@@ -65,29 +57,26 @@
    "used": [
     "car phone holder",
     "car seat organizer",
-    "car vacuum cleaner",
-    "dash cam",
-    "car charger fast",
-    "car trunk organizer",
-    "tire inflator portable",
-    "car sun shade",
-    "car cleaning gel",
-    "backseat organizer kids"
+    "car vacuum cleaner"
    ]
   },
   "kitchen": {
-   "extra": [],
+   "extra": [
+    "egg separator tool",
+    "herb scissors multi blade",
+    "garlic press stainless steel",
+    "pot lid holder rack",
+    "dish drying rack foldable",
+    "fruit peeler swivel",
+    "measuring cups stackable set",
+    "bread knife serrated",
+    "tea infuser strainer",
+    "cutting board non slip"
+   ],
    "used": [
     "kitchen gadgets",
     "kitchen organizer",
-    "coffee accessories",
-    "silicone kitchen utensils",
-    "vegetable chopper",
-    "spice rack",
-    "baking tools",
-    "food storage containers",
-    "kitchen scale digital",
-    "oil sprayer bottle"
+    "coffee accessories"
    ]
   },
   "tools": {
@@ -95,12 +84,7 @@
    "used": [
     "electric screwdriver",
     "precision screwdriver set",
-    "laser measure",
-    "tool box organizer",
-    "cordless glue gun",
-    "multimeter",
-    "wall mount bracket",
-    "drill bit set"
+    "laser measure"
    ]
   },
   "tech": {
@@ -113,20 +97,27 @@
     "smart plug",
     "bluetooth tracker",
     "mini projector",
-    "mechanical keyboard"
+    "mechanical keyboard",
+    "webcam"
    ]
   },
   "home": {
-   "extra": [],
+   "extra": [
+    "under sink organizer",
+    "magnetic spice rack",
+    "fridge storage bins",
+    "over door hanger",
+    "kitchen cabinet organizer",
+    "collapsible storage box",
+    "hanging toiletry bag",
+    "bed under storage",
+    "cable management box",
+    "pantry storage container"
+   ],
    "used": [
     "closet organizer",
     "drawer organizer",
-    "bathroom accessories",
-    "led night light motion sensor",
-    "cleaning brush set",
-    "vacuum storage bags",
-    "shoe rack",
-    "laundry accessories"
+    "bathroom accessories"
    ]
   },
   "kids": {
@@ -139,7 +130,8 @@
     "bath toys",
     "kids art supplies",
     "stem toys",
-    "kids backpack"
+    "kids backpack",
+    "baby feeding"
    ]
   }
  },
@@ -159,7 +151,10 @@
   "kitchen": 1796590969,
   "pets": 1796590985,
   "car": 1796591008,
-  "sport": 1796621268
+  "sport": 1796621268,
+  "kids": 1796659093,
+  "tech": 1796659093,
+  "beauty": 1796659093
  },
  "style_i": 5,
  "topics_used": [
@@ -179,5 +174,32 @@
   "code_value": "On order over ILS 4.9 , get ILS 4.99 off",
   "promo_code": "FIDO50",
   "code_mini_spend": "4.9"
+ },
+ "last_run": {
+  "at": "2026-12-07 16:21 UTC",
+  "products": 0,
+  "by_category": {
+   "kitchen": 0,
+   "home": 0,
+   "tools": 0,
+   "tech": 0,
+   "car": 0,
+   "kids": 0,
+   "beauty": 0,
+   "sport": 0,
+   "pets": 0,
+   "office": 0
+  },
+  "articles": [
+   "איך להפוך את שעת שיעורי הבית לפחות מתסכלת: 4 מוצרים שעוזרים לילדים להתרכז ולהירגע",
+   "מדריך בחירה לאוזניות לילדים: על מה לשים לב לפני הקנייה",
+   "4 מוצרי טיפוח שיעזרו לשגרת בוקר עמוסה במשפחה"
+  ],
+  "coupons": 8,
+  "claude": {
+   "calls": 52,
+   "input": 68690,
+   "output": 117118
+  }
  }
 }
