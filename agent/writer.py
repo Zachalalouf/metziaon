@@ -34,9 +34,16 @@ class Writer:
             raise RuntimeError("Missing ANTHROPIC_API_KEY")
 
     def _call(self, prompt, max_tokens, fast):
-        body = json.dumps({"model": self.fast if fast else self.main, "max_tokens": max_tokens,
-                           "system": SYSTEM.format(site=self.site),
-                           "messages": [{"role": "user", "content": prompt}]}).encode()
+        req_body = {"model": self.fast if fast else self.main, "max_tokens": max_tokens,
+                    "system": SYSTEM.format(site=self.site),
+                    "messages": [{"role": "user", "content": prompt}]}
+        # newer models think by default, and thinking tokens are billed as output. Writing here needs little of it:
+        # the fast model runs without thinking, the main model with low effort.
+        if fast:
+            req_body["thinking"] = {"type": "disabled"}
+        else:
+            req_body["output_config"] = {"effort": "low"}
+        body = json.dumps(req_body).encode()
         err = None
         for attempt in range(3):
             try:
