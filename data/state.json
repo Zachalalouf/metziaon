@@ -11,21 +11,27 @@
     "monitor light bar",
     "ergonomic mouse",
     "sticky notes",
-    "desk lamp"
+    "desk lamp",
+    "school backpack"
    ]
   },
   "pets": {
-   "extra": [],
+   "extra": [
+    "pet water fountain",
+    "cat tree tower",
+    "dog chew toy durable",
+    "pet nail clipper",
+    "cat food storage container",
+    "dog raincoat waterproof",
+    "pet carrier backpack",
+    "cat litter scoop",
+    "dog leash retractable",
+    "pet hair roller"
+   ],
    "used": [
     "dog harness",
     "cat toys interactive",
-    "pet grooming brush",
-    "automatic pet feeder",
-    "dog poop bag holder",
-    "cat scratcher",
-    "pet hair remover",
-    "dog water bottle portable",
-    "pet bed"
+    "pet grooming brush"
    ]
   },
   "sport": {
@@ -50,7 +56,10 @@
     "hiking backpack",
     "camping chair",
     "jump rope",
-    "running belt"
+    "running belt",
+    "hammock camping",
+    "foldable camping table",
+    "portable gas stove"
    ]
   },
   "beauty": {
@@ -73,7 +82,10 @@
     "facial cleansing brush",
     "makeup organizer",
     "hair clips",
-    "scalp massager"
+    "scalp massager",
+    "heatless curls",
+    "makeup mirror led",
+    "eyelash curler"
    ]
   },
   "car": {
@@ -87,7 +99,8 @@
     "car trunk organizer",
     "tire inflator portable",
     "car sun shade",
-    "car cleaning gel"
+    "car cleaning gel",
+    "backseat organizer kids"
    ]
   },
   "kitchen": {
@@ -112,21 +125,27 @@
     "spice rack",
     "baking tools",
     "food storage containers",
-    "kitchen scale digital"
+    "kitchen scale digital",
+    "oil sprayer bottle"
    ]
   },
   "tools": {
-   "extra": [],
+   "extra": [
+    "magnetic pickup tool",
+    "adjustable wrench set",
+    "soldering iron kit",
+    "utility knife blades",
+    "impact driver bits",
+    "pipe wrench",
+    "wire stripper pliers",
+    "heat gun",
+    "caulk gun",
+    "cable tie gun"
+   ],
    "used": [
     "electric screwdriver",
     "precision screwdriver set",
-    "laser measure",
-    "tool box organizer",
-    "cordless glue gun",
-    "multimeter",
-    "wall mount bracket",
-    "drill bit set",
-    "stud finder"
+    "laser measure"
    ]
   },
   "tech": {
@@ -148,7 +167,10 @@
     "usb c charger gan",
     "phone stand",
     "smart plug",
-    "bluetooth tracker"
+    "bluetooth tracker",
+    "mini projector",
+    "mechanical keyboard",
+    "webcam"
    ]
   },
   "home": {
@@ -171,7 +193,10 @@
     "led night light motion sensor",
     "cleaning brush set",
     "vacuum storage bags",
-    "shoe rack"
+    "shoe rack",
+    "laundry accessories",
+    "wall hooks adhesive",
+    "home decor lamp"
    ]
   },
   "kids": {
@@ -182,7 +207,10 @@
     "lcd drawing tablet kids",
     "kids puzzle",
     "bath toys",
-    "kids art supplies"
+    "kids art supplies",
+    "stem toys",
+    "kids backpack",
+    "baby feeding"
    ]
   }
  },
@@ -199,14 +227,15 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1796590969,
+  "kitchen": 1796661333,
   "pets": 1796590985,
-  "car": 1796591008,
+  "car": 1796661333,
   "sport": 1796621268,
   "kids": 1796659093,
   "tech": 1796659093,
   "beauty": 1796659093,
-  "home": 1796661013
+  "home": 1796661013,
+  "office": 1796661333
  },
  "style_i": 5,
  "topics_used": [
@@ -228,28 +257,30 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-07 16:34 UTC",
-  "products": 20,
+  "at": "2026-12-07 16:42 UTC",
+  "products": 60,
   "by_category": {
-   "kitchen": 2,
-   "home": 2,
-   "tools": 2,
-   "tech": 2,
-   "car": 2,
-   "kids": 2,
-   "beauty": 2,
-   "sport": 2,
-   "pets": 2,
-   "office": 2
+   "kitchen": 7,
+   "home": 6,
+   "tools": 8,
+   "tech": 6,
+   "car": 5,
+   "kids": 7,
+   "beauty": 5,
+   "sport": 5,
+   "pets": 6,
+   "office": 5
   },
   "articles": [
-   "איך מנקים את הבית מפרווה של חיות מחמד בלי להתייאש"
+   "7 כלים שמקלים על הכנת ארוחת ערב בימי חול עמוסים",
+   "איך מסדרים שולחן לימודים קטן בחדר משותף: 5 מוצרים שעושים סדר",
+   "איך שומרים על רכב נקי בחורף בלי לשלם על כל שטיפה"
   ],
-  "coupons": 8,
+  "coupons": 13,
   "claude": {
-   "calls": 12,
-   "input": 21101,
-   "output": 11719
+   "calls": 16,
+   "input": 26719,
+   "output": 33337
   },
   "last_bad_answer": null
  }
