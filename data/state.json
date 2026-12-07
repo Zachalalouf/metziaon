@@ -8,7 +8,10 @@
     "cable management",
     "planner notebook",
     "pencil case",
-    "monitor light bar"
+    "monitor light bar",
+    "ergonomic mouse",
+    "sticky notes",
+    "desk lamp"
    ]
   },
   "pets": {
@@ -19,7 +22,10 @@
     "pet grooming brush",
     "automatic pet feeder",
     "dog poop bag holder",
-    "cat scratcher"
+    "cat scratcher",
+    "pet hair remover",
+    "dog water bottle portable",
+    "pet bed"
    ]
   },
   "sport": {
@@ -41,7 +47,10 @@
     "yoga mat",
     "insulated water bottle",
     "bike light",
-    "hiking backpack"
+    "hiking backpack",
+    "camping chair",
+    "jump rope",
+    "running belt"
    ]
   },
   "beauty": {
@@ -61,7 +70,10 @@
     "makeup brush set",
     "hair curler",
     "nail art kit",
-    "facial cleansing brush"
+    "facial cleansing brush",
+    "makeup organizer",
+    "hair clips",
+    "scalp massager"
    ]
   },
   "car": {
@@ -72,7 +84,10 @@
     "car vacuum cleaner",
     "dash cam",
     "car charger fast",
-    "car trunk organizer"
+    "car trunk organizer",
+    "tire inflator portable",
+    "car sun shade",
+    "car cleaning gel"
    ]
   },
   "kitchen": {
@@ -94,7 +109,10 @@
     "coffee accessories",
     "silicone kitchen utensils",
     "vegetable chopper",
-    "spice rack"
+    "spice rack",
+    "baking tools",
+    "food storage containers",
+    "kitchen scale digital"
    ]
   },
   "tools": {
@@ -105,7 +123,10 @@
     "laser measure",
     "tool box organizer",
     "cordless glue gun",
-    "multimeter"
+    "multimeter",
+    "wall mount bracket",
+    "drill bit set",
+    "stud finder"
    ]
   },
   "tech": {
@@ -124,7 +145,10 @@
    "used": [
     "wireless earbuds",
     "power bank",
-    "usb c charger gan"
+    "usb c charger gan",
+    "phone stand",
+    "smart plug",
+    "bluetooth tracker"
    ]
   },
   "home": {
@@ -146,7 +170,8 @@
     "bathroom accessories",
     "led night light motion sensor",
     "cleaning brush set",
-    "vacuum storage bags"
+    "vacuum storage bags",
+    "shoe rack"
    ]
   },
   "kids": {
@@ -154,7 +179,10 @@
    "used": [
     "montessori toys",
     "magnetic building tiles",
-    "lcd drawing tablet kids"
+    "lcd drawing tablet kids",
+    "kids puzzle",
+    "bath toys",
+    "kids art supplies"
    ]
   }
  },
@@ -177,7 +205,8 @@
   "sport": 1796621268,
   "kids": 1796659093,
   "tech": 1796659093,
-  "beauty": 1796659093
+  "beauty": 1796659093,
+  "home": 1796661013
  },
  "style_i": 5,
  "topics_used": [
@@ -199,30 +228,29 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-07 16:29 UTC",
-  "products": 0,
+  "at": "2026-12-07 16:34 UTC",
+  "products": 20,
   "by_category": {
-   "kitchen": 0,
-   "home": 0,
-   "tools": 0,
-   "tech": 0,
-   "car": 0,
-   "kids": 0,
-   "beauty": 0,
-   "sport": 0,
-   "pets": 0,
-   "office": 0
+   "kitchen": 2,
+   "home": 2,
+   "tools": 2,
+   "tech": 2,
+   "car": 2,
+   "kids": 2,
+   "beauty": 2,
+   "sport": 2,
+   "pets": 2,
+   "office": 2
   },
-  "articles": [],
+  "articles": [
+   "איך מנקים את הבית מפרווה של חיות מחמד בלי להתייאש"
+  ],
   "coupons": 8,
   "claude": {
    "calls": 12,
-   "input": 19757,
-   "output": 26412
+   "input": 21101,
+   "output": 11719
   },
-  "last_bad_answer": {
-   "stop": "max_tokens",
-   "text": "{\"products\": [{\"id\": \"1005008558324090\","
-  }
+  "last_bad_answer": null
  }
 }
