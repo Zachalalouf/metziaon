@@ -282,8 +282,8 @@
     "min_orders": 100,
     "new_per_run": 12,
     "max_active": 80,
-    "keywords_per_category": 2,
-    "pages": 2,
+    "keywords_per_category": 3,
+    "pages": 3,
     "min_value_ils": 3,
     "add_as_products": 6
   }
