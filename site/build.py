@@ -115,8 +115,12 @@ def acard(a, r):
             f'<span class="kind">{e(kind)}</span><h3>{e(a.get("title",""))}</h3><p>{e(a.get("excerpt",""))}</p></a>')
 
 
+def guides_sorted():
+    return sorted([a for a in A if a.get("kind") == "guide"], key=lambda a: a.get("order", 99))
+
+
 def guide_cards(r):
-    g = [a for a in A if a.get("kind") == "guide"]
+    g = guides_sorted()
     return '<div class="guides">' + "".join(
         f'<a class="gd" href="{r}a/{safe_id(a["id"])}.html">{ICON["book"]}<div><h3>{e(a["title"])}</h3><p>{e(a.get("excerpt",""))}</p></div></a>'
         for a in g) + "</div>"
@@ -126,7 +130,7 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
     canon = f"{URL}/{path}".replace("/index.html", "/")
     rail = "".join(f'<a href="{r}c/{c}.html"{" class=on" if on == c else ""}>{e(v["name"])}</a>' for c, v in CATS.items())
     fcats = "".join(f'<a href="{r}c/{c}.html">{e(v["name"])}</a>' for c, v in CATS.items())
-    fguides = "".join(f'<a href="{r}a/{safe_id(a["id"])}.html">{e(a["title"])}</a>' for a in A if a.get("kind") == "guide")
+    fguides = "".join(f'<a href="{r}a/{safe_id(a["id"])}.html">{e(a["title"])}</a>' for a in guides_sorted())
     html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}"><meta name="theme-color" content="#2e2be0"><meta name="referrer" content="no-referrer">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
@@ -149,22 +153,69 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
     f.write_text(html, "utf-8")
 
 
-def body_html(text, r):
-    out = []
+def fmt(text, r):
+    """Inline formatting: **bold** and [links](https://... or guide:id)."""
+    h = e(text)
+    h = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", h)
+
+    def link(m):
+        label, target = m.group(1), m.group(2)
+        if target.startswith("guide:"):
+            return f'<a href="{r}a/{safe_id(target[6:])}.html">{label}</a>'
+        if target.startswith("https://"):
+            return f'<a href="{target}" target="_blank" rel="noopener">{label}</a>'
+        return label
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link, h)
+
+
+def figure(kind, name, cap, r):
+    clean = re.sub(r"[^\w.-]", "", name)
+    src = f"{r}figs/{safe_id(name)}.svg" if kind == "fig" else f"{r}guide-img/{clean}"
+    return (f'<figure class="shot{" real" if kind == "img" else ""}"><img src="{e(src)}" alt="{e(cap)}" loading="lazy">'
+            f'<figcaption>{fmt(cap, r)}</figcaption></figure>')
+
+
+def body_html(text, r, toc=None):
+    out, step, sec = [], 0, 0
     for bl in re.split(r"\n{2,}", str(text or "")):
         bl = bl.strip()
+        if not bl:
+            continue
         m = re.fullmatch(r"\[\[([\w-]+)\]\]", bl)
+        f = re.fullmatch(r"\[\[(fig|img):([^|\]]+)\|?([^\]]*)\]\]", bl)
         if m:
             p = PID.get(m.group(1))
             if p:
                 out.append(f'<a class="inl" href="{r}p/{safe_id(p["id"])}.html"><div class="ph">{pimg(p)}</div><div><b>{e(p["title"])}</b>'
                            f'<span class="mute small">{e(p.get("short",""))}</span><div class="ln">{ptag(p)}{meta(p)}<span class="go">לפרטים</span></div></div></a>')
+        elif f:
+            out.append(figure(f.group(1), f.group(2).strip(), f.group(3).strip(), r))
         elif bl.startswith("## "):
-            out.append(f"<h2>{e(bl[3:])}</h2>")
+            sec += 1
+            title, _, rest = bl[3:].partition("\n")
+            title = title.strip()
+            if toc is not None:
+                toc.append((f"s{sec}", title))
+            out.append(f'<h2 id="s{sec}">{fmt(title, r)}</h2>')
+            if rest.strip():
+                out.append(body_html(rest.strip(), r))
+        elif bl.startswith("### "):
+            step += 1
+            head, _, rest = bl[4:].partition("\n")
+            out.append(f'<h3 class="st"><span class="sn">{step}</span>{fmt(head.strip(), r)}</h3>')
+            if rest.strip():
+                out.append(body_html(rest.strip(), r))
+        elif bl.startswith("> "):
+            out.append(f'<div class="callout tip"><b>טיפ</b><p>{fmt(bl[2:], r)}</p></div>')
+        elif bl.startswith("! "):
+            out.append(f'<div class="callout warn"><b>חשוב</b><p>{fmt(bl[2:], r)}</p></div>')
         elif re.match(r"^- ", bl, re.M):
-            out.append("<ul>" + "".join(f"<li>{e(l[2:] if l.startswith('- ') else l)}</li>" for l in bl.splitlines()) + "</ul>")
-        elif bl:
-            out.append(f"<p>{e(bl)}</p>")
+            lines = bl.splitlines()
+            intro = [l for l in lines if not l.startswith("- ")]
+            items = [l[2:] for l in lines if l.startswith("- ")]
+            out.append("".join(f"<p>{fmt(l, r)}</p>" for l in intro) + "<ul>" + "".join(f"<li>{fmt(l, r)}</li>" for l in items) + "</ul>")
+        else:
+            out.append(f"<p>{fmt(bl, r)}</p>")
     return "".join(out)
 
 
@@ -179,6 +230,9 @@ def build():
     OUT.mkdir()
     shutil.copy(ROOT / "site/style.css", OUT / "style.css")
     shutil.copy(ROOT / "site/app.js", OUT / "app.js")
+    for folder in ("figs", "guide-img"):
+        if (ROOT / "site" / folder).exists():
+            shutil.copytree(ROOT / "site" / folder, OUT / folder)
 
     # ---------- home ----------
     r = ""
@@ -235,7 +289,7 @@ def build():
     # ---------- products ----------
     for p in P:
         c, st = cat(p.get("cat")), STORES.get(p.get("store"), STORES["ali"])
-        guide = next((a for a in A if a.get("kind") == "guide" and a.get("store") == p.get("store")), None)
+        guide = next((a for a in guides_sorted() if a["id"] == "guide-order" and p.get("store") == "ali"), None)
         arts = [a for a in A if p["id"] in (a.get("products") or [])]
         sim = [x for x in P if x.get("cat") == p.get("cat") and x["id"] != p["id"]][:10]
         url = https(p.get("url"))
@@ -265,18 +319,41 @@ def build():
         mbar = f'<div class="mbar">{ptag(p)}<a class="btn" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">לרכישה ב{st[0]}</a></div>' if url else ""
         page(f"p/{safe_id(p['id'])}.html", f"{p['title']} | {SITE}", p.get("short") or p["title"], body, r, image=https(p.get("img")), on=p.get("cat"), mbar=mbar)
 
-    # ---------- articles ----------
+    # ---------- articles and guides ----------
+    gs = guides_sorted()
     for a in A:
         prods = [PID[i] for i in a.get("products") or [] if i in PID]
         inline = set(re.findall(r"\[\[([\w-]+)\]\]", a.get("body", "")))
         rest = [p for p in prods if p["id"] not in inline]
-        kind = "מדריך קנייה" if a.get("kind") == "guide" else cat(a.get("cat"))["name"]
-        visual = collage(a.get("products") or [], r) if prods else f'<div class="col" style="background:var(--ultra);display:grid;place-items:center;color:var(--tag)">{ICON["book"].replace("<svg", "<svg width=96 height=96")}</div>'
-        body = (f'<header class="ah">' + crumb(r, '<a href="../guides.html">מדריכים וכתבות</a>') + f'<div class="wrap ah-in"><div><span class="kind" style="color:var(--ultra);font-weight:600">{e(kind)}</span><h1>{e(a["title"])}</h1><p class="lead">{e(a.get("excerpt",""))}</p></div>{visual}</div></header>'
-                + f'<article class="wrap"><div class="prose">{body_html(a.get("body"), r)}</div></article>'
-                + (f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>המוצרים מהכתבה</h2></div>{grid(rest, r)}</div></section>' if rest else "")
-                + (f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><h2>עוד מדריכים</h2></div>{guide_cards(r)}</div></section>' if a.get("kind") != "guide" else ""))
-        page(f"a/{safe_id(a['id'])}.html", f"{a['title']} | {SITE}", a.get("excerpt") or a["title"], body, r, image=https(prods[0].get("img")) if prods else "", on=a.get("cat") if a.get("kind") != "guide" else "")
+        is_guide = a.get("kind") == "guide"
+        toc = []
+        content = body_html(a.get("body"), r, toc)
+        if is_guide:
+            figs = re.findall(r"\[\[fig:([\w-]+)", a.get("body", ""))
+            visual = (f'<div class="ah-phone"><img src="../figs/{safe_id(figs[0])}.svg" alt=""></div>' if figs
+                      else f'<div class="col" style="background:var(--ultra);display:grid;place-items:center;color:var(--tag)">{ICON["book"].replace("<svg", "<svg width=96 height=96")}</div>')
+            idx = next((i for i, g in enumerate(gs) if g["id"] == a["id"]), 0)
+            nxt = gs[idx + 1] if idx + 1 < len(gs) else None
+            meta_line = f'<p class="gmeta">מדריך {idx + 1} מתוך {len(gs)}' + (f' · {a["minutes"]} דקות קריאה' if a.get("minutes") else "") + "</p>"
+            needs = (f'<div class="needs"><b>מה צריך לפני שמתחילים</b><ul>' + "".join(f"<li>{fmt(n, r)}</li>" for n in a["needs"]) + "</ul></div>") if a.get("needs") else ""
+            tocb = (f'<nav class="toc" aria-label="תוכן המדריך"><b>במדריך</b><ol>' + "".join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in toc) + "</ol></nav>") if len(toc) > 1 else ""
+            note = '<p class="figs-note">האיורים במדריך ממחישים את המסכים באפליקציה. אליאקספרס מעדכנת את העיצוב מדי פעם, ולכן המסך אצלכם יכול להיראות מעט אחרת – שמות הכפתורים בדרך כלל זהים.</p>' if figs else ""
+            gnext = (f'<a class="gnext" href="{safe_id(nxt["id"])}.html"><span>המדריך הבא</span><b>{e(nxt["title"])}</b></a>') if nxt else ""
+            body = (f'<header class="ah">' + crumb(r, '<a href="../guides.html">מדריכי קנייה</a>') + f'<div class="wrap ah-in"><div><span class="kind" style="color:var(--ultra);font-weight:600">מדריך קנייה</span><h1>{e(a["title"])}</h1><p class="lead">{e(a.get("excerpt",""))}</p>{meta_line}</div>{visual}</div></header>'
+                    + f'<article class="wrap"><div class="prose guide">{needs}{tocb}{content}{note}{gnext}</div></article>'
+                    + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><h2>כל מדריכי הקנייה</h2></div>{guide_cards(r)}</div></section>')
+        else:
+            visual = collage(a.get("products") or [], r) if prods else f'<div class="col" style="background:var(--ultra);display:grid;place-items:center;color:var(--tag)">{ICON["book"].replace("<svg", "<svg width=96 height=96")}</div>'
+            body = (f'<header class="ah">' + crumb(r, '<a href="../guides.html">מדריכים וכתבות</a>') + f'<div class="wrap ah-in"><div><span class="kind" style="color:var(--ultra);font-weight:600">{e(cat(a.get("cat"))["name"])}</span><h1>{e(a["title"])}</h1><p class="lead">{e(a.get("excerpt",""))}</p></div>{visual}</div></header>'
+                    + f'<article class="wrap"><div class="prose">{content}</div></article>'
+                    + (f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>המוצרים מהכתבה</h2></div>{grid(rest, r)}</div></section>' if rest else "")
+                    + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><h2>עוד מדריכים</h2></div>{guide_cards(r)}</div></section>')
+        page(f"a/{safe_id(a['id'])}.html", f"{a['title']} | {SITE}", a.get("excerpt") or a["title"], body, r, image=https(prods[0].get("img")) if prods else "", on=a.get("cat") if not is_guide else "")
+
+    # old guide addresses keep working
+    for old, new in {"guide-aliexpress": "guide-order"}.items():
+        if old not in {a["id"] for a in A} and new in {a["id"] for a in A}:
+            (OUT / "a" / f"{old}.html").write_text(f'<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={new}.html"><link rel="canonical" href="{URL}/a/{new}.html"><a href="{new}.html">למדריך</a>', "utf-8")
 
     # ---------- guides index ----------
     r = ""
