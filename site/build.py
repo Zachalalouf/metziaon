@@ -26,6 +26,7 @@ _now_ms = time.time() * 1000
 C = [c for c in (json.loads(_cf.read_text("utf-8")) if _cf.exists() else [])
      if str(c.get("img", "")).startswith("https://") and str(c.get("link", "")).startswith("https://")
      and (not c.get("end") or c["end"] > _now_ms + 6 * 3600 * 1000)]
+C = list({c["code"]: c for c in reversed(C)}.values())
 C.sort(key=lambda c: (c.get("end") or 9e15))
 CP_BY_PAGE = {c["page"]: c for c in C if c.get("page")}
 STORES = {"ali": ("אליאקספרס", "var(--ali)"), "amz": ("אמזון", "var(--amz)"), "ksp": ("KSP", "var(--ksp)")}

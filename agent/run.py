@@ -466,7 +466,12 @@ def collect_coupons(ali, writer, cfg, products, coupons, state):
                  rating=rating(r), orders=orders(r), page=mine["id"] if mine else "")
         by_key[(pid, c["code"])] = c
         log(f"+ coupon {c['code']} ({c['value']}) {c['title']}")
-    live = [c for c in by_key.values() if coupon_active(c, now)]
+    live, codes = [], set()
+    for c in sorted(by_key.values(), key=lambda c: (not c.get("page"), -(c.get("value_ils") or 0))):
+        # one card per code: a store coupon shows once, preferably on a product from our catalog
+        if coupon_active(c, now) and c["code"] not in codes:
+            codes.add(c["code"])
+            live.append(c)
     # newest first, capped
     live.sort(key=lambda c: -(c.get("seen") or 0))
     return live[: cc.get("max_active", 80)]
