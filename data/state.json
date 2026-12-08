@@ -269,7 +269,10 @@
    "used": [
     "diaper bag backpack",
     "silicone baby bib",
-    "baby nail trimmer electric"
+    "baby nail trimmer electric",
+    "stroller organizer bag",
+    "baby bath thermometer",
+    "baby bottle drying rack"
    ]
   }
  },
@@ -318,20 +321,17 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-08 18:36 UTC",
-  "products": 16,
+  "at": "2026-12-08 18:39 UTC",
+  "products": 8,
   "by_category": {
-   "baby": 16
+   "baby": 8
   },
-  "articles": [
-   "כביסה מוערמת בחדר תינוק? איך מייבשים ומארגנים בלי לתפוס מקום",
-   "מוצרי הנקה ובקבוקים לתינוק: על מה כדאי לשים לב לפני שבוחרים"
-  ],
+  "articles": [],
   "coupons": 14,
   "claude": {
-   "calls": 6,
-   "input": 10375,
-   "output": 10434
+   "calls": 2,
+   "input": 3152,
+   "output": 3445
   },
   "last_bad_answer": null
  }
