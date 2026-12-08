@@ -84,6 +84,11 @@ def verified_image(raw):
     return pick_image(img_candidates(raw), REFERER)
 
 
+def type_key(title):
+    """First two words of the Hebrew name: 'מתקן ייבוש', 'מחזיק מוצץ'. Two products with the same key are the same kind."""
+    return " ".join(re.sub(r"[^\w\s]", "", str(title)).split()[:2])
+
+
 def build_product(raw, cat, w):
     """A catalog entry from the API data and the written page (w)."""
     now = int(time.time() * 1000)
@@ -315,10 +320,15 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
             if not got:
                 break
         n = 0
+        kinds = {type_key(p["title"]) for p in products if p.get("cat") == cat["id"]}
         for r in cands:
             w = pages.get(str(r["product_id"]))
             if not w:
                 continue
+            if type_key(w.get("title")) in kinds:
+                log(f"  skipped same kind: {w.get('title')}")
+                continue
+            kinds.add(type_key(w.get("title")))
             p = build_product(r, cat, w)
             products.append(p)
             have.add(p["ali_id"])
