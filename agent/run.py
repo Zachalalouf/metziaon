@@ -233,7 +233,8 @@ def blocked_re(q):
 def candidates_for(cat, raws, products, q, blocked, have, limit):
     """Best unseen, good-quality products for a category: scored, de-duplicated, with a working image."""
     titles = [p.get("raw_title") or p.get("title", "") for p in products if p.get("cat") == cat["id"]]
-    seen, out = set(), []
+    seen, out, per_kw = set(), [], {}
+    cap = max(3, limit // 4)  # no single search term may fill the list: keeps the product types varied
     for r in sorted(raws, key=lambda r: score(r) + (3 if (parse_promo(r) or {}).get("value_ils", 0) >= 3 else 0), reverse=True):
         pid = str(r.get("product_id"))
         t = str(r.get("product_title", ""))
@@ -243,12 +244,15 @@ def candidates_for(cat, raws, products, q, blocked, have, limit):
             continue
         if blocked.search(t.lower()) or any(w in t.lower() for w in cat.get("blocked", [])) or any(similar(t, x) >= q["similarity_limit"] for x in titles):
             continue
+        if per_kw.get(r.get("_kw"), 0) >= cap:
+            continue
         seen.add(pid)
         img, thumb = verified_image(r)
         if not img:
             continue
         r["_img"], r["_thumb"] = img, thumb
         r["_coupon"] = bool(parse_promo(r))
+        per_kw[r.get("_kw")] = per_kw.get(r.get("_kw"), 0) + 1
         out.append(r)
         titles.append(t)
         if len(out) >= limit:
@@ -269,7 +273,10 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
         for kw in kws:
             for page in range(1, cfg.get("pages_per_keyword", 2) + 1):
                 try:
-                    raws += ali.search(kw, max_price_ils=q["max_price_ils"], page=page)
+                    found = ali.search(kw, max_price_ils=q["max_price_ils"], page=page)
+                    for r in found:
+                        r["_kw"] = kw
+                    raws += found
                 except AliError as e:
                     log("  search failed:", kw, e)
         limit = max(q["candidates_for_ai"], per_cat * 2)
@@ -280,7 +287,10 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
                 break
             for kw in next_keywords(cat, state, writer, 1):
                 try:
-                    raws += ali.search(kw, max_price_ils=q["max_price_ils"], page=1)
+                    found = ali.search(kw, max_price_ils=q["max_price_ils"], page=1)
+                    for r in found:
+                        r["_kw"] = kw
+                    raws += found
                 except AliError as e:
                     log("  search failed:", kw, e)
             cands = candidates_for(cat, raws, products, q, blocked, have, limit)
