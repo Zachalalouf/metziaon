@@ -56,6 +56,8 @@ jobs:
           [ -z "$NPROD" ] && NPROD=$(echo "$MSG" | grep -oP 'products=\K[0-9]+' | head -1)
           [ -z "$NART" ] && NART=$(echo "$MSG" | grep -oP 'articles=\K[0-9]+' | head -1)
           ARGS=()
+          ONLY=$(echo "$MSG" | grep -oP 'only=\K[a-z]+' | head -1)
+          [ -n "$ONLY" ] && ARGS+=(--only "$ONLY")
           if echo "$MSG" | grep -q 'diag-images'; then python agent/diag.py; exit 0; fi
           echo "$MSG" | grep -q 'fix-images' && ARGS+=(--fix-images)
           echo "$MSG" | grep -q 'refresh-all' && ARGS+=(--refresh-all)

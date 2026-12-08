@@ -201,6 +201,46 @@
       ]
     },
     {
+      "id": "baby",
+      "name": "לאמא ולתינוק",
+      "color": "#c2577f",
+      "keywords": [
+        "diaper bag backpack",
+        "silicone baby bib",
+        "baby nail trimmer electric",
+        "stroller organizer bag",
+        "baby bath thermometer",
+        "baby bottle drying rack",
+        "portable changing pad",
+        "baby food freezer tray",
+        "maternity pillow",
+        "baby hair brush set",
+        "nursing cover",
+        "baby bottle warmer portable",
+        "baby wipes dispenser",
+        "pregnancy belly support belt"
+      ],
+      "blocked": [
+        "car seat",
+        "crib",
+        "bassinet",
+        "walker",
+        "sleep positioner",
+        "formula",
+        "medicine",
+        "pacifier clip",
+        "teether necklace",
+        "amber",
+        "infant sleeping bag weighted",
+        "bumper"
+      ],
+      "topics": [
+        "מה באמת צריך בתיק החתלה",
+        "ציוד קטן שמקל על הלילות הראשונים עם תינוק",
+        "מתנות לאמא אחרי לידה"
+      ]
+    },
+    {
       "id": "beauty",
       "name": "טיפוח ויופי",
       "color": "#c2417c",

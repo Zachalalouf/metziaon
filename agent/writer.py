@@ -96,7 +96,8 @@ class Writer:
             return [{"cat": c["id"], "topic": f"נושא לדוגמה ב{c['name']}", "style": styles[i % len(styles)],
                      "keywords": [c["keywords"][0]]} for i, c in enumerate(cats[:n])]
         cl = ", ".join(f'{c["id"]}={c["name"]}' for c in cats)
-        prompt = f"""תכנן {n} כתבות חדשות לאתר, כל אחת בקטגוריה אחרת מתוך: {cl}.
+        where = f"כל אחת בקטגוריה אחרת מתוך: {cl}" if len(cats) >= n else f"בקטגוריה: {cl}. כל כתבה בנושא שונה"
+        prompt = f"""תכנן {n} כתבות חדשות לאתר, {where}.
 כל כתבה עונה על צורך אמיתי של משפחה ישראלית, למשל "איך מנקים פרווה של חיית מחמד" או "5 מוצרים שחייבים בכל מטבח ישראלי".
 סגנונות אפשריים: {" | ".join(styles)}
 אל תחזור על נושאים שכבר נכתבו:

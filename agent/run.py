@@ -241,7 +241,7 @@ def candidates_for(cat, raws, products, q, blocked, have, limit):
             continue
         if rating(r) < q["min_rating_percent"] or orders(r) < q["min_orders"] or not (q["min_price_ils"] <= price(r) <= q["max_price_ils"]):
             continue
-        if blocked.search(t.lower()) or any(similar(t, x) >= q["similarity_limit"] for x in titles):
+        if blocked.search(t.lower()) or any(w in t.lower() for w in cat.get("blocked", [])) or any(similar(t, x) >= q["similarity_limit"] for x in titles):
             continue
         seen.add(pid)
         img, thumb = verified_image(r)
@@ -272,9 +272,10 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
                     raws += ali.search(kw, max_price_ils=q["max_price_ils"], page=page)
                 except AliError as e:
                     log("  search failed:", kw, e)
-        cands = candidates_for(cat, raws, products, q, blocked, have, q["candidates_for_ai"])
+        limit = max(q["candidates_for_ai"], per_cat * 2)
+        cands = candidates_for(cat, raws, products, q, blocked, have, limit)
         # too few good candidates for a full quota: try up to 2 more search terms
-        for _ in range(2):
+        for _ in range(2 + per_cat // 5):
             if len(cands) >= per_cat + 3:
                 break
             for kw in next_keywords(cat, state, writer, 1):
@@ -282,16 +283,27 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
                     raws += ali.search(kw, max_price_ils=q["max_price_ils"], page=1)
                 except AliError as e:
                     log("  search failed:", kw, e)
-            cands = candidates_for(cat, raws, products, q, blocked, have, q["candidates_for_ai"])
+            cands = candidates_for(cat, raws, products, q, blocked, have, limit)
         if not cands:
             log(f"  {cat['id']}: no good candidates ({len(raws)} scanned)")
             continue
         topic = topic_by_cat.get(cat["id"], {}).get("topic", "")
-        try:
-            pages = writer.pick_and_write(cat["name"], cands, [p["title"] for p in products if p.get("cat") == cat["id"]], per_cat, topic)
-        except Exception as e:
-            log(f"  {cat['id']}: writer failed:", e)
-            continue
+        pages = {}
+        # one call per batch of up to 5 products (12 candidates each), so answers stay short and complete
+        left, pool = per_cat, list(cands)
+        while left > 0 and pool:
+            k = min(5, left)
+            batch = pool[: max(12, k * 2)]
+            try:
+                got = writer.pick_and_write(cat["name"], batch, [p["title"] for p in products if p.get("cat") == cat["id"]] + [w.get("title", "") for w in pages.values()], k, topic)
+            except Exception as e:
+                log(f"  {cat['id']}: writer failed:", e)
+                break
+            pages.update(got)
+            left -= len(got)
+            pool = [r for r in pool if r not in batch]
+            if not got:
+                break
         n = 0
         for r in cands:
             w = pages.get(str(r["product_id"]))
@@ -416,8 +428,11 @@ def main():
     ap.add_argument("--articles", type=int)
     ap.add_argument("--fix-images", action="store_true")
     ap.add_argument("--refresh-all", action="store_true")
+    ap.add_argument("--only", default="", help="category id: run only for this category")
     a = ap.parse_args()
     cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
+    if a.only:
+        cfg["categories"] = [c for c in cfg["categories"] if c["id"] == a.only] or cfg["categories"]
     products, articles, state = load("products.json", []), load("articles.json", []), load("state.json", {})
     ali = FakeAli() if a.dry_run else Ali()
     writer = Writer(cfg, dry=a.dry_run)
