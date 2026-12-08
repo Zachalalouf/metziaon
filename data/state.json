@@ -16,7 +16,10 @@
    "used": [
     "desk organizer",
     "laptop stand",
-    "cable management"
+    "cable management",
+    "planner notebook",
+    "pencil case",
+    "monitor light bar"
    ]
   },
   "pets": {
@@ -36,7 +39,10 @@
     "dog harness",
     "cat toys interactive",
     "pet grooming brush",
-    "automatic pet feeder"
+    "automatic pet feeder",
+    "dog poop bag holder",
+    "cat scratcher",
+    "pet hair remover"
    ]
   },
   "sport": {
@@ -67,7 +73,8 @@
     "portable gas stove",
     "sleeping bag liner",
     "trekking pole set",
-    "waterproof dry bag"
+    "waterproof dry bag",
+    "headlamp rechargeable"
    ]
   },
   "beauty": {
@@ -96,7 +103,8 @@
     "eyelash curler",
     "travel toiletry bag",
     "bathroom storage rack",
-    "shower caddy organizer"
+    "shower caddy organizer",
+    "nail clippers set"
    ]
   },
   "car": {
@@ -115,7 +123,10 @@
    "used": [
     "car phone holder",
     "car seat organizer",
-    "car vacuum cleaner"
+    "car vacuum cleaner",
+    "dash cam",
+    "car charger fast",
+    "car trunk organizer"
    ]
   },
   "kitchen": {
@@ -144,7 +155,10 @@
     "oil sprayer bottle",
     "egg separator tool",
     "herb scissors multi blade",
-    "garlic press stainless steel"
+    "garlic press stainless steel",
+    "pot lid holder rack",
+    "dish drying rack foldable",
+    "fruit peeler swivel"
    ]
   },
   "tools": {
@@ -164,7 +178,10 @@
     "electric screwdriver",
     "precision screwdriver set",
     "laser measure",
-    "tool box organizer"
+    "tool box organizer",
+    "cordless glue gun",
+    "multimeter",
+    "wall mount bracket"
    ]
   },
   "tech": {
@@ -192,7 +209,10 @@
     "webcam",
     "smart watch",
     "led strip lights",
-    "electric milk frother"
+    "electric milk frother",
+    "magnetic cable organizer",
+    "portable neck fan",
+    "wall mounted phone charger"
    ]
   },
   "home": {
@@ -221,22 +241,27 @@
     "home decor lamp",
     "under sink organizer",
     "magnetic spice rack",
-    "fridge storage bins"
+    "fridge storage bins",
+    "over door hanger"
    ]
   },
   "kids": {
-   "extra": [],
+   "extra": [
+    "kids storage bins",
+    "toddler step stool",
+    "kids drawing mat",
+    "baby safety gate",
+    "kids night light",
+    "children's reading pillow",
+    "toddler play mat",
+    "kids chair set",
+    "sensory bin toys",
+    "kids wall stickers"
+   ],
    "used": [
     "montessori toys",
     "magnetic building tiles",
-    "lcd drawing tablet kids",
-    "kids puzzle",
-    "bath toys",
-    "kids art supplies",
-    "stem toys",
-    "kids backpack",
-    "baby feeding",
-    "outdoor toys kids"
+    "lcd drawing tablet kids"
    ]
   }
  },
@@ -256,11 +281,11 @@
   "kitchen": 1796661333,
   "pets": 1796707399,
   "car": 1796661333,
-  "sport": 1796621268,
+  "sport": 1796743330,
   "kids": 1796707399,
   "tech": 1796659093,
-  "beauty": 1796659093,
-  "home": 1796661013,
+  "beauty": 1796743330,
+  "home": 1796743330,
   "office": 1796661333,
   "tools": 1796707399
  },
@@ -284,30 +309,29 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-08 05:29 UTC",
-  "products": 49,
+  "at": "2026-12-08 15:28 UTC",
+  "products": 61,
   "by_category": {
    "kitchen": 5,
-   "home": 6,
+   "home": 10,
    "tools": 5,
-   "tech": 4,
-   "car": 5,
+   "tech": 5,
+   "car": 6,
    "kids": 5,
-   "beauty": 6,
-   "sport": 3,
+   "beauty": 10,
+   "sport": 5,
    "pets": 5,
    "office": 5
   },
   "articles": [
-   "5 מוצרים שעוזרים לשמור על חיית מחמד שמחה ובריאה כל השנה",
-   "איך מתקנים דברים קטנים בבית בלי להזמין איש מקצוע: מדריך בחירה לסט כלים בסיסי",
-   "רעיונות למתנה לילדים בני 6–10: משחקי חשיבה ויצירה מתחת ל־100 ש\"ח"
+   "איך מארגנים את הבית אחרי מסיבה או ביקור משפחתי: 5 פתרונות אחסון לכניסה, למטבח ולסלון",
+   "מתנות מתחת ל־50 ש\"ח לילדים שאוהבים לרוץ ולשחק בחוץ: 6 מציאות לשטח ולחופשה"
   ],
   "coupons": 14,
   "claude": {
-   "calls": 16,
-   "input": 28412,
-   "output": 27234
+   "calls": 15,
+   "input": 29573,
+   "output": 32823
   },
   "last_bad_answer": null
  }
