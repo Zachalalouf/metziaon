@@ -272,7 +272,10 @@
     "baby nail trimmer electric",
     "stroller organizer bag",
     "baby bath thermometer",
-    "baby bottle drying rack"
+    "baby bottle drying rack",
+    "portable changing pad",
+    "baby food freezer tray",
+    "maternity pillow"
    ]
   }
  },
@@ -321,17 +324,17 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-08 18:39 UTC",
-  "products": 8,
+  "at": "2026-12-08 18:41 UTC",
+  "products": 9,
   "by_category": {
-   "baby": 8
+   "baby": 9
   },
   "articles": [],
   "coupons": 14,
   "claude": {
    "calls": 2,
-   "input": 3152,
-   "output": 3445
+   "input": 3541,
+   "output": 4404
   },
   "last_bad_answer": null
  }
