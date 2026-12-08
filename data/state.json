@@ -1,18 +1,22 @@
 {
  "kw": {
   "office": {
-   "extra": [],
+   "extra": [
+    "magnetic whiteboard fridge",
+    "adjustable document holder",
+    "wireless desk pad mat",
+    "pen holder cup set",
+    "file folder storage box",
+    "monitor riser shelf",
+    "foldable study cushion",
+    "bookend metal stand",
+    "label maker tape",
+    "desk drawer organizer tray"
+   ],
    "used": [
     "desk organizer",
     "laptop stand",
-    "cable management",
-    "planner notebook",
-    "pencil case",
-    "monitor light bar",
-    "ergonomic mouse",
-    "sticky notes",
-    "desk lamp",
-    "school backpack"
+    "cable management"
    ]
   },
   "pets": {
@@ -31,7 +35,8 @@
    "used": [
     "dog harness",
     "cat toys interactive",
-    "pet grooming brush"
+    "pet grooming brush",
+    "automatic pet feeder"
    ]
   },
   "sport": {
@@ -59,7 +64,10 @@
     "running belt",
     "hammock camping",
     "foldable camping table",
-    "portable gas stove"
+    "portable gas stove",
+    "sleeping bag liner",
+    "trekking pole set",
+    "waterproof dry bag"
    ]
   },
   "beauty": {
@@ -85,22 +93,29 @@
     "scalp massager",
     "heatless curls",
     "makeup mirror led",
-    "eyelash curler"
+    "eyelash curler",
+    "travel toiletry bag",
+    "bathroom storage rack",
+    "shower caddy organizer"
    ]
   },
   "car": {
-   "extra": [],
+   "extra": [
+    "led car interior light",
+    "car windshield snow cover",
+    "car door edge guards",
+    "car seat gap filler",
+    "car steering wheel cover",
+    "car headrest hook",
+    "car air freshener vent clip",
+    "car emergency hammer tool",
+    "car cup holder expander",
+    "car license plate frame"
+   ],
    "used": [
     "car phone holder",
     "car seat organizer",
-    "car vacuum cleaner",
-    "dash cam",
-    "car charger fast",
-    "car trunk organizer",
-    "tire inflator portable",
-    "car sun shade",
-    "car cleaning gel",
-    "backseat organizer kids"
+    "car vacuum cleaner"
    ]
   },
   "kitchen": {
@@ -126,7 +141,10 @@
     "baking tools",
     "food storage containers",
     "kitchen scale digital",
-    "oil sprayer bottle"
+    "oil sprayer bottle",
+    "egg separator tool",
+    "herb scissors multi blade",
+    "garlic press stainless steel"
    ]
   },
   "tools": {
@@ -145,7 +163,8 @@
    "used": [
     "electric screwdriver",
     "precision screwdriver set",
-    "laser measure"
+    "laser measure",
+    "tool box organizer"
    ]
   },
   "tech": {
@@ -170,7 +189,10 @@
     "bluetooth tracker",
     "mini projector",
     "mechanical keyboard",
-    "webcam"
+    "webcam",
+    "smart watch",
+    "led strip lights",
+    "electric milk frother"
    ]
   },
   "home": {
@@ -196,7 +218,10 @@
     "shoe rack",
     "laundry accessories",
     "wall hooks adhesive",
-    "home decor lamp"
+    "home decor lamp",
+    "under sink organizer",
+    "magnetic spice rack",
+    "fridge storage bins"
    ]
   },
   "kids": {
@@ -210,7 +235,8 @@
     "kids art supplies",
     "stem toys",
     "kids backpack",
-    "baby feeding"
+    "baby feeding",
+    "outdoor toys kids"
    ]
   }
  },
@@ -228,14 +254,15 @@
  },
  "art_cat_last": {
   "kitchen": 1796661333,
-  "pets": 1796590985,
+  "pets": 1796707399,
   "car": 1796661333,
   "sport": 1796621268,
-  "kids": 1796659093,
+  "kids": 1796707399,
   "tech": 1796659093,
   "beauty": 1796659093,
   "home": 1796661013,
-  "office": 1796661333
+  "office": 1796661333,
+  "tools": 1796707399
  },
  "style_i": 5,
  "topics_used": [
@@ -257,30 +284,30 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-07 16:42 UTC",
-  "products": 60,
+  "at": "2026-12-08 05:29 UTC",
+  "products": 49,
   "by_category": {
-   "kitchen": 7,
+   "kitchen": 5,
    "home": 6,
-   "tools": 8,
-   "tech": 6,
+   "tools": 5,
+   "tech": 4,
    "car": 5,
-   "kids": 7,
-   "beauty": 5,
-   "sport": 5,
-   "pets": 6,
+   "kids": 5,
+   "beauty": 6,
+   "sport": 3,
+   "pets": 5,
    "office": 5
   },
   "articles": [
-   "7 כלים שמקלים על הכנת ארוחת ערב בימי חול עמוסים",
-   "איך מסדרים שולחן לימודים קטן בחדר משותף: 5 מוצרים שעושים סדר",
-   "איך שומרים על רכב נקי בחורף בלי לשלם על כל שטיפה"
+   "5 מוצרים שעוזרים לשמור על חיית מחמד שמחה ובריאה כל השנה",
+   "איך מתקנים דברים קטנים בבית בלי להזמין איש מקצוע: מדריך בחירה לסט כלים בסיסי",
+   "רעיונות למתנה לילדים בני 6–10: משחקי חשיבה ויצירה מתחת ל־100 ש\"ח"
   ],
-  "coupons": 13,
+  "coupons": 14,
   "claude": {
    "calls": 16,
-   "input": 26719,
-   "output": 33337
+   "input": 28412,
+   "output": 27234
   },
   "last_bad_answer": null
  }
