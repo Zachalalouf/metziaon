@@ -393,3 +393,34 @@ main:focus{outline:none}
 .ft a.logo{display:flex;padding:0}
 @media(max-width:860px){.lg-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:8px;border-radius:16px}.lg-nav a{flex:none;white-space:nowrap;padding:8px 12px}}
 .ft a.logo{font-size:26px}
+
+/* ---------- motion: a few purposeful moments, all off under reduced motion ---------- */
+@keyframes tile-in{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tag-drop{0%{opacity:0;transform:translateY(-14px) rotate(-14deg)}55%{opacity:1;transform:translateY(0) rotate(7deg)}75%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+@keyframes swing{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,212,59,.55)}100%{box-shadow:0 0 0 10px rgba(255,212,59,0)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+/* hero: the shelf fills itself, then the price tags drop in */
+.hero h1,.hero .lede,.hero .today,.hero-cta{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+.hero .lede{animation-delay:.08s}.hero-cta{animation-delay:.16s}
+.shelf a{animation:tile-in .7s cubic-bezier(.2,.7,.2,1) both}
+.shelf a:nth-child(2){animation-delay:.08s}.shelf a:nth-child(3){animation-delay:.16s}.shelf a:nth-child(4){animation-delay:.24s}.shelf a:nth-child(5){animation-delay:.32s}.shelf a:nth-child(6){animation-delay:.4s}
+.shelf .tag{transform-origin:12px 50%;animation:tag-drop .9s cubic-bezier(.3,.7,.3,1) both;animation-delay:.75s}
+.shelf a:nth-child(2) .tag{animation-delay:.85s}.shelf a:nth-child(3) .tag{animation-delay:.95s}.shelf a:nth-child(4) .tag{animation-delay:1.05s}.shelf a:nth-child(5) .tag{animation-delay:1.15s}.shelf a:nth-child(6) .tag{animation-delay:1.25s}
+.today i{animation:pulse 1.8s ease-out infinite}
+/* answers to the visitor's hand */
+.pc .tag,.inl .tag{transform-origin:12px 50%}
+.pc:hover .tag,.pc:focus-visible .tag{animation:swing .7s ease}
+.pc .ph{transition:box-shadow .25s}
+.pc:hover .ph{box-shadow:0 14px 30px rgba(10,40,30,.14)}
+.cat .pics span{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.cat:hover .pics span:first-child{transform:translateY(-3px) rotate(-1.5deg)}
+.cat:hover .pics span:nth-child(2){transform:translateY(-2px) rotate(2deg)}
+.cp,.gd,.ac .col{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.cp:hover{transform:translateY(-3px) rotate(-.4deg)}
+.cp-code button.ok{animation:pop .35s ease}
+.btn{transition:background .15s,transform .15s}
+.btn:active{transform:scale(.97)}
+.buy .btn svg{transition:transform .2s}
+.buy .btn:hover svg{transform:translate(-3px,-3px)}
