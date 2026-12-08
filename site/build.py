@@ -247,7 +247,9 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
     fguides = "".join(f'<a href="{r}a/{safe_id(a["id"])}.html">{e(a["title"])}</a>' for a in guides_sorted())
     html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}"><meta name="theme-color" content="#174a3c"><meta name="referrer" content="no-referrer">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="{e(SITE)} – {e(cfg['tagline'])}">
+<meta property="og:image" content="{e(image or URL + '/og.png')}">{'' if image else '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="' + e(SITE) + ' – ' + e(cfg['tagline']) + '">'}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{e(image or URL + '/og.png')}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23174a3c'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='22' font-family='Arial' font-weight='700' fill='%23ffffff'%3E{e(SITE[0])}%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=Secular+One&display=swap" rel="stylesheet">
@@ -350,6 +352,8 @@ def build():
     OUT.mkdir()
     shutil.copy(ROOT / "site/style.css", OUT / "style.css")
     shutil.copy(ROOT / "site/app.js", OUT / "app.js")
+    if (ROOT / "site/og.png").exists():
+        shutil.copy(ROOT / "site/og.png", OUT / "og.png")
     for folder in ("figs", "guide-img"):
         if (ROOT / "site" / folder).exists():
             shutil.copytree(ROOT / "site" / folder, OUT / folder)
@@ -396,7 +400,7 @@ def build():
             + (f'<section class="sec"><div class="wrap"><div class="sec-h"><div><h2>כתבות והמלצות</h2><p>רעיונות, רשימות ומדריכי בחירה סביב נושא אחד.</p></div><a class="more" href="guides.html">לכל הכתבות</a></div><div class="arts">{"".join(acard(a, r) for a in arts)}</div></div></section>' if arts else "")
             + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><div><h2>קונים מחו"ל בפעם הראשונה?</h2><p>שלושה מדריכים קצרים שעונים על כל מה שמלחיץ: הזמנה, משלוח, מכס והחזרים.</p></div></div>{guide_cards(r)}</div></section>'
             + rows)
-    page("index.html", f"{SITE} – {cfg['tagline']}", cfg["tagline"], home, r, image=https(with_img[0]["img"]) if with_img else "")
+    page("index.html", f"{SITE} – {cfg['tagline']}", cfg["tagline"], home, r)
 
     # ---------- categories ----------
     r = "../"
@@ -469,7 +473,7 @@ def build():
                     + f'<article class="wrap"><div class="prose">{content}</div></article>'
                     + (f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>המוצרים מהכתבה</h2></div>{grid(rest, r)}</div></section>' if rest else "")
                     + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><h2>עוד מדריכים</h2></div>{guide_cards(r)}</div></section>')
-        page(f"a/{safe_id(a['id'])}.html", f"{a['title']} | {SITE}", a.get("excerpt") or a["title"], body, r, image=https(prods[0].get("img")) if prods else "", on=a.get("cat") if not is_guide else "")
+        page(f"a/{safe_id(a['id'])}.html", f"{a['title']} | {SITE}", a.get("excerpt") or a["title"], body, r, on=a.get("cat") if not is_guide else "")
 
     # old guide addresses keep working
     for old, new in {"guide-aliexpress": "guide-order"}.items():
