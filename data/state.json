@@ -263,6 +263,14 @@
     "magnetic building tiles",
     "lcd drawing tablet kids"
    ]
+  },
+  "baby": {
+   "extra": [],
+   "used": [
+    "diaper bag backpack",
+    "silicone baby bib",
+    "baby nail trimmer electric"
+   ]
   }
  },
  "cat_last": {
@@ -287,7 +295,8 @@
   "beauty": 1796743330,
   "home": 1796743330,
   "office": 1796661333,
-  "tools": 1796707399
+  "tools": 1796707399,
+  "baby": 1796754917
  },
  "style_i": 5,
  "topics_used": [
@@ -309,29 +318,20 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-08 15:28 UTC",
-  "products": 61,
+  "at": "2026-12-08 18:36 UTC",
+  "products": 16,
   "by_category": {
-   "kitchen": 5,
-   "home": 10,
-   "tools": 5,
-   "tech": 5,
-   "car": 6,
-   "kids": 5,
-   "beauty": 10,
-   "sport": 5,
-   "pets": 5,
-   "office": 5
+   "baby": 16
   },
   "articles": [
-   "איך מארגנים את הבית אחרי מסיבה או ביקור משפחתי: 5 פתרונות אחסון לכניסה, למטבח ולסלון",
-   "מתנות מתחת ל־50 ש\"ח לילדים שאוהבים לרוץ ולשחק בחוץ: 6 מציאות לשטח ולחופשה"
+   "כביסה מוערמת בחדר תינוק? איך מייבשים ומארגנים בלי לתפוס מקום",
+   "מוצרי הנקה ובקבוקים לתינוק: על מה כדאי לשים לב לפני שבוחרים"
   ],
   "coupons": 14,
   "claude": {
-   "calls": 15,
-   "input": 29573,
-   "output": 32823
+   "calls": 6,
+   "input": 10375,
+   "output": 10434
   },
   "last_bad_answer": null
  }
