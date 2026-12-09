@@ -92,10 +92,26 @@ jobs:
           npx --yes wrangler@4 pages project create zeshave --production-branch main 2>/dev/null || true
           npx --yes wrangler@4 pages deploy _site --project-name zeshave --branch main --commit-dirty=true
 
+      # once zeshave.co.il answers, the old GitHub Pages address only forwards visitors there
+      - name: הפניה מהכתובת הישנה
+        run: |
+          mkdir -p _gh
+          if curl -sfL --max-time 20 -o /dev/null https://zeshave.co.il/; then
+            cat > _gh/index.html <<'EOF'
+          <!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><title>שווה עבר לכתובת חדשה</title>
+          <meta name="robots" content="noindex"><link rel="canonical" href="https://zeshave.co.il/">
+          <script>location.replace("https://zeshave.co.il"+location.pathname.replace(/^\/metziaon/,"")+location.search+location.hash)</script>
+          <p>האתר עבר ל־<a href="https://zeshave.co.il/">zeshave.co.il</a></p></html>
+          EOF
+            cp _gh/index.html _gh/404.html
+          else
+            cp -r _site/. _gh/
+          fi
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: _gh
 
   deploy:
     needs: run
