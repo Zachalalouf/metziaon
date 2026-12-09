@@ -20,7 +20,10 @@
     "planner notebook",
     "pencil case",
     "monitor light bar",
-    "ergonomic mouse"
+    "ergonomic mouse",
+    "sticky notes",
+    "desk lamp",
+    "school backpack"
    ]
   },
   "pets": {
@@ -46,7 +49,8 @@
     "pet hair remover",
     "dog water bottle portable",
     "pet bed",
-    "cat litter mat"
+    "cat litter mat",
+    "pet water fountain"
    ]
   },
   "sport": {
@@ -60,28 +64,22 @@
     "picnic blanket waterproof",
     "camping cookware set",
     "water filter portable",
-    "mosquito net camping"
+    "mosquito net camping",
+    "tactical flashlight",
+    "compass with lanyard",
+    "emergency survival blanket",
+    "folding shovel outdoor",
+    "paracord bracelet survival",
+    "fire starter kit",
+    "sun shade canopy",
+    "cooling towel sports",
+    "ankle support brace",
+    "trail running gaiters"
    ],
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat",
-    "insulated water bottle",
-    "bike light",
-    "hiking backpack",
-    "camping chair",
-    "jump rope",
-    "running belt",
-    "hammock camping",
-    "foldable camping table",
-    "portable gas stove",
-    "sleeping bag liner",
-    "trekking pole set",
-    "waterproof dry bag",
-    "headlamp rechargeable",
-    "picnic blanket waterproof",
-    "camping cookware set",
-    "water filter portable"
+    "yoga mat"
    ]
   },
   "beauty": {
@@ -95,27 +93,22 @@
     "cotton pads reusable",
     "hair straightener brush",
     "silicone shower cap",
-    "electric foot file"
+    "electric foot file",
+    "face roller jade",
+    "under eye patches gel",
+    "lip exfoliator scrub",
+    "hair oil serum argan",
+    "body brush exfoliating",
+    "toenail clipper stainless",
+    "beard trimmer mini",
+    "razor shaving stand",
+    "sunscreen spray lightweight",
+    "pimple patch hydrocolloid"
    ],
    "used": [
     "makeup brush set",
     "hair curler",
-    "nail art kit",
-    "facial cleansing brush",
-    "makeup organizer",
-    "hair clips",
-    "scalp massager",
-    "heatless curls",
-    "makeup mirror led",
-    "eyelash curler",
-    "travel toiletry bag",
-    "bathroom storage rack",
-    "shower caddy organizer",
-    "nail clippers set",
-    "hair dryer diffuser",
-    "facial steamer device",
-    "cotton pads reusable",
-    "hair straightener brush"
+    "nail art kit"
    ]
   },
   "car": {
@@ -138,7 +131,11 @@
     "dash cam",
     "car charger fast",
     "car trunk organizer",
-    "tire inflator portable"
+    "tire inflator portable",
+    "car sun shade",
+    "car cleaning gel",
+    "backseat organizer kids",
+    "led car interior light"
    ]
   },
   "kitchen": {
@@ -152,28 +149,22 @@
     "measuring cups stackable set",
     "bread knife serrated",
     "tea infuser strainer",
-    "cutting board non slip"
+    "cutting board non slip",
+    "mandoline slicer adjustable",
+    "onion holder chopping",
+    "salad spinner large",
+    "pizza cutter wheel",
+    "knife sharpener manual",
+    "spatula heat resistant set",
+    "popcorn maker stovetop",
+    "meat tenderizer mallet",
+    "vegetable steamer basket",
+    "egg cooker boiler"
    ],
    "used": [
     "kitchen gadgets",
     "kitchen organizer",
-    "coffee accessories",
-    "silicone kitchen utensils",
-    "vegetable chopper",
-    "spice rack",
-    "baking tools",
-    "food storage containers",
-    "kitchen scale digital",
-    "oil sprayer bottle",
-    "egg separator tool",
-    "herb scissors multi blade",
-    "garlic press stainless steel",
-    "pot lid holder rack",
-    "dish drying rack foldable",
-    "fruit peeler swivel",
-    "measuring cups stackable set",
-    "bread knife serrated",
-    "tea infuser strainer"
+    "coffee accessories"
    ]
   },
   "tools": {
@@ -199,7 +190,8 @@
     "wall mount bracket",
     "drill bit set",
     "stud finder",
-    "work gloves"
+    "work gloves",
+    "magnetic pickup tool"
    ]
   },
   "tech": {
@@ -213,27 +205,22 @@
     "rechargeable mosquito zapper",
     "under cabinet motion light",
     "silicone food storage bags",
-    "retractable hose nozzle"
+    "retractable hose nozzle",
+    "smart door lock",
+    "digital kitchen scale",
+    "bathroom shower head filter",
+    "car phone holder magnetic",
+    "wireless doorbell camera",
+    "led desk lamp usb",
+    "hand vacuum cleaner mini",
+    "garlic press stainless steel",
+    "drawer organizer bamboo",
+    "bluetooth shower speaker"
    ],
    "used": [
     "wireless earbuds",
     "power bank",
-    "usb c charger gan",
-    "phone stand",
-    "smart plug",
-    "bluetooth tracker",
-    "mini projector",
-    "mechanical keyboard",
-    "webcam",
-    "smart watch",
-    "led strip lights",
-    "electric milk frother",
-    "magnetic cable organizer",
-    "portable neck fan",
-    "wall mounted phone charger",
-    "adjustable laptop riser",
-    "rechargeable mosquito zapper",
-    "under cabinet motion light"
+    "usb c charger gan"
    ]
   },
   "home": {
@@ -266,7 +253,8 @@
     "over door hanger",
     "kitchen cabinet organizer",
     "collapsible storage box",
-    "hanging toiletry bag"
+    "hanging toiletry bag",
+    "bed under storage"
    ]
   },
   "kids": {
@@ -288,24 +276,29 @@
     "lcd drawing tablet kids",
     "kids puzzle",
     "bath toys",
-    "kids art supplies"
+    "kids art supplies",
+    "stem toys",
+    "kids backpack",
+    "baby feeding"
    ]
   },
   "baby": {
-   "extra": [],
+   "extra": [
+    "baby monitor camera",
+    "baby sleep sack",
+    "toddler learning toys",
+    "baby safety gate",
+    "kids car seat cover",
+    "baby milk powder dispenser",
+    "toddler silicone plate set",
+    "baby crib bedding set",
+    "baby teething toy",
+    "kids reusable snack container"
+   ],
    "used": [
     "diaper bag backpack",
     "silicone baby bib",
-    "baby nail trimmer electric",
-    "stroller organizer bag",
-    "baby bath thermometer",
-    "baby bottle drying rack",
-    "portable changing pad",
-    "baby food freezer tray",
-    "maternity pillow",
-    "baby hair brush set",
-    "nursing cover",
-    "baby bottle warmer portable"
+    "baby nail trimmer electric"
    ]
   }
  },
@@ -323,15 +316,15 @@
  },
  "art_cat_last": {
   "kitchen": 1796794032,
-  "pets": 1796707399,
+  "pets": 1796829935,
   "car": 1796794032,
   "sport": 1796743330,
   "kids": 1796707399,
   "tech": 1796659093,
   "beauty": 1796743330,
-  "home": 1796743330,
+  "home": 1796829935,
   "office": 1796794032,
-  "tools": 1796707399,
+  "tools": 1796829935,
   "baby": 1796754917
  },
  "style_i": 5,
@@ -354,31 +347,31 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-09 05:34 UTC",
-  "products": 44,
+  "at": "2026-12-09 15:32 UTC",
+  "products": 51,
   "by_category": {
-   "kitchen": 5,
-   "home": 2,
-   "tools": 7,
-   "tech": 7,
-   "car": 3,
-   "kids": 3,
-   "baby": 4,
-   "beauty": 5,
-   "sport": 5,
-   "pets": 3,
-   "office": 0
+   "kitchen": 4,
+   "home": 5,
+   "tools": 3,
+   "tech": 5,
+   "car": 8,
+   "kids": 5,
+   "baby": 3,
+   "beauty": 7,
+   "sport": 3,
+   "pets": 6,
+   "office": 2
   },
   "articles": [
-   "5 מוצרים שחייבים בכל מטבח ישראלי ליום חול עמוס",
-   "איך מוציאים את החול והבוץ מהרכב אחרי יום בחוף בלי מכונת שטיפה",
-   "מדריך בחירה: מנורת שולחן לשיעורי בית ולעבודה מהבית"
+   "5 דברים שכל בעל חתול צריך כדי לשמור על הבית נקי ושמח",
+   "תיקון קטן בלי לאבד ברגים: איך שומרים על סדר בבית",
+   "רעיונות למתנה לחברה שעוברת דירה: מוצרי אחסון שכולם צריכים"
   ],
-  "coupons": 14,
+  "coupons": 17,
   "claude": {
-   "calls": 15,
-   "input": 30790,
-   "output": 31835
+   "calls": 20,
+   "input": 33735,
+   "output": 37992
   },
   "last_bad_answer": null
  }
