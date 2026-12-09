@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/og.html"]
+    paths: ["tools/og.html", "tools/avatar.html"]
 permissions:
   contents: write
 jobs:
@@ -16,10 +16,13 @@ jobs:
           google-chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
             --window-size=1200,630 --virtual-time-budget=8000 \
             --screenshot="$PWD/site/og.png" "file://$PWD/tools/og.html"
-          ls -la site/og.png
+          google-chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
+            --window-size=1024,1024 --virtual-time-budget=8000 \
+            --screenshot="$PWD/tools/telegram-avatar.png" "file://$PWD/tools/avatar.html"
+          ls -la site/og.png tools/telegram-avatar.png
       - run: |
           git config user.name "metziaon-agent"
           git config user.email "agent@users.noreply.github.com"
-          git add site/og.png
+          git add site/og.png tools/telegram-avatar.png
           git diff --cached --quiet || git commit -m "תמונת שיתוף [rebuild-site]"
           git pull --rebase && git push

@@ -27,7 +27,8 @@ from telegram import Telegram  # noqa: E402
 from images import WHY, candidates as img_candidates, pick_image, probe  # noqa: E402
 
 REFERER = ""
-DROPS = []  # (product, old price) found by refresh() in this run  # the site loads images without a referrer; checks do the same
+DROPS = []  # (product, old price) found by refresh() in this run
+PRODUCTS_ALL = []  # the full catalog, for looking up article images  # the site loads images without a referrer; checks do the same
 DATA = ROOT / "data"
 
 
@@ -450,8 +451,10 @@ def post_telegram(tg, cfg, added, arts):
     for p, old in drops[: tcfg.get("drops_per_run", 2)]:
         if (p.get("orders") or 0) >= 300 and not p.get("hidden"):
             tg.product({**p, "was": old}, headline=f"ירד במחיר: ₪{int(old)} ← ₪{int(p['price'])}")
+    by_id = {p["id"]: p for p in PRODUCTS_ALL}
     for a in arts[: tcfg.get("articles_per_run", 1)]:
-        tg.article(a)
+        imgs = [by_id[i]["img"] for i in a.get("products") or [] if i in by_id and by_id[i].get("img")]
+        tg.article(a, imgs[0] if imgs else "")
     log(f"telegram: {tg.sent} posts" + (f", errors: {tg.errors[:2]}" if tg.errors else ""))
 
 
@@ -488,6 +491,7 @@ def main():
     if a.only:
         cfg["categories"] = [c for c in cfg["categories"] if c["id"] == a.only] or cfg["categories"]
     products, articles, state = load("products.json", []), load("articles.json", []), load("state.json", {})
+    PRODUCTS_ALL[:] = products
     ali = FakeAli() if a.dry_run else Ali()
     writer = Writer(cfg, dry=a.dry_run)
     global pick_image, probe

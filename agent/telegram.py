@@ -77,8 +77,12 @@ class Telegram:
         return self._api("sendPhoto", {"chat_id": self.chat, "photo": p["img"], "caption": "\n".join(lines)[:1000],
                                        "parse_mode": "HTML", "reply_markup": {"inline_keyboard": buttons}})
 
-    def article(self, a):
+    def article(self, a, image=""):
+        """An article post: photo of a product from the article when there is one, title, excerpt and a button."""
         text = f"📖 <b>{escape(a['title'])}</b>\n{escape(a.get('excerpt', ''))}"
+        buttons = {"inline_keyboard": [[{"text": "לקריאה באתר", "url": f"{self.site}/a/{a['id']}.html"}]]}
+        if image:
+            return self._api("sendPhoto", {"chat_id": self.chat, "photo": image, "caption": text[:1000],
+                                           "parse_mode": "HTML", "reply_markup": buttons})
         return self._api("sendMessage", {"chat_id": self.chat, "text": text, "parse_mode": "HTML",
-                                         "link_preview_options": {"is_disabled": True},
-                                         "reply_markup": {"inline_keyboard": [[{"text": "לקריאה באתר", "url": f"{self.site}/a/{a['id']}.html"}]]}})
+                                         "link_preview_options": {"is_disabled": True}, "reply_markup": buttons})
