@@ -23,9 +23,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ali import Ali, AliError, rating, orders, price  # noqa: E402
 from writer import Writer  # noqa: E402
 from coupons import parse_promo, active as coupon_active  # noqa: E402
+from telegram import Telegram  # noqa: E402
 from images import WHY, candidates as img_candidates, pick_image, probe  # noqa: E402
 
-REFERER = ""  # the site loads images without a referrer; checks do the same
+REFERER = ""
+DROPS = []  # (product, old price) found by refresh() in this run  # the site loads images without a referrer; checks do the same
 DATA = ROOT / "data"
 
 
@@ -122,7 +124,14 @@ def refresh(ali, products, n):
             continue
         p["hidden"] = False
         p.pop("hidden_reason", None)
-        p["price"] = price(r) or p.get("price", 0)
+        new_price = price(r) or p.get("price", 0)
+        if new_price and new_price != p.get("price"):
+            hist = p.setdefault("price_hist", [])
+            hist.append([time.strftime("%Y-%m-%d"), new_price])
+            del hist[:-30]
+            if p.get("price") and new_price <= p["price"] * 0.85:
+                DROPS.append((p, p["price"]))
+        p["price"] = new_price
         p["rating"], p["orders"] = rating(r) or p.get("rating"), orders(r) or p.get("orders")
         p["coupon"] = parse_promo(r)
         p["url"] = https(r.get("promotion_link")) or p.get("url")
@@ -422,6 +431,30 @@ def write_articles(writer, cfg, products, articles, plan, added):
     return out
 
 
+def post_telegram(tg, cfg, added, arts):
+    """The run's best finds (one per category), real price drops, and new articles."""
+    tcfg = cfg.get("telegram", {})
+    if not tg.on:
+        return
+    def worth(p):
+        c = (p.get("coupon") or {}).get("value_ils") or 0
+        return (p.get("rating") or 0) / 10 + math.log10(max(p.get("orders") or 1, 1)) * 2 + min(c, 30) / 5
+    best, cats = [], set()
+    for p in sorted(added, key=worth, reverse=True):
+        if p["cat"] not in cats:
+            cats.add(p["cat"])
+            best.append(p)
+    for p in best[: tcfg.get("products_per_run", 5)]:
+        tg.product(p)
+    drops = sorted(DROPS, key=lambda d: (d[0].get("orders") or 0), reverse=True)
+    for p, old in drops[: tcfg.get("drops_per_run", 2)]:
+        if (p.get("orders") or 0) >= 300 and not p.get("hidden"):
+            tg.product({**p, "was": old}, headline=f"ירד במחיר: ₪{int(old)} ← ₪{int(p['price'])}")
+    for a in arts[: tcfg.get("articles_per_run", 1)]:
+        tg.article(a)
+    log(f"telegram: {tg.sent} posts" + (f", errors: {tg.errors[:2]}" if tg.errors else ""))
+
+
 def plan_articles(writer, cfg, articles, state, n):
     """Pick n categories (least recently written first), then let Claude plan topics there."""
     if n <= 0:
@@ -474,10 +507,16 @@ def main():
     added = add_products(ali, writer, cfg, products, state, plan, per_cat) if per_cat > 0 else []
     arts = write_articles(writer, cfg, products, articles, plan, added) if n_art > 0 else []
     coupons = build_coupons(products)
+    tg = Telegram(cfg["site_url"], dry=a.dry_run)
+    try:
+        post_telegram(tg, cfg, added + manual, arts)
+    except Exception as e:
+        log("telegram failed:", e)
 
     state["last_run"] = {"at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "products": len(manual) + len(added),
                          "by_category": {c["id"]: sum(1 for p in added if p["cat"] == c["id"]) for c in cfg["categories"]},
                          "articles": [x["title"] for x in arts], "coupons": len(coupons), "claude": writer.usage,
+                         "telegram": {"sent": tg.sent, "errors": tg.errors[:3]},
                          "last_bad_answer": writer.last_bad}
     save("coupons.json", coupons)
     save("products.json", products)

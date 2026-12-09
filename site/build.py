@@ -199,6 +199,22 @@ def general_block(compact=False):
     return out
 
 
+TG = (cfg.get("telegram") or {}).get("url", "")
+TG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.6 14.4l8.6-7.7c.4-.3-.1-.5-.6-.2L7.9 13.4l.6 4.4z"/></svg>'
+
+
+def tg_band():
+    if not TG:
+        return ""
+    return (f'<section class="tg-band"><div class="wrap tg-in"><div class="tg-ic">{TG_ICON}</div><div><h2>המציאות של היום, ישר לטלפון</h2>'
+            f'<p>פעמיים ביום אנחנו שולחים לערוץ הטלגרם את 5 המוצרים הכי שווים, קופונים חדשים, והתראות כשמוצר פופולרי יורד במחיר.</p></div>'
+            f'<a class="btn tg-btn" href="{e(TG)}" target="_blank" rel="noopener">{TG_ICON}הצטרפות לערוץ</a></div></section>')
+
+
+def tg_line():
+    return (f'<a class="tg-line" href="{e(TG)}" target="_blank" rel="noopener">{TG_ICON}רוצים לדעת כשהמחיר יורד? הצטרפו לערוץ הטלגרם</a>') if TG else ""
+
+
 LEGAL_NAV = [("disclosure", "גילוי נאות ושותפות"), ("terms", "תנאי שימוש"), ("privacy", "מדיניות פרטיות"), ("accessibility", "הצהרת נגישות")]
 
 
@@ -396,6 +412,7 @@ def build():
     home = (hero
             + f'<section class="sec" id="new"><div class="wrap"><div class="sec-h"><div><h2>חדש על המדף</h2><p>המוצרים שהסוכן שלנו בחר בימים האחרונים.</p></div></div>{grid(P[:8], r)}</div></section>'
             + (f'<section class="sec cp-band"><div class="wrap"><div class="sec-h"><div><h2>קופונים פעילים</h2><p>קודי הנחה שהסוכן מצא הבוקר על מוצרים עם דירוג גבוה. מעתיקים, ומדביקים בקופה.</p></div><a class="more" href="coupons.html">לכל הקופונים</a></div>{general_block(compact=True) if GEN else ""}<div class="cps">{"".join(coupon_card(c, r) for c in C[:3])}</div></div></section>' if C or GEN else "")
+            + tg_band()
             + f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>מחלקות</h2></div><div class="cats">{cat_tiles}</div></div></section>'
             + (f'<section class="sec"><div class="wrap"><div class="sec-h"><div><h2>כתבות והמלצות</h2><p>רעיונות, רשימות ומדריכי בחירה סביב נושא אחד.</p></div><a class="more" href="guides.html">לכל הכתבות</a></div><div class="arts">{"".join(acard(a, r) for a in arts)}</div></div></section>' if arts else "")
             + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><div><h2>קונים מחו"ל בפעם הראשונה?</h2><p>שלושה מדריכים קצרים שעונים על כל מה שמלחיץ: הזמנה, משלוח, מכס והחזרים.</p></div></div>{guide_cards(r)}</div></section>'
@@ -432,7 +449,7 @@ def build():
 <span class="store"><i style="background:{st[1]}"></i>נמכר ב{st[0]}</span>
 <h1>{e(p["title"])}</h1><p class="lead">{e(p.get("short",""))}</p>
 <div class="buy"><div class="buy-top">{ptag(p, "big")}<div class="stats">{stats}</div></div>{cta}
-{coupon_box(p)}<p class="fine">קישור שותפים: אם תקנו דרכו, אנחנו עשויים לקבל עמלה, בלי עלות נוספת לכם. המחיר משוער ונבדק לאחרונה ב{datetime.fromtimestamp(p.get("checked", p.get("created", 0)) / 1000).strftime("%d.%m")}. הקנייה, התשלום והמשלוח מתבצעים באתר {st[0]}.</p></div>
+{coupon_box(p)}{tg_line()}<p class="fine">קישור שותפים: אם תקנו דרכו, אנחנו עשויים לקבל עמלה, בלי עלות נוספת לכם. המחיר משוער ונבדק לאחרונה ב{datetime.fromtimestamp(p.get("checked", p.get("created", 0)) / 1000).strftime("%d.%m")}. הקנייה, התשלום והמשלוח מתבצעים באתר {st[0]}.</p></div>
 {f'<div class="blk"><h2>למה זה שווה</h2>{desc}</div>' if desc else ''}
 {f'<div class="blk pc2"><div><h3>יתרונות</h3><ul>{pros}</ul></div><div class="cons"><h3>כדאי לשים לב</h3><ul>{cons}</ul></div></div>' if pros or cons else ''}
 {f'<div class="blk"><h2>מפרט</h2><table class="specs">{specs}</table></div>' if specs else ''}
@@ -499,6 +516,7 @@ def build():
              f'<p class="mute" style="margin:6px 0 0">קופונים של מוכרים, למוצר מסוים. מסודרים לפי מה שנגמר הכי מהר.</p></div><div class="sort cp-filter" role="group" aria-label="סינון לפי מחלקה">{chips}</div></div>'
              + (f'<div class="cps" id="cps">{"".join(coupon_card(c, r) for c in C)}</div>' if C else '<div class="empty"><b>אין כרגע קופונים פעילים</b>הסוכן בודק כל בוקר. שווה לחזור מחר.</div>')
              + '<div class="callout tip" style="margin-top:28px"><b>טוב לדעת</b><p>לכל קופון יש תאריך תפוגה, ולרובם גם סכום קנייה מינימלי. קופון של חנות עובד רק על מוצרים של אותה חנות. אם הקוד לא נקלט בקופה, כנראה שהוא נוצל או פג – נסו קופון אחר.</p></div></section>')
+    cbody += tg_band()
     page("coupons.html", f"קופונים לאליאקספרס | {SITE}", "קודי הנחה פעילים לאליאקספרס, מתעדכנים כל בוקר, עם הסבר פשוט איך משתמשים.", cbody, r)
 
     legal_pages()

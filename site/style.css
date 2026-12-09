@@ -424,3 +424,17 @@ main:focus{outline:none}
 .btn:active{transform:scale(.97)}
 .buy .btn svg{transition:transform .2s}
 .buy .btn:hover svg{transform:translate(-3px,-3px)}
+
+/* ---------- telegram ---------- */
+.tg-band{background:#e8f3fb}
+.tg-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding-block:34px}
+.tg-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#229ed9;color:#fff}
+.tg-ic svg{width:34px;height:34px}
+.tg-band h2{font-size:clamp(24px,2.8vw,32px)}
+.tg-band p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.tg-btn{background:#229ed9}.tg-btn:hover{background:#1b86ba}
+.tg-btn svg{width:20px;height:20px}
+.tg-line{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:#1b86ba;text-decoration:none}
+.tg-line svg{width:18px;height:18px;flex:none}
+.tg-line:hover{text-decoration:underline}
+@media(max-width:700px){.tg-in{grid-template-columns:auto minmax(0,1fr)}.tg-btn{grid-column:1/-1}}
