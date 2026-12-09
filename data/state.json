@@ -23,7 +23,11 @@
     "ergonomic mouse",
     "sticky notes",
     "desk lamp",
-    "school backpack"
+    "school backpack",
+    "magnetic whiteboard fridge",
+    "adjustable document holder",
+    "wireless desk pad mat",
+    "pen holder cup set"
    ]
   },
   "pets": {
@@ -50,7 +54,10 @@
     "dog water bottle portable",
     "pet bed",
     "cat litter mat",
-    "pet water fountain"
+    "pet water fountain",
+    "cat tree tower",
+    "dog chew toy durable",
+    "pet nail clipper"
    ]
   },
   "sport": {
@@ -79,7 +86,10 @@
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat"
+    "yoga mat",
+    "insulated water bottle",
+    "bike light",
+    "hiking backpack"
    ]
   },
   "beauty": {
@@ -108,7 +118,10 @@
    "used": [
     "makeup brush set",
     "hair curler",
-    "nail art kit"
+    "nail art kit",
+    "facial cleansing brush",
+    "makeup organizer",
+    "hair clips"
    ]
   },
   "car": {
@@ -135,7 +148,10 @@
     "car sun shade",
     "car cleaning gel",
     "backseat organizer kids",
-    "led car interior light"
+    "led car interior light",
+    "car windshield snow cover",
+    "car door edge guards",
+    "car seat gap filler"
    ]
   },
   "kitchen": {
@@ -164,7 +180,10 @@
    "used": [
     "kitchen gadgets",
     "kitchen organizer",
-    "coffee accessories"
+    "coffee accessories",
+    "silicone kitchen utensils",
+    "vegetable chopper",
+    "spice rack"
    ]
   },
   "tools": {
@@ -191,7 +210,10 @@
     "drill bit set",
     "stud finder",
     "work gloves",
-    "magnetic pickup tool"
+    "magnetic pickup tool",
+    "adjustable wrench set",
+    "soldering iron kit",
+    "utility knife blades"
    ]
   },
   "tech": {
@@ -220,7 +242,8 @@
    "used": [
     "wireless earbuds",
     "power bank",
-    "usb c charger gan"
+    "usb c charger gan",
+    "phone stand"
    ]
   },
   "home": {
@@ -234,27 +257,22 @@
     "hanging toiletry bag",
     "bed under storage",
     "cable management box",
-    "pantry storage container"
+    "pantry storage container",
+    "corner shelf rack",
+    "dish drying rack",
+    "bathroom shower caddy",
+    "fabric storage bins",
+    "bedside caddy organizer",
+    "rolling utility cart",
+    "kitchen utensil holder",
+    "wardrobe hanging organizer",
+    "garbage bag dispenser",
+    "wall mounted towel rack"
    ],
    "used": [
     "closet organizer",
     "drawer organizer",
-    "bathroom accessories",
-    "led night light motion sensor",
-    "cleaning brush set",
-    "vacuum storage bags",
-    "shoe rack",
-    "laundry accessories",
-    "wall hooks adhesive",
-    "home decor lamp",
-    "under sink organizer",
-    "magnetic spice rack",
-    "fridge storage bins",
-    "over door hanger",
-    "kitchen cabinet organizer",
-    "collapsible storage box",
-    "hanging toiletry bag",
-    "bed under storage"
+    "bathroom accessories"
    ]
   },
   "kids": {
@@ -279,7 +297,10 @@
     "kids art supplies",
     "stem toys",
     "kids backpack",
-    "baby feeding"
+    "baby feeding",
+    "outdoor toys kids",
+    "kids storage bins",
+    "toddler step stool"
    ]
   },
   "baby": {
@@ -298,7 +319,10 @@
    "used": [
     "diaper bag backpack",
     "silicone baby bib",
-    "baby nail trimmer electric"
+    "baby nail trimmer electric",
+    "stroller organizer bag",
+    "baby bath thermometer",
+    "baby bottle drying rack"
    ]
   }
  },
@@ -320,7 +344,7 @@
   "car": 1796794032,
   "sport": 1796743330,
   "kids": 1796707399,
-  "tech": 1796659093,
+  "tech": 1796850024,
   "beauty": 1796743330,
   "home": 1796829935,
   "office": 1796794032,
@@ -347,32 +371,41 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-09 15:32 UTC",
-  "products": 51,
+  "at": "2026-12-09 21:05 UTC",
+  "products": 11,
   "by_category": {
-   "kitchen": 4,
-   "home": 5,
-   "tools": 3,
-   "tech": 5,
-   "car": 8,
-   "kids": 5,
-   "baby": 3,
-   "beauty": 7,
-   "sport": 3,
-   "pets": 6,
-   "office": 2
+   "kitchen": 1,
+   "home": 1,
+   "tools": 1,
+   "tech": 1,
+   "car": 1,
+   "kids": 2,
+   "baby": 0,
+   "beauty": 2,
+   "sport": 0,
+   "pets": 1,
+   "office": 1
   },
   "articles": [
-   "5 דברים שכל בעל חתול צריך כדי לשמור על הבית נקי ושמח",
-   "תיקון קטן בלי לאבד ברגים: איך שומרים על סדר בבית",
-   "רעיונות למתנה לחברה שעוברת דירה: מוצרי אחסון שכולם צריכים"
+   "מה לבדוק בשעון חכם לילדים לפני שקונים"
   ],
   "coupons": 17,
   "claude": {
-   "calls": 20,
-   "input": 33735,
-   "output": 37992
+   "calls": 14,
+   "input": 27299,
+   "output": 10755
   },
-  "last_bad_answer": null
+  "telegram": {
+   "sent": 0,
+   "errors": [
+    "sendPhoto 403: {\"ok\":false,\"error_code\":403,\"description\":\"Forbidden: the bot can't send messages to the bot\"}",
+    "sendPhoto 403: {\"ok\":false,\"error_code\":403,\"description\":\"Forbidden: the bot can't send messages to the bot\"}",
+    "sendPhoto 403: {\"ok\":false,\"error_code\":403,\"description\":\"Forbidden: the bot can't send messages to the bot\"}"
+   ]
+  },
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "\"tip\": \"בחרו עוצמה נמוכה יותר בעיר כדי לחסוך בסוללה ולהאריך את זמן ההפעלה.\", \"keywords\": [\"פנס אופניים\", \"פנס אופניים נטען\", \"פנס לרכיבה בלילה\"]}, {\"id\": \"1005009229050928\", \"title\": \"בקבוק מים לאופניים 620 מ״ל מבידוד תרמי\", \"short\": \"בקבוק סיליקון מבודד לרכיבה ולספורט, בנפח 620 מ״ל.\", \"desc\": \"בקבוק מים בנפח 620 מ״ל מסיליקון עם בידוד תרמי, שנועד לשמור על המים קרים לאורך זמן בזמן רכיבה או פעילות גופנית באוויר הפתוח. הוא מותאם לשימוש בתוך מחזיק בקבוק על האופניים.\\n\\nמתאים לרוכבי כביש והרים, וגם למי שמחפש בקבוק קל ונוח לשימוש בזמן ספורט.\", \"pros\": [\"בידוד תרמי שומר על המים קרים\", \"נפח נוח של 620 מ״ל\", \"חומר סיליקון קל ונוח לאחיזה\"], \"cons\": [\"ודאו שהמחזיק על האופניים תואם לקוטר הבקבוק\", \"הבידוד מיועד לשמירה על קרירות ולא לאורך זמן ללא הגבלה\"], \"specs\": [\"נפח: 620 מ״ל\", \"חומר: סיליקון\", \"בידוד: תרמי\", \"שימוש: רכיבה וספורט\"], \"tip\": \"מלאו את הבקבוק במים קרים עם קוביות קרח לפני היציאה לרכיבה כדי לשמור על טמפרטורה נוחה.\", \"keywords\": [\"בקבוק מים לאופניים\", \"בקבוק מים ספורט\", \"בקבוק תרמי לרכיבה\"]}, {\"id\": \"1005013423804614\", \"title\": \"כיסא קמפינג מתקפל קל משקל לדיג ופיקניק\", \"short\": \"כיסא מתקפל וקומפקטי לדיג, קמפינג וחוף הים.\", \"desc\": \"כיסא מתקפל וקומפקטי שמתאים לדיג, קמפינג, פיקניק וטיולים על חוף הים. הוא נפתח ונסגר במהירות ונשא בקלות בתיק או בתא הרכב.\\n\\nמתאים למי שמחפש כיסא נוסף לנסיעות קצרות באוויר הפתוח, בלי להתעסק עם ציוד כבד.\", \"pros\": [\"קומפקטי וקל לנשיאה\", \"פתיחה וסגירה מהירות\", \"מתאים לדיג, קמפינג ופיקניק\"], \"cons\": [\"מומלץ לבדוק את משקל ההיכל המותר שלכם לפני ההזמנה\", \"ח"
+  }
  }
 }
