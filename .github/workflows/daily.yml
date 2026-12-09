@@ -34,6 +34,9 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -80,6 +83,13 @@ jobs:
 
       - name: בניית האתר
         run: python site/build.py
+
+      # the site on Cloudflare Pages (zeshave.co.il); runs only once the two Cloudflare secrets exist
+      - name: פרסום ל־Cloudflare
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          npx --yes wrangler@4 pages project create zeshave --production-branch main 2>/dev/null || true
+          npx --yes wrangler@4 pages deploy _site --project-name zeshave --branch main --commit-dirty=true
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
