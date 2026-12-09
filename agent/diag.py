@@ -1,26 +1,30 @@
-"""Diagnostic: what promo/coupon data does the affiliate API return for this account?"""
-import json, sys
+"""Diagnostic: do our purchase links resolve as affiliate links? Also make an affiliate link for the AliExpress home page."""
+import json, sys, random, urllib.request, urllib.parse
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ali import Ali, FIELDS
+from ali import Ali
 ROOT = Path(__file__).resolve().parent.parent
-ali = Ali()
-out = {}
-def run(name, method, **kw):
+P = json.loads((ROOT / "data/products.json").read_text("utf-8"))
+C = json.loads((ROOT / "data/coupons.json").read_text("utf-8"))
+UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148"
+out = {"links": []}
+sample = random.sample(P, 6) + C[:2]
+for p in sample:
+    url = p.get("url") or p.get("link")
+    rec = {"id": p.get("id") or p.get("page"), "start": url[:60]}
     try:
-        res = ali.call(method, **kw)
-        prods = ali._products(res)
-        keys = sorted({k for p in prods for k in p})
-        promo = [p.get("promo_code_info") for p in prods if p.get("promo_code_info")]
-        out[name] = {"n": len(prods), "keys": keys, "with_promo": len(promo), "promo_samples": promo[:3],
-                     "other": {k: v for k, v in res.items() if k != "products"} if isinstance(res, dict) else str(res)[:300]}
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            final = r.geturl()
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(final).query)
+        rec.update(final=final[:300], aff_keys=sorted(k for k in q if k.startswith(("aff", "sk", "terminal", "tt"))))
     except Exception as e:
-        out[name] = {"error": str(e)[:400]}
-run("query_default_fields", "aliexpress.affiliate.product.query", keywords="kitchen gadgets", page_size=50, target_currency="ILS", target_language="EN", ship_to_country="IL")
-run("query_with_fields", "aliexpress.affiliate.product.query", keywords="phone holder", page_size=50, target_currency="ILS", target_language="EN", ship_to_country="IL", fields=FIELDS)
-run("hotproduct", "aliexpress.affiliate.hotproduct.query", keywords="led light", page_size=50, target_currency="ILS", target_language="EN", ship_to_country="IL")
-run("featuredpromo_get", "aliexpress.affiliate.featuredpromo.get", fields="promo_name,promo_desc,product_num")
-for name in ("Hot Product", "Best Seller", "weeklydeals", "New Arrival"):
-    run("fp_" + name, "aliexpress.affiliate.featuredpromo.products.get", promotion_name=name, page_size=50, target_currency="ILS", target_language="EN", country="IL")
+        rec["error"] = repr(e)[:200]
+    out["links"].append(rec)
+try:
+    ali = Ali()
+    res = ali.call("aliexpress.affiliate.link.generate", promotion_link_type=0, source_values="https://he.aliexpress.com/")
+    out["home_link"] = res
+except Exception as e:
+    out["home_link_error"] = str(e)[:300]
 (ROOT / "data/diag.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), "utf-8")
-print(json.dumps(out, indent=1, ensure_ascii=False)[:3000])
