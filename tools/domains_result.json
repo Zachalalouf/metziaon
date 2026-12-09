@@ -1,122 +1,122 @@
 {
  "zeshave": {
-  "co.il": true,
+  "co.il": null,
   "com": true
  },
  "zehshave": {
-  "co.il": true,
-  "com": true
- },
- "shaveit": {
-  "co.il": false,
-  "com": false
- },
- "shavely": {
-  "co.il": true,
-  "com": false
- },
- "shaveli": {
-  "co.il": false,
-  "com": false
- },
- "shavelo": {
-  "co.il": true,
-  "com": false
- },
- "getshave": {
-  "co.il": true,
-  "com": false
- },
- "shaveshop": {
-  "co.il": true,
-  "com": false
- },
- "shavebuy": {
-  "co.il": true,
-  "com": true
- },
- "shaveknia": {
-  "co.il": false,
+  "co.il": null,
   "com": true
  },
  "shavekne": {
-  "co.il": true,
+  "co.il": null,
   "com": true
  },
- "kedai": {
-  "co.il": false,
-  "com": false
- },
- "kedaili": {
-  "co.il": true,
-  "com": false
- },
- "kedaishop": {
-  "co.il": true,
+ "shavelikne": {
+  "co.il": null,
   "com": true
  },
- "shave-it": {
-  "co.il": true,
-  "com": false
- },
- "shavedeals": {
-  "co.il": true,
-  "com": false
- },
- "shavedeal": {
-  "co.il": true,
+ "shavelecha": {
+  "co.il": null,
   "com": true
  },
- "shaveli-shop": {
-  "co.il": true,
+ "shavelach": {
+  "co.il": null,
   "com": true
  },
- "shavezone": {
-  "co.il": true,
+ "shave-li": {
+  "co.il": null,
   "com": false
  },
- "myshave": {
-  "co.il": true,
-  "com": false
- },
- "shaveplus": {
-  "co.il": true,
-  "com": false
- },
- "shavehub": {
-  "co.il": true,
-  "com": false
- },
- "shavebox": {
-  "co.il": true,
-  "com": false
- },
- "yeshshave": {
-  "co.il": true,
+ "shave-shop": {
+  "co.il": null,
   "com": true
  },
- "kolshave": {
-  "co.il": true,
-  "com": true
+ "shaveshop": {
+  "co.il": null,
+  "com": false
  },
  "shavekol": {
-  "co.il": true,
-  "com": true
- },
- "shaveshekel": {
-  "co.il": true,
+  "co.il": null,
   "com": true
  },
  "shavelekol": {
-  "co.il": true,
+  "co.il": null,
   "com": true
  },
- "shavesh": {
-  "co.il": true,
+ "yeshshave": {
+  "co.il": null,
+  "com": true
+ },
+ "kedaishop": {
+  "co.il": null,
+  "com": true
+ },
+ "kedai-li": {
+  "co.il": null,
+  "com": true
+ },
+ "shavebuy": {
+  "co.il": null,
+  "com": true
+ },
+ "shavedeal": {
+  "co.il": null,
+  "com": true
+ },
+ "getshave": {
+  "co.il": null,
   "com": false
  },
- "shavva": {
-  "co.il": true,
+ "shavely": {
+  "co.il": null,
   "com": false
+ },
+ "shavebox": {
+  "co.il": null,
+  "com": false
+ },
+ "shavehub": {
+  "co.il": null,
+  "com": false
+ },
+ "mashehushave": {
+  "co.il": null,
+  "com": true
+ },
+ "shaveshave": {
+  "co.il": null,
+  "com": false
+ },
+ "shave-ze": {
+  "co.il": null,
+  "com": true
+ },
+ "zeshave-shop": {
+  "co.il": null,
+  "com": true
+ },
+ "shavemarket": {
+  "co.il": null,
+  "com": false
+ },
+ "shavestore": {
+  "co.il": null,
+  "com": false
+ },
+ "shavedeals": {
+  "co.il": null,
+  "com": false
+ },
+ "shavemall": {
+  "co.il": null,
+  "com": false
+ },
+ "shavefinds": {
+  "co.il": null,
+  "com": true
+ },
+ "shavepick": {
+  "co.il": null,
+  "com": true
  }
 }
