@@ -19,7 +19,8 @@
     "cable management",
     "planner notebook",
     "pencil case",
-    "monitor light bar"
+    "monitor light bar",
+    "ergonomic mouse"
    ]
   },
   "pets": {
@@ -42,7 +43,10 @@
     "automatic pet feeder",
     "dog poop bag holder",
     "cat scratcher",
-    "pet hair remover"
+    "pet hair remover",
+    "dog water bottle portable",
+    "pet bed",
+    "cat litter mat"
    ]
   },
   "sport": {
@@ -74,7 +78,10 @@
     "sleeping bag liner",
     "trekking pole set",
     "waterproof dry bag",
-    "headlamp rechargeable"
+    "headlamp rechargeable",
+    "picnic blanket waterproof",
+    "camping cookware set",
+    "water filter portable"
    ]
   },
   "beauty": {
@@ -104,7 +111,11 @@
     "travel toiletry bag",
     "bathroom storage rack",
     "shower caddy organizer",
-    "nail clippers set"
+    "nail clippers set",
+    "hair dryer diffuser",
+    "facial steamer device",
+    "cotton pads reusable",
+    "hair straightener brush"
    ]
   },
   "car": {
@@ -126,7 +137,8 @@
     "car vacuum cleaner",
     "dash cam",
     "car charger fast",
-    "car trunk organizer"
+    "car trunk organizer",
+    "tire inflator portable"
    ]
   },
   "kitchen": {
@@ -158,7 +170,10 @@
     "garlic press stainless steel",
     "pot lid holder rack",
     "dish drying rack foldable",
-    "fruit peeler swivel"
+    "fruit peeler swivel",
+    "measuring cups stackable set",
+    "bread knife serrated",
+    "tea infuser strainer"
    ]
   },
   "tools": {
@@ -181,7 +196,10 @@
     "tool box organizer",
     "cordless glue gun",
     "multimeter",
-    "wall mount bracket"
+    "wall mount bracket",
+    "drill bit set",
+    "stud finder",
+    "work gloves"
    ]
   },
   "tech": {
@@ -212,7 +230,10 @@
     "electric milk frother",
     "magnetic cable organizer",
     "portable neck fan",
-    "wall mounted phone charger"
+    "wall mounted phone charger",
+    "adjustable laptop riser",
+    "rechargeable mosquito zapper",
+    "under cabinet motion light"
    ]
   },
   "home": {
@@ -242,7 +263,10 @@
     "under sink organizer",
     "magnetic spice rack",
     "fridge storage bins",
-    "over door hanger"
+    "over door hanger",
+    "kitchen cabinet organizer",
+    "collapsible storage box",
+    "hanging toiletry bag"
    ]
   },
   "kids": {
@@ -261,7 +285,10 @@
    "used": [
     "montessori toys",
     "magnetic building tiles",
-    "lcd drawing tablet kids"
+    "lcd drawing tablet kids",
+    "kids puzzle",
+    "bath toys",
+    "kids art supplies"
    ]
   },
   "baby": {
@@ -275,7 +302,10 @@
     "baby bottle drying rack",
     "portable changing pad",
     "baby food freezer tray",
-    "maternity pillow"
+    "maternity pillow",
+    "baby hair brush set",
+    "nursing cover",
+    "baby bottle warmer portable"
    ]
   }
  },
@@ -292,15 +322,15 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1796661333,
+  "kitchen": 1796794032,
   "pets": 1796707399,
-  "car": 1796661333,
+  "car": 1796794032,
   "sport": 1796743330,
   "kids": 1796707399,
   "tech": 1796659093,
   "beauty": 1796743330,
   "home": 1796743330,
-  "office": 1796661333,
+  "office": 1796794032,
   "tools": 1796707399,
   "baby": 1796754917
  },
@@ -324,17 +354,31 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-08 18:41 UTC",
-  "products": 9,
+  "at": "2026-12-09 05:34 UTC",
+  "products": 44,
   "by_category": {
-   "baby": 9
+   "kitchen": 5,
+   "home": 2,
+   "tools": 7,
+   "tech": 7,
+   "car": 3,
+   "kids": 3,
+   "baby": 4,
+   "beauty": 5,
+   "sport": 5,
+   "pets": 3,
+   "office": 0
   },
-  "articles": [],
+  "articles": [
+   "5 מוצרים שחייבים בכל מטבח ישראלי ליום חול עמוס",
+   "איך מוציאים את החול והבוץ מהרכב אחרי יום בחוף בלי מכונת שטיפה",
+   "מדריך בחירה: מנורת שולחן לשיעורי בית ולעבודה מהבית"
+  ],
   "coupons": 14,
   "claude": {
-   "calls": 2,
-   "input": 3541,
-   "output": 4404
+   "calls": 15,
+   "input": 30790,
+   "output": 31835
   },
   "last_bad_answer": null
  }
