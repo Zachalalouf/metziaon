@@ -481,6 +481,7 @@ def main():
     ap.add_argument("--articles", type=int)
     ap.add_argument("--fix-images", action="store_true")
     ap.add_argument("--refresh-all", action="store_true")
+    ap.add_argument("--telegram-test", action="store_true", help="post the newest products to Telegram and stop")
     ap.add_argument("--only", default="", help="category id: run only for this category")
     a = ap.parse_args()
     cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
@@ -493,6 +494,14 @@ def main():
     if a.dry_run:  # no network in tests: treat every image as working
         pick_image = lambda urls, ref="": (urls[0], urls[0]) if urls else (None, None)
         probe = lambda u, ref="": bool(u)
+    if a.telegram_test:
+        tg = Telegram(cfg["site_url"], dry=a.dry_run)
+        newest = sorted([p for p in products if not p.get("hidden")], key=lambda p: -p.get("created", 0))[:20]
+        post_telegram(tg, {**cfg, "telegram": {**cfg.get("telegram", {}), "products_per_run": 3, "drops_per_run": 0}}, newest,
+                      [x for x in articles if x.get("kind") != "guide"][:1])
+        state["telegram_test"] = {"at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "sent": tg.sent, "errors": tg.errors[:3]}
+        save("state.json", state)
+        return
     if a.fix_images:
         save("image_report.json", fix_images(ali, products))
 

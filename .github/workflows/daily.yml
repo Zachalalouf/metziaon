@@ -63,6 +63,7 @@ jobs:
           if echo "$MSG" | grep -q 'diag-images'; then python agent/diag.py; exit 0; fi
           echo "$MSG" | grep -q 'fix-images' && ARGS+=(--fix-images)
           echo "$MSG" | grep -q 'refresh-all' && ARGS+=(--refresh-all)
+          echo "$MSG" | grep -q 'telegram-test' && ARGS+=(--telegram-test)
           [ -n "$LINKS" ] && ARGS+=(--links "$LINKS")
           [ -n "$NPROD" ] && ARGS+=(--products "$NPROD")
           [ -n "$NART" ] && ARGS+=(--articles "$NART")
