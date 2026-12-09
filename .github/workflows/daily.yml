@@ -88,6 +88,7 @@ jobs:
       - name: פרסום ל־Cloudflare
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: |
+          export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID:-$(python tools/cf_setup.py --account-id)}"
           npx --yes wrangler@4 pages project create zeshave --production-branch main 2>/dev/null || true
           npx --yes wrangler@4 pages deploy _site --project-name zeshave --branch main --commit-dirty=true
 
