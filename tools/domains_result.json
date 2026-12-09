@@ -1,122 +1,64 @@
 {
  "zeshave": {
-  "co.il": null,
+  "co.il": true,
   "com": true
  },
  "zehshave": {
-  "co.il": null,
+  "co.il": true,
   "com": true
  },
  "shavekne": {
-  "co.il": null,
+  "co.il": true,
   "com": true
  },
  "shavelikne": {
-  "co.il": null,
+  "co.il": true,
   "com": true
  },
  "shavelecha": {
-  "co.il": null,
-  "com": true
- },
- "shavelach": {
-  "co.il": null,
-  "com": true
- },
- "shave-li": {
-  "co.il": null,
-  "com": false
- },
- "shave-shop": {
-  "co.il": null,
-  "com": true
- },
- "shaveshop": {
-  "co.il": null,
-  "com": false
- },
- "shavekol": {
-  "co.il": null,
-  "com": true
- },
- "shavelekol": {
-  "co.il": null,
-  "com": true
- },
- "yeshshave": {
-  "co.il": null,
+  "co.il": true,
   "com": true
  },
  "kedaishop": {
-  "co.il": null,
+  "co.il": true,
   "com": true
  },
- "kedai-li": {
-  "co.il": null,
+ "shavekol": {
+  "co.il": true,
+  "com": true
+ },
+ "yeshshave": {
+  "co.il": true,
   "com": true
  },
  "shavebuy": {
-  "co.il": null,
+  "co.il": true,
   "com": true
  },
  "shavedeal": {
-  "co.il": null,
+  "co.il": true,
   "com": true
- },
- "getshave": {
-  "co.il": null,
-  "com": false
- },
- "shavely": {
-  "co.il": null,
-  "com": false
- },
- "shavebox": {
-  "co.il": null,
-  "com": false
- },
- "shavehub": {
-  "co.il": null,
-  "com": false
- },
- "mashehushave": {
-  "co.il": null,
-  "com": true
- },
- "shaveshave": {
-  "co.il": null,
-  "com": false
- },
- "shave-ze": {
-  "co.il": null,
-  "com": true
- },
- "zeshave-shop": {
-  "co.il": null,
-  "com": true
- },
- "shavemarket": {
-  "co.il": null,
-  "com": false
- },
- "shavestore": {
-  "co.il": null,
-  "com": false
- },
- "shavedeals": {
-  "co.il": null,
-  "com": false
- },
- "shavemall": {
-  "co.il": null,
-  "com": false
  },
  "shavefinds": {
-  "co.il": null,
+  "co.il": true,
   "com": true
  },
  "shavepick": {
-  "co.il": null,
+  "co.il": true,
   "com": true
- }
+ },
+ "mashehushave": {
+  "co.il": true,
+  "com": true
+ },
+ "shave-ze": {
+  "co.il": true,
+  "com": true
+ },
+ "shavelach": {
+  "co.il": true,
+  "com": true
+ },
+ "_errors": {},
+ "_il_rdap": ""
 }
