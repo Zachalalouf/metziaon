@@ -27,7 +27,10 @@
     "desk organizer",
     "laptop stand",
     "cable management",
-    "planner notebook"
+    "planner notebook",
+    "pencil case",
+    "monitor light bar",
+    "ergonomic mouse"
    ]
   },
   "pets": {
@@ -41,29 +44,20 @@
     "pet carrier backpack",
     "cat litter scoop",
     "dog leash retractable",
-    "pet hair roller"
+    "pet hair roller",
+    "pet stain remover spray",
+    "dog ear cleaning wipes",
+    "cat water fountain filter",
+    "dog car seat cover",
+    "pet hair vacuum attachment",
+    "cat litter box liner",
+    "dog nail grinder electric",
+    "pet paw cleaner cup",
+    "cat hammock radiator bed",
+    "dog training treat pouch"
    ],
    "used": [
-    "dog harness",
-    "cat toys interactive",
-    "pet grooming brush",
-    "automatic pet feeder",
-    "dog poop bag holder",
-    "cat scratcher",
-    "pet hair remover",
-    "dog water bottle portable",
-    "pet bed",
-    "cat litter mat",
-    "pet water fountain",
-    "cat tree tower",
-    "dog chew toy durable",
-    "pet nail clipper",
-    "cat food storage container",
-    "dog raincoat waterproof",
-    "pet carrier backpack",
-    "cat litter scoop",
-    "dog leash retractable",
-    "pet hair roller"
+    "dog harness"
    ]
   },
   "sport": {
@@ -101,7 +95,8 @@
     "running belt",
     "hammock camping",
     "foldable camping table",
-    "portable gas stove"
+    "portable gas stove",
+    "sleeping bag liner"
    ]
   },
   "beauty": {
@@ -137,7 +132,10 @@
     "scalp massager",
     "heatless curls",
     "makeup mirror led",
-    "eyelash curler"
+    "eyelash curler",
+    "travel toiletry bag",
+    "bathroom storage rack",
+    "shower caddy organizer"
    ]
   },
   "car": {
@@ -151,27 +149,22 @@
     "car air freshener vent clip",
     "car emergency hammer tool",
     "car cup holder expander",
-    "car license plate frame"
+    "car license plate frame",
+    "car roof rack bag",
+    "car seat back protector",
+    "car door handle cover",
+    "car key fob case",
+    "car trunk net storage",
+    "car mirror blind spot",
+    "car tire pressure monitor",
+    "car window tint film",
+    "car interior storage box",
+    "car sunglasses holder clip"
    ],
    "used": [
     "car phone holder",
     "car seat organizer",
-    "car vacuum cleaner",
-    "dash cam",
-    "car charger fast",
-    "car trunk organizer",
-    "tire inflator portable",
-    "car sun shade",
-    "car cleaning gel",
-    "backseat organizer kids",
-    "led car interior light",
-    "car windshield snow cover",
-    "car door edge guards",
-    "car seat gap filler",
-    "car steering wheel cover",
-    "car headrest hook",
-    "car air freshener vent clip",
-    "car emergency hammer tool"
+    "car vacuum cleaner"
    ]
   },
   "kitchen": {
@@ -207,7 +200,11 @@
     "baking tools",
     "food storage containers",
     "kitchen scale digital",
-    "oil sprayer bottle"
+    "oil sprayer bottle",
+    "egg separator tool",
+    "herb scissors multi blade",
+    "garlic press stainless steel",
+    "pot lid holder rack"
    ]
   },
   "tools": {
@@ -221,29 +218,22 @@
     "wire stripper pliers",
     "heat gun",
     "caulk gun",
-    "cable tie gun"
+    "cable tie gun",
+    "mini hand saw",
+    "rubber mallet hammer",
+    "plumber pipe cutter",
+    "tile grout tool",
+    "wood chisel set",
+    "mini clamp set",
+    "wall plug anchor kit",
+    "sandpaper sheet pack",
+    "thread repair tap set",
+    "tape measure pocket"
    ],
    "used": [
     "electric screwdriver",
     "precision screwdriver set",
-    "laser measure",
-    "tool box organizer",
-    "cordless glue gun",
-    "multimeter",
-    "wall mount bracket",
-    "drill bit set",
-    "stud finder",
-    "work gloves",
-    "magnetic pickup tool",
-    "adjustable wrench set",
-    "soldering iron kit",
-    "utility knife blades",
-    "impact driver bits",
-    "pipe wrench",
-    "wire stripper pliers",
-    "heat gun",
-    "caulk gun",
-    "cable tie gun"
+    "laser measure"
    ]
   },
   "tech": {
@@ -279,7 +269,10 @@
     "mini projector",
     "mechanical keyboard",
     "webcam",
-    "smart watch"
+    "smart watch",
+    "led strip lights",
+    "electric milk frother",
+    "magnetic cable organizer"
    ]
   },
   "home": {
@@ -314,7 +307,8 @@
     "vacuum storage bags",
     "shoe rack",
     "laundry accessories",
-    "wall hooks adhesive"
+    "wall hooks adhesive",
+    "home decor lamp"
    ]
   },
   "kids": {
@@ -328,27 +322,22 @@
     "toddler play mat",
     "kids chair set",
     "sensory bin toys",
-    "kids wall stickers"
+    "kids wall stickers",
+    "kids bedroom organizer shelf",
+    "wooden toy storage cart",
+    "children's play tent indoor",
+    "kids sand and water table",
+    "toddler ride on balance bike",
+    "kids dress up costume set",
+    "baby crib mobile musical",
+    "kids table and chairs wood",
+    "children's rocking horse wooden",
+    "kids pretend kitchen set"
    ],
    "used": [
     "montessori toys",
     "magnetic building tiles",
-    "lcd drawing tablet kids",
-    "kids puzzle",
-    "bath toys",
-    "kids art supplies",
-    "stem toys",
-    "kids backpack",
-    "baby feeding",
-    "outdoor toys kids",
-    "kids storage bins",
-    "toddler step stool",
-    "kids drawing mat",
-    "baby safety gate",
-    "kids night light",
-    "children's reading pillow",
-    "toddler play mat",
-    "kids chair set"
+    "lcd drawing tablet kids"
    ]
   },
   "baby": {
@@ -374,7 +363,10 @@
     "portable changing pad",
     "baby food freezer tray",
     "maternity pillow",
-    "baby hair brush set"
+    "baby hair brush set",
+    "nursing cover",
+    "baby bottle warmer portable",
+    "baby wipes dispenser"
    ]
   }
  },
@@ -392,13 +384,13 @@
  },
  "art_cat_last": {
   "kitchen": 1796889087,
-  "pets": 1796829935,
+  "pets": 1796916362,
   "car": 1796889087,
-  "sport": 1796743330,
+  "sport": 1796916362,
   "kids": 1796880509,
   "tech": 1796850024,
   "beauty": 1796880509,
-  "home": 1796829935,
+  "home": 1796916362,
   "office": 1796889087,
   "tools": 1796829935,
   "baby": 1796880509
@@ -423,31 +415,31 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-10 07:58 UTC",
-  "products": 51,
+  "at": "2026-12-10 15:34 UTC",
+  "products": 26,
   "by_category": {
-   "kitchen": 5,
-   "home": 4,
-   "tools": 5,
-   "tech": 5,
-   "car": 5,
-   "kids": 4,
-   "baby": 5,
-   "beauty": 4,
-   "sport": 5,
-   "pets": 4,
-   "office": 5
+   "kitchen": 2,
+   "home": 3,
+   "tools": 3,
+   "tech": 2,
+   "car": 2,
+   "kids": 2,
+   "baby": 3,
+   "beauty": 1,
+   "sport": 2,
+   "pets": 3,
+   "office": 3
   },
   "articles": [
-   "איך משמרים את פנים הרכב נקי ומסודר בחורף, בלי לשלם על שטיפה בכל שבוע",
-   "מדריך בחירה לכיסא ישיבה לילדים שעושים שיעורי בית ליד השולחן",
-   "6 מציאות למטבח שעולות פחות מ־50 ש\"ח ושימושיות כל יום"
+   "5 מוצרים שעוזרים לשמור על חיית מחמד שמחה ובריאה כל השנה",
+   "3 רעיונות למתנה לאוהבי קמפינג משפחתי, מתחת לכ־26 ש\"ח",
+   "איך מארגנים את הבית אחרי מסיבה או ביקור משפחתי: 5 פתרונות אחסון לכניסה, למטבח ולסלון"
   ],
   "coupons": 17,
   "claude": {
-   "calls": 16,
-   "input": 31879,
-   "output": 38207,
+   "calls": 19,
+   "input": 33518,
+   "output": 21767,
    "batched": 14
   },
   "telegram": {
