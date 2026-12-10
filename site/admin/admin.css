@@ -1,4 +1,5 @@
 :root{--g:#174a3c;--gd:#0f3a2e;--gl:#e7f1ec;--y:#ffd43b;--ink:#14201b;--mut:#5d6b65;--line:#dfe6e2;--bg:#f5f7f6;--red:#b42318;--r:14px}
+[hidden]{display:none!important}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
 button,input,select,textarea{font:inherit;color:inherit}
