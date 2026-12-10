@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ali import Ali, AliError, rating, orders, price  # noqa: E402
 from writer import Writer  # noqa: E402
+import checks  # noqa: E402
 from coupons import parse_promo, active as coupon_active  # noqa: E402
 from telegram import Telegram  # noqa: E402
 from images import WHY, candidates as img_candidates, pick_image, probe  # noqa: E402
@@ -488,10 +489,20 @@ def write_articles(writer, cfg, products, articles, plan, added):
         if len(ids) < 2:
             log("article skipped (too few products):", item["topic"])
             continue
+        title = str(a.get("title") or item["topic"])[:120]
+        if checks.is_duplicate(title, [x.get("title", "") for x in articles]):
+            log("article skipped (duplicate of an existing title):", title)
+            continue
         art = {"id": "a-" + time.strftime("%Y%m%d") + "-" + format(random.randrange(36**4), "x"),
                "kind": "article", "store": "", "cat": cid,
-               "title": str(a.get("title") or item["topic"])[:120], "excerpt": str(a.get("excerpt", ""))[:220],
+               "title": title, "excerpt": str(a.get("excerpt", ""))[:220],
                "body": body, "products": ids, "style": item.get("style", ""), "created": int(time.time() * 1000)}
+        notes = checks.check_article(art, {p["id"]: p for p in products if not p.get("hidden")})
+        if notes:
+            log("article fixed:", art["title"], "|", "; ".join(notes))
+        if len(art["products"]) < 2:
+            log("article skipped (too few products after checks):", art["title"])
+            continue
         articles.insert(0, art)
         for x in ids:
             appear[x] = appear.get(x, 0) + 1
@@ -606,6 +617,8 @@ def main():
                          "last_bad_answer": writer.last_bad}
     save("coupons.json", coupons)
     save("products.json", products)
+    for aid, notes in checks.audit_articles(articles, products).items():  # prices change: re-check every article
+        log("article re-checked:", aid, "|", "; ".join(notes))
     save("articles.json", articles)
     save("state.json", state)
     u = writer.usage
