@@ -108,12 +108,12 @@
   let topClicks = [];
   function renderClicks() {
     const byId = Object.fromEntries((DATA?.products || []).map(p => [p.id, p.title]));
-    $("#topClicks").innerHTML = topClicks.map(c => `<li><span><a href="/p/${esc(c.pid)}.html" target="_blank" rel="noopener">${esc(byId[c.pid] || c.pid)}</a></span><b>${num(c.n)}</b></li>`).join("")
+    $("#topClicks").innerHTML = topClicks.map(c => `<li><span><a href="/p/${esc(c.pid)}" target="_blank" rel="noopener">${esc(byId[c.pid] || c.pid)}</a></span><b>${num(c.n)}</b></li>`).join("")
       || '<li class="muted">אין עדיין נתונים</li>';
   }
   function pageName(path) {
-    if (path === "/" || path === "/index.html") return "דף הבית";
-    const m = path.match(/^\/(p|a|c)\/([\w-]+)\.html$/);
+    if (path === "/" || path === "/index.html" || path === "/index") return "דף הבית";
+    const m = path.match(/^\/(p|a|c)\/([\w-]+)(?:\.html)?$/);
     if (m && DATA) {
       if (m[1] === "p") return (DATA.products.find(p => p.id === m[2]) || {}).title || path;
       if (m[1] === "a") return (DATA.articles.find(a => a.id === m[2]) || {}).title || path;
@@ -200,7 +200,7 @@
           <button type="button" class="small ghost" data-act="pin">${o.pin ? "ביטול הצמדה" : "הצמדה"}</button>
           <button type="button" class="small ghost" data-act="hide">${o.hidden ? "הצגה" : "הסתרה"}</button>
           <button type="button" class="small ghost" data-act="edit">עריכה</button>
-          ${hidden ? "" : `<a class="small" href="/p/${esc(p.id)}.html" target="_blank" rel="noopener">צפייה</a>`}
+          ${hidden ? "" : `<a class="small" href="/p/${esc(p.id)}" target="_blank" rel="noopener">צפייה</a>`}
         </div></div>`;
     }).join("") || '<p class="muted">לא נמצאו מוצרים.</p>';
     $("#pmore").hidden = list.length <= shown;
@@ -220,7 +220,7 @@
         ${["title", "excerpt", "body"].some(k => o[k]) ? '<span class="tag">נערכה</span>' : ""}</div></div>
         <div class="acts"><button type="button" class="small ghost" data-act="hide">${o.hidden ? "הצגה" : "הסתרה"}</button>
         <button type="button" class="small ghost" data-act="edit">עריכה</button>
-        ${o.hidden ? "" : `<a class="small" href="/a/${esc(a.id)}.html" target="_blank" rel="noopener">צפייה</a>`}</div></div>`;
+        ${o.hidden ? "" : `<a class="small" href="/a/${esc(a.id)}" target="_blank" rel="noopener">צפייה</a>`}</div></div>`;
     }).join("") || '<p class="muted">לא נמצאו כתבות.</p>';
   }
   $("#aq").addEventListener("input", renderArticles);

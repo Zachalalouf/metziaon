@@ -67,7 +67,7 @@
       res.innerHTML = hit.filter(p => /^https:\/\//.test(p.m)).map(p => {
         const img = /^https:\/\//.test(p.m) ? `<img src="${esc(p.m)}" data-full="${esc(p.f)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="imgFail(this)">` : '';
         const meta = (p.r ? `<span class="star">★ ${p.r}%</span>` : '') + (p.o ? `<span>${p.o >= 1000 ? Math.floor(p.o / 1000) + ' אלף+' : p.o} הזמנות</span>` : '');
-        return `<a class="pc" href="p/${esc(p.i)}.html"><div class="ph">${img}${p.p ? `<span class="tag">₪${esc(p.p)}</span>` : ''}</div><h3>${esc(p.t)}</h3><div class="meta">${meta}</div></a>`;
+        return `<a class="pc" href="p/${esc(p.i)}"><div class="ph">${img}${p.p ? `<span class="tag">₪${esc(p.p)}</span>` : ''}</div><h3>${esc(p.t)}</h3><div class="meta">${meta}</div></a>`;
       }).join('');
     }).catch(() => { res.innerHTML = '<div class="empty"><b>החיפוש לא נטען</b>רעננו את הדף ונסו שוב.</div>'; });
   }

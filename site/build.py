@@ -270,15 +270,41 @@ def guide_cards(r):
         for a in g) + "</div>"
 
 
-def page(path, title, desc, body, r, image="", on="", mbar=""):
-    canon = f"{URL}/{path}".replace("/index.html", "/")
+CLEAN_HREF = re.compile(r'((?:href|action)=")(?![a-z]+:|#|//)([^"#?]*?)(index)?\.html((?:[?#][^"]*)?")')
+
+
+def clean_urls(html):
+    """Cloudflare serves /x.html at /x (and redirects the .html form), so links point at the final address."""
+    return CLEAN_HREF.sub(lambda m: m.group(1) + ((m.group(2) or "./") if m.group(3) else m.group(2)) + m.group(4), html)
+
+
+def clean_path(path):
+    return re.sub(r"(^|/)index\.html$", r"\1", path).removesuffix(".html")
+
+
+def ld_json(items):
+    return "".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace("</", "<\\/") + "</script>" for x in items if x)
+
+
+def breadcrumb_ld(*parts):
+    """parts: (name, path) pairs after the home page."""
+    items = [("ראשי", "")] + list(parts)
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{URL}/{clean_path(u)}"} for i, (n, u) in enumerate(items)]}
+
+
+def page(path, title, desc, body, r, image="", on="", mbar="", ld=(), og_type="website", noindex=False):
+    canon = f"{URL}/{clean_path(path)}"
+    desc = " ".join(str(desc).split())
+    if len(desc) > 158:  # cut on a word boundary, not mid-word
+        desc = desc[:157].rsplit(" ", 1)[0].rstrip(",.:;–-") + "…"
     rail = "".join(f'<a href="{r}c/{c}.html"{" class=on" if on == c else ""}>{e(v["name"])}</a>' for c, v in CATS.items())
     fcats = "".join(f'<a href="{r}c/{c}.html">{e(v["name"])}</a>' for c, v in CATS.items())
     flegal = "".join(f'<a href="{r}{k}.html">{e(v)}</a>' for k, v in LEGAL_NAV)
     fguides = "".join(f'<a href="{r}a/{safe_id(a["id"])}.html">{e(a["title"])}</a>' for a in guides_sorted())
     html = f'''<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title><meta name="description" content="{e(desc[:160])}"><link rel="canonical" href="{e(canon)}"><meta name="theme-color" content="#174a3c"><meta name="referrer" content="no-referrer">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}"><meta property="og:type" content="website"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="{e(SITE)} – {e(cfg['tagline'])}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc[:160])}"><meta property="og:type" content="{og_type}">{'<meta name="robots" content="noindex, follow">' if noindex else ''}<meta property="og:url" content="{e(canon)}"><meta property="og:locale" content="he_IL"><meta property="og:site_name" content="{e(SITE)} – {e(cfg['tagline'])}">
 <meta property="og:image" content="{e(image or URL + '/og.png')}">{'' if image else '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="' + e(SITE) + ' – ' + e(cfg['tagline']) + '">'}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{e(image or URL + '/og.png')}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23174a3c'/%3E%3Ctext x='20' y='28' text-anchor='middle' font-size='22' font-family='Arial' font-weight='700' fill='%23ffffff'%3E{e(SITE[0])}%3C/text%3E%3C/svg%3E">
@@ -296,10 +322,10 @@ def page(path, title, desc, body, r, image="", on="", mbar=""):
 <div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a><a href="{r}coupons.html">קופונים</a></div>
 <div><h3>מידע משפטי</h3>{flegal}</div></div>
 <div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם (<a href="{r}disclosure.html">פרטים</a>). המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות. האתר עצמאי ואינו קשור רשמית לאליאקספרס. © {NOW.year} צח אללוף.</div></div></footer>
-{mbar}<script src="{r}app.js" defer></script></body></html>'''
+{mbar}{ld_json(ld)}<script src="{r}app.js" defer></script></body></html>'''
     f = OUT / path
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(html, "utf-8")
+    f.write_text(clean_urls(html), "utf-8")
 
 
 def fmt(text, r):
@@ -434,16 +460,25 @@ def build():
             + (f'<section class="sec"><div class="wrap"><div class="sec-h"><div><h2>כתבות והמלצות</h2><p>רעיונות, רשימות ומדריכי בחירה סביב נושא אחד.</p></div><a class="more" href="guides.html">לכל הכתבות</a></div><div class="arts">{"".join(acard(a, r) for a in arts)}</div></div></section>' if arts else "")
             + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><div><h2>קונים מחו"ל בפעם הראשונה?</h2><p>שלושה מדריכים קצרים שעונים על כל מה שמלחיץ: הזמנה, משלוח, מכס והחזרים.</p></div></div>{guide_cards(r)}</div></section>'
             + rows)
-    page("index.html", f"{SITE} – {cfg['tagline']}", cfg["tagline"], home, r)
+    page("index.html", f"{SITE} – {cfg['tagline']}", cfg["tagline"], home, r, ld=[
+        {"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "alternateName": "SHAVE", "url": URL + "/", "inLanguage": "he",
+         "potentialAction": {"@type": "SearchAction", "target": URL + "/search?q={search_term_string}", "query-input": "required name=search_term_string"}},
+        {"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": URL + "/", "logo": URL + "/og.png",
+         "sameAs": [cfg.get("telegram", {}).get("url")] if cfg.get("telegram", {}).get("url") else []}])
 
     # ---------- categories ----------
     r = "../"
     for cid, c in CATS.items():
         lst = [p for p in P if p.get("cat") == cid]
-        body = (crumb(r, e(c["name"])) + f'<section class="wrap" style="padding-bottom:64px"><div class="lh"><div><h1>{e(c["name"])}</h1><p class="mute" style="margin:8px 0 0">{len(lst)} מוצרים שנבחרו בקפידה</p></div>'
+        intro = c.get("intro") or f"מוצרים שווים בקטגוריית {c['name']}, עם הסבר בעברית וקישור ישיר לחנות."
+        cat_arts = sorted([a for a in A if a.get("cat") == cid and a.get("kind") != "guide"], key=lambda a: -a.get("created", 0))[:6]
+        arts_html = (f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>כתבות על {e(c["name"])}</h2></div>'
+                     f'<div class="arts">{"".join(acard(a, r) for a in cat_arts)}</div></div></section>') if cat_arts else ""
+        body = (crumb(r, e(c["name"])) + f'<section class="wrap" style="padding-bottom:64px"><div class="lh"><div><h1>{e(c["name"])}</h1><p class="mute" style="margin:8px 0 0;max-width:68ch">{e(intro)}</p><p class="mute" style="margin:6px 0 0">{len(lst)} מוצרים</p></div>'
                 f'<div class="sort" role="group" aria-label="מיון"><button aria-pressed="true" data-sort="new">הכי חדש</button><button aria-pressed="false" data-sort="orders">הכי נמכר</button><button aria-pressed="false" data-sort="price">מחיר: מהזול</button></div></div>'
-                f'{grid(lst, r)}</section>')
-        page(f"c/{cid}.html", f"{c['name']} – מציאות מאליאקספרס | {SITE}", f"מוצרים שווים בקטגוריית {c['name']}, עם הסבר בעברית וקישור ישיר לחנות.", body, r, on=cid)
+                f'{grid(lst, r)}</section>' + arts_html)
+        page(f"c/{cid}.html", f"{c['name']} – מציאות מאליאקספרס | {SITE}", intro, body, r, on=cid,
+             ld=[breadcrumb_ld((c["name"], f"c/{cid}"))])
 
     # ---------- products ----------
     for p in P:
@@ -476,7 +511,13 @@ def build():
 {f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>כתבות שמזכירות את המוצר</h2></div><div class="arts">{"".join(acard(a, r) for a in arts[:3])}</div></div></section>' if arts else ''}
 {f'<section class="sec"><div class="wrap"><div class="sec-h"><h2>עוד מ{e(c["name"])}</h2><a class="more" href="../c/{e(c["id"])}.html">לכל המחלקה</a></div>{grid(sim, r, "row")}</div></section>' if sim else ''}'''
         mbar = f'<div class="mbar">{ptag(p)}<a class="btn" data-pid="{e(p["id"])}" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">לרכישה ב{st[0]}</a></div>' if url else ""
-        page(f"p/{safe_id(p['id'])}.html", f"{p['title']} | {SITE}", p.get("short") or p["title"], body, r, image=https(p.get("img")), on=p.get("cat"), mbar=mbar)
+        prod_ld = {"@context": "https://schema.org", "@type": "Product", "name": p["title"], "image": [https(p.get("img"))],
+                   "description": (p.get("short") or p["title"])[:300], "sku": p.get("ali_id") or p["id"], "category": c["name"]}
+        if p.get("price"):
+            prod_ld["offers"] = {"@type": "Offer", "price": str(p["price"]), "priceCurrency": "ILS", "availability": "https://schema.org/InStock",
+                                 "url": f"{URL}/p/{safe_id(p['id'])}", "seller": {"@type": "Organization", "name": st[0]}}
+        page(f"p/{safe_id(p['id'])}.html", f"{p['title']} | {SITE}", p.get("short") or p["title"], body, r, image=https(p.get("img")), on=p.get("cat"), mbar=mbar,
+             og_type="product", ld=[prod_ld, breadcrumb_ld((c["name"], f"c/{c['id']}"), (p["title"], f"p/{safe_id(p['id'])}"))])
 
     # ---------- articles and guides ----------
     gs = guides_sorted()
@@ -507,7 +548,15 @@ def build():
                     + f'<article class="wrap"><div class="prose">{content}</div></article>'
                     + (f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>המוצרים מהכתבה</h2></div>{grid(rest, r)}</div></section>' if rest else "")
                     + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><h2>עוד מדריכים</h2></div>{guide_cards(r)}</div></section>')
-        page(f"a/{safe_id(a['id'])}.html", f"{a['title']} | {SITE}", a.get("excerpt") or a["title"], body, r, on=a.get("cat") if not is_guide else "")
+        a_img = next((https(x.get("img")) for x in (PID.get(i) for i in a.get("products") or []) if x and x.get("img")), URL + "/og.png")
+        a_date = datetime.fromtimestamp((a.get("created") or 0) / 1000).strftime("%Y-%m-%d") if a.get("created") else NOW.strftime("%Y-%m-%d")
+        art_ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"][:110], "description": (a.get("excerpt") or "")[:300],
+                  "image": [a_img], "datePublished": a_date, "dateModified": a_date, "inLanguage": "he",
+                  "author": {"@type": "Organization", "name": SITE, "url": URL}, "publisher": {"@type": "Organization", "name": SITE, "url": URL},
+                  "mainEntityOfPage": f"{URL}/a/{safe_id(a['id'])}"}
+        page(f"a/{safe_id(a['id'])}.html", f"{a['title']} | {SITE}", a.get("excerpt") or a["title"], body, r, on=a.get("cat") if not is_guide else "",
+             og_type="article", image=a_img if a_img != URL + "/og.png" else "",
+             ld=[art_ld, breadcrumb_ld(("מדריכים וכתבות", "guides"), (a["title"], f"a/{safe_id(a['id'])}"))])
 
     # old guide addresses keep working
     for old, new in {"guide-aliexpress": "guide-order"}.items():
@@ -543,12 +592,25 @@ def build():
             "p": nis(p.get("price")), "m": thumb(p), "f": https(p.get("img")), "r": round(p.get("rating") or 0), "o": int(p.get("orders") or 0)} for p in P]
     (OUT / "search.json").write_text(json.dumps(idx, ensure_ascii=False), "utf-8")
     page("search.html", f"חיפוש | {SITE}", "חיפוש מוצרים",
-         '<section class="wrap" style="padding-block:32px 64px"><div class="lh"><h1 id="sh">חיפוש</h1></div><div id="res" class="grid"></div></section>', r)
+         '<section class="wrap" style="padding-block:32px 64px"><div class="lh"><h1 id="sh">חיפוש</h1></div><div id="res" class="grid"></div></section>', r, noindex=True)
+    # a real 404 page: without it Cloudflare Pages answers unknown addresses with the home page (a "soft 404" for Google)
+    page("404.html", f"הדף לא נמצא | {SITE}", "הדף לא נמצא", '<section class="wrap" style="padding-block:56px 80px"><div class="lh"><h1>הדף לא נמצא</h1>'
+         '<p class="lead">ייתכן שהמוצר כבר לא זמין, או שהכתובת השתנתה.</p><p><a class="btn" href="/">לדף הבית</a> <a class="btn line" href="/search.html">לחיפוש מוצרים</a></p></div></section>', "/", noindex=True)
+    # products that were removed for good send visitors (and Google) to their category
+    gone = json.loads((ROOT / "data/removed.json").read_text("utf-8")) if (ROOT / "data/removed.json").exists() else {}
+    live_ids = {p["id"] for p in P}
+    rules = [f"/p/{safe_id(pid)} /c/{v.get('cat') or ''} 301" for pid, v in sorted(gone.items(), key=lambda kv: -kv[1].get("at", 0))
+             if pid not in live_ids and v.get("cat") in CATS][:1900]
+    (OUT / "_redirects").write_text("\n".join(rules) + "\n", "utf-8")
 
-    urls = ["", "guides.html", "coupons.html"] + [f"{k}.html" for k, _ in LEGAL_NAV] + [f"c/{c}.html" for c in CATS] + [f"p/{safe_id(p['id'])}.html" for p in P] + [f"a/{safe_id(a['id'])}.html" for a in A]
     day = NOW.strftime("%Y-%m-%d")
+    ymd = lambda ms: datetime.fromtimestamp(ms / 1000).strftime("%Y-%m-%d") if ms else day
+    newest = lambda cid: max([x.get("created", 0) for x in P if x.get("cat") == cid] or [0])
+    urls = ([("", day), ("guides", day), ("coupons", day)] + [(k, "") for k, _ in LEGAL_NAV]
+            + [(f"c/{c}", ymd(newest(c))) for c in CATS]
+            + [(f"p/{safe_id(p['id'])}", ymd(p.get("created"))) for p in P] + [(f"a/{safe_id(a['id'])}", ymd(a.get("created"))) for a in A])
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                     + "".join(f"<url><loc>{e(URL + '/' + u)}</loc><lastmod>{day}</lastmod></url>" for u in urls) + "</urlset>", "utf-8")
+                                     + "".join(f"<url><loc>{e(URL + '/' + u)}</loc>{f'<lastmod>{d}</lastmod>' if d else ''}</url>" for u, d in urls) + "</urlset>", "utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nSitemap: {URL}/sitemap.xml\n", "utf-8")
     (OUT / ".nojekyll").write_text("")
     print(f"built {len(urls)} pages into {OUT}")

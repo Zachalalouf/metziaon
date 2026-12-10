@@ -71,7 +71,7 @@ class Telegram:
         if c.get("code"):
             lines.append(f"🎟 קופון: <code>{escape(c['code'])}</code> ({escape(str(c.get('value', '')))} הנחה)")
         lines.append("<i>קישור שותפים</i>")
-        buttons = [[{"text": "לפרטים באתר", "url": f"{self.site}/p/{p['id']}.html"}]]
+        buttons = [[{"text": "לפרטים באתר", "url": f"{self.site}/p/{p['id']}?utm_source=telegram"}]]
         if str(p.get("url", "")).startswith("https://"):
             buttons[0].append({"text": "לרכישה", "url": p["url"]})
         return self._api("sendPhoto", {"chat_id": self.chat, "photo": p["img"], "caption": "\n".join(lines)[:1000],
@@ -80,7 +80,7 @@ class Telegram:
     def article(self, a, image=""):
         """An article post: photo of a product from the article when there is one, title, excerpt and a button."""
         text = f"📖 <b>{escape(a['title'])}</b>\n{escape(a.get('excerpt', ''))}"
-        buttons = {"inline_keyboard": [[{"text": "לקריאה באתר", "url": f"{self.site}/a/{a['id']}.html"}]]}
+        buttons = {"inline_keyboard": [[{"text": "לקריאה באתר", "url": f"{self.site}/a/{a['id']}?utm_source=telegram"}]]}
         if image:
             return self._api("sendPhoto", {"chat_id": self.chat, "photo": image, "caption": text[:1000],
                                            "parse_mode": "HTML", "reply_markup": buttons})

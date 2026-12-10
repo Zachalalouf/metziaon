@@ -33,6 +33,7 @@ DATA = ROOT / "data"
 
 
 ADMIN_HIDDEN = set()  # products hidden in the admin panel (data/overrides.json): never posted or written about
+ADMIN_PINNED = set()  # products pinned in the admin panel: never deleted automatically
 
 
 def load(name, default):
@@ -114,20 +115,35 @@ def build_product(raw, cat, w):
 
 
 def refresh(ali, products, n):
+    """Re-check prices, stock and images. Costs no Claude tokens: the AliExpress API answers 20 products per call."""
     live = sorted([p for p in products if p.get("store") == "ali" and p.get("ali_id")], key=lambda p: p.get("checked", 0))[:n]
     if not live:
         return
-    got = {str(r["product_id"]): r for r in ali.details([p["ali_id"] for p in live])}
+    got, unknown = {}, set()
+    for i in range(0, len(live), 20):
+        chunk = [p["ali_id"] for p in live[i:i + 20]]
+        try:
+            got.update({str(r["product_id"]): r for r in ali.details(chunk)})
+        except Exception as e:  # an API or network error says nothing about these products
+            unknown.update(chunk)
+            log("  check failed for a batch:", e)
     now = int(time.time() * 1000)
+    checked = [p for p in live if p["ali_id"] not in unknown]
+    missing = [p for p in checked if p["ali_id"] not in got]
+    # a burst of "missing" means the API had a bad moment, not that half the catalog sold out
+    trust_missing = len(missing) <= max(5, len(checked) // 3)
+    if not trust_missing:
+        log(f"  {len(missing)} of {len(checked)} products missing in the API answer: not hiding them this time")
     no_img = []
-    for p in live:
+    for p in checked:
         r = got.get(p["ali_id"])
-        p["checked"] = now
         if not r:
-            p["hidden"], p["hidden_reason"] = True, "stock"
+            if trust_missing:
+                p["checked"] = now
+                hide(p, "stock", now)
             continue
-        p["hidden"] = False
-        p.pop("hidden_reason", None)
+        p["checked"] = now
+        unhide(p)
         new_price = price(r) or p.get("price", 0)
         if new_price and new_price != p.get("price"):
             hist = p.setdefault("price_hist", [])
@@ -145,12 +161,48 @@ def refresh(ali, products, n):
         elif not probe(p.get("img"), REFERER):
             no_img.append(p)
     # a burst of failures means a network problem on this run, not broken products
-    if no_img and len(no_img) <= max(3, len(live) // 2):
+    if no_img and len(no_img) <= max(3, len(checked) // 2):
         for p in no_img:
-            p["hidden"], p["hidden_reason"] = True, "image"
+            hide(p, "image", now)
             log(f"  hidden (no working image): {p['title']}")
-    log(f"refreshed {len(live)} products, hidden now: {sum(1 for p in products if p.get('hidden'))}")
+    log(f"checked {len(checked)} products ({len(unknown)} not reachable), hidden now: {sum(1 for p in products if p.get('hidden'))}")
 
+
+def hide(p, reason, now):
+    if not p.get("hidden"):
+        p["hidden_since"] = now
+    p["hidden"], p["hidden_reason"] = True, reason
+    p.setdefault("hidden_since", now)
+
+
+def unhide(p):
+    p["hidden"] = False
+    p.pop("hidden_reason", None)
+    p.pop("hidden_since", None)
+
+
+def prune(products, articles, days):
+    """Products hidden by the checks for `days` days are deleted for good; their pages redirect to the category
+    (data/removed.json -> _redirects). Products you pinned in the admin panel are never deleted."""
+    now = int(time.time() * 1000)
+    cutoff = now - days * 86400000
+    for p in products:  # products hidden before this field existed start counting now
+        if p.get("hidden") and not p.get("hidden_since"):
+            p["hidden_since"] = now
+    gone = [p for p in products if p.get("hidden") and p["hidden_since"] < cutoff and p["id"] not in ADMIN_PINNED]
+    if not gone:
+        return 0
+    removed = load("removed.json", {})
+    for p in gone:
+        removed[p["id"]] = {"cat": p.get("cat"), "title": p.get("title", "")[:80], "at": now, "why": p.get("hidden_reason", "")}
+    ids = {p["id"] for p in gone}
+    products[:] = [p for p in products if p["id"] not in ids]
+    for a in articles:  # article cards of deleted products simply disappear
+        if a.get("products"):
+            a["products"] = [i for i in a["products"] if i not in ids]
+    save("removed.json", removed)
+    log(f"removed {len(gone)} products that were unavailable for {days}+ days")
+    return len(gone)
 
 
 def guess_cat(raw, cats):
@@ -510,6 +562,7 @@ def main():
     products, articles, state = load("products.json", []), load("articles.json", []), load("state.json", {})
     ov = load("overrides.json", {})
     ADMIN_HIDDEN.update(k for k, v in (ov.get("products") or {}).items() if v.get("hidden"))
+    ADMIN_PINNED.update(k for k, v in (ov.get("products") or {}).items() if v.get("pin"))
     PRODUCTS_ALL[:] = products
     ali = FakeAli() if a.dry_run else Ali()
     writer = Writer(cfg, dry=a.dry_run)
@@ -530,6 +583,7 @@ def main():
 
     try:
         refresh(ali, products, len(products) if a.refresh_all else cfg["refresh_per_run"])
+        prune(products, articles, cfg.get("remove_after_days", 21))
     except AliError as e:
         log("refresh failed:", e)
     manual = add_links(ali, writer, cfg, products, a.links)
