@@ -72,3 +72,19 @@
     }).catch(() => { res.innerHTML = '<div class="empty"><b>החיפוש לא נטען</b>רעננו את הדף ונסו שוב.</div>'; });
   }
 })();
+
+// anonymous counting (no cookies): page views and clicks on "buy" buttons, for the admin panel
+(() => {
+  if (!/^https:$/.test(location.protocol) || /\.github\.io$/.test(location.hostname) || navigator.webdriver) return;
+  const send = (url, data) => {
+    const body = JSON.stringify(data);
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url, body))) fetch(url, { method: 'POST', body, keepalive: true }).catch(() => {});
+  };
+  const utm = new URLSearchParams(location.search).get('utm_source') || '';
+  const ref = document.referrer && !document.referrer.startsWith(location.origin) ? document.referrer : '';
+  send('/api/hit', { p: location.pathname, r: ref, u: utm });
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[data-pid]');
+    if (a) send('/api/click', { id: a.dataset.pid });
+  });
+})();

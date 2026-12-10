@@ -34,6 +34,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 150
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -60,6 +61,7 @@ jobs:
           # a commit message like "[run-agent products=40 articles=3]" also runs the agent
           [ -z "$NPROD" ] && NPROD=$(echo "$MSG" | grep -oP 'products=\K[0-9]+' | head -1)
           [ -z "$NART" ] && NART=$(echo "$MSG" | grep -oP 'articles=\K[0-9]+' | head -1)
+          [ -z "$LINKS" ] && LINKS=$(echo "$MSG" | grep -oP 'links=\K[^\s\]]+' | head -1)
           ARGS=()
           ONLY=$(echo "$MSG" | grep -oP 'only=\K[a-z]+' | head -1)
           [ -n "$ONLY" ] && ARGS+=(--only "$ONLY")
@@ -79,7 +81,7 @@ jobs:
           git config user.email "agent@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "עדכון יומי $(date +%F)"
-          git push
+          git pull --rebase -q && git push
 
       - name: בניית האתר
         run: python site/build.py

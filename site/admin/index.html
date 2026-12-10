@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ניהול – שווה</title>
+<link rel="stylesheet" href="admin.css">
+<script src="admin.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>שווה</b><span>ניהול</span></div>
+  <nav class="tabs" id="tabs" hidden>
+    <button type="button" data-tab="home" aria-pressed="true">סקירה</button>
+    <button type="button" data-tab="products" aria-pressed="false">מוצרים</button>
+    <button type="button" data-tab="articles" aria-pressed="false">כתבות</button>
+    <button type="button" data-tab="settings" aria-pressed="false">הגדרות</button>
+  </nav>
+  <button type="button" class="ghost" id="logout" hidden>יציאה</button>
+</header>
+
+<main>
+  <!-- login -->
+  <section id="login" class="card narrow" hidden>
+    <h1>כניסה לניהול</h1>
+    <form id="loginForm">
+      <label for="pw">סיסמה</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button type="submit">כניסה</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- overview -->
+  <section id="home" class="view" hidden>
+    <div class="notes" id="setupNotes"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <div class="row-h"><h2>כניסות ב־30 הימים האחרונים</h2><div class="legend"><i class="lv"></i>צפיות <i class="lu"></i>מבקרים</div></div>
+      <div class="chart" id="chart" aria-label="גרף כניסות יומי"></div>
+    </div>
+    <div class="cols">
+      <div class="card"><h2>הכי נצפים</h2><ol class="list" id="topPages"></ol></div>
+      <div class="card"><h2>הכי הרבה קליקים לקנייה</h2><ol class="list" id="topClicks"></ol></div>
+      <div class="card"><h2>מאיפה הגיעו</h2><ol class="list" id="refs"></ol></div>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h2>הסוכן</h2>
+        <div id="lastRun" class="muted">טוען…</div>
+        <ul class="runs" id="runs"></ul>
+      </div>
+      <div class="card">
+        <h2>הרצה עכשיו</h2>
+        <form id="runForm" class="grid2">
+          <label>מוצרים לכל קטגוריה<input name="products" type="number" min="0" max="15" placeholder="לפי ההגדרות"></label>
+          <label>כתבות<input name="articles" type="number" min="0" max="6" placeholder="לפי ההגדרות"></label>
+          <label class="full">הוספת מוצרים לפי קישור (אופציונלי)<textarea name="links" rows="2" placeholder="הדביקו קישורים של אליאקספרס, אחד בכל שורה"></textarea></label>
+          <button type="submit" class="full">הפעלת הסוכן</button>
+          <p class="msg full" id="runMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- products -->
+  <section id="products" class="view" hidden>
+    <div class="bar">
+      <input id="pq" type="search" placeholder="חיפוש מוצר">
+      <select id="pcat"><option value="">כל הקטגוריות</option></select>
+      <select id="pfilter">
+        <option value="">הכול</option><option value="shown">מוצגים</option><option value="hidden">מוסתרים</option>
+        <option value="pin">מוצמדים</option><option value="edited">נערכו</option>
+      </select>
+    </div>
+    <p class="muted" id="pcount"></p>
+    <div class="plist" id="plist"></div>
+    <button type="button" class="ghost more" id="pmore" hidden>עוד מוצרים</button>
+  </section>
+
+  <!-- articles -->
+  <section id="articles" class="view" hidden>
+    <div class="bar"><input id="aq" type="search" placeholder="חיפוש כתבה"></div>
+    <div class="alist" id="alist"></div>
+  </section>
+
+  <!-- settings -->
+  <section id="settings" class="view" hidden>
+    <form id="setForm" class="card">
+      <h2>כמה להוסיף בכל הרצה (פעמיים ביום)</h2>
+      <div class="grid3">
+        <label>מוצרים לכל קטגוריה<input name="products_per_category" type="number" min="0" max="15" required></label>
+        <label>כתבות<input name="articles_per_run" type="number" min="0" max="6" required></label>
+      </div>
+      <h2>טלגרם</h2>
+      <div class="grid3">
+        <label>מוצרים לפוסט<input name="tg_products" type="number" min="0" max="15" required></label>
+        <label>ירידות מחיר<input name="tg_drops" type="number" min="0" max="10" required></label>
+        <label>כתבות<input name="tg_articles" type="number" min="0" max="6" required></label>
+      </div>
+      <h2>סינון מוצרים</h2>
+      <div class="grid3">
+        <label>דירוג מינימלי (%)<input name="min_rating_percent" type="number" min="50" max="100" required></label>
+        <label>מינימום הזמנות<input name="min_orders" type="number" min="0" max="100000" required></label>
+        <label>מחיר מינימלי (₪)<input name="min_price_ils" type="number" min="0" max="5000" required></label>
+        <label>מחיר מקסימלי (₪)<input name="max_price_ils" type="number" min="1" max="5000" required></label>
+      </div>
+      <label>מילים חסומות (באנגלית, מופרדות בפסיק)<textarea name="blocked_words" rows="4"></textarea></label>
+      <button type="submit">שמירת ההגדרות</button>
+      <p class="msg" id="setMsg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<!-- editor -->
+<dialog id="ed">
+  <form id="edForm" method="dialog">
+    <h2 id="edTitle">עריכה</h2>
+    <p class="muted">שדה ריק מחזיר את הטקסט המקורי של הסוכן.</p>
+    <div id="edFields"></div>
+    <div class="ed-actions">
+      <button type="submit" value="save">שמירה</button>
+      <button type="button" class="ghost" id="edCancel">ביטול</button>
+    </div>
+    <p class="msg" id="edMsg" role="status"></p>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

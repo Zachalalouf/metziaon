@@ -1,6 +1,6 @@
 """Hebrew content writer using the Claude API (standard library only).
 
-Token budget per run (2 runs a day):
+Token budget per run (2 runs a day). Product pages and articles go out as Message Batches (half price):
   1 call  plan the run's 3 articles (fast model, ~1k tokens)
   10 calls pick 5 products per category AND write their pages, in one batch each (fast model)
   3 calls write the articles (main model)
@@ -30,10 +30,11 @@ class Writer:
         self.key = api_key or os.environ.get("ANTHROPIC_API_KEY", "")
         self.usage = {"calls": 0, "input": 0, "output": 0}
         self.last_bad = None
+        self.batch_wait = float(cfg.get("batch_wait_minutes", 45))
         if not dry and not self.key:
             raise RuntimeError("Missing ANTHROPIC_API_KEY")
 
-    def _call(self, prompt, max_tokens, fast):
+    def _params(self, prompt, max_tokens, fast):
         req_body = {"model": self.fast if fast else self.main, "max_tokens": max_tokens,
                     "system": SYSTEM.format(site=self.site),
                     "messages": [{"role": "user", "content": prompt}]}
@@ -43,7 +44,25 @@ class Writer:
             req_body["thinking"] = {"type": "disabled"}
         else:
             req_body["output_config"] = {"effort": "low"}
-        body = json.dumps(req_body).encode()
+        return req_body
+
+    def _http(self, method, url, payload=None, timeout=120):
+        req = urllib.request.Request(url, data=json.dumps(payload).encode() if payload is not None else None, method=method,
+                                     headers={"x-api-key": self.key, "anthropic-version": "2023-06-01",
+                                              "content-type": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read().decode()
+
+    def _count(self, data, batched=False):
+        u = data.get("usage", {})
+        self.usage["calls"] += 1
+        self.usage["input"] += u.get("input_tokens", 0)
+        self.usage["output"] += u.get("output_tokens", 0)
+        if batched:
+            self.usage["batched"] = self.usage.get("batched", 0) + 1
+
+    def _call(self, prompt, max_tokens, fast):
+        body = json.dumps(self._params(prompt, max_tokens, fast)).encode()
         err = None
         for attempt in range(3):
             try:
@@ -51,10 +70,7 @@ class Writer:
                     "x-api-key": self.key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
                 with urllib.request.urlopen(req, timeout=240) as r:
                     data = json.loads(r.read().decode())
-                u = data.get("usage", {})
-                self.usage["calls"] += 1
-                self.usage["input"] += u.get("input_tokens", 0)
-                self.usage["output"] += u.get("output_tokens", 0)
+                self._count(data)
                 return "".join(b.get("text", "") for b in data.get("content", [])), data.get("stop_reason")
             except urllib.error.HTTPError as e:
                 err = f"HTTP {e.code}: {e.read(300).decode('utf-8', 'replace')}"
@@ -67,7 +83,9 @@ class Writer:
 
     def _ask(self, prompt, max_tokens=2000, fast=True):
         """One call; the answer is parsed once. A bad answer is not retried (that would only burn tokens)."""
-        text, stop = self._call(prompt, max_tokens, fast)
+        return self._parse(*self._call(prompt, max_tokens, fast))
+
+    def _parse(self, text, stop):
         m = re.search(r"\{.*\}", text, re.S)
         try:
             return json.loads(m.group(0))
@@ -88,6 +106,56 @@ class Writer:
             if items:
                 return {"products": items, "_salvaged": True}
             raise RuntimeError(f"unreadable answer (stop={stop})")
+
+    # ---------- Message Batches: same models and answers at half the price ----------
+    def run_many(self, jobs, wait_min=None):
+        """jobs: {key: (prompt, max_tokens, fast)} -> {key: parsed answer or Exception}.
+        Sent as one Message Batch (50% cheaper); whatever is not back in time is cancelled and asked directly."""
+        if not jobs:
+            return {}
+        if self.dry:
+            return {k: RuntimeError("dry run") for k in jobs}
+        wait_min = wait_min if wait_min is not None else self.batch_wait
+        out, ids = {}, {f"j{i}": k for i, k in enumerate(jobs)}
+        if wait_min > 0 and len(jobs) > 1:
+            try:
+                b = json.loads(self._http("POST", API + "/batches", {"requests": [
+                    {"custom_id": cid, "params": self._params(*jobs[k])} for cid, k in ids.items()]}))
+                deadline, status = time.time() + wait_min * 60, b
+                while status.get("processing_status") != "ended" and time.time() < deadline:
+                    time.sleep(20)
+                    status = json.loads(self._http("GET", f"{API}/batches/{b['id']}"))
+                if status.get("processing_status") != "ended":
+                    self._http("POST", f"{API}/batches/{b['id']}/cancel", {})
+                    for _ in range(30):  # cancelling finishes quickly; finished answers are still delivered
+                        time.sleep(10)
+                        status = json.loads(self._http("GET", f"{API}/batches/{b['id']}"))
+                        if status.get("processing_status") == "ended":
+                            break
+                if status.get("results_url"):
+                    for line in self._http("GET", status["results_url"], timeout=180).splitlines():
+                        if not line.strip():
+                            continue
+                        row = json.loads(line)
+                        k, res = ids.get(row.get("custom_id")), row.get("result", {})
+                        if k is None or res.get("type") != "succeeded":
+                            continue
+                        msg = res["message"]
+                        self._count(msg, batched=True)
+                        text = "".join(c.get("text", "") for c in msg.get("content", []))
+                        try:
+                            out[k] = self._parse(text, msg.get("stop_reason"))
+                        except Exception as e:
+                            out[k] = e
+            except Exception as e:  # batch API trouble: fall back to direct calls below
+                self.last_bad = {"stop": "batch", "text": str(e)[:500]}
+        for k, job in jobs.items():  # anything missing: ask directly (full price)
+            if k not in out:
+                try:
+                    out[k] = self._ask(*job)
+                except Exception as e:
+                    out[k] = e
+        return out
 
     # ---------- planning ----------
     def plan(self, cats, recent_titles, styles, n):
@@ -126,9 +194,24 @@ JSON: {{"keywords": ["..."]}}"""
     def pick_and_write(self, cat_name, candidates, existing_titles, k, topic=""):
         """From compact candidate lines, choose up to k products and write their pages. Returns {id: page}."""
         if self.dry:
+            return self.read_pages(None, candidates, k)
+        return self.read_pages(self._ask(*self.pick_job(cat_name, candidates, existing_titles, k, topic)), candidates, k)
+
+    def read_pages(self, res, candidates, k):
+        if self.dry:
             return {str(c["product_id"]): {"title": "מוצר לדוגמה: " + str(c.get("product_title", ""))[:36], "short": "תיאור קצר לדוגמה",
                                            "desc": "תיאור לדוגמה.", "pros": ["יתרון 1", "יתרון 2"], "cons": ["חיסרון 1"],
                                            "specs": ["חומר: לדוגמה"], "tip": "טיפ לדוגמה", "keywords": ["דוגמה"]} for c in candidates[:k]}
+        if isinstance(res, Exception):
+            raise res
+        valid = {str(c["product_id"]) for c in candidates}
+        out = {}
+        for p in (res or {}).get("products", []):
+            if isinstance(p, dict) and str(p.get("id")) in valid and p.get("title"):
+                out[str(p["id"])] = p
+        return out
+
+    def pick_job(self, cat_name, candidates, existing_titles, k, topic=""):
         lines = []
         for c in candidates:
             extra = " | קופון" if c.get("_coupon") else ""
@@ -146,16 +229,15 @@ JSON: {{"keywords": ["..."]}}"""
 {{"products": [{{"id": "...", "title": "שם בעברית עד 55 תווים", "short": "משפט אחד עד 90 תווים",
 "desc": "2 פסקאות קצרות (עד 50 מילים בסך הכול), מופרדות ב-\\n\\n", "pros": ["3 יתרונות קצרים"], "cons": ["1–2 דברים לשים לב"],
 "specs": ["עד 4, בפורמט 'שם: ערך', רק מה שידוע"], "tip": "משפט אחד", "keywords": ["3 מילות חיפוש בעברית"]}}]}}"""
-        res = self._ask(prompt, max_tokens=1100 * k + 400)
-        valid = {str(c["product_id"]) for c in candidates}
-        out = {}
-        for p in res.get("products", []):
-            if isinstance(p, dict) and str(p.get("id")) in valid and p.get("title"):
-                out[str(p["id"])] = p
-        return out
+        return (prompt, 1100 * k + 400, True)
 
     # ---------- articles ----------
     def article(self, topic, cat_name, products, style=""):
+        if self.dry:
+            return self.article_job(topic, cat_name, products, style)
+        return self._ask(*self.article_job(topic, cat_name, products, style))
+
+    def article_job(self, topic, cat_name, products, style=""):
         if self.dry:
             ids = [p["id"] for p in products[:3]]
             body = "פתיחה לדוגמה.\n\n" + "\n\n".join(f"## מוצר {i+1}\n\nטקסט לדוגמה.\n\n[[{pid}]]" for i, pid in enumerate(ids))
@@ -168,4 +250,4 @@ JSON: {{"keywords": ["..."]}}"""
 שדה body: פסקאות מופרדות בשורה ריקה; "## " לכותרת משנה; "- " לרשימה; כרטיס מוצר בשורה נפרדת בדיוק [[id]] ממזהי הרשימה בלבד.
 מבנה: פתיחה קצרה, ואז לכל מוצר כותרת משנה, 2–3 משפטים למה הוא עוזר בנושא, והכרטיס. בכתבת "איך" – הסבר את השלבים ושלב את המוצרים בהם. סיום בטיפ קצר. עד 450 מילים.
 JSON: {{"title": "כותרת ברורה", "excerpt": "משפט אחד", "body": "..."}}"""
-        return self._ask(prompt, max_tokens=2200, fast=False)
+        return (prompt, 2200, False)

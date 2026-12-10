@@ -339,5 +339,6 @@
     "products_per_run": 5,
     "drops_per_run": 2,
     "articles_per_run": 1
-  }
+  },
+  "batch_wait_minutes": 50
 }

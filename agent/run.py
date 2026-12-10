@@ -32,6 +32,9 @@ PRODUCTS_ALL = []  # the full catalog, for looking up article images  # the site
 DATA = ROOT / "data"
 
 
+ADMIN_HIDDEN = set()  # products hidden in the admin panel (data/overrides.json): never posted or written about
+
+
 def load(name, default):
     f = DATA / name
     return json.loads(f.read_text("utf-8")) if f.exists() else default
@@ -280,7 +283,7 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
     blocked = blocked_re(q)
     have = {p.get("ali_id") for p in products}
     topic_by_cat = {a["cat"]: a for a in plan}
-    added = []
+    added, jobs, slices, gathered = [], {}, {}, {}
     for cat in cfg["categories"]:
         kws = list(topic_by_cat.get(cat["id"], {}).get("keywords", []))
         kws += next_keywords(cat, state, writer, max(1, cfg.get("keywords_per_category", 3) - len(kws)))
@@ -313,27 +316,36 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
             log(f"  {cat['id']}: no good candidates ({len(raws)} scanned)")
             continue
         topic = topic_by_cat.get(cat["id"], {}).get("topic", "")
-        pages = {}
-        # one call per batch of up to 5 products (12 candidates each), so answers stay short and complete
-        left, pool = per_cat, list(cands)
+        titles = [p["title"] for p in products if p.get("cat") == cat["id"]]
+        # one request per 5 products, each with its own slice of candidates; all categories go out in one batch
+        left, pool, j = per_cat, list(cands), 0
         while left > 0 and pool:
             k = min(5, left)
             batch = pool[: max(12, k * 2)]
+            jobs[(cat["id"], j)] = None if writer.dry else writer.pick_job(cat["name"], batch, titles, k, topic)
+            slices[(cat["id"], j)] = (batch, k)
+            pool = [r for r in pool if r not in batch]
+            left, j = left - k, j + 1
+        gathered[cat["id"]] = (cands, len(raws))
+
+    answers = {} if writer.dry else writer.run_many(jobs)
+    for cat in cfg["categories"]:
+        if cat["id"] not in gathered:
+            continue
+        cands, scanned = gathered[cat["id"]]
+        pages = {}
+        for key, (batch, k) in slices.items():
+            if key[0] != cat["id"]:
+                continue
             try:
-                got = writer.pick_and_write(cat["name"], batch, [p["title"] for p in products if p.get("cat") == cat["id"]] + [w.get("title", "") for w in pages.values()], k, topic)
+                pages.update(writer.read_pages(answers.get(key), batch, k))
             except Exception as e:
                 log(f"  {cat['id']}: writer failed:", e)
-                break
-            pages.update(got)
-            left -= len(got)
-            pool = [r for r in pool if r not in batch]
-            if not got:
-                break
         n = 0
         kinds = {type_key(p["title"]) for p in products if p.get("cat") == cat["id"]}
         for r in cands:
             w = pages.get(str(r["product_id"]))
-            if not w:
+            if not w or n >= per_cat:
                 continue
             if type_key(w.get("title")) in kinds:
                 log(f"  skipped same kind: {w.get('title')}")
@@ -344,7 +356,7 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
             have.add(p["ali_id"])
             added.append(p)
             n += 1
-        log(f"+ {cat['id']}: {n} products ({len(raws)} scanned, {len(cands)} candidates)")
+        log(f"+ {cat['id']}: {n} products ({scanned} scanned, {len(cands)} candidates)")
     return added
 
 
@@ -401,17 +413,21 @@ def write_articles(writer, cfg, products, articles, plan, added):
         for i in a.get("products") or []:
             appear[i] = appear.get(i, 0) + 1
     new_ids = {p["id"] for p in added}
-    out = []
+    out, ready = [], []
     for item in plan:
-        cid = item["cat"]
-        pool = [p for p in products if p.get("cat") == cid and not p.get("hidden")]
+        pool = [p for p in products if p.get("cat") == item["cat"] and not p.get("hidden") and p["id"] not in ADMIN_HIDDEN]
         if len(pool) < 3:
             continue
-        cands = sorted(pool, key=lambda p: (p["id"] not in new_ids, appear.get(p["id"], 0), -p.get("created", 0)))[:14]
-        try:
-            a = writer.article(item["topic"], cats[cid]["name"], cands, item.get("style", ""))
-        except Exception as e:
-            log("article failed:", e)
+        ready.append((item, sorted(pool, key=lambda p: (p["id"] not in new_ids, appear.get(p["id"], 0), -p.get("created", 0)))[:14]))
+    if writer.dry:
+        answers = {i: writer.article(it["topic"], cats[it["cat"]]["name"], c, it.get("style", "")) for i, (it, c) in enumerate(ready)}
+    else:
+        answers = writer.run_many({i: writer.article_job(it["topic"], cats[it["cat"]]["name"], c, it.get("style", ""))
+                                   for i, (it, c) in enumerate(ready)})
+    for i, (item, cands) in enumerate(ready):
+        cid, a = item["cat"], answers.get(i)
+        if not isinstance(a, dict):
+            log("article failed:", a)
             continue
         valid = {p["id"] for p in cands}
         body = str(a.get("body", ""))
@@ -433,6 +449,7 @@ def write_articles(writer, cfg, products, articles, plan, added):
 
 
 def post_telegram(tg, cfg, added, arts):
+    added = [p for p in added if p["id"] not in ADMIN_HIDDEN]
     """The run's best finds (one per category), real price drops, and new articles."""
     tcfg = cfg.get("telegram", {})
     if not tg.on:
@@ -447,7 +464,7 @@ def post_telegram(tg, cfg, added, arts):
             best.append(p)
     for p in best[: tcfg.get("products_per_run", 5)]:
         tg.product(p)
-    drops = sorted(DROPS, key=lambda d: (d[0].get("orders") or 0), reverse=True)
+    drops = sorted([d for d in DROPS if d[0]["id"] not in ADMIN_HIDDEN], key=lambda d: (d[0].get("orders") or 0), reverse=True)
     for p, old in drops[: tcfg.get("drops_per_run", 2)]:
         if (p.get("orders") or 0) >= 300 and not p.get("hidden"):
             tg.product({**p, "was": old}, headline=f"ירד במחיר: ₪{int(old)} ← ₪{int(p['price'])}")
@@ -491,6 +508,8 @@ def main():
     if a.only:
         cfg["categories"] = [c for c in cfg["categories"] if c["id"] == a.only] or cfg["categories"]
     products, articles, state = load("products.json", []), load("articles.json", []), load("state.json", {})
+    ov = load("overrides.json", {})
+    ADMIN_HIDDEN.update(k for k, v in (ov.get("products") or {}).items() if v.get("hidden"))
     PRODUCTS_ALL[:] = products
     ali = FakeAli() if a.dry_run else Ali()
     writer = Writer(cfg, dry=a.dry_run)
@@ -500,7 +519,7 @@ def main():
         probe = lambda u, ref="": bool(u)
     if a.telegram_test:
         tg = Telegram(cfg["site_url"], dry=a.dry_run)
-        newest = sorted([p for p in products if not p.get("hidden")], key=lambda p: -p.get("created", 0))[:20]
+        newest = sorted([p for p in products if not p.get("hidden") and p["id"] not in ADMIN_HIDDEN], key=lambda p: -p.get("created", 0))[:20]
         post_telegram(tg, {**cfg, "telegram": {**cfg.get("telegram", {}), "products_per_run": 3, "drops_per_run": 0}}, newest,
                       [x for x in articles if x.get("kind") != "guide"][:1])
         state["telegram_test"] = {"at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "sent": tg.sent, "errors": tg.errors[:3]}

@@ -16,10 +16,25 @@ except Exception:
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "_site"
 cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
+# edits made in the admin panel (zeshave.co.il/admin) live in data/overrides.json and win over the agent's data
+_of = ROOT / "data/overrides.json"
+OV = json.loads(_of.read_text("utf-8")) if _of.exists() else {}
+OVP, OVA = OV.get("products") or {}, OV.get("articles") or {}
+EDITABLE_P, EDITABLE_A = ("title", "short", "desc", "tip"), ("title", "excerpt", "body")
+
+
+def _apply(item, ov, fields):
+    for k in fields:
+        if isinstance(ov.get(k), str) and ov[k].strip():
+            item[k] = ov[k].strip()
+    return item
+
+
 # a product without a working image is never published
-P = [p for p in json.loads((ROOT / "data/products.json").read_text("utf-8"))
-     if not p.get("hidden") and str(p.get("img", "")).startswith("https://")]
-A = json.loads((ROOT / "data/articles.json").read_text("utf-8"))
+P = [_apply(p, OVP.get(p["id"], {}), EDITABLE_P) for p in json.loads((ROOT / "data/products.json").read_text("utf-8"))
+     if not p.get("hidden") and not OVP.get(p["id"], {}).get("hidden") and str(p.get("img", "")).startswith("https://")]
+A = [_apply(a, OVA.get(a["id"], {}), EDITABLE_A) for a in json.loads((ROOT / "data/articles.json").read_text("utf-8"))
+     if not OVA.get(a["id"], {}).get("hidden")]
 CATS = {c["id"]: c for c in cfg["categories"]}
 _cf = ROOT / "data/coupons.json"
 _now_ms = time.time() * 1000
@@ -34,7 +49,7 @@ GEN = [g for g in (json.loads(_gf.read_text("utf-8")).get("campaigns", []) if _g
        if g.get("tiers") and (not g.get("end") or g["end"] > _now_ms)]
 STORES = {"ali": ("אליאקספרס", "var(--ali)"), "amz": ("אמזון", "var(--amz)"), "ksp": ("KSP", "var(--ksp)")}
 SITE, URL = cfg["site_name"], cfg["site_url"].rstrip("/")
-P.sort(key=lambda p: -p.get("created", 0))
+P.sort(key=lambda p: (not OVP.get(p["id"], {}).get("pin"), -p.get("created", 0)))
 A.sort(key=lambda a: -a.get("created", 0))
 PID = {p["id"]: p for p in P}
 NEW_MS = max([p.get("created", 0) for p in P] or [0]) - 12 * 3600 * 1000  # the latest daily batch
@@ -368,6 +383,8 @@ def build():
     OUT.mkdir()
     shutil.copy(ROOT / "site/style.css", OUT / "style.css")
     shutil.copy(ROOT / "site/app.js", OUT / "app.js")
+    shutil.copy(ROOT / "site/_headers", OUT / "_headers")  # security headers on Cloudflare Pages
+    shutil.copytree(ROOT / "site/admin", OUT / "admin", dirs_exist_ok=True)  # the admin panel (static; data via /api/admin)
     if (ROOT / "site/og.png").exists():
         shutil.copy(ROOT / "site/og.png", OUT / "og.png")
     for folder in ("figs", "guide-img"):
@@ -443,7 +460,7 @@ def build():
             f'<div><b>★ {p["rating"]:.0f}%</b><small>דירוג קונים</small></div>' if p.get("rating") else "",
             f'<div><b>{int(p["orders"]):,}</b><small>הזמנות</small></div>' if p.get("orders") else "",
             f'<div><b>{e(p["ship"])}</b><small>משלוח לישראל</small></div>' if p.get("ship") else ""])
-        cta = f'<a class="btn" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">לצפייה ורכישה ב{st[0]} {ICON["out"]}</a>' if url else ""
+        cta = f'<a class="btn" data-pid="{e(p["id"])}" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">לצפייה ורכישה ב{st[0]} {ICON["out"]}</a>' if url else ""
         body = f'''{crumb(r, f'<a href="../c/{e(c["id"])}.html">{e(c["name"])}</a>', e(p["title"]))}
 <section class="wrap pp"><div class="pp-photo">{pimg(p, "full", eager=True)}</div><div>
 <span class="store"><i style="background:{st[1]}"></i>נמכר ב{st[0]}</span>
@@ -458,7 +475,7 @@ def build():
 </div></section>
 {f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>כתבות שמזכירות את המוצר</h2></div><div class="arts">{"".join(acard(a, r) for a in arts[:3])}</div></div></section>' if arts else ''}
 {f'<section class="sec"><div class="wrap"><div class="sec-h"><h2>עוד מ{e(c["name"])}</h2><a class="more" href="../c/{e(c["id"])}.html">לכל המחלקה</a></div>{grid(sim, r, "row")}</div></section>' if sim else ''}'''
-        mbar = f'<div class="mbar">{ptag(p)}<a class="btn" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">לרכישה ב{st[0]}</a></div>' if url else ""
+        mbar = f'<div class="mbar">{ptag(p)}<a class="btn" data-pid="{e(p["id"])}" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener">לרכישה ב{st[0]}</a></div>' if url else ""
         page(f"p/{safe_id(p['id'])}.html", f"{p['title']} | {SITE}", p.get("short") or p["title"], body, r, image=https(p.get("img")), on=p.get("cat"), mbar=mbar)
 
     # ---------- articles and guides ----------
@@ -532,7 +549,7 @@ def build():
     day = NOW.strftime("%Y-%m-%d")
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
                                      + "".join(f"<url><loc>{e(URL + '/' + u)}</loc><lastmod>{day}</lastmod></url>" for u in urls) + "</urlset>", "utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}/sitemap.xml\n", "utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nSitemap: {URL}/sitemap.xml\n", "utf-8")
     (OUT / ".nojekyll").write_text("")
     print(f"built {len(urls)} pages into {OUT}")
 
