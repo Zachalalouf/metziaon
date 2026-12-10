@@ -27,7 +27,13 @@
     "magnetic whiteboard fridge",
     "adjustable document holder",
     "wireless desk pad mat",
-    "pen holder cup set"
+    "pen holder cup set",
+    "file folder storage box",
+    "monitor riser shelf",
+    "foldable study cushion",
+    "bookend metal stand",
+    "label maker tape",
+    "desk drawer organizer tray"
    ]
   },
   "pets": {
@@ -57,7 +63,10 @@
     "pet water fountain",
     "cat tree tower",
     "dog chew toy durable",
-    "pet nail clipper"
+    "pet nail clipper",
+    "cat food storage container",
+    "dog raincoat waterproof",
+    "pet carrier backpack"
    ]
   },
   "sport": {
@@ -89,7 +98,10 @@
     "yoga mat",
     "insulated water bottle",
     "bike light",
-    "hiking backpack"
+    "hiking backpack",
+    "camping chair",
+    "jump rope",
+    "running belt"
    ]
   },
   "beauty": {
@@ -121,7 +133,8 @@
     "nail art kit",
     "facial cleansing brush",
     "makeup organizer",
-    "hair clips"
+    "hair clips",
+    "scalp massager"
    ]
   },
   "car": {
@@ -151,7 +164,10 @@
     "led car interior light",
     "car windshield snow cover",
     "car door edge guards",
-    "car seat gap filler"
+    "car seat gap filler",
+    "car steering wheel cover",
+    "car headrest hook",
+    "car air freshener vent clip"
    ]
   },
   "kitchen": {
@@ -183,7 +199,10 @@
     "coffee accessories",
     "silicone kitchen utensils",
     "vegetable chopper",
-    "spice rack"
+    "spice rack",
+    "baking tools",
+    "food storage containers",
+    "kitchen scale digital"
    ]
   },
   "tools": {
@@ -213,7 +232,10 @@
     "magnetic pickup tool",
     "adjustable wrench set",
     "soldering iron kit",
-    "utility knife blades"
+    "utility knife blades",
+    "impact driver bits",
+    "pipe wrench",
+    "wire stripper pliers"
    ]
   },
   "tech": {
@@ -243,7 +265,10 @@
     "wireless earbuds",
     "power bank",
     "usb c charger gan",
-    "phone stand"
+    "phone stand",
+    "smart plug",
+    "bluetooth tracker",
+    "mini projector"
    ]
   },
   "home": {
@@ -272,7 +297,10 @@
    "used": [
     "closet organizer",
     "drawer organizer",
-    "bathroom accessories"
+    "bathroom accessories",
+    "led night light motion sensor",
+    "cleaning brush set",
+    "vacuum storage bags"
    ]
   },
   "kids": {
@@ -300,7 +328,8 @@
     "baby feeding",
     "outdoor toys kids",
     "kids storage bins",
-    "toddler step stool"
+    "toddler step stool",
+    "kids drawing mat"
    ]
   },
   "baby": {
@@ -322,7 +351,8 @@
     "baby nail trimmer electric",
     "stroller organizer bag",
     "baby bath thermometer",
-    "baby bottle drying rack"
+    "baby bottle drying rack",
+    "portable changing pad"
    ]
   }
  },
@@ -343,13 +373,13 @@
   "pets": 1796829935,
   "car": 1796794032,
   "sport": 1796743330,
-  "kids": 1796707399,
+  "kids": 1796880509,
   "tech": 1796850024,
-  "beauty": 1796743330,
+  "beauty": 1796880509,
   "home": 1796829935,
   "office": 1796794032,
   "tools": 1796829935,
-  "baby": 1796754917
+  "baby": 1796880509
  },
  "style_i": 5,
  "topics_used": [
@@ -371,42 +401,37 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-09 21:05 UTC",
-  "products": 11,
+  "at": "2026-12-10 05:35 UTC",
+  "products": 49,
   "by_category": {
-   "kitchen": 1,
-   "home": 1,
-   "tools": 1,
-   "tech": 1,
-   "car": 1,
-   "kids": 2,
-   "baby": 0,
-   "beauty": 2,
-   "sport": 0,
-   "pets": 1,
-   "office": 1
+   "kitchen": 5,
+   "home": 5,
+   "tools": 3,
+   "tech": 4,
+   "car": 4,
+   "kids": 6,
+   "baby": 3,
+   "beauty": 4,
+   "sport": 4,
+   "pets": 4,
+   "office": 7
   },
   "articles": [
-   "מה לבדוק בשעון חכם לילדים לפני שקונים"
+   "כביסה נקייה ומסודרת בחדר תינוק בלי לתפוס מקום",
+   "4 מוצרי טיפוח שיעזרו לשגרת בוקר עמוסה במשפחה",
+   "מתנות מתחת ל־100 ש\"ח לילדים בני 6–10: רעיונות למשחקי חשיבה ויצירה"
   ],
   "coupons": 17,
   "claude": {
-   "calls": 14,
-   "input": 27299,
-   "output": 10755
+   "calls": 15,
+   "input": 30964,
+   "output": 35238
   },
   "telegram": {
-   "sent": 0,
-   "errors": [
-    "sendPhoto 403: {\"ok\":false,\"error_code\":403,\"description\":\"Forbidden: the bot can't send messages to the bot\"}",
-    "sendPhoto 403: {\"ok\":false,\"error_code\":403,\"description\":\"Forbidden: the bot can't send messages to the bot\"}",
-    "sendPhoto 403: {\"ok\":false,\"error_code\":403,\"description\":\"Forbidden: the bot can't send messages to the bot\"}"
-   ]
+   "sent": 7,
+   "errors": []
   },
-  "last_bad_answer": {
-   "stop": "max_tokens",
-   "text": "\"tip\": \"בחרו עוצמה נמוכה יותר בעיר כדי לחסוך בסוללה ולהאריך את זמן ההפעלה.\", \"keywords\": [\"פנס אופניים\", \"פנס אופניים נטען\", \"פנס לרכיבה בלילה\"]}, {\"id\": \"1005009229050928\", \"title\": \"בקבוק מים לאופניים 620 מ״ל מבידוד תרמי\", \"short\": \"בקבוק סיליקון מבודד לרכיבה ולספורט, בנפח 620 מ״ל.\", \"desc\": \"בקבוק מים בנפח 620 מ״ל מסיליקון עם בידוד תרמי, שנועד לשמור על המים קרים לאורך זמן בזמן רכיבה או פעילות גופנית באוויר הפתוח. הוא מותאם לשימוש בתוך מחזיק בקבוק על האופניים.\\n\\nמתאים לרוכבי כביש והרים, וגם למי שמחפש בקבוק קל ונוח לשימוש בזמן ספורט.\", \"pros\": [\"בידוד תרמי שומר על המים קרים\", \"נפח נוח של 620 מ״ל\", \"חומר סיליקון קל ונוח לאחיזה\"], \"cons\": [\"ודאו שהמחזיק על האופניים תואם לקוטר הבקבוק\", \"הבידוד מיועד לשמירה על קרירות ולא לאורך זמן ללא הגבלה\"], \"specs\": [\"נפח: 620 מ״ל\", \"חומר: סיליקון\", \"בידוד: תרמי\", \"שימוש: רכיבה וספורט\"], \"tip\": \"מלאו את הבקבוק במים קרים עם קוביות קרח לפני היציאה לרכיבה כדי לשמור על טמפרטורה נוחה.\", \"keywords\": [\"בקבוק מים לאופניים\", \"בקבוק מים ספורט\", \"בקבוק תרמי לרכיבה\"]}, {\"id\": \"1005013423804614\", \"title\": \"כיסא קמפינג מתקפל קל משקל לדיג ופיקניק\", \"short\": \"כיסא מתקפל וקומפקטי לדיג, קמפינג וחוף הים.\", \"desc\": \"כיסא מתקפל וקומפקטי שמתאים לדיג, קמפינג, פיקניק וטיולים על חוף הים. הוא נפתח ונסגר במהירות ונשא בקלות בתיק או בתא הרכב.\\n\\nמתאים למי שמחפש כיסא נוסף לנסיעות קצרות באוויר הפתוח, בלי להתעסק עם ציוד כבד.\", \"pros\": [\"קומפקטי וקל לנשיאה\", \"פתיחה וסגירה מהירות\", \"מתאים לדיג, קמפינג ופיקניק\"], \"cons\": [\"מומלץ לבדוק את משקל ההיכל המותר שלכם לפני ההזמנה\", \"ח"
-  }
+  "last_bad_answer": null
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
