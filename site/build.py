@@ -321,7 +321,7 @@ def page(path, title, desc, body, r, image="", on="", mbar="", ld=(), og_type="w
 <p>מוצרים ששווה להכיר מאליאקספרס, עם הסבר בעברית ומדריכים למי שקונה מחו"ל בפעם הראשונה. מתעדכן פעמיים ביום.</p></div>
 <div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a><a href="{r}coupons.html">קופונים</a></div>
 <div><h3>מידע משפטי</h3>{flegal}</div></div>
-<div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם (<a href="{r}disclosure.html">פרטים</a>). המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות. האתר עצמאי ואינו קשור רשמית לאליאקספרס. © {NOW.year} צח אללוף.</div></div></footer>
+<div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם (<a href="{r}disclosure.html">פרטים</a>). המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות. האתר עצמאי ואינו קשור רשמית לאליאקספרס. © {NOW.year} צח אללוף. האתר והסוכן נבנו על ידי <a href="https://www.zach-tech.co.il/">ZACH TECH</a>.</div></div></footer>
 {mbar}{ld_json(ld)}<script src="{r}app.js" defer></script></body></html>'''
     f = OUT / path
     f.parent.mkdir(parents=True, exist_ok=True)
