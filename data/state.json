@@ -30,7 +30,10 @@
     "planner notebook",
     "pencil case",
     "monitor light bar",
-    "ergonomic mouse"
+    "ergonomic mouse",
+    "sticky notes",
+    "desk lamp",
+    "school backpack"
    ]
   },
   "pets": {
@@ -57,7 +60,10 @@
     "dog training treat pouch"
    ],
    "used": [
-    "dog harness"
+    "dog harness",
+    "cat toys interactive",
+    "pet grooming brush",
+    "automatic pet feeder"
    ]
   },
   "sport": {
@@ -96,7 +102,10 @@
     "hammock camping",
     "foldable camping table",
     "portable gas stove",
-    "sleeping bag liner"
+    "sleeping bag liner",
+    "trekking pole set",
+    "waterproof dry bag",
+    "headlamp rechargeable"
    ]
   },
   "beauty": {
@@ -135,7 +144,9 @@
     "eyelash curler",
     "travel toiletry bag",
     "bathroom storage rack",
-    "shower caddy organizer"
+    "shower caddy organizer",
+    "nail clippers set",
+    "hair dryer diffuser"
    ]
   },
   "car": {
@@ -164,7 +175,10 @@
    "used": [
     "car phone holder",
     "car seat organizer",
-    "car vacuum cleaner"
+    "car vacuum cleaner",
+    "dash cam",
+    "car charger fast",
+    "car trunk organizer"
    ]
   },
   "kitchen": {
@@ -204,7 +218,12 @@
     "egg separator tool",
     "herb scissors multi blade",
     "garlic press stainless steel",
-    "pot lid holder rack"
+    "pot lid holder rack",
+    "dish drying rack foldable",
+    "fruit peeler swivel",
+    "measuring cups stackable set",
+    "bread knife serrated",
+    "tea infuser strainer"
    ]
   },
   "tools": {
@@ -233,7 +252,10 @@
    "used": [
     "electric screwdriver",
     "precision screwdriver set",
-    "laser measure"
+    "laser measure",
+    "tool box organizer",
+    "cordless glue gun",
+    "multimeter"
    ]
   },
   "tech": {
@@ -272,7 +294,10 @@
     "smart watch",
     "led strip lights",
     "electric milk frother",
-    "magnetic cable organizer"
+    "magnetic cable organizer",
+    "portable neck fan",
+    "wall mounted phone charger",
+    "adjustable laptop riser"
    ]
   },
   "home": {
@@ -308,7 +333,10 @@
     "shoe rack",
     "laundry accessories",
     "wall hooks adhesive",
-    "home decor lamp"
+    "home decor lamp",
+    "under sink organizer",
+    "magnetic spice rack",
+    "fridge storage bins"
    ]
   },
   "kids": {
@@ -337,7 +365,8 @@
    "used": [
     "montessori toys",
     "magnetic building tiles",
-    "lcd drawing tablet kids"
+    "lcd drawing tablet kids",
+    "kids puzzle"
    ]
   },
   "baby": {
@@ -366,7 +395,9 @@
     "baby hair brush set",
     "nursing cover",
     "baby bottle warmer portable",
-    "baby wipes dispenser"
+    "baby wipes dispenser",
+    "pregnancy belly support belt",
+    "baby monitor camera"
    ]
   }
  },
@@ -387,13 +418,13 @@
   "pets": 1796916362,
   "car": 1796889087,
   "sport": 1796916362,
-  "kids": 1796880509,
+  "kids": 1796966907,
   "tech": 1796850024,
-  "beauty": 1796880509,
+  "beauty": 1796966907,
   "home": 1796916362,
   "office": 1796889087,
   "tools": 1796829935,
-  "baby": 1796880509
+  "baby": 1796966907
  },
  "style_i": 5,
  "topics_used": [
@@ -415,31 +446,31 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-10 15:34 UTC",
-  "products": 26,
+  "at": "2026-12-11 05:35 UTC",
+  "products": 27,
   "by_category": {
-   "kitchen": 2,
+   "kitchen": 3,
    "home": 3,
    "tools": 3,
-   "tech": 2,
-   "car": 2,
-   "kids": 2,
+   "tech": 1,
+   "car": 3,
+   "kids": 3,
    "baby": 3,
-   "beauty": 1,
+   "beauty": 3,
    "sport": 2,
-   "pets": 3,
-   "office": 3
+   "pets": 2,
+   "office": 1
   },
   "articles": [
-   "5 מוצרים שעוזרים לשמור על חיית מחמד שמחה ובריאה כל השנה",
-   "3 רעיונות למתנה לאוהבי קמפינג משפחתי, מתחת לכ־26 ש\"ח",
-   "איך מארגנים את הבית אחרי מסיבה או ביקור משפחתי: 5 פתרונות אחסון לכניסה, למטבח ולסלון"
+   "איך מייבשים כביסה בחדר תינוק בלי שהיא תופסת את כל החדר",
+   "שגרת בוקר עמוסה: 5 מוצרי טיפוח קטנים שחוסכים זמן",
+   "מתנות לילדים בני 6–10: משחקי חשיבה ויצירה, מדריך לבחירה"
   ],
   "coupons": 17,
   "claude": {
-   "calls": 19,
-   "input": 33518,
-   "output": 21767,
+   "calls": 15,
+   "input": 31691,
+   "output": 26876,
    "batched": 14
   },
   "telegram": {
