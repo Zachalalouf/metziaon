@@ -322,7 +322,7 @@ def page(path, title, desc, body, r, image="", on="", mbar="", ld=(), og_type="w
 <div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a><a href="{r}coupons.html">קופונים</a></div>
 <div><h3>מידע משפטי</h3>{flegal}</div></div>
 <div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם (<a href="{r}disclosure.html">פרטים</a>). המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות. האתר עצמאי ואינו קשור רשמית לאליאקספרס. © {NOW.year} צח אללוף. האתר והסוכן נבנו על ידי <a href="https://www.zach-tech.co.il/">ZACH TECH</a>.</div></div></footer>
-{mbar}{ld_json(ld)}<script src="{r}app.js" defer></script></body></html>'''
+{mbar}{ld_json(ld)}<script src="{r}app.js" defer></script><script src="{r}assistant.js" defer></script></body></html>'''
     f = OUT / path
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(clean_urls(html), "utf-8")
@@ -409,6 +409,7 @@ def build():
     OUT.mkdir()
     shutil.copy(ROOT / "site/style.css", OUT / "style.css")
     shutil.copy(ROOT / "site/app.js", OUT / "app.js")
+    shutil.copy(ROOT / "site/assistant.js", OUT / "assistant.js")
     shutil.copy(ROOT / "site/_headers", OUT / "_headers")  # security headers on Cloudflare Pages
     shutil.copytree(ROOT / "site/admin", OUT / "admin", dirs_exist_ok=True)  # the admin panel (static; data via /api/admin)
     if (ROOT / "site/og.png").exists():
@@ -589,7 +590,7 @@ def build():
 
     # ---------- search ----------
     idx = [{"i": safe_id(p["id"]), "t": p["title"], "s": p.get("short", ""), "k": " ".join(p.get("keywords") or []) + " " + cat(p.get("cat"))["name"],
-            "p": nis(p.get("price")), "m": thumb(p), "f": https(p.get("img")), "r": round(p.get("rating") or 0), "o": int(p.get("orders") or 0)} for p in P]
+            "p": nis(p.get("price")), "m": thumb(p), "f": https(p.get("img")), "r": round(p.get("rating") or 0), "o": int(p.get("orders") or 0), "c": p.get("cat", "")} for p in P]
     (OUT / "search.json").write_text(json.dumps(idx, ensure_ascii=False), "utf-8")
     page("search.html", f"חיפוש | {SITE}", "חיפוש מוצרים",
          '<section class="wrap" style="padding-block:32px 64px"><div class="lh"><h1 id="sh">חיפוש</h1></div><div id="res" class="grid"></div></section>', r, noindex=True)

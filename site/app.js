@@ -56,9 +56,8 @@
     const input = document.querySelector('.search input');
     if (input) input.value = q;
     document.getElementById('sh').textContent = q ? `תוצאות עבור "${q}"` : 'חיפוש';
-    fetch('search.json').then(r => r.json()).then(data => {
-      const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-      const hit = words.length ? data.filter(p => words.every(w => (p.t + ' ' + p.s + ' ' + p.k).toLowerCase().includes(w))) : data;
+    fetch('/search.json').then(r => r.json()).then(data => {
+      const hit = q.trim() ? window.zsRank(data, q).map(x => x.p) : data;
       if (!hit.length) {
         res.className = '';
         res.innerHTML = '<div class="empty"><b>לא מצאנו מוצרים לחיפוש הזה</b>נסו מילה כללית יותר, למשל "מטבח" או "טלפון".</div>';
