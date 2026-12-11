@@ -102,6 +102,9 @@
     $("#topPages").innerHTML = s.pages.map(p => row(pageName(p.path), p.n, p.path)).join("") || empty;
     topClicks = s.clicks;
     renderClicks();
+    $("#searched").innerHTML = (s.searched || []).map(x => `<li><span>${esc(x.q)}<em>${x.results ? `${num(x.results)} תוצאות` : "אין תוצאות"}</em></span><b>${num(x.n)}</b></li>`).join("") || empty;
+    $("#missed").innerHTML = (s.missed || []).map(x => `<li><span>${esc(x.q)}<em>${num(x.n)} פעמים</em></span><button type="button" class="small" data-want="${esc(x.q)}">למצוא</button></li>`).join("")
+      || '<li class="muted">אין חיפושים בלי תוצאות</li>';
     const SRC = { direct: "ישיר / קישור שמור", search: "מנועי חיפוש", telegram: "טלגרם" };
     $("#refs").innerHTML = s.refs.map(r => row(SRC[r.src] || r.src, r.n)).join("") || empty;
   }
@@ -149,6 +152,31 @@
     }
   });
 
+  // ---------- wanted searches ----------
+  function renderWanted() {
+    const list = (DATA?.wanted || []).slice().reverse();
+    $("#wanted").innerHTML = list.map(w => `<li><span>${esc(w.term)}<em>${w.done ? (w.found ? `נוספו ${num(w.found)} מוצרים` : "לא נמצאו מוצרים מתאימים") : "ממתין להרצה הבאה"}</em></span>`
+      + `<button type="button" class="small ghost" data-unwant="${esc(w.term)}">הסרה</button></li>`).join("") || '<li class="muted">אין בקשות</li>';
+  }
+  async function want(term, remove) {
+    const r = await api("wanted", { body: { term, remove: !!remove } });
+    if (DATA) DATA.wanted = r.wanted;
+    renderWanted();
+    toast(remove ? "הוסר." : `"${term}" נשלח לסוכן. הוא יחפש בהרצה הבאה.`);
+  }
+  document.addEventListener("click", async ev => {
+    const b = ev.target.closest("[data-want],[data-unwant]");
+    if (!b) return;
+    b.disabled = true;
+    try { await want(b.dataset.want || b.dataset.unwant, !!b.dataset.unwant); } catch (e) { toast(e.message); } finally { b.disabled = false; }
+  });
+  $("#wantForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const t = ev.target.term.value.trim();
+    if (!t) return;
+    try { await want(t); ev.target.reset(); } catch (e) { toast(e.message); }
+  });
+
   // ---------- catalog ----------
   async function loadCatalog() {
     try {
@@ -165,6 +193,7 @@
         + (lr.claude ? `<br><span class="muted">Claude: ${num(lr.claude.calls)} קריאות, ${num(lr.claude.input)} טוקנים נכנסים, ${num(lr.claude.output)} יוצאים${lr.claude.batched ? ` (${num(lr.claude.batched)} בחצי מחיר)` : ""}</span>` : "")
       : "עוד אין נתונים.";
     fillSettings(DATA.settings);
+    renderWanted();
     renderProducts();
     renderArticles();
     renderClicks();

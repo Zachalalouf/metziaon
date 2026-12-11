@@ -91,3 +91,6 @@ dialog form{padding:20px;display:flex;flex-direction:column;gap:12px}
 }
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 .acts a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:var(--g);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.list li .small{min-height:30px;padding:0 10px;font-size:13px;flex:none}
+.list li em{font-style:normal;color:var(--mut);font-size:12.5px;margin-inline-start:6px}
+.want{display:flex;gap:8px;margin-top:12px}.want input{min-height:38px}

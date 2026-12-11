@@ -131,13 +131,15 @@ async function stats(env, url) {
   await ensureSchema(db);
   const days = Math.min(90, Math.max(1, +url.searchParams.get("days") || 30));
   const from = today(days - 1);
-  const [views, uniq, clicks, pages, top, refs] = await Promise.all([
+  const [views, uniq, clicks, pages, top, refs, searched, missed] = await Promise.all([
     db.prepare("SELECT day, SUM(n) AS n FROM views WHERE day >= ?1 GROUP BY day").bind(from).all(),
     db.prepare("SELECT day, COUNT(*) AS n FROM visitors WHERE day >= ?1 GROUP BY day").bind(from).all(),
     db.prepare("SELECT day, SUM(n) AS n FROM clicks WHERE day >= ?1 GROUP BY day").bind(from).all(),
     db.prepare("SELECT path, SUM(n) AS n FROM views WHERE day >= ?1 GROUP BY path ORDER BY n DESC LIMIT 15").bind(from).all(),
     db.prepare("SELECT pid, SUM(n) AS n FROM clicks WHERE day >= ?1 GROUP BY pid ORDER BY n DESC LIMIT 15").bind(from).all(),
     db.prepare("SELECT src, SUM(n) AS n FROM refs WHERE day >= ?1 GROUP BY src ORDER BY n DESC LIMIT 10").bind(from).all(),
+    db.prepare("SELECT q, SUM(n) AS n, MIN(results) AS results FROM searches WHERE day >= ?1 GROUP BY q ORDER BY n DESC LIMIT 15").bind(from).all(),
+    db.prepare("SELECT q, SUM(n) AS n FROM searches WHERE day >= ?1 GROUP BY q HAVING MAX(results) <= 1 ORDER BY n DESC LIMIT 15").bind(from).all(),
   ]);
   // keep the visitor table small: only daily hashes of the last 100 days
   await db.prepare("DELETE FROM visitors WHERE day < ?1").bind(today(100)).run();
@@ -148,7 +150,8 @@ async function stats(env, url) {
     const d = today(i);
     series.push({ day: d, views: v[d] || 0, visitors: u[d] || 0, clicks: c[d] || 0 });
   }
-  return { ready: true, series, pages: pages.results || [], clicks: top.results || [], refs: refs.results || [] };
+  return { ready: true, series, pages: pages.results || [], clicks: top.results || [], refs: refs.results || [],
+           searched: searched.results || [], missed: missed.results || [] };
 }
 
 async function catalog(env) {
@@ -157,6 +160,7 @@ async function catalog(env) {
     readJSON(env, "data/overrides.json").catch(() => ({ data: {} })), readJSON(env, "config.json"),
     readJSON(env, "data/state.json").catch(() => ({ data: {} })),
   ]);
+  const w = await readJSON(env, "data/wanted.json").catch(() => ({ data: [] }));
   const ov = o.data || {};
   const cfg = c.data;
   return {
@@ -177,6 +181,7 @@ async function catalog(env) {
       blocked_words: cfg.quality.blocked_words || [],
     },
     last_run: (s.data || {}).last_run || null,
+    wanted: Array.isArray(w.data) ? w.data : [],
   };
 }
 
@@ -251,6 +256,21 @@ async function runAgent(env, b) {
   return { ok: true, message: parts.join(" ") };
 }
 
+// products visitors looked for and did not find: the agent searches for them on its next run
+async function wanted(env, b) {
+  const term = clean(b.term, 60).replace(/[<>]/g, "").trim();
+  if (term.length < 2) throw new Error("חסרה מילת חיפוש");
+  const next = await updateJSON(env, "data/wanted.json", data => {
+    const list = Array.isArray(data) ? data : [];
+    const cur = list.find(x => x.term === term);
+    if (b.remove) return list.filter(x => x.term !== term);
+    if (!cur) list.push({ term, at: Date.now() });
+    else if (cur.done) { delete cur.done; delete cur.found; cur.at = Date.now(); }
+    return list.slice(-100);
+  }, `admin: חיפוש מבוקש "${term}"`);
+  return { ok: true, wanted: next };
+}
+
 async function runs(env) {
   try {
     const r = await (await gh(env, "actions/runs?per_page=6")).json();
@@ -279,6 +299,7 @@ export async function onRequest(ctx) {
     if (route === "override" && method === "POST") return json(await override(env, body));
     if (route === "settings" && method === "POST") return json(await settings(env, body));
     if (route === "run" && method === "POST") return json(await runAgent(env, body));
+    if (route === "wanted" && method === "POST") return json(await wanted(env, body));
     return json({ error: "לא נמצא" }, 404);
   } catch (e) {
     return json({ error: String(e.message || e) }, e.status && e.status < 500 ? 400 : 500);

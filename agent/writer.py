@@ -180,6 +180,24 @@ JSON: {{"articles": [{{"cat": "id", "topic": "כותרת עבודה", "style": "
                             "keywords": [str(k).lower()[:40] for k in (a.get("keywords") or [])][:2]})
         return out[:n]
 
+    def wanted(self, terms, cats):
+        """Hebrew searches visitors made (and found nothing) -> category + English AliExpress search terms. One small call."""
+        if self.dry:
+            return {t: {"cat": cats[0]["id"], "keywords": ["demo " + str(i)]} for i, t in enumerate(terms)}
+        cl = ", ".join(f'{c["id"]}={c["name"]}' for c in cats)
+        prompt = f"""מבקרים חיפשו באתר ולא מצאו: {" | ".join(terms)}
+לכל חיפוש: הקטגוריה המתאימה מתוך {cl}, ו־2 מונחי חיפוש באנגלית לאליאקספרס (2–4 מילים, בלי מותגים).
+חיפוש לא הגיוני, לא חוקי, מסוכן או לא מתאים לאתר משפחתי: "cat": null.
+JSON: {{"items": [{{"term": "...", "cat": "id", "keywords": ["...", "..."]}}]}}"""
+        res = self._ask(prompt, max_tokens=120 + 70 * len(terms))
+        ids = {c["id"] for c in cats}
+        out = {}
+        for x in res.get("items", []):
+            if isinstance(x, dict) and x.get("term") in terms:
+                out[x["term"]] = {"cat": x.get("cat") if x.get("cat") in ids else None,
+                                  "keywords": [str(k).lower()[:40] for k in (x.get("keywords") or [])][:2]}
+        return out
+
     def keywords(self, cat_name, used):
         """Fresh English search terms for a category whose list ran out."""
         if self.dry:

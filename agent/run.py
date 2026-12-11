@@ -331,14 +331,48 @@ def candidates_for(cat, raws, products, q, blocked, have, limit):
     return out
 
 
-def add_products(ali, writer, cfg, products, state, plan, per_cat):
+def plan_wanted(writer, cfg, wanted):
+    """Turn up to 3 pending visitor searches into extra search terms for this run."""
+    pending = [w for w in wanted if not w.get("done")][:3]
+    if not pending:
+        return {}
+    try:
+        mapped = writer.wanted([w["term"] for w in pending], cfg["categories"])
+    except Exception as e:
+        log("wanted searches failed:", e)
+        return {}
+    extra = {}
+    for w in pending:
+        m = mapped.get(w["term"]) or {}
+        if not m.get("cat") or not m.get("keywords"):
+            w["done"], w["found"] = int(time.time() * 1000), 0  # not something we can or should add
+            log(f"  wanted '{w['term']}': skipped")
+            continue
+        w["_kws"] = m["keywords"]
+        e = extra.setdefault(m["cat"], {"keywords": [], "terms": []})
+        e["keywords"] += m["keywords"]
+        e["terms"].append(w["term"])
+        log(f"  wanted '{w['term']}' -> {m['cat']} {m['keywords']}")
+    return extra
+
+
+def close_wanted(wanted, added):
+    now = int(time.time() * 1000)
+    for w in wanted:
+        kws = w.pop("_kws", None)
+        if kws is not None:
+            w["done"], w["found"] = now, sum(1 for p in added if p.get("found_by") in kws)
+
+
+def add_products(ali, writer, cfg, products, state, plan, per_cat, extra_kws=None):
     q = cfg["quality"]
     blocked = blocked_re(q)
     have = {p.get("ali_id") for p in products}
     topic_by_cat = {a["cat"]: a for a in plan}
     added, jobs, slices, gathered = [], {}, {}, {}
     for cat in cfg["categories"]:
-        kws = list(topic_by_cat.get(cat["id"], {}).get("keywords", []))
+        want = (extra_kws or {}).get(cat["id"], {"keywords": [], "terms": []})
+        kws = list(want["keywords"]) + list(topic_by_cat.get(cat["id"], {}).get("keywords", []))
         kws += next_keywords(cat, state, writer, max(1, cfg.get("keywords_per_category", 3) - len(kws)))
         raws = []
         for kw in kws:
@@ -365,10 +399,15 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
                 except AliError as e:
                     log("  search failed:", kw, e)
             cands = candidates_for(cat, raws, products, q, blocked, have, limit)
+        if want["keywords"]:  # candidates for visitor requests go first, so the writer sees them
+            first = [r for r in cands if r.get("_kw") in want["keywords"]][:3]
+            cands = first + [r for r in cands if r not in first]
         if not cands:
             log(f"  {cat['id']}: no good candidates ({len(raws)} scanned)")
             continue
         topic = topic_by_cat.get(cat["id"], {}).get("topic", "")
+        if want["terms"]:  # visitors searched for these and found nothing: prefer a fitting product
+            topic = (topic + "; " if topic else "") + "מבקרים חיפשו ולא מצאו: " + ", ".join(want["terms"]) + " – אם יש מועמד מתאים, כלול אותו"
         titles = [p["title"] for p in products if p.get("cat") == cat["id"]]
         # one request per 5 products, each with its own slice of candidates; all categories go out in one batch
         left, pool, j = per_cat, list(cands), 0
@@ -405,6 +444,7 @@ def add_products(ali, writer, cfg, products, state, plan, per_cat):
                 continue
             kinds.add(type_key(w.get("title")))
             p = build_product(r, cat, w)
+            p["found_by"] = r.get("_kw", "")
             products.append(p)
             have.add(p["ali_id"])
             added.append(p)
@@ -601,7 +641,12 @@ def main():
     n_art = cfg["articles_per_run"] if a.articles is None else a.articles
     per_cat = cfg["products_per_category"] if a.products is None else a.products
     plan = plan_articles(writer, cfg, articles, state, n_art)
-    added = add_products(ali, writer, cfg, products, state, plan, per_cat) if per_cat > 0 else []
+    wanted = load("wanted.json", [])
+    extra = plan_wanted(writer, cfg, wanted) if per_cat > 0 else {}
+    added = add_products(ali, writer, cfg, products, state, plan, per_cat, extra) if per_cat > 0 else []
+    if wanted:
+        close_wanted(wanted, added)
+        save("wanted.json", wanted)
     arts = write_articles(writer, cfg, products, articles, plan, added) if n_art > 0 else []
     coupons = build_coupons(products)
     tg = Telegram(cfg["site_url"], dry=a.dry_run)

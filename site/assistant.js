@@ -91,6 +91,14 @@
     return out.sort((a, b) => b.score - a.score);
   };
 
+  // what people look for (no personal data): helps decide which products to add
+  window.zsLog = (q, n) => {
+    try {
+      const body = JSON.stringify({ q, n });
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/api/q', body))) fetch('/api/q', { method: 'POST', body, keepalive: true });
+    } catch {}
+  };
+
   // ---------- the chat widget ----------
   if (document.querySelector('.zs-chat') || /^\/admin/.test(location.pathname)) return;
   const SUGGEST = ['מתנה לילד עד 50 ₪', 'אביזר לרכב', 'סידור למטבח', 'משהו לכלב', 'גאדג׳ט לטלפון עד 30 ₪'];
@@ -152,6 +160,7 @@
       return;
     }
     const want = parse(q);
+    window.zsLog(q, list.length);
     if (!list.length) {
       wait.innerHTML = `לא מצאתי מוצר שמתאים ל"${esc(q)}"${want.max ? ` עד ₪${want.max}` : ''}. נסו מילה כללית יותר, או אחד מאלה:${chips(SUGGEST.slice(0, 3))}`;
       return;

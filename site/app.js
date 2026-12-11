@@ -58,6 +58,7 @@
     document.getElementById('sh').textContent = q ? `תוצאות עבור "${q}"` : 'חיפוש';
     fetch('/search.json').then(r => r.json()).then(data => {
       const hit = q.trim() ? window.zsRank(data, q).map(x => x.p) : data;
+      if (q.trim() && window.zsLog) window.zsLog(q, hit.length);
       if (!hit.length) {
         res.className = '';
         res.innerHTML = '<div class="empty"><b>לא מצאנו מוצרים לחיפוש הזה</b>נסו מילה כללית יותר, למשל "מטבח" או "טלפון".</div>';
