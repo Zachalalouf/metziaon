@@ -37,6 +37,18 @@ jobs:
           pip install -q Pillow
           python -c "from PIL import features; print('raqm:', features.check('raqm'))"
           if [ -n "$IDS" ]; then python tools/reels.py --ids "$IDS" --send; else python tools/reels.py --pick "${COUNT:-2}" --send; fi
+      # the latest videos also go to the "reels" branch (replaced each time), easy to open from a phone
+      - name: הסרטונים האחרונים לענף reels
+        if: always()
+        continue-on-error: true
+        run: |
+          [ -n "$(ls out/reels/*.mp4 2>/dev/null)" ] || exit 0
+          cd out/reels
+          git init -q && git checkout -q -b reels
+          git config user.name "metziaon-agent" && git config user.email "agent@users.noreply.github.com"
+          git add . && git commit -qm "סרטונים $(date +%F)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" reels
+
       - uses: actions/upload-artifact@v4
         with:
           name: reels

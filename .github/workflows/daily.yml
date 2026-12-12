@@ -90,6 +90,18 @@ jobs:
           pip install -q Pillow
           python tools/reels.py --send
 
+      # the latest videos also go to the "reels" branch (replaced each time), easy to open from a phone
+      - name: הסרטונים האחרונים לענף reels
+        if: always()
+        continue-on-error: true
+        run: |
+          [ -n "$(ls out/reels/*.mp4 2>/dev/null)" ] || exit 0
+          cd out/reels
+          git init -q && git checkout -q -b reels
+          git config user.name "metziaon-agent" && git config user.email "agent@users.noreply.github.com"
+          git add . && git commit -qm "סרטונים $(date +%F)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" reels
+
       - name: שמירת הסרטונים (להורדה מ־GitHub, 7 ימים)
         if: always()
         uses: actions/upload-artifact@v4
