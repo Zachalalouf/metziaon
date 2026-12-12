@@ -74,6 +74,31 @@ jobs:
           [ -n "$NART" ] && ARGS+=(--articles "$NART")
           python agent/run.py "${ARGS[@]}"
 
+      # short vertical videos of new products for TikTok / Instagram Reels, sent to the private Telegram chat
+      - name: סרטונים לטיקטוק ולאינסטגרם
+        if: (github.event_name != 'push' || contains(github.event.head_commit.message, '[run-agent')) && !contains(github.event.head_commit.message, 'only=')
+        continue-on-error: true
+        env:
+          ALI_APP_KEY: ${{ secrets.ALI_APP_KEY }}
+          ALI_APP_SECRET: ${{ secrets.ALI_APP_SECRET }}
+          ALI_TRACKING_ID: ${{ secrets.ALI_TRACKING_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_REELS_CHAT: ${{ secrets.TELEGRAM_REELS_CHAT }}
+        run: |
+          sudo apt-get install -y -qq libraqm0 libfribidi0 > /dev/null 2>&1 || true
+          which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q Pillow
+          python tools/reels.py --send
+
+      - name: שמירת הסרטונים (להורדה מ־GitHub, 7 ימים)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels
+          path: out/reels
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: שמירת הנתונים
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[run-agent')
         run: |

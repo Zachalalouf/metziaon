@@ -1,0 +1,45 @@
+# Videos on demand: run from the Actions tab, or by changing trigger/reels.txt. Downloads stay 7 days.
+name: reels
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "כמה סרטונים"
+        default: "2"
+      ids:
+        description: "מזהי מוצרים (אופציונלי, מופרדים בפסיק)"
+        default: ""
+  push:
+    branches: [main]
+    paths: ["trigger/reels.txt", "tools/reels.py"]
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: סרטונים
+        env:
+          ALI_APP_KEY: ${{ secrets.ALI_APP_KEY }}
+          ALI_APP_SECRET: ${{ secrets.ALI_APP_SECRET }}
+          ALI_TRACKING_ID: ${{ secrets.ALI_TRACKING_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_REELS_CHAT: ${{ secrets.TELEGRAM_REELS_CHAT }}
+          COUNT: ${{ github.event.inputs.count }}
+          IDS: ${{ github.event.inputs.ids }}
+        run: |
+          sudo apt-get install -y -qq libraqm0 libfribidi0 > /dev/null 2>&1 || true
+          which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q Pillow
+          python -c "from PIL import features; print('raqm:', features.check('raqm'))"
+          if [ -n "$IDS" ]; then python tools/reels.py --ids "$IDS" --send; else python tools/reels.py --pick "${COUNT:-2}" --send; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reels
+          path: out/reels
+          retention-days: 7
+          if-no-files-found: ignore

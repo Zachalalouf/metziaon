@@ -352,5 +352,6 @@
     "articles_per_run": 1
   },
   "batch_wait_minutes": 50,
-  "remove_after_days": 21
+  "remove_after_days": 21,
+  "reels_per_run": 2
 }
