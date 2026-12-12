@@ -39,7 +39,12 @@
     "wireless desk pad mat",
     "pen holder cup set",
     "file folder storage box",
-    "monitor riser shelf"
+    "monitor riser shelf",
+    "foldable study cushion",
+    "bookend metal stand",
+    "label maker tape",
+    "desk drawer organizer tray",
+    "mini whiteboard for kids"
    ]
   },
   "pets": {
@@ -73,7 +78,10 @@
     "dog poop bag holder",
     "cat scratcher",
     "pet hair remover",
-    "dog water bottle portable"
+    "dog water bottle portable",
+    "pet bed",
+    "cat litter mat",
+    "pet water fountain"
    ]
   },
   "sport": {
@@ -121,7 +129,8 @@
     "water filter portable",
     "mosquito net camping",
     "tactical flashlight",
-    "compass with lanyard"
+    "compass with lanyard",
+    "emergency survival blanket"
    ]
   },
   "beauty": {
@@ -168,7 +177,8 @@
     "hair straightener brush",
     "silicone shower cap",
     "electric foot file",
-    "face roller jade"
+    "face roller jade",
+    "under eye patches gel"
    ]
   },
   "car": {
@@ -204,7 +214,10 @@
     "tire inflator portable",
     "car sun shade",
     "car cleaning gel",
-    "backseat organizer kids"
+    "backseat organizer kids",
+    "led car interior light",
+    "car windshield snow cover",
+    "car door edge guards"
    ]
   },
   "kitchen": {
@@ -254,7 +267,11 @@
     "mandoline slicer adjustable",
     "onion holder chopping",
     "salad spinner large",
-    "pizza cutter wheel"
+    "pizza cutter wheel",
+    "knife sharpener manual",
+    "spatula heat resistant set",
+    "popcorn maker stovetop",
+    "meat tenderizer mallet"
    ]
   },
   "tools": {
@@ -292,7 +309,10 @@
     "stud finder",
     "work gloves",
     "magnetic pickup tool",
-    "adjustable wrench set"
+    "adjustable wrench set",
+    "soldering iron kit",
+    "utility knife blades",
+    "impact driver bits"
    ]
   },
   "tech": {
@@ -338,7 +358,10 @@
     "rechargeable mosquito zapper",
     "under cabinet motion light",
     "silicone food storage bags",
-    "retractable hose nozzle"
+    "retractable hose nozzle",
+    "smart door lock",
+    "digital kitchen scale",
+    "bathroom shower head filter"
    ]
   },
   "home": {
@@ -381,7 +404,10 @@
     "over door hanger",
     "kitchen cabinet organizer",
     "collapsible storage box",
-    "hanging toiletry bag"
+    "hanging toiletry bag",
+    "bed under storage",
+    "cable management box",
+    "pantry storage container"
    ]
   },
   "kids": {
@@ -417,7 +443,10 @@
     "stem toys",
     "kids backpack",
     "baby feeding",
-    "outdoor toys kids"
+    "outdoor toys kids",
+    "kids storage bins",
+    "toddler step stool",
+    "kids drawing mat"
    ]
   },
   "baby": {
@@ -431,32 +460,20 @@
     "toddler silicone plate set",
     "baby crib bedding set",
     "baby teething toy",
-    "kids reusable snack container"
+    "kids reusable snack container",
+    "baby bath toy organizer",
+    "newborn swaddle blanket",
+    "baby feeding spoon set",
+    "breast pump accessories",
+    "baby crib mobile",
+    "toddler potty training seat",
+    "baby sun hat",
+    "kids rain boots",
+    "baby shoes soft sole",
+    "baby bib waterproof"
    ],
    "used": [
-    "diaper bag backpack",
-    "silicone baby bib",
-    "baby nail trimmer electric",
-    "stroller organizer bag",
-    "baby bath thermometer",
-    "baby bottle drying rack",
-    "portable changing pad",
-    "baby food freezer tray",
-    "maternity pillow",
-    "baby hair brush set",
-    "nursing cover",
-    "baby bottle warmer portable",
-    "baby wipes dispenser",
-    "pregnancy belly support belt",
-    "baby monitor camera",
-    "baby sleep sack",
-    "toddler learning toys",
-    "baby safety gate",
-    "kids car seat cover",
-    "baby milk powder dispenser",
-    "toddler silicone plate set",
-    "baby crib bedding set",
-    "baby teething toy"
+    "diaper bag backpack"
    ]
   }
  },
@@ -476,14 +493,14 @@
   "kitchen": 1797002926,
   "pets": 1797053327,
   "car": 1797002926,
-  "sport": 1796916362,
+  "sport": 1797089042,
   "kids": 1796966907,
   "tech": 1797053327,
-  "beauty": 1796966907,
+  "beauty": 1797089042,
   "home": 1797053327,
   "office": 1797002926,
   "tools": 1796829935,
-  "baby": 1796966907
+  "baby": 1797089042
  },
  "style_i": 5,
  "topics_used": [
@@ -505,35 +522,35 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-12 05:35 UTC",
-  "products": 23,
+  "at": "2026-12-12 15:30 UTC",
+  "products": 25,
   "by_category": {
    "kitchen": 2,
-   "home": 1,
-   "tools": 2,
-   "tech": 1,
-   "car": 2,
+   "home": 2,
+   "tools": 3,
+   "tech": 3,
+   "car": 3,
    "kids": 3,
-   "baby": 3,
+   "baby": 2,
    "beauty": 3,
-   "sport": 1,
-   "pets": 2,
-   "office": 3
+   "sport": 3,
+   "pets": 0,
+   "office": 1
   },
   "articles": [
-   "איך לשמור על הבית נקי מפרווה ושיער של חיות מחמד: 6 כלים שעושים את ההבדל",
-   "מתנות טכנולוגיות מתחת ל־100 ש״ח לבני נוער: 5 גאדג׳טים שימושיים ליום יום",
-   "סדר בארון המטבח: 5 מוצרי אחסון קטנים שעושים מקום לכל כלי"
+   "מה לבדוק בעגלת טיולים קלה לפני שקונים: משקל, מתקפל ותא אחסון",
+   "5 מוצרים שכדאי לקחת לחוף או לשטח עם הילדים ביום אחד",
+   "איך מטפלים בעור יבש בחורף: מוצרים פשוטים שעושים הבדל בשגרה"
   ],
   "coupons": 17,
   "claude": {
-   "calls": 15,
-   "input": 31482,
-   "output": 20263,
+   "calls": 16,
+   "input": 32639,
+   "output": 21315,
    "batched": 14
   },
   "telegram": {
-   "sent": 8,
+   "sent": 7,
    "errors": []
   },
   "last_bad_answer": null
