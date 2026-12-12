@@ -13,6 +13,9 @@ on:
     branches: [main]
     paths: ["trigger/reels.txt", "tools/reels.py"]
 
+permissions:
+  contents: write
+
 jobs:
   reels:
     runs-on: ubuntu-latest
