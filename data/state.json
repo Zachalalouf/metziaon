@@ -34,7 +34,12 @@
     "sticky notes",
     "desk lamp",
     "school backpack",
-    "magnetic whiteboard fridge"
+    "magnetic whiteboard fridge",
+    "adjustable document holder",
+    "wireless desk pad mat",
+    "pen holder cup set",
+    "file folder storage box",
+    "monitor riser shelf"
    ]
   },
   "pets": {
@@ -67,7 +72,8 @@
     "automatic pet feeder",
     "dog poop bag holder",
     "cat scratcher",
-    "pet hair remover"
+    "pet hair remover",
+    "dog water bottle portable"
    ]
   },
   "sport": {
@@ -112,7 +118,10 @@
     "headlamp rechargeable",
     "picnic blanket waterproof",
     "camping cookware set",
-    "water filter portable"
+    "water filter portable",
+    "mosquito net camping",
+    "tactical flashlight",
+    "compass with lanyard"
    ]
   },
   "beauty": {
@@ -156,7 +165,10 @@
     "hair dryer diffuser",
     "facial steamer device",
     "cotton pads reusable",
-    "hair straightener brush"
+    "hair straightener brush",
+    "silicone shower cap",
+    "electric foot file",
+    "face roller jade"
    ]
   },
   "car": {
@@ -189,7 +201,10 @@
     "dash cam",
     "car charger fast",
     "car trunk organizer",
-    "tire inflator portable"
+    "tire inflator portable",
+    "car sun shade",
+    "car cleaning gel",
+    "backseat organizer kids"
    ]
   },
   "kitchen": {
@@ -235,7 +250,11 @@
     "measuring cups stackable set",
     "bread knife serrated",
     "tea infuser strainer",
-    "cutting board non slip"
+    "cutting board non slip",
+    "mandoline slicer adjustable",
+    "onion holder chopping",
+    "salad spinner large",
+    "pizza cutter wheel"
    ]
   },
   "tools": {
@@ -270,7 +289,10 @@
     "multimeter",
     "wall mount bracket",
     "drill bit set",
-    "stud finder"
+    "stud finder",
+    "work gloves",
+    "magnetic pickup tool",
+    "adjustable wrench set"
    ]
   },
   "tech": {
@@ -315,7 +337,8 @@
     "adjustable laptop riser",
     "rechargeable mosquito zapper",
     "under cabinet motion light",
-    "silicone food storage bags"
+    "silicone food storage bags",
+    "retractable hose nozzle"
    ]
   },
   "home": {
@@ -357,7 +380,8 @@
     "fridge storage bins",
     "over door hanger",
     "kitchen cabinet organizer",
-    "collapsible storage box"
+    "collapsible storage box",
+    "hanging toiletry bag"
    ]
   },
   "kids": {
@@ -390,7 +414,10 @@
     "kids puzzle",
     "bath toys",
     "kids art supplies",
-    "stem toys"
+    "stem toys",
+    "kids backpack",
+    "baby feeding",
+    "outdoor toys kids"
    ]
   },
   "baby": {
@@ -424,7 +451,12 @@
     "baby monitor camera",
     "baby sleep sack",
     "toddler learning toys",
-    "baby safety gate"
+    "baby safety gate",
+    "kids car seat cover",
+    "baby milk powder dispenser",
+    "toddler silicone plate set",
+    "baby crib bedding set",
+    "baby teething toy"
    ]
   }
  },
@@ -442,13 +474,13 @@
  },
  "art_cat_last": {
   "kitchen": 1797002926,
-  "pets": 1796916362,
+  "pets": 1797053327,
   "car": 1797002926,
   "sport": 1796916362,
   "kids": 1796966907,
-  "tech": 1796850024,
+  "tech": 1797053327,
   "beauty": 1796966907,
-  "home": 1796916362,
+  "home": 1797053327,
   "office": 1797002926,
   "tools": 1796829935,
   "baby": 1796966907
@@ -473,31 +505,35 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-11 15:35 UTC",
+  "at": "2026-12-12 05:35 UTC",
   "products": 23,
   "by_category": {
-   "kitchen": 3,
+   "kitchen": 2,
    "home": 1,
-   "tools": 1,
+   "tools": 2,
    "tech": 1,
-   "car": 0,
+   "car": 2,
    "kids": 3,
    "baby": 3,
    "beauty": 3,
-   "sport": 3,
-   "pets": 3,
-   "office": 2
+   "sport": 1,
+   "pets": 2,
+   "office": 3
   },
-  "articles": [],
+  "articles": [
+   "איך לשמור על הבית נקי מפרווה ושיער של חיות מחמד: 6 כלים שעושים את ההבדל",
+   "מתנות טכנולוגיות מתחת ל־100 ש״ח לבני נוער: 5 גאדג׳טים שימושיים ליום יום",
+   "סדר בארון המטבח: 5 מוצרי אחסון קטנים שעושים מקום לכל כלי"
+  ],
   "coupons": 17,
   "claude": {
    "calls": 15,
-   "input": 32421,
-   "output": 23098,
+   "input": 31482,
+   "output": 20263,
    "batched": 14
   },
   "telegram": {
-   "sent": 6,
+   "sent": 8,
    "errors": []
   },
   "last_bad_answer": null
