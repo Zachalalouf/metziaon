@@ -179,9 +179,13 @@ def gradient(h, top_alpha, bottom_alpha):
 
 def price_tag(d, cx, cy, price, size=150):
     d.ellipse((cx - size, cy - size, cx + size, cy + size), fill=YELLOW)
-    f_big, f_small = font("disp", int(size * 0.78)), font("bold", int(size * 0.28))
-    d.text((cx, cy - size * 0.36), "רק", font=f_small, fill=INK, anchor="mm", direction="rtl", language="he")
-    d.text((cx, cy + size * 0.14), f"₪{price}", font=f_big, fill=INK, anchor="mm")
+    f_big, f_cur, f_small = font("disp", int(size * 0.78)), font("bold", int(size * 0.42)), font("bold", int(size * 0.28))
+    d.text((cx, cy - size * 0.38), "רק", font=f_small, fill=INK, anchor="mm", direction="rtl", language="he")
+    num, cur = str(price), "₪"  # the display font has no shekel sign: draw it in the text font
+    wn, wc = f_big.getlength(num), f_cur.getlength(cur)
+    x0 = cx - (wn + wc + 6) / 2
+    d.text((x0, cy + size * 0.18), cur, font=f_cur, fill=INK, anchor="lm")
+    d.text((x0 + wc + 6, cy + size * 0.14), num, font=f_big, fill=INK, anchor="lm")
 
 
 def check_icon(d, x, y, s, color):
