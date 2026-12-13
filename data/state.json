@@ -47,7 +47,8 @@
     "mini whiteboard for kids",
     "tablet holder for desk",
     "desk calendar wall",
-    "pencil sharpener manual"
+    "pencil sharpener manual",
+    "paper clip organizer"
    ]
   },
   "pets": {
@@ -87,7 +88,8 @@
     "pet water fountain",
     "cat tree tower",
     "dog chew toy durable",
-    "pet nail clipper"
+    "pet nail clipper",
+    "cat food storage container"
    ]
   },
   "sport": {
@@ -139,7 +141,10 @@
     "emergency survival blanket",
     "folding shovel outdoor",
     "paracord bracelet survival",
-    "fire starter kit"
+    "fire starter kit",
+    "sun shade canopy",
+    "cooling towel sports",
+    "ankle support brace"
    ]
   },
   "beauty": {
@@ -190,7 +195,10 @@
     "under eye patches gel",
     "lip exfoliator scrub",
     "hair oil serum argan",
-    "body brush exfoliating"
+    "body brush exfoliating",
+    "toenail clipper stainless",
+    "beard trimmer mini",
+    "razor shaving stand"
    ]
   },
   "car": {
@@ -232,7 +240,8 @@
     "car door edge guards",
     "car seat gap filler",
     "car steering wheel cover",
-    "car headrest hook"
+    "car headrest hook",
+    "car air freshener vent clip"
    ]
   },
   "kitchen": {
@@ -256,38 +265,22 @@
     "popcorn maker stovetop",
     "meat tenderizer mallet",
     "vegetable steamer basket",
-    "egg cooker boiler"
+    "egg cooker boiler",
+    "ice cube tray silicone",
+    "magnetic knife strip wall",
+    "lemon squeezer manual",
+    "corn stripper kernel tool",
+    "pasta drying rack",
+    "under cabinet paper towel holder",
+    "butter dish with lid",
+    "pepper grinder manual",
+    "kitchen timer magnetic",
+    "tortilla press cast iron"
    ],
    "used": [
     "kitchen gadgets",
     "kitchen organizer",
-    "coffee accessories",
-    "silicone kitchen utensils",
-    "vegetable chopper",
-    "spice rack",
-    "baking tools",
-    "food storage containers",
-    "kitchen scale digital",
-    "oil sprayer bottle",
-    "egg separator tool",
-    "herb scissors multi blade",
-    "garlic press stainless steel",
-    "pot lid holder rack",
-    "dish drying rack foldable",
-    "fruit peeler swivel",
-    "measuring cups stackable set",
-    "bread knife serrated",
-    "tea infuser strainer",
-    "cutting board non slip",
-    "mandoline slicer adjustable",
-    "onion holder chopping",
-    "salad spinner large",
-    "pizza cutter wheel",
-    "knife sharpener manual",
-    "spatula heat resistant set",
-    "popcorn maker stovetop",
-    "meat tenderizer mallet",
-    "vegetable steamer basket"
+    "coffee accessories"
    ]
   },
   "tools": {
@@ -329,7 +322,11 @@
     "soldering iron kit",
     "utility knife blades",
     "impact driver bits",
-    "pipe wrench"
+    "pipe wrench",
+    "wire stripper pliers",
+    "heat gun",
+    "caulk gun",
+    "cable tie gun"
    ]
   },
   "tech": {
@@ -381,7 +378,10 @@
     "bathroom shower head filter",
     "car phone holder magnetic",
     "wireless doorbell camera",
-    "led desk lamp usb"
+    "led desk lamp usb",
+    "hand vacuum cleaner mini",
+    "garlic press stainless steel",
+    "drawer organizer bamboo"
    ]
   },
   "home": {
@@ -430,7 +430,10 @@
     "pantry storage container",
     "corner shelf rack",
     "dish drying rack",
-    "bathroom shower caddy"
+    "bathroom shower caddy",
+    "fabric storage bins",
+    "bedside caddy organizer",
+    "rolling utility cart"
    ]
   },
   "kids": {
@@ -472,7 +475,10 @@
     "kids drawing mat",
     "baby safety gate",
     "kids night light",
-    "children's reading pillow"
+    "children's reading pillow",
+    "toddler play mat",
+    "kids chair set",
+    "sensory bin toys"
    ]
   },
   "baby": {
@@ -502,7 +508,10 @@
     "diaper bag backpack",
     "silicone baby bib",
     "baby nail trimmer electric",
-    "stroller organizer bag"
+    "stroller organizer bag",
+    "baby bath thermometer",
+    "baby bottle drying rack",
+    "portable changing pad"
    ]
   }
  },
@@ -520,14 +529,14 @@
  },
  "art_cat_last": {
   "kitchen": 1797139777,
-  "pets": 1797053327,
-  "car": 1797002926,
+  "pets": 1797175540,
+  "car": 1797175540,
   "sport": 1797089042,
   "kids": 1797139777,
   "tech": 1797053327,
   "beauty": 1797089042,
   "home": 1797053327,
-  "office": 1797002926,
+  "office": 1797175540,
   "tools": 1797139777,
   "baby": 1797089042
  },
@@ -551,35 +560,31 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-13 05:37 UTC",
-  "products": 26,
+  "at": "2026-12-13 15:32 UTC",
+  "products": 20,
   "by_category": {
    "kitchen": 3,
    "home": 2,
-   "tools": 3,
-   "tech": 3,
-   "car": 1,
-   "kids": 1,
-   "baby": 2,
+   "tools": 1,
+   "tech": 1,
+   "car": 2,
+   "kids": 3,
+   "baby": 0,
    "beauty": 3,
-   "sport": 3,
-   "pets": 2,
-   "office": 3
+   "sport": 1,
+   "pets": 3,
+   "office": 1
   },
-  "articles": [
-   "איך מתקנים דברים קטנים בבית בלי לאבד ברגים: סט כלים בסיסי לכל דירה",
-   "מטבח מסודר ליום חול עמוס: 5 כלים שמקצרים את הכנת הארוחה",
-   "מתנות לילדים שאוהבים לרוץ בחוץ: 4 מוצרים מתחת ל־50 ש\"ח"
-  ],
-  "coupons": 17,
+  "articles": [],
+  "coupons": 18,
   "claude": {
-   "calls": 15,
-   "input": 32247,
-   "output": 22118,
+   "calls": 16,
+   "input": 32804,
+   "output": 21190,
    "batched": 14
   },
   "telegram": {
-   "sent": 7,
+   "sent": 5,
    "errors": []
   },
   "last_bad_answer": null
@@ -591,6 +596,8 @@
  },
  "reels_done": [
   "ae-1005009582319690",
-  "ae-1005006848187940"
+  "ae-1005006848187940",
+  "a-20261213-10bb8a",
+  "a-20261213-36f3c"
  ]
 }
