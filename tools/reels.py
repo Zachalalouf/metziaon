@@ -46,6 +46,7 @@ FONT_URLS = {
 FALLBACK = ["/usr/share/fonts/truetype/google-fonts/ofl/opensans/OpenSans[wdth,wght].ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
 _fonts = {}
+_font_fail = set()
 
 
 def font(kind, size):
@@ -55,11 +56,12 @@ def font(kind, size):
     cache = Path(tempfile.gettempdir()) / "zs-fonts"
     cache.mkdir(exist_ok=True)
     path = cache / Path(FONT_URLS[kind]).name
-    if not path.exists() or path.stat().st_size < 10000:
+    if (not path.exists() or path.stat().st_size < 10000) and kind not in _font_fail:
         try:
             req = urllib.request.Request(FONT_URLS[kind], headers={"User-Agent": UA})
             path.write_bytes(urllib.request.urlopen(req, timeout=30).read())
         except Exception:
+            _font_fail.add(kind)
             path = None
     f = None
     if path and path.exists() and path.stat().st_size > 10000:
@@ -262,6 +264,159 @@ def scene_end(im, p):
     return bg, tx
 
 
+# ---------- themed videos: one problem / audience / niche, several products ----------
+def split_title(title):
+    """'Kids who love the outdoors: 4 products under 50' -> ('Kids who love the outdoors', '4 products under 50')."""
+    for sep in (":", " – ", " - "):
+        if sep in title:
+            a, b = title.split(sep, 1)
+            if len(a.strip()) >= 8:
+                return a.strip(), b.strip()
+    return title.strip(), ""
+
+
+def scene_theme_hook(images, title, n):
+    bg = Image.new("RGB", (W, H), GREEN)
+    d0 = ImageDraw.Draw(bg)
+    d0.ellipse((W - 520, -420, W + 420, 520), fill=tuple(min(255, c + 16) for c in GREEN))
+    # 2x2 board of the products
+    cell, gap, x0, y0 = 430, 30, (W - 2 * 430 - 30) // 2, 760
+    for i, im in enumerate(images[:4]):
+        c = Image.new("RGB", (cell, cell), WHITE)
+        ph = contain(im, cell - 30, cell - 30)
+        c.paste(ph, ((cell - ph.width) // 2, (cell - ph.height) // 2))
+        c = rounded(c, 34)
+        x, y = x0 + (i % 2) * (cell + gap), y0 + (i // 2) * (cell + gap)
+        sh = Image.new("RGBA", (cell + 60, cell + 60), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle((30, 40, cell + 30, cell + 40), 34, fill=(0, 0, 0, 90))
+        bg.paste(sh.filter(ImageFilter.GaussianBlur(16)), (x - 30, y - 30), sh.filter(ImageFilter.GaussianBlur(16)))
+        bg.paste(c, (x, y), c)
+    tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tx)
+    main, sub = split_title(title)
+    f_tag = font("bold", 42)
+    tag = sub or f"{n} מוצרים ששווה להכיר"
+    tag_lines = wrap(tag, f_tag, W - 220, 2)
+    th = 30 + int(f_tag.size * 1.2) * len(tag_lines)
+    tw = max(tlen(l, f_tag) for l in tag_lines) + 60
+    d.rounded_rectangle((W - 70 - tw, 120, W - 70, 120 + th), 30, fill=YELLOW)
+    block(d, tag_lines, f_tag, W - 100, 132, INK, gap=1.2)
+    f_main = font("disp", 92 if len(main) < 34 else 80)
+    block(d, wrap(main, f_main, W - 140, 3), f_main, W - 70, 120 + th + 40, WHITE, gap=1.12, shadow=(0, 0, 0, 90))
+    f_sw = font("bold", 44)
+    draw_text(d, (W // 2, H - 150), "צפו עד הסוף", f_sw, (230, 242, 236), anchor="ma")
+    return bg, tx
+
+
+def scene_item(im, p, idx, n):
+    bg = background(im, top=0.12, max_h=0.55)
+    tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    tx.paste(Image.new("RGBA", (W, 760), (*GREEN_D, 255)), (0, H - 760), gradient(760, 0, 245))
+    d = ImageDraw.Draw(tx)
+    # big number
+    d.ellipse((W - 210, 70, W - 70, 210), fill=YELLOW)
+    d.text((W - 140, 142), str(idx), font=font("disp", 96), fill=INK, anchor="mm")
+    # name, one reason, price
+    f_t, f_r = font("bold", 58), font("text", 42)
+    t_lines = wrap(p["title"], f_t, W - 200, 2)
+    reason = next((str(x) for x in (p.get("pros") or []) if str(x).strip()), p.get("short", ""))
+    r_lines = wrap(reason, f_r, W - 200, 1) if reason else []
+    lh_t, lh_r = int(f_t.size * 1.22), int(f_r.size * 1.3)
+    box_h = 60 + lh_t * len(t_lines) + (lh_r * len(r_lines) + 10 if r_lines else 0) + 90
+    y0 = H - 230 - box_h
+    d.rounded_rectangle((60, y0, W - 60, y0 + box_h), 40, fill=WHITE)
+    y = block(d, t_lines, f_t, W - 110, y0 + 34, INK, gap=1.22)
+    if r_lines:
+        check_icon(d, W - 150, y + 14, 34, GREEN)
+        y = block(d, r_lines, f_r, W - 170, y + 6, (70, 90, 82), gap=1.3) + 10
+    if p.get("price"):
+        f_p, f_c = font("disp", 56), font("bold", 36)
+        num = str(p["price"])
+        wn, wc = f_p.getlength(num), f_c.getlength("₪")
+        cw = wn + wc + 56
+        d.rounded_rectangle((W - 110 - cw, y + 4, W - 110, y + 76), 36, fill=YELLOW)
+        d.text((W - 110 - cw + 24, y + 44), "₪", font=f_c, fill=INK, anchor="lm")
+        d.text((W - 110 - cw + 28 + wc, y + 40), num, font=f_p, fill=INK, anchor="lm")
+    for i in range(n):  # progress dots
+        cx = W // 2 + int((i - (n - 1) / 2) * 34)
+        d.ellipse((cx - 8, H - 160, cx + 8, H - 144), fill=(255, 255, 255, 235 if i < idx else 90))
+    return bg, tx
+
+
+def scene_theme_end(images, n):
+    bg = Image.new("RGB", (W, H), GREEN)
+    d0 = ImageDraw.Draw(bg)
+    d0.ellipse((-380, H - 700, 560, H + 240), fill=tuple(min(255, c + 14) for c in GREEN))
+    # a fan of the products
+    for i, im in enumerate(images[:3]):
+        c = Image.new("RGB", (380, 380), WHITE)
+        ph = contain(im, 340, 340)
+        c.paste(ph, ((380 - ph.width) // 2, (380 - ph.height) // 2))
+        c = rounded(c, 30).rotate((-9, 0, 9)[i], expand=True, resample=Image.BICUBIC)
+        bg.paste(c, (int(W / 2 - c.width / 2 + (-260, 0, 260)[i]), 300 + (60, 0, 60)[i]), c)
+    tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(tx)
+    f_h = font("disp", 84)
+    block(d, wrap(f"כל ה־{n} עם הסבר בעברית", f_h, W - 160, 2), f_h, W // 2, 900, WHITE, center=True)
+    f_s = font("text", 46)
+    block(d, wrap("קישורים, מחירים וטיפים לפני שקונים", f_s, W - 200, 2), f_s, W // 2, 1110, (215, 235, 226), center=True)
+    d.rounded_rectangle((80, H - 420, W - 80, H - 290), 65, fill=YELLOW)
+    draw_text(d, (W // 2, H - 390), "הקישור בביו", font("bold", 58), INK, anchor="ma")
+    d.rounded_rectangle((W - 80 - 170, H - 200, W - 80, H - 120), 22, fill=WHITE)
+    draw_text(d, (W - 80 - 85, H - 192), "שווה", font("disp", 52), GREEN, anchor="ma")
+    d.text((80, H - 160), SITE, font=font("text", 40), fill=WHITE, anchor="lm")
+    return bg, tx
+
+
+def theme_caption(article, items):
+    tags = ["#אליאקספרס", "#מציאות", "#שווה", "#קניותאונליין", "#" + CAT_TAGS.get(article.get("cat"), "מוצריםשווים")]
+    lines = [article["title"], ""]
+    for i, p in enumerate(items, 1):
+        lines.append(f"{i}. {p['title']}" + (f" – בערך ₪{p['price']}" if p.get("price") else ""))
+    lines += ["", "הקישורים בביו, ועוד מציאות כל יום בערוץ הטלגרם", "", " ".join(tags)]
+    return "\n".join(lines)
+
+
+def make_theme_reel(article, items, cfg, tmp):
+    pairs = [(p, fetch_image(p["img"])) for p in items]
+    pairs = [(p, im) for p, im in pairs if im is not None][:5]
+    if len(pairs) < 3:
+        raise RuntimeError("not enough working images")
+    items, images = [p for p, _ in pairs], [im for _, im in pairs]
+    n = len(items)
+    scenes = [(scene_theme_hook(images, article["title"], n), 3.0)]
+    for i, (p, im) in enumerate(pairs, 1):
+        scenes.append((scene_item(im, p, i, n), 2.5))
+    scenes.append((scene_theme_end(images, n), 3.0))
+    clips, durs = [], []
+    for i, ((bg, tx), sec) in enumerate(scenes):
+        c = tmp / f"s{i}.mp4"
+        clip(bg, tx, sec, c, zoom_in=i % 2 == 0, tmp=tmp)
+        clips.append(c)
+        durs.append(sec)
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / f"{article['id']}.mp4"
+    join(clips, durs, out)
+    (OUT / f"{article['id']}.txt").write_text(theme_caption(article, items), "utf-8")
+    return out
+
+
+def pick_themes(articles, products, n, done):
+    """Newest articles (each is one problem / audience / niche) with at least 3 live products."""
+    by_id = {p["id"]: p for p in products if not p.get("hidden") and p.get("img")}
+    now = time.time() * 1000
+    out = []
+    for a in sorted(articles, key=lambda a: -a.get("created", 0)):
+        if a["id"] in done or a.get("kind") == "guide" or now - a.get("created", 0) > 4 * 86400000:
+            continue
+        items = [by_id[i] for i in a.get("products") or [] if i in by_id][:5]
+        if len(items) >= 3:
+            out.append((a, items))
+        if len(out) >= n:
+            break
+    return out
+
+
 # ---------- video ----------
 def ffmpeg(*args):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args], capture_output=True, text=True)
@@ -409,6 +564,7 @@ def main():
     ap.add_argument("--pick", type=int, default=0)
     ap.add_argument("--ids", default="")
     ap.add_argument("--send", action="store_true")
+    ap.add_argument("--single", action="store_true", help="one product per video instead of themed videos")
     a = ap.parse_args()
     if not features.check("raqm"):
         print("WARNING: Pillow has no libraqm – Hebrew text would render backwards. Install libraqm0.")
@@ -418,19 +574,36 @@ def main():
     state_f = ROOT / "data/state.json"
     state = json.loads(state_f.read_text("utf-8")) if state_f.exists() else {}
     done = set(state.get("reels_done", []))
-    if a.ids:
-        want = set(a.ids.split(","))
-        chosen = [p for p in products if p["id"] in want]
-    else:
-        chosen = pick(products, a.pick or cfg.get("reels_per_run", 2), done)
-    if not chosen:
-        print("no products for reels")
-        return
-    gal = gallery_for(chosen)
+    articles = json.loads((ROOT / "data/articles.json").read_text("utf-8"))
+    count = a.pick or cfg.get("reels_per_run", 2)
     chat = os.environ.get("TELEGRAM_REELS_CHAT") or state.get("reels_chat") or (find_private_chat() if a.send else None)
     if a.send and chat and not state.get("reels_chat") and not os.environ.get("TELEGRAM_REELS_CHAT"):
         state["reels_chat"] = chat
     made = []
+    # themed videos: several products around one problem / audience / niche (from the agent's articles)
+    themes = [] if (a.ids or a.single) else pick_themes(articles, products, count, done)
+    for art, items in themes:
+        tmp = Path(tempfile.mkdtemp(prefix="reel-"))
+        try:
+            out = make_theme_reel(art, items, cfg, tmp)
+            made.append(art["id"])
+            print("made", out, f"{out.stat().st_size // 1024} KB")
+            if a.send:
+                print("sent to telegram:", send_telegram(out, (OUT / f"{art['id']}.txt").read_text("utf-8"), chat))
+        except Exception as e:
+            print("reel failed for", art["id"], e)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    left = count - len(made)
+    if a.ids:
+        want = set(a.ids.split(","))
+        chosen = [p for p in products if p["id"] in want]
+    else:
+        chosen = pick(products, left, done) if left > 0 else []
+    gal = gallery_for(chosen) if chosen else {}
+    if not chosen and not made:
+        print("nothing to make")
+        return
     for p in chosen:
         tmp = Path(tempfile.mkdtemp(prefix="reel-"))
         try:
