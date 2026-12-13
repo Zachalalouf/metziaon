@@ -14,6 +14,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -294,6 +295,8 @@ def scene_theme_hook(images, title, n):
     tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(tx)
     main, sub = split_title(title)
+    # the title may promise a number of products; say how many the video really shows
+    main, sub = (re.sub(r"(^|\s)\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג))", lambda m: m.group(1) + str(n), x) for x in (main, sub))
     f_tag = font("bold", 42)
     tag = sub or f"{n} מוצרים ששווה להכיר"
     tag_lines = wrap(tag, f_tag, W - 220, 2)
@@ -370,7 +373,8 @@ def scene_theme_end(images, n):
 
 def theme_caption(article, items):
     tags = ["#אליאקספרס", "#מציאות", "#שווה", "#קניותאונליין", "#" + CAT_TAGS.get(article.get("cat"), "מוצריםשווים")]
-    lines = [article["title"], ""]
+    n = len(items)
+    lines = [re.sub(r"(^|\s)\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג))", lambda m: m.group(1) + str(n), article["title"]), ""]
     for i, p in enumerate(items, 1):
         lines.append(f"{i}. {p['title']}" + (f" – בערך ₪{p['price']}" if p.get("price") else ""))
     lines += ["", "הקישורים בביו, ועוד מציאות כל יום בערוץ הטלגרם", "", " ".join(tags)]
