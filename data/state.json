@@ -44,7 +44,10 @@
     "bookend metal stand",
     "label maker tape",
     "desk drawer organizer tray",
-    "mini whiteboard for kids"
+    "mini whiteboard for kids",
+    "tablet holder for desk",
+    "desk calendar wall",
+    "pencil sharpener manual"
    ]
   },
   "pets": {
@@ -81,7 +84,10 @@
     "dog water bottle portable",
     "pet bed",
     "cat litter mat",
-    "pet water fountain"
+    "pet water fountain",
+    "cat tree tower",
+    "dog chew toy durable",
+    "pet nail clipper"
    ]
   },
   "sport": {
@@ -130,7 +136,10 @@
     "mosquito net camping",
     "tactical flashlight",
     "compass with lanyard",
-    "emergency survival blanket"
+    "emergency survival blanket",
+    "folding shovel outdoor",
+    "paracord bracelet survival",
+    "fire starter kit"
    ]
   },
   "beauty": {
@@ -178,7 +187,10 @@
     "silicone shower cap",
     "electric foot file",
     "face roller jade",
-    "under eye patches gel"
+    "under eye patches gel",
+    "lip exfoliator scrub",
+    "hair oil serum argan",
+    "body brush exfoliating"
    ]
   },
   "car": {
@@ -217,7 +229,10 @@
     "backseat organizer kids",
     "led car interior light",
     "car windshield snow cover",
-    "car door edge guards"
+    "car door edge guards",
+    "car seat gap filler",
+    "car steering wheel cover",
+    "car headrest hook"
    ]
   },
   "kitchen": {
@@ -271,7 +286,8 @@
     "knife sharpener manual",
     "spatula heat resistant set",
     "popcorn maker stovetop",
-    "meat tenderizer mallet"
+    "meat tenderizer mallet",
+    "vegetable steamer basket"
    ]
   },
   "tools": {
@@ -312,7 +328,8 @@
     "adjustable wrench set",
     "soldering iron kit",
     "utility knife blades",
-    "impact driver bits"
+    "impact driver bits",
+    "pipe wrench"
    ]
   },
   "tech": {
@@ -361,7 +378,10 @@
     "retractable hose nozzle",
     "smart door lock",
     "digital kitchen scale",
-    "bathroom shower head filter"
+    "bathroom shower head filter",
+    "car phone holder magnetic",
+    "wireless doorbell camera",
+    "led desk lamp usb"
    ]
   },
   "home": {
@@ -407,7 +427,10 @@
     "hanging toiletry bag",
     "bed under storage",
     "cable management box",
-    "pantry storage container"
+    "pantry storage container",
+    "corner shelf rack",
+    "dish drying rack",
+    "bathroom shower caddy"
    ]
   },
   "kids": {
@@ -446,7 +469,10 @@
     "outdoor toys kids",
     "kids storage bins",
     "toddler step stool",
-    "kids drawing mat"
+    "kids drawing mat",
+    "baby safety gate",
+    "kids night light",
+    "children's reading pillow"
    ]
   },
   "baby": {
@@ -473,7 +499,10 @@
     "baby bib waterproof"
    ],
    "used": [
-    "diaper bag backpack"
+    "diaper bag backpack",
+    "silicone baby bib",
+    "baby nail trimmer electric",
+    "stroller organizer bag"
    ]
   }
  },
@@ -490,16 +519,16 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1797002926,
+  "kitchen": 1797139777,
   "pets": 1797053327,
   "car": 1797002926,
   "sport": 1797089042,
-  "kids": 1796966907,
+  "kids": 1797139777,
   "tech": 1797053327,
   "beauty": 1797089042,
   "home": 1797053327,
   "office": 1797002926,
-  "tools": 1796829935,
+  "tools": 1797139777,
   "baby": 1797089042
  },
  "style_i": 5,
@@ -522,31 +551,31 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-12 15:30 UTC",
-  "products": 25,
+  "at": "2026-12-13 05:37 UTC",
+  "products": 26,
   "by_category": {
-   "kitchen": 2,
+   "kitchen": 3,
    "home": 2,
    "tools": 3,
    "tech": 3,
-   "car": 3,
-   "kids": 3,
+   "car": 1,
+   "kids": 1,
    "baby": 2,
    "beauty": 3,
    "sport": 3,
-   "pets": 0,
-   "office": 1
+   "pets": 2,
+   "office": 3
   },
   "articles": [
-   "מה לבדוק בעגלת טיולים קלה לפני שקונים: משקל, מתקפל ותא אחסון",
-   "5 מוצרים שכדאי לקחת לחוף או לשטח עם הילדים ביום אחד",
-   "איך מטפלים בעור יבש בחורף: מוצרים פשוטים שעושים הבדל בשגרה"
+   "איך מתקנים דברים קטנים בבית בלי לאבד ברגים: סט כלים בסיסי לכל דירה",
+   "מטבח מסודר ליום חול עמוס: 5 כלים שמקצרים את הכנת הארוחה",
+   "מתנות לילדים שאוהבים לרוץ בחוץ: 4 מוצרים מתחת ל־50 ש\"ח"
   ],
   "coupons": 17,
   "claude": {
-   "calls": 16,
-   "input": 32639,
-   "output": 21315,
+   "calls": 15,
+   "input": 32247,
+   "output": 22118,
    "batched": 14
   },
   "telegram": {
@@ -559,5 +588,9 @@
   "at": "2026-12-09 21:08 UTC",
   "sent": 4,
   "errors": []
- }
+ },
+ "reels_done": [
+  "ae-1005009582319690",
+  "ae-1005006848187940"
+ ]
 }
