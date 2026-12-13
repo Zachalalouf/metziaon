@@ -401,9 +401,19 @@ def make_theme_reel(article, items, cfg, tmp):
     return out
 
 
+# products that social networks tend to limit or remove (weapons, even toy ones; adult items)
+RISKY = ("אקדח", "רובה", "סכין", "פגיון", "חרב", "תחמושת", "כדור רובה", "נשק", "gun", "pistol", "rifle", "knife", "blade",
+         "sword", "ammo", "bullet", "taser", "צעצוע מבוגרים", "סקסי", "sexy", "lingerie", "הלבשה תחתונה", "vape", "סיגריה")
+
+
+def safe_for_social(p):
+    text = " ".join(str(p.get(k, "")) for k in ("title", "short", "title_en")).lower()
+    return not any(w in text for w in RISKY)
+
+
 def pick_themes(articles, products, n, done):
     """Newest articles (each is one problem / audience / niche) with at least 3 live products."""
-    by_id = {p["id"]: p for p in products if not p.get("hidden") and p.get("img")}
+    by_id = {p["id"]: p for p in products if not p.get("hidden") and p.get("img") and safe_for_social(p)}
     now = time.time() * 1000
     out = []
     for a in sorted(articles, key=lambda a: -a.get("created", 0)):
@@ -510,7 +520,7 @@ def gallery_for(products):
 
 def pick(products, n, done):
     now = time.time() * 1000
-    pool = [p for p in products if not p.get("hidden") and p.get("img") and p.get("pros") and p["id"] not in done
+    pool = [p for p in products if not p.get("hidden") and p.get("img") and p.get("pros") and p["id"] not in done and safe_for_social(p)
             and now - p.get("created", 0) < 3 * 86400000]
     pool.sort(key=lambda p: ((p.get("orders") or 0) ** 0.5 * (p.get("rating") or 90) / 100), reverse=True)
     out, cats = [], set()
