@@ -522,6 +522,23 @@ def build():
 
     # ---------- articles and guides ----------
     gs = guides_sorted()
+    # related articles: same department, shared products and shared title words; only when there is a real link
+    STOPW = set("של עם על את או גם כל איך מה למה מוצרים מוצר שכל שכדאי שחייבים בבית לבית הכי בלי עד".split())
+    def tw(t):
+        return {w.lstrip("והבלמשכ")[:5] for w in re.findall(r"[\u0590-\u05FF]{3,}", t or "") if w not in STOPW}
+
+    def related(a, k=4):
+        mine, words = set(a.get("products") or []), tw(a.get("title"))
+        scored = []
+        for b in A:
+            if b is a or b.get("kind") == "guide":
+                continue
+            sc = (3 if b.get("cat") == a.get("cat") else 0) + 2 * len(mine & set(b.get("products") or [])) + len(words & tw(b.get("title")))
+            if sc >= 2:
+                scored.append((sc, b.get("created", 0), b))
+        scored.sort(key=lambda x: (-x[0], -x[1]))
+        return [b for _, _, b in scored[:k]]
+
     for a in A:
         prods = [PID[i] for i in a.get("products") or [] if i in PID]
         inline = set(re.findall(r"\[\[([\w-]+)\]\]", a.get("body", "")))
@@ -547,6 +564,7 @@ def build():
             visual = collage(a.get("products") or [], r) if prods else f'<div class="col" style="background:var(--ultra);display:grid;place-items:center;color:var(--tag)">{ICON["book"].replace("<svg", "<svg width=96 height=96")}</div>'
             body = (f'<header class="ah">' + crumb(r, '<a href="../guides.html">מדריכים וכתבות</a>') + f'<div class="wrap ah-in"><div><span class="kind" style="color:var(--ultra);font-weight:600">{e(cat(a.get("cat"))["name"])}</span><h1>{e(a["title"])}</h1><p class="lead">{e(a.get("excerpt",""))}</p><p class="gmeta">הכתבה כוללת קישורי שותפים (<a href="../disclosure.html">מה זה אומר</a>).</p></div>{visual}</div></header>'
                     + f'<article class="wrap"><div class="prose">{content}</div></article>'
+                    + ((lambda rel: f'<section class="sec"><div class="wrap"><div class="sec-h"><h2>עוד כתבות בנושא</h2></div><div class="arts">{"".join(acard(b, r) for b in rel)}</div></div></section>' if rel else "")(related(a)))
                     + (f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>המוצרים מהכתבה</h2></div>{grid(rest, r)}</div></section>' if rest else "")
                     + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><h2>עוד מדריכים</h2></div>{guide_cards(r)}</div></section>')
         a_img = next((https(x.get("img")) for x in (PID.get(i) for i in a.get("products") or []) if x and x.get("img")), URL + "/og.png")
