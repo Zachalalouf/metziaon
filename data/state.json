@@ -48,7 +48,11 @@
     "tablet holder for desk",
     "desk calendar wall",
     "pencil sharpener manual",
-    "paper clip organizer"
+    "paper clip organizer",
+    "stapler set with staples",
+    "highlighter pen set",
+    "document scanner portable",
+    "eraser set for students"
    ]
   },
   "pets": {
@@ -89,7 +93,10 @@
     "cat tree tower",
     "dog chew toy durable",
     "pet nail clipper",
-    "cat food storage container"
+    "cat food storage container",
+    "dog raincoat waterproof",
+    "pet carrier backpack",
+    "cat litter scoop"
    ]
   },
   "sport": {
@@ -144,7 +151,8 @@
     "fire starter kit",
     "sun shade canopy",
     "cooling towel sports",
-    "ankle support brace"
+    "ankle support brace",
+    "trail running gaiters"
    ]
   },
   "beauty": {
@@ -168,37 +176,22 @@
     "beard trimmer mini",
     "razor shaving stand",
     "sunscreen spray lightweight",
-    "pimple patch hydrocolloid"
+    "pimple patch hydrocolloid",
+    "hair roller set velcro",
+    "ear wax removal tool",
+    "makeup remover towel",
+    "nail dust collector",
+    "face massage gua sha",
+    "hair bonnet silk sleep",
+    "eyebrow trimmer women",
+    "blackhead remover vacuum",
+    "bath bomb gift set",
+    "hair detangler brush wet"
    ],
    "used": [
     "makeup brush set",
     "hair curler",
-    "nail art kit",
-    "facial cleansing brush",
-    "makeup organizer",
-    "hair clips",
-    "scalp massager",
-    "heatless curls",
-    "makeup mirror led",
-    "eyelash curler",
-    "travel toiletry bag",
-    "bathroom storage rack",
-    "shower caddy organizer",
-    "nail clippers set",
-    "hair dryer diffuser",
-    "facial steamer device",
-    "cotton pads reusable",
-    "hair straightener brush",
-    "silicone shower cap",
-    "electric foot file",
-    "face roller jade",
-    "under eye patches gel",
-    "lip exfoliator scrub",
-    "hair oil serum argan",
-    "body brush exfoliating",
-    "toenail clipper stainless",
-    "beard trimmer mini",
-    "razor shaving stand"
+    "nail art kit"
    ]
   },
   "car": {
@@ -241,7 +234,10 @@
     "car seat gap filler",
     "car steering wheel cover",
     "car headrest hook",
-    "car air freshener vent clip"
+    "car air freshener vent clip",
+    "car emergency hammer tool",
+    "car cup holder expander",
+    "car license plate frame"
    ]
   },
   "kitchen": {
@@ -280,7 +276,10 @@
    "used": [
     "kitchen gadgets",
     "kitchen organizer",
-    "coffee accessories"
+    "coffee accessories",
+    "silicone kitchen utensils",
+    "vegetable chopper",
+    "spice rack"
    ]
   },
   "tools": {
@@ -326,7 +325,10 @@
     "wire stripper pliers",
     "heat gun",
     "caulk gun",
-    "cable tie gun"
+    "cable tie gun",
+    "mini hand saw",
+    "rubber mallet hammer",
+    "plumber pipe cutter"
    ]
   },
   "tech": {
@@ -350,38 +352,22 @@
     "hand vacuum cleaner mini",
     "garlic press stainless steel",
     "drawer organizer bamboo",
-    "bluetooth shower speaker"
+    "bluetooth shower speaker",
+    "kitchen gadget egg separator",
+    "reusable silicone ice cube tray",
+    "magnetic fridge organizer shelf",
+    "led motion sensor night light",
+    "collapsible silicone colander",
+    "under sink drawer slide",
+    "desk cable management box",
+    "portable hand held blender",
+    "wall mounted towel rack",
+    "rechargeable led bicycle light"
    ],
    "used": [
     "wireless earbuds",
     "power bank",
-    "usb c charger gan",
-    "phone stand",
-    "smart plug",
-    "bluetooth tracker",
-    "mini projector",
-    "mechanical keyboard",
-    "webcam",
-    "smart watch",
-    "led strip lights",
-    "electric milk frother",
-    "magnetic cable organizer",
-    "portable neck fan",
-    "wall mounted phone charger",
-    "adjustable laptop riser",
-    "rechargeable mosquito zapper",
-    "under cabinet motion light",
-    "silicone food storage bags",
-    "retractable hose nozzle",
-    "smart door lock",
-    "digital kitchen scale",
-    "bathroom shower head filter",
-    "car phone holder magnetic",
-    "wireless doorbell camera",
-    "led desk lamp usb",
-    "hand vacuum cleaner mini",
-    "garlic press stainless steel",
-    "drawer organizer bamboo"
+    "usb c charger gan"
    ]
   },
   "home": {
@@ -433,7 +419,8 @@
     "bathroom shower caddy",
     "fabric storage bins",
     "bedside caddy organizer",
-    "rolling utility cart"
+    "rolling utility cart",
+    "kitchen utensil holder"
    ]
   },
   "kids": {
@@ -478,7 +465,12 @@
     "children's reading pillow",
     "toddler play mat",
     "kids chair set",
-    "sensory bin toys"
+    "sensory bin toys",
+    "kids wall stickers",
+    "kids bedroom organizer shelf",
+    "wooden toy storage cart",
+    "children's play tent indoor",
+    "kids sand and water table"
    ]
   },
   "baby": {
@@ -511,7 +503,8 @@
     "stroller organizer bag",
     "baby bath thermometer",
     "baby bottle drying rack",
-    "portable changing pad"
+    "portable changing pad",
+    "baby food freezer tray"
    ]
   }
  },
@@ -531,14 +524,14 @@
   "kitchen": 1797139777,
   "pets": 1797175540,
   "car": 1797175540,
-  "sport": 1797089042,
+  "sport": 1797226522,
   "kids": 1797139777,
   "tech": 1797053327,
   "beauty": 1797089042,
-  "home": 1797053327,
+  "home": 1797226522,
   "office": 1797175540,
   "tools": 1797139777,
-  "baby": 1797089042
+  "baby": 1797226522
  },
  "style_i": 5,
  "topics_used": [
@@ -560,31 +553,34 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-13 15:32 UTC",
-  "products": 20,
+  "at": "2026-12-14 05:44 UTC",
+  "products": 15,
   "by_category": {
-   "kitchen": 3,
-   "home": 2,
-   "tools": 1,
-   "tech": 1,
-   "car": 2,
+   "kitchen": 2,
+   "home": 1,
+   "tools": 2,
+   "tech": 0,
+   "car": 1,
    "kids": 3,
-   "baby": 0,
-   "beauty": 3,
-   "sport": 1,
-   "pets": 3,
-   "office": 1
+   "baby": 2,
+   "beauty": 1,
+   "sport": 0,
+   "pets": 0,
+   "office": 3
   },
-  "articles": [],
+  "articles": [
+   "6 מציאות לאווירה שטחית בחופשה משפחתית בלי לשלם יותר ממה שצריך",
+   "מדריך בחירה לאחסון בכניסה ובארון הנעליים: מה לשים לב לפני שקונים"
+  ],
   "coupons": 18,
   "claude": {
-   "calls": 16,
-   "input": 32804,
-   "output": 21190,
+   "calls": 17,
+   "input": 33645,
+   "output": 21061,
    "batched": 14
   },
   "telegram": {
-   "sent": 5,
+   "sent": 8,
    "errors": []
   },
   "last_bad_answer": null
@@ -595,9 +591,11 @@
   "errors": []
  },
  "reels_done": [
-  "ae-1005009582319690",
-  "ae-1005006848187940",
+  "a-20261213-36f3c",
   "a-20261213-10bb8a",
-  "a-20261213-36f3c"
+  "ae-1005006848187940",
+  "ae-1005009582319690",
+  "a-20261214-bd70b",
+  "a-20261214-e634a"
  ]
 }
