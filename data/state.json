@@ -21,38 +21,22 @@
     "highlighter pen set",
     "document scanner portable",
     "eraser set for students",
-    "reading ruler bookmark"
+    "reading ruler bookmark",
+    "ergonomic footrest under desk",
+    "desk cable clip set",
+    "magnetic pen tray for fridge",
+    "dual monitor arm clamp",
+    "wooden desk tidy box",
+    "rolling file cart desk",
+    "led clip reading light",
+    "acrylic desk privacy screen",
+    "portable phone stand adjustable",
+    "kids desk chair cushion"
    ],
    "used": [
     "desk organizer",
     "laptop stand",
-    "cable management",
-    "planner notebook",
-    "pencil case",
-    "monitor light bar",
-    "ergonomic mouse",
-    "sticky notes",
-    "desk lamp",
-    "school backpack",
-    "magnetic whiteboard fridge",
-    "adjustable document holder",
-    "wireless desk pad mat",
-    "pen holder cup set",
-    "file folder storage box",
-    "monitor riser shelf",
-    "foldable study cushion",
-    "bookend metal stand",
-    "label maker tape",
-    "desk drawer organizer tray",
-    "mini whiteboard for kids",
-    "tablet holder for desk",
-    "desk calendar wall",
-    "pencil sharpener manual",
-    "paper clip organizer",
-    "stapler set with staples",
-    "highlighter pen set",
-    "document scanner portable",
-    "eraser set for students"
+    "cable management"
    ]
   },
   "pets": {
@@ -96,7 +80,10 @@
     "cat food storage container",
     "dog raincoat waterproof",
     "pet carrier backpack",
-    "cat litter scoop"
+    "cat litter scoop",
+    "dog leash retractable",
+    "pet hair roller",
+    "pet stain remover spray"
    ]
   },
   "sport": {
@@ -120,39 +107,22 @@
     "sun shade canopy",
     "cooling towel sports",
     "ankle support brace",
-    "trail running gaiters"
+    "trail running gaiters",
+    "bicycle repair tool kit",
+    "outdoor cooling neck fan",
+    "camping solar power bank",
+    "hiking trekking shoes waterproof",
+    "outdoor first aid kit",
+    "camping mosquito repellent device",
+    "folding camping stool lightweight",
+    "fishing tackle box set",
+    "swimming goggles anti fog",
+    "climbing carabiner set"
    ],
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat",
-    "insulated water bottle",
-    "bike light",
-    "hiking backpack",
-    "camping chair",
-    "jump rope",
-    "running belt",
-    "hammock camping",
-    "foldable camping table",
-    "portable gas stove",
-    "sleeping bag liner",
-    "trekking pole set",
-    "waterproof dry bag",
-    "headlamp rechargeable",
-    "picnic blanket waterproof",
-    "camping cookware set",
-    "water filter portable",
-    "mosquito net camping",
-    "tactical flashlight",
-    "compass with lanyard",
-    "emergency survival blanket",
-    "folding shovel outdoor",
-    "paracord bracelet survival",
-    "fire starter kit",
-    "sun shade canopy",
-    "cooling towel sports",
-    "ankle support brace",
-    "trail running gaiters"
+    "yoga mat"
    ]
   },
   "beauty": {
@@ -191,7 +161,10 @@
    "used": [
     "makeup brush set",
     "hair curler",
-    "nail art kit"
+    "nail art kit",
+    "facial cleansing brush",
+    "makeup organizer",
+    "hair clips"
    ]
   },
   "car": {
@@ -237,7 +210,8 @@
     "car air freshener vent clip",
     "car emergency hammer tool",
     "car cup holder expander",
-    "car license plate frame"
+    "car license plate frame",
+    "car roof rack bag"
    ]
   },
   "kitchen": {
@@ -279,7 +253,10 @@
     "coffee accessories",
     "silicone kitchen utensils",
     "vegetable chopper",
-    "spice rack"
+    "spice rack",
+    "baking tools",
+    "food storage containers",
+    "kitchen scale digital"
    ]
   },
   "tools": {
@@ -328,7 +305,10 @@
     "cable tie gun",
     "mini hand saw",
     "rubber mallet hammer",
-    "plumber pipe cutter"
+    "plumber pipe cutter",
+    "tile grout tool",
+    "wood chisel set",
+    "mini clamp set"
    ]
   },
   "tech": {
@@ -367,7 +347,8 @@
    "used": [
     "wireless earbuds",
     "power bank",
-    "usb c charger gan"
+    "usb c charger gan",
+    "phone stand"
    ]
   },
   "home": {
@@ -420,7 +401,8 @@
     "fabric storage bins",
     "bedside caddy organizer",
     "rolling utility cart",
-    "kitchen utensil holder"
+    "kitchen utensil holder",
+    "wardrobe hanging organizer"
    ]
   },
   "kids": {
@@ -470,7 +452,12 @@
     "kids bedroom organizer shelf",
     "wooden toy storage cart",
     "children's play tent indoor",
-    "kids sand and water table"
+    "kids sand and water table",
+    "toddler ride on balance bike",
+    "kids dress up costume set",
+    "baby crib mobile musical",
+    "kids table and chairs wood",
+    "children's rocking horse wooden"
    ]
   },
   "baby": {
@@ -504,7 +491,10 @@
     "baby bath thermometer",
     "baby bottle drying rack",
     "portable changing pad",
-    "baby food freezer tray"
+    "baby food freezer tray",
+    "maternity pillow",
+    "baby hair brush set",
+    "nursing cover"
    ]
   }
  },
@@ -523,12 +513,12 @@
  "art_cat_last": {
   "kitchen": 1797139777,
   "pets": 1797175540,
-  "car": 1797175540,
+  "car": 1797262108,
   "sport": 1797226522,
   "kids": 1797139777,
-  "tech": 1797053327,
+  "tech": 1797262108,
   "beauty": 1797089042,
-  "home": 1797226522,
+  "home": 1797262108,
   "office": 1797175540,
   "tools": 1797139777,
   "baby": 1797226522
@@ -553,34 +543,35 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-14 05:44 UTC",
-  "products": 15,
+  "at": "2026-12-14 15:35 UTC",
+  "products": 23,
   "by_category": {
    "kitchen": 2,
-   "home": 1,
-   "tools": 2,
-   "tech": 0,
+   "home": 3,
+   "tools": 3,
+   "tech": 3,
    "car": 1,
    "kids": 3,
-   "baby": 2,
-   "beauty": 1,
-   "sport": 0,
-   "pets": 0,
-   "office": 3
+   "baby": 1,
+   "beauty": 2,
+   "sport": 1,
+   "pets": 2,
+   "office": 2
   },
   "articles": [
-   "6 מציאות לאווירה שטחית בחופשה משפחתית בלי לשלם יותר ממה שצריך",
-   "מדריך בחירה לאחסון בכניסה ובארון הנעליים: מה לשים לב לפני שקונים"
+   "5 מוצרים שחייבים ברכב: הרשימה הקצרה והמעשית לכל נהג",
+   "איך למנוע סתימה בכיור: 4 מוצרים פשוטים שעושים את ההבדל",
+   "בית חכם בזול: 5 גאדג'טים שמתחילים בקטן ושווים את זה"
   ],
-  "coupons": 18,
+  "coupons": 19,
   "claude": {
-   "calls": 17,
-   "input": 33645,
-   "output": 21061,
+   "calls": 16,
+   "input": 32383,
+   "output": 23938,
    "batched": 14
   },
   "telegram": {
-   "sent": 8,
+   "sent": 7,
    "errors": []
   },
   "last_bad_answer": null
@@ -591,11 +582,13 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261213-36f3c",
-  "a-20261213-10bb8a",
   "ae-1005006848187940",
-  "ae-1005009582319690",
   "a-20261214-bd70b",
-  "a-20261214-e634a"
+  "a-20261213-10bb8a",
+  "a-20261213-36f3c",
+  "a-20261214-e634a",
+  "ae-1005009582319690",
+  "a-20261214-58a2d",
+  "a-20261214-199abf"
  ]
 }

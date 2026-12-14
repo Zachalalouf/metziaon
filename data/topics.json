@@ -8,7 +8,10 @@
    "car organizer trunk"
   ],
   "style": "רשימת המלצות",
-  "admin": true
+  "admin": true,
+  "tries": 1,
+  "done": 1797262513388,
+  "article": "a-20261214-25e67"
  },
  {
   "cat": "car",
@@ -59,7 +62,10 @@
    "hair catcher shower drain"
   ],
   "style": "פתרון לבעיה",
-  "admin": true
+  "admin": true,
+  "tries": 1,
+  "done": 1797262513389,
+  "article": "a-20261214-199abf"
  },
  {
   "cat": "home",
@@ -249,7 +255,10 @@
    "smart plug wifi",
    "motion sensor light"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797262513389,
+  "article": "a-20261214-58a2d"
  },
  {
   "cat": "kids",
