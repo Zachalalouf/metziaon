@@ -166,19 +166,27 @@ class Writer:
         cl = ", ".join(f'{c["id"]}={c["name"]}' for c in cats)
         where = f"כל אחת בקטגוריה אחרת מתוך: {cl}" if len(cats) >= n else f"בקטגוריה: {cl}. כל כתבה בנושא שונה"
         prompt = f"""תכנן {n} כתבות חדשות לאתר, {where}.
-כל כתבה עונה על צורך אמיתי של משפחה ישראלית, למשל "איך מנקים פרווה של חיית מחמד" או "5 מוצרים שחייבים בכל מטבח ישראלי".
+המטרה: כתבות שאנשים בישראל מחפשים בגוגל ויגיעו אלינו מהחיפוש. כל כתבה עונה על בעיה או צורך אמיתי ונפוץ,
+למשל "5 מוצרים שכל רכב חייב", "מוצרים שימנעו את הביקור הבא של האינסטלטור", "איך מנקים שיער של כלב מהספה".
+לכל כתבה: query = מה אדם מקליד בגוגל (2–5 מילים בעברית, כמו שמחפשים באמת), ו־topic = כותרת שכוללת את הביטוי הזה בטבעיות.
+עדיף נושאים שנשארים רלוונטיים כל השנה. בלי חדשות, בלי מותגים, בלי מוצרים רפואיים או מסוכנים.
 סגנונות אפשריים: {" | ".join(styles)}
 אל תחזור על נושאים שכבר נכתבו:
-{chr(10).join("- " + t for t in recent_titles[-40:]) or "(אין)"}
+{chr(10).join("- " + t for t in recent_titles[-60:]) or "(אין)"}
 לכל כתבה תן 2 מונחי חיפוש באנגלית לאליאקספרס (2–4 מילים, בלי מותגים) שימצאו מוצרים שמתאימים לה.
-JSON: {{"articles": [{{"cat": "id", "topic": "כותרת עבודה", "style": "אחד הסגנונות", "keywords": ["...", "..."]}}]}}"""
-        res = self._ask(prompt, max_tokens=700)
+JSON: {{"articles": [{{"cat": "id", "topic": "כותרת", "query": "מה מחפשים בגוגל", "style": "אחד הסגנונות", "keywords": ["...", "..."]}}]}}"""
+        res = self._ask(prompt, max_tokens=800)
         out = []
         for a in res.get("articles", []):
             if isinstance(a, dict) and a.get("cat") in {c["id"] for c in cats} and a.get("topic"):
                 out.append({"cat": a["cat"], "topic": str(a["topic"])[:120], "style": str(a.get("style") or styles[0]),
+                            "query": str(a.get("query") or "")[:60],
                             "keywords": [str(k).lower()[:40] for k in (a.get("keywords") or [])][:2]})
         return out[:n]
+
+    def topic_keywords(self, topics, cats):
+        """Topics added by hand (admin panel) get a category and English AliExpress search terms. One small call."""
+        return self.wanted(topics, cats)
 
     def wanted(self, terms, cats):
         """Hebrew searches visitors made (and found nothing) -> category + English AliExpress search terms. One small call."""
@@ -250,18 +258,20 @@ JSON: {{"keywords": ["..."]}}"""
         return (prompt, 1100 * k + 400, True)
 
     # ---------- articles ----------
-    def article(self, topic, cat_name, products, style=""):
+    def article(self, topic, cat_name, products, style="", query=""):
         if self.dry:
-            return self.article_job(topic, cat_name, products, style)
-        return self._ask(*self.article_job(topic, cat_name, products, style))
+            return self.article_job(topic, cat_name, products, style, query)
+        return self._ask(*self.article_job(topic, cat_name, products, style, query))
 
-    def article_job(self, topic, cat_name, products, style=""):
+    def article_job(self, topic, cat_name, products, style="", query=""):
         if self.dry:
             ids = [p["id"] for p in products[:3]]
             body = "פתיחה לדוגמה.\n\n" + "\n\n".join(f"## מוצר {i+1}\n\nטקסט לדוגמה.\n\n[[{pid}]]" for i, pid in enumerate(ids))
             return {"title": topic, "excerpt": "תקציר לדוגמה", "body": body}
         lst = "\n".join(f"{p['id']} | {p['title']} | ₪{round(float(p.get('price') or 0))} | {p.get('short','')[:70]}" for p in products)
+        q = query or topic
         prompt = f"""כתוב כתבה בנושא "{topic}" (קטגוריה: {cat_name}), בסגנון: {style or "רשימת המלצות"}.
+הכתבה צריכה להופיע בגוגל למי שמחפש "{q}": היא חייבת לענות על החיפוש הזה טוב יותר מכל עמוד אחר.
 מוצרים באתר (id | שם | מחיר נוכחי | תיאור). בחר 3–6 שבאמת מתאימים לנושא:
 {lst}
 
@@ -271,7 +281,14 @@ JSON: {{"keywords": ["..."]}}"""
 - אל תכתוב מחירים בגוף הכתבה. המחיר מופיע בכרטיס ומשתנה בחנות.
 - כל טענה על מוצר חייבת להתבסס על השם והתיאור שלו בלבד. אל תמציא תכונות, מידות או שימושים.
 
+כללי גוגל:
+- title: עד 65 תווים, כולל את הביטוי "{q}" או קרוב מאוד אליו, ברור ולא מתחכם.
+- excerpt: 120–155 תווים (זה התיאור שמופיע בגוגל), כולל את הביטוי, אומר מה הקורא יקבל.
+- הפסקה הראשונה עונה ישירות על השאלה ב־2–3 משפטים, לפני הרשימה.
+- כותרות המשנה מתארות את הבעיה או השימוש (לא רק שם מוצר), במילים שאנשים מחפשים.
+
 שדה body: פסקאות מופרדות בשורה ריקה; "## " לכותרת משנה; "- " לרשימה; כרטיס מוצר בשורה נפרדת בדיוק [[id]] ממזהי הרשימה בלבד.
-מבנה: פתיחה קצרה, ואז לכל מוצר כותרת משנה, 2–3 משפטים למה הוא עוזר בנושא, והכרטיס. בכתבת "איך" – הסבר את השלבים ושלב את המוצרים בהם. סיום בטיפ קצר. עד 450 מילים.
-JSON: {{"title": "כותרת ברורה", "excerpt": "משפט אחד", "body": "..."}}"""
-        return (prompt, 2200, False)
+מבנה: פתיחה שעונה על השאלה, ואז לכל מוצר כותרת משנה, 2–3 משפטים למה הוא עוזר, והכרטיס. בכתבת "איך" – הסבר את השלבים ושלב את המוצרים בהם.
+אחרי המוצרים: "## שאלות נפוצות" עם 2–3 פסקאות קצרות, כל אחת מתחילה בשאלה שאנשים שואלים על הנושא ומיד התשובה (בלי מחירים). סיום בטיפ קצר. 450–650 מילים.
+JSON: {{"title": "כותרת", "excerpt": "תיאור לגוגל", "body": "..."}}"""
+        return (prompt, 2800, False)

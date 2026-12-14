@@ -161,6 +161,7 @@ async function catalog(env) {
     readJSON(env, "data/state.json").catch(() => ({ data: {} })),
   ]);
   const w = await readJSON(env, "data/wanted.json").catch(() => ({ data: [] }));
+  const tp = await readJSON(env, "data/topics.json").catch(() => ({ data: [] }));
   const ov = o.data || {};
   const cfg = c.data;
   return {
@@ -182,6 +183,7 @@ async function catalog(env) {
     },
     last_run: (s.data || {}).last_run || null,
     wanted: Array.isArray(w.data) ? w.data : [],
+    topics: summarizeTopics(tp.data),
   };
 }
 
@@ -271,6 +273,29 @@ async function wanted(env, b) {
   return { ok: true, wanted: next };
 }
 
+// article topics around Google searches: the agent takes the ones you add first
+async function topic(env, b) {
+  const text = clean(b.topic, 120).replace(/[<>]/g, "").trim();
+  if (text.length < 6) throw new Error("כתבו נושא של כמה מילים");
+  const query = clean(b.query, 60).replace(/[<>]/g, "").trim();
+  const next = await updateJSON(env, "data/topics.json", data => {
+    let list = Array.isArray(data) ? data : [];
+    if (b.remove) return list.filter(x => x.topic !== text);
+    if (!list.some(x => x.topic === text)) list.push({ topic: text, query, admin: true, at: Date.now() });
+    return list;
+  }, `admin: נושא לכתבה "${text.slice(0, 40)}"`);
+  return { ok: true, topics: summarizeTopics(next) };
+}
+
+function summarizeTopics(list) {
+  list = Array.isArray(list) ? list : [];
+  return {
+    pending: list.filter(t => !t.done).length,
+    items: list.filter(t => t.admin || t.done).sort((a, b) => (b.done || b.at || 0) - (a.done || a.at || 0)).slice(0, 20)
+      .map(t => ({ topic: t.topic, done: !!t.done, article: t.article || "" })),
+  };
+}
+
 async function runs(env) {
   try {
     const r = await (await gh(env, "actions/runs?per_page=6")).json();
@@ -300,6 +325,7 @@ export async function onRequest(ctx) {
     if (route === "settings" && method === "POST") return json(await settings(env, body));
     if (route === "run" && method === "POST") return json(await runAgent(env, body));
     if (route === "wanted" && method === "POST") return json(await wanted(env, body));
+    if (route === "topic" && method === "POST") return json(await topic(env, body));
     return json({ error: "לא נמצא" }, 404);
   } catch (e) {
     return json({ error: String(e.message || e) }, e.status && e.status < 500 ? 400 : 500);

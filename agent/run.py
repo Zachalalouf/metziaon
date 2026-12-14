@@ -513,9 +513,9 @@ def write_articles(writer, cfg, products, articles, plan, added):
             continue
         ready.append((item, sorted(pool, key=lambda p: (p["id"] not in new_ids, appear.get(p["id"], 0), -p.get("created", 0)))[:14]))
     if writer.dry:
-        answers = {i: writer.article(it["topic"], cats[it["cat"]]["name"], c, it.get("style", "")) for i, (it, c) in enumerate(ready)}
+        answers = {i: writer.article(it["topic"], cats[it["cat"]]["name"], c, it.get("style", ""), it.get("query", "")) for i, (it, c) in enumerate(ready)}
     else:
-        answers = writer.run_many({i: writer.article_job(it["topic"], cats[it["cat"]]["name"], c, it.get("style", ""))
+        answers = writer.run_many({i: writer.article_job(it["topic"], cats[it["cat"]]["name"], c, it.get("style", ""), it.get("query", ""))
                                    for i, (it, c) in enumerate(ready)})
     for i, (item, cands) in enumerate(ready):
         cid, a = item["cat"], answers.get(i)
@@ -536,7 +536,8 @@ def write_articles(writer, cfg, products, articles, plan, added):
         art = {"id": "a-" + time.strftime("%Y%m%d") + "-" + format(random.randrange(36**4), "x"),
                "kind": "article", "store": "", "cat": cid,
                "title": title, "excerpt": str(a.get("excerpt", ""))[:220],
-               "body": body, "products": ids, "style": item.get("style", ""), "created": int(time.time() * 1000)}
+               "body": body, "products": ids, "style": item.get("style", ""), "query": item.get("query", ""),
+               "created": int(time.time() * 1000)}
         notes = checks.check_article(art, {p["id"]: p for p in products if not p.get("hidden")})
         if notes:
             log("article fixed:", art["title"], "|", "; ".join(notes))
@@ -547,6 +548,8 @@ def write_articles(writer, cfg, products, articles, plan, added):
         for x in ids:
             appear[x] = appear.get(x, 0) + 1
         out.append(art)
+        if item.get("_backlog") is not None:
+            item["_backlog"]["done"], item["_backlog"]["article"] = art["created"], art["id"]
         log(f"+ article [{cid}] {art['title']}")
     return out
 
@@ -578,17 +581,57 @@ def post_telegram(tg, cfg, added, arts):
     log(f"telegram: {tg.sent} posts" + (f", errors: {tg.errors[:2]}" if tg.errors else ""))
 
 
+def style_for(name, styles):
+    return next((s for s in styles if s.startswith(name or "-")), styles[0])
+
+
+def from_backlog(writer, cfg, articles, last, n):
+    """Topics from data/topics.json (written around Google searches; you can add more in the panel) come first.
+    One per category, least recently written categories first. Costs no planning tokens."""
+    topics = load("topics.json", [])
+    cats = {c["id"] for c in cfg["categories"]}
+    titles = [a.get("title", "") for a in articles]
+    pending = [t for t in topics if not t.get("done") and not checks.is_duplicate(t["topic"], titles)]
+    need_kw = [t for t in pending if not t.get("keywords") or t.get("cat") not in cats][:3]
+    if need_kw:  # added by hand: one small call for category + search terms
+        try:
+            mapped = writer.topic_keywords([t["topic"] for t in need_kw], cfg["categories"])
+            for t in need_kw:
+                m = mapped.get(t["topic"]) or {}
+                if m.get("cat") and m.get("keywords"):
+                    t["cat"], t["keywords"] = m["cat"], m["keywords"]
+                else:
+                    t["done"] = int(time.time() * 1000)  # not a fit for the site
+        except Exception as e:
+            log("topic keywords failed:", e)
+    ready = [t for t in pending if not t.get("done") and t.get("cat") in cats and t.get("keywords")]
+    ready.sort(key=lambda t: (not t.get("admin"), last.get(t["cat"], 0), random.random()))
+    plan, used = [], set()
+    for t in ready:
+        if t["cat"] in used:
+            continue
+        plan.append({"cat": t["cat"], "topic": t["topic"], "query": t.get("query", ""), "keywords": t["keywords"][:2],
+                     "style": style_for(t.get("style"), cfg["article_styles"]), "_backlog": t})
+        used.add(t["cat"])
+        if len(plan) >= n:
+            break
+    save("topics.json", topics)
+    return plan
+
+
 def plan_articles(writer, cfg, articles, state, n):
-    """Pick n categories (least recently written first), then let Claude plan topics there."""
+    """Topics from the backlog first, then Claude plans the rest around what people search for."""
     if n <= 0:
         return []
     last = state.setdefault("art_cat_last", {})
-    order = sorted(cfg["categories"], key=lambda c: (last.get(c["id"], 0), random.random()))[: max(n + 2, 5)]
-    try:
-        plan = writer.plan(order, [a.get("title", "") for a in articles if a.get("kind") != "guide"], cfg["article_styles"], n)
-    except Exception as e:
-        log("planning failed:", e)
-        return []
+    plan = from_backlog(writer, cfg, articles, last, n)
+    if len(plan) < n:
+        taken = {a["cat"] for a in plan}
+        order = sorted([c for c in cfg["categories"] if c["id"] not in taken], key=lambda c: (last.get(c["id"], 0), random.random()))[: max(n + 2, 5)]
+        try:
+            plan += writer.plan(order, [a.get("title", "") for a in articles if a.get("kind") != "guide"], cfg["article_styles"], n - len(plan))
+        except Exception as e:
+            log("planning failed:", e)
     for a in plan:
         last[a["cat"]] = int(time.time())
     for a in plan:
@@ -648,6 +691,19 @@ def main():
         close_wanted(wanted, added)
         save("wanted.json", wanted)
     arts = write_articles(writer, cfg, products, articles, plan, added) if n_art > 0 else []
+    if any(x.get("_backlog") is not None for x in plan):
+        topics = load("topics.json", [])
+        by_topic = {t["topic"]: t for t in topics}
+        for x in plan:
+            b = x.get("_backlog")
+            if b is not None and b["topic"] in by_topic:
+                t = by_topic[b["topic"]]
+                t["tries"] = t.get("tries", 0) + 1
+                if b.get("done"):
+                    t["done"], t["article"] = b["done"], b.get("article")
+                elif t["tries"] >= 2:  # two failed attempts (no fitting products): give up on it
+                    t["done"] = int(time.time() * 1000)
+        save("topics.json", topics)
     coupons = build_coupons(products)
     tg = Telegram(cfg["site_url"], dry=a.dry_run)
     try:

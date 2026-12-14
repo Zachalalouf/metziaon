@@ -1,0 +1,444 @@
+[
+ {
+  "cat": "car",
+  "topic": "5 מוצרים שכל רכב חייב שיהיו בו",
+  "query": "מוצרים שחייבים ברכב",
+  "keywords": [
+   "car emergency kit",
+   "car organizer trunk"
+  ],
+  "style": "רשימת המלצות",
+  "admin": true
+ },
+ {
+  "cat": "car",
+  "topic": "איך לשמור על הרכב נקי עם ילדים במושב האחורי",
+  "query": "ניקיון רכב עם ילדים",
+  "keywords": [
+   "car seat back organizer",
+   "car trash can"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "car",
+  "topic": "אביזרים לרכב בקיץ הישראלי: איך לא להיכנס לרכב רותח",
+  "query": "אביזרים לרכב בקיץ",
+  "keywords": [
+   "car windshield sunshade",
+   "car seat cooling cushion"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "car",
+  "topic": "מה לקחת לנסיעה ארוכה ברכב עם ילדים",
+  "query": "נסיעה ארוכה עם ילדים ברכב",
+  "keywords": [
+   "car tablet holder headrest",
+   "car seat organizer kids"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "car",
+  "topic": "מעמד לטלפון לרכב: איך בוחרים אחד שלא נופל",
+  "query": "מעמד טלפון לרכב",
+  "keywords": [
+   "magnetic car phone holder",
+   "car vent phone mount"
+  ],
+  "style": "מדריך בחירה"
+ },
+ {
+  "cat": "home",
+  "topic": "מוצרים שימנעו את הביקור הבא של האינסטלטור",
+  "query": "איך למנוע סתימה בכיור",
+  "keywords": [
+   "sink drain strainer",
+   "hair catcher shower drain"
+  ],
+  "style": "פתרון לבעיה",
+  "admin": true
+ },
+ {
+  "cat": "home",
+  "topic": "איך מסדרים ארון בגדים קטן: 6 פתרונות אחסון",
+  "query": "סידור ארון בגדים קטן",
+  "keywords": [
+   "closet organizer hanger",
+   "foldable storage box clothes"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "home",
+  "topic": "איך להיפטר מעובש באמבטיה ולמנוע אותו",
+  "query": "עובש באמבטיה",
+  "keywords": [
+   "bathroom squeegee",
+   "shower caddy rustproof"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "home",
+  "topic": "פתרונות אחסון לדירה קטנה בלי לקדוח בקיר",
+  "query": "אחסון בלי לקדוח",
+  "keywords": [
+   "adhesive wall hooks",
+   "adhesive shelf bathroom"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "home",
+  "topic": "איך לייבש כביסה בחורף בדירה בלי מייבש",
+  "query": "ייבוש כביסה בחורף",
+  "keywords": [
+   "foldable drying rack",
+   "hanging clothes dryer rack"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "home",
+  "topic": "מוצרים שעושים סדר בכניסה לבית: נעליים, מפתחות ותיקים",
+  "query": "סידור נעליים בכניסה",
+  "keywords": [
+   "shoe rack slim",
+   "key holder wall"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "home",
+  "topic": "איך להרחיק יתושים מהבית בלי ריסוסים",
+  "query": "להרחיק יתושים מהבית",
+  "keywords": [
+   "mosquito net window",
+   "electric mosquito trap"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "kitchen",
+  "topic": "5 מוצרים שחייבים בכל מטבח ישראלי",
+  "query": "מוצרים שחייבים במטבח",
+  "keywords": [
+   "kitchen gadgets set",
+   "vegetable chopper"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "kitchen",
+  "topic": "איך לסדר מגירות במטבח פעם אחת ולתמיד",
+  "query": "סידור מגירות מטבח",
+  "keywords": [
+   "drawer organizer kitchen",
+   "cutlery tray expandable"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "kitchen",
+  "topic": "איך לשמור על ירקות טריים יותר זמן במקרר",
+  "query": "לשמור ירקות טריים",
+  "keywords": [
+   "fridge storage containers",
+   "produce saver container"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "kitchen",
+  "topic": "כלים שמקצרים הכנת סלט ישראלי לחמש דקות",
+  "query": "הכנת סלט מהר",
+  "keywords": [
+   "vegetable dicer",
+   "salad spinner"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "kitchen",
+  "topic": "אביזרים לנירוסטה: איך לנקות סיר שרוף",
+  "query": "לנקות סיר שרוף",
+  "keywords": [
+   "stainless steel scrubber",
+   "cleaning brush kitchen"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "kitchen",
+  "topic": "מה צריך למטבח בדירה ראשונה",
+  "query": "ציוד למטבח לדירה ראשונה",
+  "keywords": [
+   "kitchen utensil set",
+   "measuring cups set"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "tools",
+  "topic": "כלי עבודה בסיסיים שכל דירה צריכה",
+  "query": "כלי עבודה לבית",
+  "keywords": [
+   "precision screwdriver set",
+   "tape measure"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "tools",
+  "topic": "איך לתלות תמונה בלי לפגוע בקיר",
+  "query": "לתלות תמונה בלי מסמרים",
+  "keywords": [
+   "picture hanging kit",
+   "adhesive picture hooks"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "tools",
+  "topic": "מה לעשות כשאין חשמל: פנסים ותאורת חירום לבית",
+  "query": "תאורת חירום לבית",
+  "keywords": [
+   "rechargeable emergency light",
+   "led flashlight rechargeable"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "tech",
+  "topic": "אביזרים לטלפון שבאמת שווה לקנות",
+  "query": "אביזרים לטלפון",
+  "keywords": [
+   "fast charger usb c",
+   "phone stand desk"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "tech",
+  "topic": "איך לסדר כבלים מאחורי המחשב והטלוויזיה",
+  "query": "סידור כבלים",
+  "keywords": [
+   "cable management box",
+   "cable clips organizer"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "tech",
+  "topic": "מטען נייד: כמה mAh צריך ואיך בוחרים",
+  "query": "איך לבחור מטען נייד",
+  "keywords": [
+   "power bank 10000mah",
+   "magnetic power bank"
+  ],
+  "style": "מדריך בחירה"
+ },
+ {
+  "cat": "tech",
+  "topic": "גאדג'טים לבית חכם במחיר זול",
+  "query": "בית חכם בזול",
+  "keywords": [
+   "smart plug wifi",
+   "motion sensor light"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "kids",
+  "topic": "מה לקנות לילד בן 5: רעיונות למתנה",
+  "query": "מתנה לילד בן 5",
+  "keywords": [
+   "educational toys kids",
+   "building blocks set"
+  ],
+  "style": "רעיונות למתנה"
+ },
+ {
+  "cat": "kids",
+  "topic": "פעילויות לילדים בבית ביום גשום",
+  "query": "מה לעשות עם ילדים בבית",
+  "keywords": [
+   "kids craft kit",
+   "drawing board kids"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "kids",
+  "topic": "ציוד לבית ספר שכדאי לקנות באליאקספרס",
+  "query": "ציוד לבית ספר",
+  "keywords": [
+   "pencil case kids",
+   "school supplies set"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "kids",
+  "topic": "איך לסדר חדר ילדים מלא צעצועים",
+  "query": "סידור צעצועים בחדר ילדים",
+  "keywords": [
+   "toy storage bin",
+   "storage organizer kids"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "baby",
+  "topic": "מה באמת צריך לתינוק בחודשים הראשונים",
+  "query": "מה צריך לתינוק",
+  "keywords": [
+   "baby bath support",
+   "baby nail trimmer"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "baby",
+  "topic": "מוצרים שמקלים על יציאה מהבית עם תינוק",
+  "query": "יציאה עם תינוק",
+  "keywords": [
+   "stroller organizer bag",
+   "diaper bag backpack"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "baby",
+  "topic": "איך לבטיחות את הבית לפני שהתינוק מתחיל לזחול",
+  "query": "בטיחות ילדים בבית",
+  "keywords": [
+   "baby safety locks cabinet",
+   "corner protector baby"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "beauty",
+  "topic": "איך להתמודד עם שיער מקורזל בלחות של הקיץ",
+  "query": "שיער מקורזל",
+  "keywords": [
+   "silk pillowcase",
+   "wide tooth comb"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "beauty",
+  "topic": "ערכת מניקור ביתית: מה צריך ואיך בוחרים",
+  "query": "מניקור בבית",
+  "keywords": [
+   "nail care kit",
+   "electric nail file"
+  ],
+  "style": "מדריך בחירה"
+ },
+ {
+  "cat": "beauty",
+  "topic": "איך לסדר איפור ומוצרי טיפוח בחדר רחצה קטן",
+  "query": "סידור איפור",
+  "keywords": [
+   "makeup organizer acrylic",
+   "cosmetic storage box"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "sport",
+  "topic": "ציוד לאימון בבית בלי מכון",
+  "query": "אימון בבית",
+  "keywords": [
+   "resistance bands set",
+   "yoga mat"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "sport",
+  "topic": "מה לקחת לטיול בשטח עם ילדים",
+  "query": "ציוד לטיול",
+  "keywords": [
+   "hydration backpack",
+   "camping lantern"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "sport",
+  "topic": "ציוד לחוף הים שעושה את היום קל יותר",
+  "query": "ציוד לים",
+  "keywords": [
+   "beach bag waterproof",
+   "sand free beach mat"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "pets",
+  "topic": "איך מנקים שיער של כלב מהספה ומהבגדים",
+  "query": "לנקות שיער של כלב",
+  "keywords": [
+   "pet hair remover roller",
+   "pet grooming glove"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "pets",
+  "topic": "מה צריך לגור כלב חדש בבית",
+  "query": "ציוד לגור כלב",
+  "keywords": [
+   "puppy chew toys",
+   "dog bowl slow feeder"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "pets",
+  "topic": "צעצועים לחתול שמשאיר אותו עסוק כשאתם בעבודה",
+  "query": "צעצועים לחתול",
+  "keywords": [
+   "interactive cat toy",
+   "cat feather wand"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "office",
+  "topic": "איך לסדר פינת עבודה בבית שלא כואב בה הגב",
+  "query": "פינת עבודה בבית",
+  "keywords": [
+   "laptop stand",
+   "lumbar support cushion"
+  ],
+  "style": "פתרון לבעיה"
+ },
+ {
+  "cat": "office",
+  "topic": "ציוד לסטודנטים שעושה את הסמסטר קל יותר",
+  "query": "ציוד לסטודנטים",
+  "keywords": [
+   "desk organizer",
+   "led desk lamp"
+  ],
+  "style": "רשימת המלצות"
+ },
+ {
+  "cat": "office",
+  "topic": "מתנות קטנות לעובדים ולצוות עד 30 ש\"ח",
+  "query": "מתנות לעובדים",
+  "keywords": [
+   "desk gadget gift",
+   "cute desk organizer"
+  ],
+  "style": "רעיונות למתנה"
+ }
+]

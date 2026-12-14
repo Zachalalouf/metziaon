@@ -177,6 +177,35 @@
     try { await want(t); ev.target.reset(); } catch (e) { toast(e.message); }
   });
 
+  // ---------- article topics ----------
+  function renderTopics() {
+    const t = DATA?.topics || { pending: 0, items: [] };
+    $("#topicCount").textContent = `${num(t.pending)} נושאים ממתינים.`;
+    $("#topics").innerHTML = t.items.map(x => `<li><span>${x.done && x.article ? `<a href="/a/${esc(x.article)}" target="_blank" rel="noopener">${esc(x.topic)}</a>` : esc(x.topic)}`
+      + `<em>${x.done ? (x.article ? "נכתבה" : "דולג") : "ממתין"}</em></span>${x.done ? "" : `<button type="button" class="small ghost" data-untopic="${esc(x.topic)}">הסרה</button>`}</li>`).join("")
+      || '<li class="muted">עוד לא הוספתם נושאים</li>';
+  }
+  $("#topicForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const f = ev.target;
+    try {
+      const r = await api("topic", { body: { topic: f.topic.value, query: f.query.value } });
+      if (DATA) DATA.topics = r.topics;
+      renderTopics();
+      f.reset();
+      toast("הנושא נוסף. הסוכן יכתוב עליו באחת ההרצות הקרובות.");
+    } catch (e) { toast(e.message); }
+  });
+  document.addEventListener("click", async ev => {
+    const b = ev.target.closest("[data-untopic]");
+    if (!b) return;
+    try {
+      const r = await api("topic", { body: { topic: b.dataset.untopic, remove: true } });
+      if (DATA) DATA.topics = r.topics;
+      renderTopics();
+    } catch (e) { toast(e.message); }
+  });
+
   // ---------- catalog ----------
   async function loadCatalog() {
     try {
@@ -194,6 +223,7 @@
       : "עוד אין נתונים.";
     fillSettings(DATA.settings);
     renderWanted();
+    renderTopics();
     renderProducts();
     renderArticles();
     renderClicks();
