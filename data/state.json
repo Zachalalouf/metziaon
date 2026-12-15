@@ -36,7 +36,10 @@
    "used": [
     "desk organizer",
     "laptop stand",
-    "cable management"
+    "cable management",
+    "planner notebook",
+    "pencil case",
+    "monitor light bar"
    ]
   },
   "pets": {
@@ -83,7 +86,10 @@
     "cat litter scoop",
     "dog leash retractable",
     "pet hair roller",
-    "pet stain remover spray"
+    "pet stain remover spray",
+    "dog ear cleaning wipes",
+    "cat water fountain filter",
+    "dog car seat cover"
    ]
   },
   "sport": {
@@ -122,7 +128,10 @@
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat"
+    "yoga mat",
+    "insulated water bottle",
+    "bike light",
+    "hiking backpack"
    ]
   },
   "beauty": {
@@ -164,7 +173,8 @@
     "nail art kit",
     "facial cleansing brush",
     "makeup organizer",
-    "hair clips"
+    "hair clips",
+    "scalp massager"
    ]
   },
   "car": {
@@ -211,7 +221,10 @@
     "car emergency hammer tool",
     "car cup holder expander",
     "car license plate frame",
-    "car roof rack bag"
+    "car roof rack bag",
+    "car seat back protector",
+    "car door handle cover",
+    "car key fob case"
    ]
   },
   "kitchen": {
@@ -256,7 +269,10 @@
     "spice rack",
     "baking tools",
     "food storage containers",
-    "kitchen scale digital"
+    "kitchen scale digital",
+    "oil sprayer bottle",
+    "egg separator tool",
+    "herb scissors multi blade"
    ]
   },
   "tools": {
@@ -308,7 +324,8 @@
     "plumber pipe cutter",
     "tile grout tool",
     "wood chisel set",
-    "mini clamp set"
+    "mini clamp set",
+    "wall plug anchor kit"
    ]
   },
   "tech": {
@@ -348,7 +365,10 @@
     "wireless earbuds",
     "power bank",
     "usb c charger gan",
-    "phone stand"
+    "phone stand",
+    "smart plug",
+    "bluetooth tracker",
+    "mini projector"
    ]
   },
   "home": {
@@ -372,37 +392,22 @@
     "kitchen utensil holder",
     "wardrobe hanging organizer",
     "garbage bag dispenser",
-    "wall mounted towel rack"
+    "wall mounted towel rack",
+    "stackable pantry bins",
+    "lazy susan turntable",
+    "clothes hanger hooks",
+    "drawer dividers insert",
+    "shoe storage cabinet",
+    "bathroom corner shelf",
+    "magnetic fridge organizer",
+    "kitchen knife block holder",
+    "closet shelf divider",
+    "foldable laundry hamper"
    ],
    "used": [
     "closet organizer",
     "drawer organizer",
-    "bathroom accessories",
-    "led night light motion sensor",
-    "cleaning brush set",
-    "vacuum storage bags",
-    "shoe rack",
-    "laundry accessories",
-    "wall hooks adhesive",
-    "home decor lamp",
-    "under sink organizer",
-    "magnetic spice rack",
-    "fridge storage bins",
-    "over door hanger",
-    "kitchen cabinet organizer",
-    "collapsible storage box",
-    "hanging toiletry bag",
-    "bed under storage",
-    "cable management box",
-    "pantry storage container",
-    "corner shelf rack",
-    "dish drying rack",
-    "bathroom shower caddy",
-    "fabric storage bins",
-    "bedside caddy organizer",
-    "rolling utility cart",
-    "kitchen utensil holder",
-    "wardrobe hanging organizer"
+    "bathroom accessories"
    ]
   },
   "kids": {
@@ -457,7 +462,8 @@
     "kids dress up costume set",
     "baby crib mobile musical",
     "kids table and chairs wood",
-    "children's rocking horse wooden"
+    "children's rocking horse wooden",
+    "kids pretend kitchen set"
    ]
   },
   "baby": {
@@ -494,7 +500,10 @@
     "baby food freezer tray",
     "maternity pillow",
     "baby hair brush set",
-    "nursing cover"
+    "nursing cover",
+    "baby bottle warmer portable",
+    "baby wipes dispenser",
+    "pregnancy belly support belt"
    ]
   }
  },
@@ -515,12 +524,12 @@
   "pets": 1797175540,
   "car": 1797262108,
   "sport": 1797226522,
-  "kids": 1797139777,
+  "kids": 1797312674,
   "tech": 1797262108,
-  "beauty": 1797089042,
+  "beauty": 1797312674,
   "home": 1797262108,
   "office": 1797175540,
-  "tools": 1797139777,
+  "tools": 1797312674,
   "baby": 1797226522
  },
  "style_i": 5,
@@ -543,38 +552,42 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-14 15:35 UTC",
-  "products": 23,
+  "at": "2026-12-15 05:37 UTC",
+  "products": 22,
   "by_category": {
-   "kitchen": 2,
+   "kitchen": 1,
    "home": 3,
    "tools": 3,
    "tech": 3,
-   "car": 1,
-   "kids": 3,
+   "car": 3,
+   "kids": 2,
    "baby": 1,
-   "beauty": 2,
-   "sport": 1,
+   "beauty": 0,
+   "sport": 2,
    "pets": 2,
    "office": 2
   },
   "articles": [
-   "5 מוצרים שחייבים ברכב: הרשימה הקצרה והמעשית לכל נהג",
-   "איך למנוע סתימה בכיור: 4 מוצרים פשוטים שעושים את ההבדל",
-   "בית חכם בזול: 5 גאדג'טים שמתחילים בקטן ושווים את זה"
+   "שיער מקורזל בקיץ: איך מתמודדים עם לחות, צעד אחר צעד",
+   "איך לתלות תמונה בלי מסמרים ובלי לפגוע בקיר"
   ],
   "coupons": 19,
   "claude": {
-   "calls": 16,
-   "input": 32383,
-   "output": 23938,
+   "calls": 15,
+   "input": 32095,
+   "output": 25717,
    "batched": 14
   },
   "telegram": {
-   "sent": 7,
-   "errors": []
+   "sent": 8,
+   "errors": [
+    "sendPhoto: URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+   ]
   },
-  "last_bad_answer": null
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "5007635544326]]\\n\\n## מסמנים בקו עדין לסימון בספרים ובמחברות לימוד\\n\\nכשצריך להדגיש משפט בספר או לסמן נקודות חשובות במחברת, מסמן עבה מכסה את הכתב. הסט הזה כולל 6 צבעים בקו מעוגל ודק, ולפי התיאור הוא מתאים לסימון בספרים ולמחברות לימוד.\\n\\nשימוש בצבע לכל נושא, למשל צבע אחד להגדרות וצבע אחר לדוגמאות, עוזר לארגן את החומר בעין. זה כלי נוח לתלמידים שמתחילים ללמוד לסכם בעצמם.\\n\\n[[ae-1005007010494253]]\\n\\n## רשימת בדיקה לפני שמזמינים ציוד לבית ספר\\n\\nלפני שמוסיפים לעגלה, כדאי לעבור על כמה נקודות:\\n\\n- קחו את רשימת הציוד של בית הספר או של הכיתה, וסמנו מה חובה ומה רשות.\\n- בדקו מה כבר יש בבית. ציוד משנה שעבר הוא לרוב עדיין שמיש.\\n- קראו את הכותרת והתיאור של המוצר בעמוד, ובדקו שהוא מתאים לשימוש שאתם מתכננים.\\n- הזמינו מוקדם ככל האפשר, כי משלוח מחו״ל עלול לקחת זמן, והוא לא מובטח.\\n- השאירו מקום בתקציב להשלמות של הרגע האחרון בחנות מקומית.\\n\\n## שאלות נפוצות\\n\\nמה כדאי לקנות מחו״ל ומה עדיף להשלים בארץ? פריטים קטנים ומעוצבים, כמו קלמר ומסמנים, מתאימים להזמנה מראש. פריטים שהמורה דורשת במפרט מסוים, למשל סוג מחברת או גודל, עדיף לקנות רק אחרי שבדקתם את הרשימה, ואם צריך, להשלים בחנות בארץ.\\n\\nמתי כדאי להזמין ציוד לבית ספר? ככל שמקדימים, יש יותר שקט. כך אם משהו מתעכב או לא מתאים, נשאר זמן להחליף או להשלים מקומית, בלי לחץ ערב פתיחת השנה.\\n\\nאיך בוחרים קלמר לילד? שבו יחד וראו מה הילד אוהב. כדאי שיהיה בו מקום מספיק לכלי הכתיבה שהוא באמת נושא, ושהעיצוב יהיה כזה שהוא ישמח לקחת איתו כל בוקר.\\n\\nטיפ לסיום: הכינו רשימה אחת עם כל מה שצריך, וסמנו אותה ב־V תוך כדי הקנייה. כך תמנעו כפילויות ותגלו בזמן מה עו"
+  }
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -582,13 +595,15 @@
   "errors": []
  },
  "reels_done": [
-  "ae-1005006848187940",
-  "a-20261214-bd70b",
-  "a-20261213-10bb8a",
-  "a-20261213-36f3c",
   "a-20261214-e634a",
+  "a-20261213-10bb8a",
   "ae-1005009582319690",
   "a-20261214-58a2d",
-  "a-20261214-199abf"
+  "a-20261214-199abf",
+  "a-20261214-bd70b",
+  "ae-1005006848187940",
+  "a-20261213-36f3c",
+  "a-20261215-22c86",
+  "a-20261215-60f9c"
  ]
 }
