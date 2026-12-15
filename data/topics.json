@@ -175,7 +175,10 @@
    "stainless steel scrubber",
    "cleaning brush kitchen"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797348954413,
+  "article": "a-20261215-bb6eb"
  },
  {
   "cat": "kitchen",
@@ -415,7 +418,10 @@
    "puppy chew toys",
    "dog bowl slow feeder"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797348954414,
+  "article": "a-20261215-a79aa"
  },
  {
   "cat": "pets",
@@ -455,6 +461,9 @@
    "desk gadget gift",
    "cute desk organizer"
   ],
-  "style": "רעיונות למתנה"
+  "style": "רעיונות למתנה",
+  "tries": 1,
+  "done": 1797348954414,
+  "article": "a-20261215-794f2"
  }
 ]
