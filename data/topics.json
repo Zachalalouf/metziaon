@@ -51,7 +51,10 @@
    "magnetic car phone holder",
    "car vent phone mount"
   ],
-  "style": "מדריך בחירה"
+  "style": "מדריך בחירה",
+  "tries": 1,
+  "done": 1797435000605,
+  "article": "a-20261216-10106"
  },
  {
   "cat": "home",
@@ -125,7 +128,10 @@
    "mosquito net window",
    "electric mosquito trap"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797435000606,
+  "article": "a-20261216-d144a"
  },
  {
   "cat": "kitchen",
@@ -277,7 +283,8 @@
    "educational toys kids",
    "building blocks set"
   ],
-  "style": "רעיונות למתנה"
+  "style": "רעיונות למתנה",
+  "tries": 1
  },
  {
   "cat": "kids",
