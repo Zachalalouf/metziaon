@@ -40,7 +40,10 @@
     "planner notebook",
     "pencil case",
     "monitor light bar",
-    "ergonomic mouse"
+    "ergonomic mouse",
+    "sticky notes",
+    "desk lamp",
+    "school backpack"
    ]
   },
   "pets": {
@@ -91,7 +94,10 @@
     "dog ear cleaning wipes",
     "cat water fountain filter",
     "dog car seat cover",
-    "pet hair vacuum attachment"
+    "pet hair vacuum attachment",
+    "cat litter box liner",
+    "dog nail grinder electric",
+    "pet paw cleaner cup"
    ]
   },
   "sport": {
@@ -136,7 +142,8 @@
     "hiking backpack",
     "camping chair",
     "jump rope",
-    "running belt"
+    "running belt",
+    "hammock camping"
    ]
   },
   "beauty": {
@@ -182,7 +189,10 @@
     "scalp massager",
     "heatless curls",
     "makeup mirror led",
-    "eyelash curler"
+    "eyelash curler",
+    "travel toiletry bag",
+    "bathroom storage rack",
+    "shower caddy organizer"
    ]
   },
   "car": {
@@ -235,7 +245,10 @@
     "car key fob case",
     "car trunk net storage",
     "car mirror blind spot",
-    "car tire pressure monitor"
+    "car tire pressure monitor",
+    "car window tint film",
+    "car interior storage box",
+    "car sunglasses holder clip"
    ]
   },
   "kitchen": {
@@ -284,7 +297,10 @@
     "oil sprayer bottle",
     "egg separator tool",
     "herb scissors multi blade",
-    "garlic press stainless steel"
+    "garlic press stainless steel",
+    "pot lid holder rack",
+    "dish drying rack foldable",
+    "fruit peeler swivel"
    ]
   },
   "tools": {
@@ -308,39 +324,22 @@
     "wall plug anchor kit",
     "sandpaper sheet pack",
     "thread repair tap set",
-    "tape measure pocket"
+    "tape measure pocket",
+    "hand planer tool",
+    "rotary tool attachments",
+    "tile cutter manual",
+    "paint roller extension",
+    "door hinge installation jig",
+    "wall stud spacer",
+    "tool bag canvas",
+    "hole saw kit wood",
+    "angle grinder disc set",
+    "pocket level magnetic"
    ],
    "used": [
     "electric screwdriver",
     "precision screwdriver set",
-    "laser measure",
-    "tool box organizer",
-    "cordless glue gun",
-    "multimeter",
-    "wall mount bracket",
-    "drill bit set",
-    "stud finder",
-    "work gloves",
-    "magnetic pickup tool",
-    "adjustable wrench set",
-    "soldering iron kit",
-    "utility knife blades",
-    "impact driver bits",
-    "pipe wrench",
-    "wire stripper pliers",
-    "heat gun",
-    "caulk gun",
-    "cable tie gun",
-    "mini hand saw",
-    "rubber mallet hammer",
-    "plumber pipe cutter",
-    "tile grout tool",
-    "wood chisel set",
-    "mini clamp set",
-    "wall plug anchor kit",
-    "sandpaper sheet pack",
-    "thread repair tap set",
-    "tape measure pocket"
+    "laser measure"
    ]
   },
   "tech": {
@@ -386,7 +385,8 @@
     "mini projector",
     "mechanical keyboard",
     "webcam",
-    "smart watch"
+    "smart watch",
+    "led strip lights"
    ]
   },
   "home": {
@@ -428,7 +428,10 @@
     "bathroom accessories",
     "led night light motion sensor",
     "cleaning brush set",
-    "vacuum storage bags"
+    "vacuum storage bags",
+    "shoe rack",
+    "laundry accessories",
+    "wall hooks adhesive"
    ]
   },
   "kids": {
@@ -467,7 +470,10 @@
    "used": [
     "montessori toys",
     "magnetic building tiles",
-    "lcd drawing tablet kids"
+    "lcd drawing tablet kids",
+    "kids puzzle",
+    "bath toys",
+    "kids art supplies"
    ]
   },
   "baby": {
@@ -510,7 +516,8 @@
     "pregnancy belly support belt",
     "baby monitor camera",
     "baby sleep sack",
-    "toddler learning toys"
+    "toddler learning toys",
+    "baby safety gate"
    ]
   }
  },
@@ -530,14 +537,14 @@
   "kitchen": 1797348429,
   "pets": 1797348429,
   "car": 1797262108,
-  "sport": 1797226522,
+  "sport": 1797398706,
   "kids": 1797312674,
-  "tech": 1797262108,
+  "tech": 1797398706,
   "beauty": 1797312674,
   "home": 1797262108,
   "office": 1797348429,
   "tools": 1797312674,
-  "baby": 1797226522
+  "baby": 1797398706
  },
  "style_i": 5,
  "topics_used": [
@@ -559,38 +566,40 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-15 15:36 UTC",
+  "at": "2026-12-16 05:32 UTC",
   "products": 19,
   "by_category": {
-   "kitchen": 1,
-   "home": 3,
+   "kitchen": 2,
+   "home": 1,
    "tools": 3,
-   "tech": 1,
-   "car": 2,
-   "kids": 2,
-   "baby": 2,
+   "tech": 3,
+   "car": 3,
+   "kids": 1,
+   "baby": 3,
    "beauty": 0,
    "sport": 1,
-   "pets": 2,
-   "office": 2
+   "pets": 1,
+   "office": 1
   },
   "articles": [
-   "איך לנקות סיר שרוף: שיטה פשוטה ו-3 כלים שעוזרים",
-   "ציוד לגור כלב: 6 דברים שכדאי להכין לפני שהוא מגיע",
-   "מתנות לעובדים עד 30 ש\"ח: 6 רעיונות קטנים שבאמת שימושיים"
+   "בטיחות ילדים בבית: מה לסדר לפני שהתינוק מתחיל לזחול",
+   "סידור כבלים מאחורי המחשב והטלוויזיה: 4 פתרונות פשוטים"
   ],
   "coupons": 19,
   "claude": {
    "calls": 15,
-   "input": 32358,
-   "output": 22895,
+   "input": 32004,
+   "output": 23758,
    "batched": 14
   },
   "telegram": {
-   "sent": 8,
+   "sent": 6,
    "errors": []
   },
-  "last_bad_answer": null
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "בגדים להחלפה וכמה פריטים קטנים. התיק הזה מתקפל, עשוי מחומר ניילון צפוף ועמיד למים, ואפשר לקפל אותו כשאינו בשימוש. לפי התיאור הוא מתאים לטיולים ולשימוש יומיומי, כך שהוא ימשיך להיות שימושי גם אחרי הקיץ.\\n\\n[[ae-1005013092462383]]\\n\\n## איפה שומרים על הטלפון והמפתחות בחוף?\\n\\nלא תמיד רוצים להשאיר דברים קטנים בתיק על החול. תיק מותניים עם כיס לטלפון ומפתחות מאפשר לשמור אותם קרוב אליכם. לפי הכותרת התיק עמיד למים, והתיאור מציין שהבד נושם והרצועה מתכווננת.\\n\\n[[ae-1005012172791436]]\\n\\n## במה שותים כשחם בחוף?\\n\\nביום בים שתייה היא לא מותרות. הבקבוק הזה מסיליקון, מבודד, בנפח 620 מ\\\"ל, ונועד לרכיבה ולספורט. הוא קל לנשיאה ומתאים גם ליום בחוף.\\n\\n[[ae-1005009229050928]]\\n\\n## איך עוקבים אחרי השעה בלי להוציא טלפון?\\n\\nכשהטלפון נשאר בתיק, שעון על היד חוסך הוצאה שלו כל כמה דקות. זה שעון אנלוגי לגבר עם רצועת סיליקון, לוח זוהר ותאריך. לפי הכותרת הוא עמיד למים, והתיאור מציין שהוא מתאים לספורט.\\n\\n[[ae-1005010806621191]]\\n\\n## שאלות נפוצות\\n\\nמה חייבים לקחת לים? בסיס טוב הוא מקום לשבת, תיק מסודר, משהו לשתות ומקום בטוח לטלפון ולמפתחות. את השאר אפשר להוסיף לפי הגיל של הנוסעים ומשך השהייה.\\n\\nאיך מקטינים את כמות החול שחוזרת איתנו הביתה? תיק רשת מאוורר, כמו זה שמופיע למעלה, עוזר שהחול לא יתקבץ בתוך התיק. כדאי גם לנער היטב את המגבות והציוד לפני שנכנסים לרכב.\\n\\nאפשר לקנות ציוד לים מאליאקספרס? כן, אבל כדאי לתכנן מראש. קראו את תיאור המוצר, ובדקו את אפשרויות המשלוח בעמוד המוצר לפני ההזמנה.\\n\\nטיפ אחרון: ארזו לפי רשימה קצרה, ושימו את הפריטים הקטנים בתיק אחד נפרד. כך תמצאו הכול מהר, ויהיה לכם יותר זמן לי"
+  }
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -598,17 +607,19 @@
   "errors": []
  },
  "reels_done": [
+  "a-20261215-a79aa",
   "a-20261215-22c86",
-  "a-20261213-10bb8a",
-  "ae-1005006848187940",
-  "a-20261214-bd70b",
-  "a-20261215-60f9c",
-  "ae-1005009582319690",
   "a-20261213-36f3c",
+  "ae-1005006848187940",
+  "a-20261215-794f2",
+  "a-20261213-10bb8a",
+  "ae-1005009582319690",
+  "a-20261215-60f9c",
   "a-20261214-e634a",
   "a-20261214-58a2d",
   "a-20261214-199abf",
-  "a-20261215-794f2",
-  "a-20261215-a79aa"
+  "a-20261214-bd70b",
+  "a-20261216-44758",
+  "a-20261216-64097"
  ]
 }

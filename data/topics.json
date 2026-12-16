@@ -241,7 +241,10 @@
    "cable management box",
    "cable clips organizer"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797399139213,
+  "article": "a-20261216-44758"
  },
  {
   "cat": "tech",
@@ -335,7 +338,10 @@
    "baby safety locks cabinet",
    "corner protector baby"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797399139213,
+  "article": "a-20261216-64097"
  },
  {
   "cat": "beauty",
@@ -398,7 +404,8 @@
    "beach bag waterproof",
    "sand free beach mat"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1
  },
  {
   "cat": "pets",
