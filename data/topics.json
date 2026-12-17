@@ -161,7 +161,8 @@
    "fridge storage containers",
    "produce saver container"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1
  },
  {
   "cat": "kitchen",
@@ -407,7 +408,10 @@
    "hydration backpack",
    "camping lantern"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797521435840,
+  "article": "a-20261217-74f3c"
  },
  {
   "cat": "sport",
@@ -428,7 +432,10 @@
    "pet hair remover roller",
    "pet grooming glove"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797521435840,
+  "article": "a-20261217-dc0fe"
  },
  {
   "cat": "pets",

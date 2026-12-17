@@ -49,7 +49,12 @@
     "wireless desk pad mat",
     "pen holder cup set",
     "file folder storage box",
-    "monitor riser shelf"
+    "monitor riser shelf",
+    "foldable study cushion",
+    "bookend metal stand",
+    "label maker tape",
+    "desk drawer organizer tray",
+    "mini whiteboard for kids"
    ]
   },
   "pets": {
@@ -91,7 +96,8 @@
     "pet grooming brush",
     "automatic pet feeder",
     "dog poop bag holder",
-    "cat scratcher"
+    "cat scratcher",
+    "pet hair remover"
    ]
   },
   "sport": {
@@ -143,7 +149,8 @@
     "sleeping bag liner",
     "trekking pole set",
     "waterproof dry bag",
-    "headlamp rechargeable"
+    "headlamp rechargeable",
+    "picnic blanket waterproof"
    ]
   },
   "beauty": {
@@ -196,7 +203,10 @@
     "nail clippers set",
     "hair dryer diffuser",
     "facial steamer device",
-    "cotton pads reusable"
+    "cotton pads reusable",
+    "hair straightener brush",
+    "silicone shower cap",
+    "electric foot file"
    ]
   },
   "car": {
@@ -236,7 +246,10 @@
     "car phone holder",
     "car seat organizer",
     "car vacuum cleaner",
-    "dash cam"
+    "dash cam",
+    "car charger fast",
+    "car trunk organizer",
+    "tire inflator portable"
    ]
   },
   "kitchen": {
@@ -296,7 +309,9 @@
     "mandoline slicer adjustable",
     "onion holder chopping",
     "salad spinner large",
-    "pizza cutter wheel"
+    "pizza cutter wheel",
+    "knife sharpener manual",
+    "spatula heat resistant set"
    ]
   },
   "tools": {
@@ -339,7 +354,10 @@
     "tool box organizer",
     "cordless glue gun",
     "multimeter",
-    "wall mount bracket"
+    "wall mount bracket",
+    "drill bit set",
+    "stud finder",
+    "work gloves"
    ]
   },
   "tech": {
@@ -392,7 +410,10 @@
     "portable neck fan",
     "wall mounted phone charger",
     "adjustable laptop riser",
-    "rechargeable mosquito zapper"
+    "rechargeable mosquito zapper",
+    "under cabinet motion light",
+    "silicone food storage bags",
+    "retractable hose nozzle"
    ]
   },
   "home": {
@@ -441,7 +462,10 @@
     "home decor lamp",
     "under sink organizer",
     "magnetic spice rack",
-    "fridge storage bins"
+    "fridge storage bins",
+    "over door hanger",
+    "kitchen cabinet organizer",
+    "collapsible storage box"
    ]
   },
   "kids": {
@@ -487,7 +511,12 @@
     "stem toys",
     "kids backpack",
     "baby feeding",
-    "outdoor toys kids"
+    "outdoor toys kids",
+    "kids storage bins",
+    "toddler step stool",
+    "kids drawing mat",
+    "baby safety gate",
+    "kids night light"
    ]
   },
   "baby": {
@@ -538,7 +567,10 @@
     "baby crib bedding set",
     "baby teething toy",
     "kids reusable snack container",
-    "baby bath toy organizer"
+    "baby bath toy organizer",
+    "newborn swaddle blanket",
+    "baby feeding spoon set",
+    "breast pump accessories"
    ]
   }
  },
@@ -555,10 +587,10 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1797348429,
-  "pets": 1797348429,
+  "kitchen": 1797520992,
+  "pets": 1797520992,
   "car": 1797434596,
-  "sport": 1797398706,
+  "sport": 1797520992,
   "kids": 1797434596,
   "tech": 1797398706,
   "beauty": 1797485058,
@@ -587,38 +619,40 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-17 05:32 UTC",
-  "products": 24,
+  "at": "2026-12-17 15:30 UTC",
+  "products": 21,
   "by_category": {
    "kitchen": 2,
    "home": 3,
-   "tools": 3,
-   "tech": 1,
+   "tools": 2,
+   "tech": 3,
    "car": 2,
-   "kids": 3,
-   "baby": 3,
+   "kids": 2,
+   "baby": 2,
    "beauty": 2,
-   "sport": 0,
-   "pets": 2,
-   "office": 3
+   "sport": 1,
+   "pets": 1,
+   "office": 1
   },
   "articles": [
-   "תאורת חירום לבית: מה להכין לפני הפסקת חשמל",
-   "סידור איפור בחדר רחצה קטן: רעיונות פשוטים וזולים",
-   "פינת עבודה בבית בלי כאבי גב: מדריך פשוט ומוצרים שעוזרים"
+   "איך לנקות שיער של כלב מהספה ומהבגדים: 4 כלים שעובדים",
+   "ציוד לטיול בשטח עם ילדים: 6 דברים שכדאי לקחת"
   ],
   "coupons": 20,
   "claude": {
    "calls": 14,
-   "input": 31153,
-   "output": 22879,
+   "input": 31054,
+   "output": 24262,
    "batched": 14
   },
   "telegram": {
-   "sent": 8,
+   "sent": 6,
    "errors": []
   },
-  "last_bad_answer": null
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "ימוש, ואם שטפתם, לייבש יפה.\\n- עלים ירוקים אפשר לעטוף במגבת נייר יבשה בתוך קופסה סגורה, כדי שהמגבת תספוג עודפי לחות.\\n- לא דוחסים. ירקות צפופים מדי נלחצים זה על זה ומתקלקלים מהר יותר.\\n- מפרידים בין ירקות לפירות, ובודקים מדי כמה ימים אם משהו התחיל להירקב, כי פריט אחד פגום משפיע על השכנים שלו.\\n\\n## פירות שמתקלקלים מהר? מיכל שמירה לשימוש חוזר\\n\\nבמקרר הרבה פעמים מאחסנים ירקות ופירות באותו מדף, והפירות הם אלה שנעלמים ראשונים. מיכל הסיליקון הזה מיועד לשמירה על פירות טריים יותר זמן במקרר, והוא מתכוונן ומתאים לשימוש חוזר. הוא נותן לפירות מקום משלהם, כך שאין צורך להצמיד אותם לירקות.\\n\\n[[ae-1005009054917512]]\\n\\n## ירקות שנערמים בסל? כלי חיתוך שמזרז את ההכנה\\n\\nלפעמים הבעיה היא לא האחסון אלא שפשוט אין כוח לחתוך. כשההכנה לוקחת זמן, הירקות נשארים במקרר עוד יום ועוד יום. כלי ידני אחד עם מספר להבים מאפשר לחתוך, לגרד ולפרוס ירקות ופירות במהירות, ולכן קל יותר לנצל אותם מוקדם, בסלט או בתוספת לארוחה.\\n\\nזה לא כלי שמאריך את חיי הירק, אבל הוא מקטין את הסיכוי שיישכח בתחתית המגירה.\\n\\n[[ae-1005010089245051]]\\n\\n## גזר, קישוא ושאריות ירקות: איך מנצלים לפני שמתקלקלים\\n\\nירק שכבר מאבד מהקריספיות שלו עדיין יכול להיות מצוין בבישול או בגרוד. מגרדת ידנית רב-תכליתית לגבינה, ירקות ואגוזים, עם מנגנון סיבוב נוח, מאפשרת להפוך ירקות לגרידה בכמה סיבובים. אפשר להוסיף אותם לקציצות, לסלט או לתבשיל, ולא לזרוק אותם.\\n\\n[[ae-1005007252144239]]\\n\\n## שאלות נפוצות\\n\\nהאם צריך לשטוף ירקות לפני שמכניסים אותם למקרר? בדרך כלל עדיף לא, כי לחות שנשארת על הירק מזרזת התקלקלות. אם שטפתם, ייבשו היטב לפני האחסון.\\n\\nאיפה בכלל"
+  }
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -626,23 +660,25 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261216-10106",
   "a-20261215-60f9c",
-  "ae-1005009582319690",
-  "a-20261214-199abf",
-  "a-20261215-a79aa",
-  "a-20261214-e634a",
-  "ae-1005006848187940",
-  "a-20261216-64097",
-  "a-20261215-22c86",
-  "a-20261215-bb6eb",
+  "a-20261215-794f2",
   "a-20261213-10bb8a",
+  "a-20261213-36f3c",
+  "a-20261216-64097",
+  "a-20261214-199abf",
+  "ae-1005006848187940",
+  "a-20261215-a79aa",
+  "a-20261215-bb6eb",
+  "a-20261216-44758",
+  "a-20261217-1027ea",
   "a-20261214-58a2d",
   "a-20261214-bd70b",
-  "a-20261216-44758",
-  "a-20261215-794f2",
-  "a-20261213-36f3c",
+  "ae-1005009582319690",
+  "a-20261216-10106",
   "a-20261217-777de",
-  "a-20261217-1027ea"
+  "a-20261215-22c86",
+  "a-20261214-e634a",
+  "a-20261217-74f3c",
+  "a-20261217-dc0fe"
  ]
 }
