@@ -48,7 +48,8 @@
     "adjustable document holder",
     "wireless desk pad mat",
     "pen holder cup set",
-    "file folder storage box"
+    "file folder storage box",
+    "monitor riser shelf"
    ]
   },
   "pets": {
@@ -87,7 +88,10 @@
    "used": [
     "dog harness",
     "cat toys interactive",
-    "pet grooming brush"
+    "pet grooming brush",
+    "automatic pet feeder",
+    "dog poop bag holder",
+    "cat scratcher"
    ]
   },
   "sport": {
@@ -136,7 +140,10 @@
     "hammock camping",
     "foldable camping table",
     "portable gas stove",
-    "sleeping bag liner"
+    "sleeping bag liner",
+    "trekking pole set",
+    "waterproof dry bag",
+    "headlamp rechargeable"
    ]
   },
   "beauty": {
@@ -188,7 +195,8 @@
     "shower caddy organizer",
     "nail clippers set",
     "hair dryer diffuser",
-    "facial steamer device"
+    "facial steamer device",
+    "cotton pads reusable"
    ]
   },
   "car": {
@@ -225,7 +233,10 @@
     "car parking sensor kit"
    ],
    "used": [
-    "car phone holder"
+    "car phone holder",
+    "car seat organizer",
+    "car vacuum cleaner",
+    "dash cam"
    ]
   },
   "kitchen": {
@@ -281,7 +292,11 @@
     "measuring cups stackable set",
     "bread knife serrated",
     "tea infuser strainer",
-    "cutting board non slip"
+    "cutting board non slip",
+    "mandoline slicer adjustable",
+    "onion holder chopping",
+    "salad spinner large",
+    "pizza cutter wheel"
    ]
   },
   "tools": {
@@ -323,7 +338,8 @@
     "laser measure",
     "tool box organizer",
     "cordless glue gun",
-    "multimeter"
+    "multimeter",
+    "wall mount bracket"
    ]
   },
   "tech": {
@@ -373,7 +389,10 @@
     "led strip lights",
     "electric milk frother",
     "magnetic cable organizer",
-    "portable neck fan"
+    "portable neck fan",
+    "wall mounted phone charger",
+    "adjustable laptop riser",
+    "rechargeable mosquito zapper"
    ]
   },
   "home": {
@@ -419,7 +438,10 @@
     "shoe rack",
     "laundry accessories",
     "wall hooks adhesive",
-    "home decor lamp"
+    "home decor lamp",
+    "under sink organizer",
+    "magnetic spice rack",
+    "fridge storage bins"
    ]
   },
   "kids": {
@@ -462,7 +484,10 @@
     "kids puzzle",
     "bath toys",
     "kids art supplies",
-    "stem toys"
+    "stem toys",
+    "kids backpack",
+    "baby feeding",
+    "outdoor toys kids"
    ]
   },
   "baby": {
@@ -510,7 +535,10 @@
     "kids car seat cover",
     "baby milk powder dispenser",
     "toddler silicone plate set",
-    "baby crib bedding set"
+    "baby crib bedding set",
+    "baby teething toy",
+    "kids reusable snack container",
+    "baby bath toy organizer"
    ]
   }
  },
@@ -533,10 +561,10 @@
   "sport": 1797398706,
   "kids": 1797434596,
   "tech": 1797398706,
-  "beauty": 1797312674,
+  "beauty": 1797485058,
   "home": 1797434596,
-  "office": 1797348429,
-  "tools": 1797312674,
+  "office": 1797485058,
+  "tools": 1797485058,
   "baby": 1797398706
  },
  "style_i": 5,
@@ -559,40 +587,38 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-16 15:30 UTC",
-  "products": 21,
+  "at": "2026-12-17 05:32 UTC",
+  "products": 24,
   "by_category": {
-   "kitchen": 0,
+   "kitchen": 2,
    "home": 3,
    "tools": 3,
-   "tech": 2,
+   "tech": 1,
    "car": 2,
-   "kids": 2,
-   "baby": 2,
+   "kids": 3,
+   "baby": 3,
    "beauty": 2,
-   "sport": 2,
+   "sport": 0,
    "pets": 2,
-   "office": 1
+   "office": 3
   },
   "articles": [
-   "מעמד טלפון לרכב שלא נופל: איך בוחרים ועל מה להסתכל",
-   "איך להרחיק יתושים מהבית בלי ריסוסים: 2 פתרונות פשוטים"
+   "תאורת חירום לבית: מה להכין לפני הפסקת חשמל",
+   "סידור איפור בחדר רחצה קטן: רעיונות פשוטים וזולים",
+   "פינת עבודה בבית בלי כאבי גב: מדריך פשוט ומוצרים שעוזרים"
   ],
-  "coupons": 19,
+  "coupons": 20,
   "claude": {
-   "calls": 16,
-   "input": 31954,
-   "output": 25907,
+   "calls": 14,
+   "input": 31153,
+   "output": 22879,
    "batched": 14
   },
   "telegram": {
-   "sent": 6,
+   "sent": 8,
    "errors": []
   },
-  "last_bad_answer": {
-   "stop": "max_tokens",
-   "text": " לבנות ולהמציא\\n\\nקוביות מגנטיות לבנייה הן רעיון טוב לילד שכל הזמן בונה משהו. בערכה יש קוביות ולוחיות מגנטיות לבנייה יצירתית, והן מתאימות לגני ילדים לפי התיאור. אפשר לשחק בהן לבד או עם אח וחבר, ובכל פעם לבנות משהו אחר.\\n\\n[[ae-1005007856920982]]\\n\\n## מתנה לילד אנרגטי ששחקן בחוץ\\n\\nלילד שקשה לו לשבת במקום, משחק זריקה ותפיסה מונטסורי הוא רעיון נחמד. זה משחק חוצות מבוסס מיומנות, שמתאים לפי התיאור גם למשחק משפחתי משותף. מתאים למי שרוצה מתנה שמוציאה את הילדים מהמסך אל החצר או הגינה.\\n\\n[[ae-1005007857007898]]\\n\\n## מתנה לילדה שאוהבת להתחפש\\n\\nסט תחפושת נסיכה כולל כתר ושמלה, ומיועד לחגיגות ולמשחק. הוא מתאים לילדה שאוהבת משחקי דמיון ולבוא לימי הולדת בלבוש מיוחד. זו גם מתנה קטנה ושמחה כשרוצים משהו שמרגישים בו חג.\\n\\n[[ae-1005003022756375]]\\n\\n## מתנה לחדר: שמיים זוהרים לפני השינה\\n\\nסט של 103 מדבקות זוהרות בחושך בצורת ירח וכוכבים נועד ליצור שמיים כוכביים בתקרה של חדר הילדים. הוא מתאים לילד שאוהב חלל וכוכבים, או להורים שרוצים לשדרג את החדר בלי הרבה מאמץ. זו מתנה שהילד נהנה ממנה בכל ערב.\\n\\n[[ae-1005007345070386]]\\n\\n## מתנה גדולה יותר: פינת משחק משלו\\n\\nאוהל משחק פנימי בצורת טיפי הוא הבחירה לאירוע גדול, כמו יום הולדת או מתנה משותפת מכמה קרובים. לפי התיאור זהו בית משחק קטן לפינה בחדר, שמתאים לשעות של משחק דמיוני וניתן לנשיאה. הילד מקבל מקום משלו לקרוא, לשחק ולהסתתר.\\n\\n[[ae-1005006861767419]]\\n\\n## שאלות נפוצות\\n\\nמה מתאים לילד בן 5 שיש לו הכול? כדאי לחפש מתנה שנותנת חוויה ולא עוד צעצוע מאותו סוג: אוהל משחק לפינה שלו, ערכת בנייה מגנטית או שמיים זוהרים לחדר. אם אתם לא בטוחים, חשבו מה ה"
-  }
+  "last_bad_answer": null
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -600,21 +626,23 @@
   "errors": []
  },
  "reels_done": [
-  "ae-1005006848187940",
-  "a-20261214-e634a",
-  "a-20261214-bd70b",
-  "a-20261215-794f2",
-  "a-20261215-22c86",
-  "a-20261215-a79aa",
-  "ae-1005009582319690",
-  "a-20261215-60f9c",
-  "a-20261214-199abf",
-  "a-20261216-64097",
-  "a-20261213-36f3c",
-  "a-20261214-58a2d",
-  "a-20261216-44758",
-  "a-20261213-10bb8a",
   "a-20261216-10106",
-  "a-20261215-bb6eb"
+  "a-20261215-60f9c",
+  "ae-1005009582319690",
+  "a-20261214-199abf",
+  "a-20261215-a79aa",
+  "a-20261214-e634a",
+  "ae-1005006848187940",
+  "a-20261216-64097",
+  "a-20261215-22c86",
+  "a-20261215-bb6eb",
+  "a-20261213-10bb8a",
+  "a-20261214-58a2d",
+  "a-20261214-bd70b",
+  "a-20261216-44758",
+  "a-20261215-794f2",
+  "a-20261213-36f3c",
+  "a-20261217-777de",
+  "a-20261217-1027ea"
  ]
 }
