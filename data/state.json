@@ -57,7 +57,8 @@
     "mini whiteboard for kids",
     "tablet holder for desk",
     "desk calendar wall",
-    "pencil sharpener manual"
+    "pencil sharpener manual",
+    "paper clip organizer"
    ]
   },
   "pets": {
@@ -103,7 +104,10 @@
     "pet hair remover",
     "dog water bottle portable",
     "pet bed",
-    "cat litter mat"
+    "cat litter mat",
+    "pet water fountain",
+    "cat tree tower",
+    "dog chew toy durable"
    ]
   },
   "sport": {
@@ -159,7 +163,10 @@
     "picnic blanket waterproof",
     "camping cookware set",
     "water filter portable",
-    "mosquito net camping"
+    "mosquito net camping",
+    "tactical flashlight",
+    "compass with lanyard",
+    "emergency survival blanket"
    ]
   },
   "beauty": {
@@ -218,7 +225,10 @@
     "electric foot file",
     "face roller jade",
     "under eye patches gel",
-    "lip exfoliator scrub"
+    "lip exfoliator scrub",
+    "hair oil serum argan",
+    "body brush exfoliating",
+    "toenail clipper stainless"
    ]
   },
   "car": {
@@ -264,7 +274,8 @@
     "tire inflator portable",
     "car sun shade",
     "car cleaning gel",
-    "backseat organizer kids"
+    "backseat organizer kids",
+    "led car interior light"
    ]
   },
   "kitchen": {
@@ -330,7 +341,10 @@
     "popcorn maker stovetop",
     "meat tenderizer mallet",
     "vegetable steamer basket",
-    "egg cooker boiler"
+    "egg cooker boiler",
+    "ice cube tray silicone",
+    "magnetic knife strip wall",
+    "lemon squeezer manual"
    ]
   },
   "tools": {
@@ -379,7 +393,10 @@
     "work gloves",
     "magnetic pickup tool",
     "adjustable wrench set",
-    "soldering iron kit"
+    "soldering iron kit",
+    "utility knife blades",
+    "impact driver bits",
+    "pipe wrench"
    ]
   },
   "tech": {
@@ -436,7 +453,10 @@
     "under cabinet motion light",
     "silicone food storage bags",
     "retractable hose nozzle",
-    "smart door lock"
+    "smart door lock",
+    "digital kitchen scale",
+    "bathroom shower head filter",
+    "car phone holder magnetic"
    ]
   },
   "home": {
@@ -489,7 +509,10 @@
     "over door hanger",
     "kitchen cabinet organizer",
     "collapsible storage box",
-    "hanging toiletry bag"
+    "hanging toiletry bag",
+    "bed under storage",
+    "cable management box",
+    "pantry storage container"
    ]
   },
   "kids": {
@@ -544,7 +567,8 @@
     "children's reading pillow",
     "toddler play mat",
     "kids chair set",
-    "sensory bin toys"
+    "sensory bin toys",
+    "kids wall stickers"
    ]
   },
   "baby": {
@@ -599,7 +623,11 @@
     "newborn swaddle blanket",
     "baby feeding spoon set",
     "breast pump accessories",
-    "baby crib mobile"
+    "baby crib mobile",
+    "toddler potty training seat",
+    "baby sun hat",
+    "kids rain boots",
+    "baby shoes soft sole"
    ]
   }
  },
@@ -618,13 +646,13 @@
  "art_cat_last": {
   "kitchen": 1797520992,
   "pets": 1797520992,
-  "car": 1797434596,
+  "car": 1797607490,
   "sport": 1797520992,
-  "kids": 1797434596,
+  "kids": 1797607490,
   "tech": 1797571458,
   "beauty": 1797485058,
   "home": 1797571458,
-  "office": 1797485058,
+  "office": 1797607490,
   "tools": 1797485058,
   "baby": 1797571458
  },
@@ -648,38 +676,40 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-18 05:30 UTC",
-  "products": 24,
+  "at": "2026-12-18 15:33 UTC",
+  "products": 19,
   "by_category": {
    "kitchen": 2,
    "home": 2,
-   "tools": 2,
-   "tech": 2,
-   "car": 2,
-   "kids": 3,
+   "tools": 3,
+   "tech": 0,
+   "car": 0,
+   "kids": 2,
    "baby": 3,
    "beauty": 3,
-   "sport": 2,
-   "pets": 3,
-   "office": 0
+   "sport": 0,
+   "pets": 2,
+   "office": 2
   },
   "articles": [
-   "אביזרים לטלפון שבאמת שווה לקנות: 6 המלצות מאליאקספרס",
-   "יציאה עם תינוק: מוצרים שיעשו לכם סדר ושקט בדרך",
-   "ייבוש כביסה בחורף בדירה בלי מייבש: טיפים ומוצרים"
+   "אביזרים לרכב בקיץ: איך לא להיכנס לרכב רותח",
+   "ציוד לסטודנטים: 6 מוצרים שמסדרים לכם את הסמסטר"
   ],
   "coupons": 21,
   "claude": {
    "calls": 14,
-   "input": 31125,
-   "output": 21530,
+   "input": 31319,
+   "output": 25626,
    "batched": 14
   },
   "telegram": {
-   "sent": 6,
+   "sent": 8,
    "errors": []
   },
-  "last_bad_answer": null
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "בה והיגיון, ומתאים לגיל הגן. זו דרך שקטה ונעימה לתרגל התמדה וקשב בבית, בלי מסך, ואפשר לקחת אותו גם לנסיעה או לשעת מנוחה.\\n\\n[[ae-1005009960257621]]\\n\\n## איך מתרגלים צורות ומיון בבית?\\n\\nסט הצורות הגיאומטריות הפלסטיות מגיע בגוונים צבעוניים בסגנון מקרון, ונועד לתרגול מיון, התאמה וזיהוי צורות. אפשר למיין לפי צבע, לפי צורה או להפוך את זה למשחק משותף עם ההורה. זה מתאים לילדים שמתחילים להכיר צורות ורוצים ללמוד דרך משחק.\\n\\n[[ae-1005012221816250]]\\n\\n## איך מתרגלים ציור וכתיבה בלי לבזבז דפים?\\n\\nלוח ציור מחיק נייד מגיע עם עטים צבעוניים, ואפשר למחוק ולצייר מחדש שוב ושוב. זה פתרון נוח לשרבוטים, לתרגול קווים וצורות או לשעשוע שקט, בלי ערימת דפים מלאים בכל פעם.\\n\\n[[ae-1005009392937224]]\\n\\n## מה עושים אחרי שיעורי הבית? פינת יצירה\\n\\nילדים צריכים גם זמן פנוי ליצירה. ערכת החימר כוללת 50 צבעים וכלים, והחימר מתייבש באוויר, כך שלא צריך תנור. היא מתאימה ליצירה ביתית, ואפשר להקצות לה פינה קבועה על שולחן העבודה.\\n\\n[[ae-1005012442534721]]\\n\\n## שאלות נפוצות\\n\\nאיזה ציוד לבית ספר כדאי לקנות באליאקספרס? מוצרים פשוטים וקלים להערכה לפי התמונות והתיאור, כמו קלמר, ספרי פעילות ולוחות כתיבה. כדאי לקרוא את התיאור ואת הביקורות בדף המוצר לפני ההזמנה.\\n\\nכמה זמן מראש כדאי להזמין? מוטב להזמין הרבה לפני שהציוד נדרש, כי משלוח מחו״ל עשוי להימשך זמן. בדקו את הערכת המשלוח המעודכנת בדף המוצר בזמן ההזמנה.\\n\\nאפשר לשלב ציוד לימודי עם יצירה ומשחק? בהחלט. ילדים לומדים טוב יותר כשיש גם זמן חופשי, ולכן שילוב של ציוד לימודי עם פעילות יצירתית יוצר שגרה מאוזנת יותר בבית.\\n\\nטיפ לסיום: לפני שמזמינים, עברו עם הילד על רשימת"
+  }
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -687,27 +717,29 @@
   "errors": []
  },
  "reels_done": [
-  "ae-1005009582319690",
-  "a-20261216-44758",
-  "a-20261215-22c86",
-  "a-20261214-bd70b",
-  "a-20261213-10bb8a",
-  "a-20261215-bb6eb",
-  "a-20261214-e634a",
-  "a-20261213-36f3c",
-  "a-20261217-74f3c",
-  "a-20261216-10106",
-  "a-20261214-58a2d",
   "a-20261215-60f9c",
-  "a-20261217-1027ea",
-  "a-20261217-777de",
-  "ae-1005006848187940",
   "a-20261215-794f2",
-  "a-20261214-199abf",
+  "a-20261213-10bb8a",
+  "a-20261218-10bdb2",
+  "a-20261216-10106",
+  "a-20261216-44758",
   "a-20261217-dc0fe",
+  "a-20261214-bd70b",
   "a-20261215-a79aa",
+  "a-20261217-777de",
   "a-20261216-64097",
+  "a-20261215-22c86",
   "a-20261218-c6de0",
-  "a-20261218-10bdb2"
+  "ae-1005009582319690",
+  "a-20261217-74f3c",
+  "a-20261214-e634a",
+  "a-20261214-58a2d",
+  "a-20261214-199abf",
+  "a-20261215-bb6eb",
+  "a-20261213-36f3c",
+  "ae-1005006848187940",
+  "a-20261217-1027ea",
+  "a-20261218-17fd85",
+  "a-20261218-dd246"
  ]
 }

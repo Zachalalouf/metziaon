@@ -31,7 +31,10 @@
    "car windshield sunshade",
    "car seat cooling cushion"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797607989970,
+  "article": "a-20261218-dd246"
  },
  {
   "cat": "car",
@@ -315,7 +318,8 @@
    "school supplies set"
   ],
   "style": "רשימת המלצות",
-  "tries": 1
+  "tries": 2,
+  "done": 1797607989971
  },
  {
   "cat": "kids",
@@ -490,7 +494,10 @@
    "desk organizer",
    "led desk lamp"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797607989971,
+  "article": "a-20261218-17fd85"
  },
  {
   "cat": "office",
