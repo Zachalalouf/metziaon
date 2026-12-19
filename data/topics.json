@@ -157,7 +157,10 @@
    "drawer organizer kitchen",
    "cutlery tray expandable"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797658299536,
+  "article": "a-20261219-a30cf"
  },
  {
   "cat": "kitchen",
@@ -211,7 +214,10 @@
    "precision screwdriver set",
    "tape measure"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797658299535,
+  "article": "a-20261219-120218"
  },
  {
   "cat": "tools",
@@ -388,7 +394,10 @@
    "nail care kit",
    "electric nail file"
   ],
-  "style": "מדריך בחירה"
+  "style": "מדריך בחירה",
+  "tries": 1,
+  "done": 1797658299535,
+  "article": "a-20261219-6a644"
  },
  {
   "cat": "beauty",

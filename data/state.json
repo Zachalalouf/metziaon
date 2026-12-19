@@ -58,7 +58,11 @@
     "tablet holder for desk",
     "desk calendar wall",
     "pencil sharpener manual",
-    "paper clip organizer"
+    "paper clip organizer",
+    "stapler set with staples",
+    "highlighter pen set",
+    "document scanner portable",
+    "eraser set for students"
    ]
   },
   "pets": {
@@ -107,7 +111,10 @@
     "cat litter mat",
     "pet water fountain",
     "cat tree tower",
-    "dog chew toy durable"
+    "dog chew toy durable",
+    "pet nail clipper",
+    "cat food storage container",
+    "dog raincoat waterproof"
    ]
   },
   "sport": {
@@ -166,7 +173,10 @@
     "mosquito net camping",
     "tactical flashlight",
     "compass with lanyard",
-    "emergency survival blanket"
+    "emergency survival blanket",
+    "folding shovel outdoor",
+    "paracord bracelet survival",
+    "fire starter kit"
    ]
   },
   "beauty": {
@@ -228,7 +238,8 @@
     "lip exfoliator scrub",
     "hair oil serum argan",
     "body brush exfoliating",
-    "toenail clipper stainless"
+    "toenail clipper stainless",
+    "beard trimmer mini"
    ]
   },
   "car": {
@@ -275,7 +286,10 @@
     "car sun shade",
     "car cleaning gel",
     "backseat organizer kids",
-    "led car interior light"
+    "led car interior light",
+    "car windshield snow cover",
+    "car door edge guards",
+    "car seat gap filler"
    ]
   },
   "kitchen": {
@@ -344,7 +358,8 @@
     "egg cooker boiler",
     "ice cube tray silicone",
     "magnetic knife strip wall",
-    "lemon squeezer manual"
+    "lemon squeezer manual",
+    "corn stripper kernel tool"
    ]
   },
   "tools": {
@@ -396,7 +411,8 @@
     "soldering iron kit",
     "utility knife blades",
     "impact driver bits",
-    "pipe wrench"
+    "pipe wrench",
+    "wire stripper pliers"
    ]
   },
   "tech": {
@@ -456,7 +472,10 @@
     "smart door lock",
     "digital kitchen scale",
     "bathroom shower head filter",
-    "car phone holder magnetic"
+    "car phone holder magnetic",
+    "wireless doorbell camera",
+    "led desk lamp usb",
+    "hand vacuum cleaner mini"
    ]
   },
   "home": {
@@ -512,7 +531,10 @@
     "hanging toiletry bag",
     "bed under storage",
     "cable management box",
-    "pantry storage container"
+    "pantry storage container",
+    "corner shelf rack",
+    "dish drying rack",
+    "bathroom shower caddy"
    ]
   },
   "kids": {
@@ -568,7 +590,12 @@
     "toddler play mat",
     "kids chair set",
     "sensory bin toys",
-    "kids wall stickers"
+    "kids wall stickers",
+    "kids bedroom organizer shelf",
+    "wooden toy storage cart",
+    "children's play tent indoor",
+    "kids sand and water table",
+    "toddler ride on balance bike"
    ]
   },
   "baby": {
@@ -592,42 +619,22 @@
     "baby sun hat",
     "kids rain boots",
     "baby shoes soft sole",
-    "baby bib waterproof"
+    "baby bib waterproof",
+    "baby pacifier clip",
+    "newborn onesie cotton",
+    "baby drool bib set",
+    "toddler backpack preschool",
+    "baby bottle cleaning brush",
+    "baby nursery night light",
+    "baby hooded towel bath",
+    "kids sippy cup spill-proof",
+    "baby sleeping wearable blanket",
+    "infant pacifier holder"
    ],
    "used": [
     "diaper bag backpack",
     "silicone baby bib",
-    "baby nail trimmer electric",
-    "stroller organizer bag",
-    "baby bath thermometer",
-    "baby bottle drying rack",
-    "portable changing pad",
-    "baby food freezer tray",
-    "maternity pillow",
-    "baby hair brush set",
-    "nursing cover",
-    "baby bottle warmer portable",
-    "baby wipes dispenser",
-    "pregnancy belly support belt",
-    "baby monitor camera",
-    "baby sleep sack",
-    "toddler learning toys",
-    "baby safety gate",
-    "kids car seat cover",
-    "baby milk powder dispenser",
-    "toddler silicone plate set",
-    "baby crib bedding set",
-    "baby teething toy",
-    "kids reusable snack container",
-    "baby bath toy organizer",
-    "newborn swaddle blanket",
-    "baby feeding spoon set",
-    "breast pump accessories",
-    "baby crib mobile",
-    "toddler potty training seat",
-    "baby sun hat",
-    "kids rain boots",
-    "baby shoes soft sole"
+    "baby nail trimmer electric"
    ]
   }
  },
@@ -644,16 +651,16 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1797520992,
+  "kitchen": 1797657891,
   "pets": 1797520992,
   "car": 1797607490,
   "sport": 1797520992,
   "kids": 1797607490,
   "tech": 1797571458,
-  "beauty": 1797485058,
+  "beauty": 1797657891,
   "home": 1797571458,
   "office": 1797607490,
-  "tools": 1797485058,
+  "tools": 1797657891,
   "baby": 1797571458
  },
  "style_i": 5,
@@ -676,40 +683,38 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-18 15:33 UTC",
-  "products": 19,
+  "at": "2026-12-19 05:32 UTC",
+  "products": 14,
   "by_category": {
-   "kitchen": 2,
+   "kitchen": 3,
    "home": 2,
-   "tools": 3,
-   "tech": 0,
-   "car": 0,
-   "kids": 2,
-   "baby": 3,
-   "beauty": 3,
-   "sport": 0,
-   "pets": 2,
-   "office": 2
+   "tools": 1,
+   "tech": 1,
+   "car": 1,
+   "kids": 0,
+   "baby": 0,
+   "beauty": 1,
+   "sport": 2,
+   "pets": 0,
+   "office": 3
   },
   "articles": [
-   "אביזרים לרכב בקיץ: איך לא להיכנס לרכב רותח",
-   "ציוד לסטודנטים: 6 מוצרים שמסדרים לכם את הסמסטר"
+   "מניקור בבית: מה צריך ואיך בוחרים ערכה מתאימה",
+   "כלי עבודה לבית: 6 כלים בסיסיים שכל דירה צריכה",
+   "סידור מגירות מטבח: מדריך פשוט עם מוצרים שעוזרים"
   ],
   "coupons": 21,
   "claude": {
-   "calls": 14,
-   "input": 31319,
-   "output": 25626,
+   "calls": 15,
+   "input": 31585,
+   "output": 21404,
    "batched": 14
   },
   "telegram": {
    "sent": 8,
    "errors": []
   },
-  "last_bad_answer": {
-   "stop": "max_tokens",
-   "text": "בה והיגיון, ומתאים לגיל הגן. זו דרך שקטה ונעימה לתרגל התמדה וקשב בבית, בלי מסך, ואפשר לקחת אותו גם לנסיעה או לשעת מנוחה.\\n\\n[[ae-1005009960257621]]\\n\\n## איך מתרגלים צורות ומיון בבית?\\n\\nסט הצורות הגיאומטריות הפלסטיות מגיע בגוונים צבעוניים בסגנון מקרון, ונועד לתרגול מיון, התאמה וזיהוי צורות. אפשר למיין לפי צבע, לפי צורה או להפוך את זה למשחק משותף עם ההורה. זה מתאים לילדים שמתחילים להכיר צורות ורוצים ללמוד דרך משחק.\\n\\n[[ae-1005012221816250]]\\n\\n## איך מתרגלים ציור וכתיבה בלי לבזבז דפים?\\n\\nלוח ציור מחיק נייד מגיע עם עטים צבעוניים, ואפשר למחוק ולצייר מחדש שוב ושוב. זה פתרון נוח לשרבוטים, לתרגול קווים וצורות או לשעשוע שקט, בלי ערימת דפים מלאים בכל פעם.\\n\\n[[ae-1005009392937224]]\\n\\n## מה עושים אחרי שיעורי הבית? פינת יצירה\\n\\nילדים צריכים גם זמן פנוי ליצירה. ערכת החימר כוללת 50 צבעים וכלים, והחימר מתייבש באוויר, כך שלא צריך תנור. היא מתאימה ליצירה ביתית, ואפשר להקצות לה פינה קבועה על שולחן העבודה.\\n\\n[[ae-1005012442534721]]\\n\\n## שאלות נפוצות\\n\\nאיזה ציוד לבית ספר כדאי לקנות באליאקספרס? מוצרים פשוטים וקלים להערכה לפי התמונות והתיאור, כמו קלמר, ספרי פעילות ולוחות כתיבה. כדאי לקרוא את התיאור ואת הביקורות בדף המוצר לפני ההזמנה.\\n\\nכמה זמן מראש כדאי להזמין? מוטב להזמין הרבה לפני שהציוד נדרש, כי משלוח מחו״ל עשוי להימשך זמן. בדקו את הערכת המשלוח המעודכנת בדף המוצר בזמן ההזמנה.\\n\\nאפשר לשלב ציוד לימודי עם יצירה ומשחק? בהחלט. ילדים לומדים טוב יותר כשיש גם זמן חופשי, ולכן שילוב של ציוד לימודי עם פעילות יצירתית יוצר שגרה מאוזנת יותר בבית.\\n\\nטיפ לסיום: לפני שמזמינים, עברו עם הילד על רשימת"
-  }
+  "last_bad_answer": null
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -717,29 +722,31 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261215-60f9c",
-  "a-20261215-794f2",
-  "a-20261213-10bb8a",
-  "a-20261218-10bdb2",
-  "a-20261216-10106",
-  "a-20261216-44758",
-  "a-20261217-dc0fe",
-  "a-20261214-bd70b",
-  "a-20261215-a79aa",
-  "a-20261217-777de",
+  "a-20261213-36f3c",
   "a-20261216-64097",
+  "ae-1005006848187940",
+  "a-20261217-777de",
+  "a-20261215-a79aa",
+  "a-20261214-e634a",
+  "a-20261215-bb6eb",
+  "a-20261214-bd70b",
+  "a-20261217-74f3c",
+  "a-20261218-dd246",
+  "a-20261214-58a2d",
+  "a-20261213-10bb8a",
+  "a-20261214-199abf",
   "a-20261215-22c86",
   "a-20261218-c6de0",
-  "ae-1005009582319690",
-  "a-20261217-74f3c",
-  "a-20261214-e634a",
-  "a-20261214-58a2d",
-  "a-20261214-199abf",
-  "a-20261215-bb6eb",
-  "a-20261213-36f3c",
-  "ae-1005006848187940",
   "a-20261217-1027ea",
+  "a-20261217-dc0fe",
+  "ae-1005009582319690",
+  "a-20261216-44758",
   "a-20261218-17fd85",
-  "a-20261218-dd246"
+  "a-20261216-10106",
+  "a-20261215-60f9c",
+  "a-20261215-794f2",
+  "a-20261218-10bdb2",
+  "a-20261219-a30cf",
+  "a-20261219-120218"
  ]
 }
