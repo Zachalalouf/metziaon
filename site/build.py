@@ -231,6 +231,8 @@ MAIL_ICON = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke=
 
 def sub_band(r, cid=None):
     """Email updates about new products; on a department page it signs up for that department."""
+    if not cfg.get("email_updates"):
+        return ""
     name = CATS[cid]["name"] if cid else ""
     title = f"מוצרים חדשים ב{name}, ישר למייל" if cid else "המוצרים החדשים, ישר למייל"
     text = (f"פעם בשבוע נשלח לכם את המוצרים החדשים ב{name} שהסוכן שלנו בחר. בלי ספאם, ואפשר להסיר בלחיצה."
@@ -337,7 +339,7 @@ def page(path, title, desc, body, r, image="", on="", mbar="", ld=(), og_type="w
 <main id="main" tabindex="-1">{body}</main>
 <footer class="ft"><div class="wrap"><div class="ft-in"><div><a class="logo" href="{r}index.html"><b>{e(SITE)}</b><small>SHAVE</small></a>
 <p>מוצרים ששווה להכיר מאליאקספרס, עם הסבר בעברית ומדריכים למי שקונה מחו"ל בפעם הראשונה. מתעדכן פעמיים ביום.</p></div>
-<div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a><a href="{r}coupons.html">קופונים</a><a href="{r}subscribe.html">עדכונים במייל</a></div>
+<div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a><a href="{r}coupons.html">קופונים</a>{f'<a href="{r}subscribe.html">עדכונים במייל</a>' if cfg.get("email_updates") else ""}</div>
 <div><h3>מידע משפטי</h3>{flegal}</div></div>
 <div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם (<a href="{r}disclosure.html">פרטים</a>). המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות. האתר עצמאי ואינו קשור רשמית לאליאקספרס. © {NOW.year} צח אללוף. האתר והסוכן נבנו על ידי <a href="https://www.zach-tech.co.il/">ZACH TECH</a>.</div></div></footer>
 {mbar}{ld_json(ld)}<script src="{r}app.js" defer></script><script src="{r}assistant.js" defer></script></body></html>'''
