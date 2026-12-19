@@ -124,7 +124,8 @@
    "shoe rack slim",
    "key holder wall"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1
  },
  {
   "cat": "home",
@@ -444,7 +445,8 @@
    "sand free beach mat"
   ],
   "style": "רשימת המלצות",
-  "tries": 1
+  "tries": 2,
+  "done": 1797694282371
  },
  {
   "cat": "pets",
@@ -480,7 +482,10 @@
    "interactive cat toy",
    "cat feather wand"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797694282371,
+  "article": "a-20261219-13a7d8"
  },
  {
   "cat": "office",

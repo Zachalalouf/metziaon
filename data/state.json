@@ -62,7 +62,12 @@
     "stapler set with staples",
     "highlighter pen set",
     "document scanner portable",
-    "eraser set for students"
+    "eraser set for students",
+    "reading ruler bookmark",
+    "ergonomic footrest under desk",
+    "desk cable clip set",
+    "magnetic pen tray for fridge",
+    "dual monitor arm clamp"
    ]
   },
   "pets": {
@@ -114,7 +119,8 @@
     "dog chew toy durable",
     "pet nail clipper",
     "cat food storage container",
-    "dog raincoat waterproof"
+    "dog raincoat waterproof",
+    "pet carrier backpack"
    ]
   },
   "sport": {
@@ -176,7 +182,8 @@
     "emergency survival blanket",
     "folding shovel outdoor",
     "paracord bracelet survival",
-    "fire starter kit"
+    "fire starter kit",
+    "sun shade canopy"
    ]
   },
   "beauty": {
@@ -239,7 +246,10 @@
     "hair oil serum argan",
     "body brush exfoliating",
     "toenail clipper stainless",
-    "beard trimmer mini"
+    "beard trimmer mini",
+    "razor shaving stand",
+    "sunscreen spray lightweight",
+    "pimple patch hydrocolloid"
    ]
   },
   "car": {
@@ -289,7 +299,10 @@
     "led car interior light",
     "car windshield snow cover",
     "car door edge guards",
-    "car seat gap filler"
+    "car seat gap filler",
+    "car steering wheel cover",
+    "car headrest hook",
+    "car air freshener vent clip"
    ]
   },
   "kitchen": {
@@ -359,7 +372,11 @@
     "ice cube tray silicone",
     "magnetic knife strip wall",
     "lemon squeezer manual",
-    "corn stripper kernel tool"
+    "corn stripper kernel tool",
+    "pasta drying rack",
+    "under cabinet paper towel holder",
+    "butter dish with lid",
+    "pepper grinder manual"
    ]
   },
   "tools": {
@@ -412,7 +429,10 @@
     "utility knife blades",
     "impact driver bits",
     "pipe wrench",
-    "wire stripper pliers"
+    "wire stripper pliers",
+    "heat gun",
+    "caulk gun",
+    "cable tie gun"
    ]
   },
   "tech": {
@@ -475,7 +495,10 @@
     "car phone holder magnetic",
     "wireless doorbell camera",
     "led desk lamp usb",
-    "hand vacuum cleaner mini"
+    "hand vacuum cleaner mini",
+    "garlic press stainless steel",
+    "drawer organizer bamboo",
+    "bluetooth shower speaker"
    ]
   },
   "home": {
@@ -534,7 +557,8 @@
     "pantry storage container",
     "corner shelf rack",
     "dish drying rack",
-    "bathroom shower caddy"
+    "bathroom shower caddy",
+    "fabric storage bins"
    ]
   },
   "kids": {
@@ -595,7 +619,12 @@
     "wooden toy storage cart",
     "children's play tent indoor",
     "kids sand and water table",
-    "toddler ride on balance bike"
+    "toddler ride on balance bike",
+    "kids dress up costume set",
+    "baby crib mobile musical",
+    "kids table and chairs wood",
+    "children's rocking horse wooden",
+    "kids pretend kitchen set"
    ]
   },
   "baby": {
@@ -634,7 +663,10 @@
    "used": [
     "diaper bag backpack",
     "silicone baby bib",
-    "baby nail trimmer electric"
+    "baby nail trimmer electric",
+    "stroller organizer bag",
+    "baby bath thermometer",
+    "baby bottle drying rack"
    ]
   }
  },
@@ -652,13 +684,13 @@
  },
  "art_cat_last": {
   "kitchen": 1797657891,
-  "pets": 1797520992,
+  "pets": 1797693862,
   "car": 1797607490,
-  "sport": 1797520992,
+  "sport": 1797693862,
   "kids": 1797607490,
   "tech": 1797571458,
   "beauty": 1797657891,
-  "home": 1797571458,
+  "home": 1797693862,
   "office": 1797607490,
   "tools": 1797657891,
   "baby": 1797571458
@@ -683,38 +715,39 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-19 05:32 UTC",
-  "products": 14,
+  "at": "2026-12-19 15:31 UTC",
+  "products": 23,
   "by_category": {
-   "kitchen": 3,
-   "home": 2,
-   "tools": 1,
-   "tech": 1,
-   "car": 1,
-   "kids": 0,
-   "baby": 0,
-   "beauty": 1,
-   "sport": 2,
-   "pets": 0,
-   "office": 3
+   "kitchen": 2,
+   "home": 3,
+   "tools": 3,
+   "tech": 2,
+   "car": 2,
+   "kids": 3,
+   "baby": 2,
+   "beauty": 2,
+   "sport": 0,
+   "pets": 2,
+   "office": 2
   },
   "articles": [
-   "מניקור בבית: מה צריך ואיך בוחרים ערכה מתאימה",
-   "כלי עבודה לבית: 6 כלים בסיסיים שכל דירה צריכה",
-   "סידור מגירות מטבח: מדריך פשוט עם מוצרים שעוזרים"
+   "צעצועים לחתול שמעסיקים אותו כשאתם בעבודה: 4 המלצות"
   ],
   "coupons": 21,
   "claude": {
-   "calls": 15,
-   "input": 31585,
-   "output": 21404,
+   "calls": 14,
+   "input": 30592,
+   "output": 25845,
    "batched": 14
   },
   "telegram": {
-   "sent": 8,
+   "sent": 6,
    "errors": []
   },
-  "last_bad_answer": null
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": " על החוף מייבשות מהר, ומים פושרים לא מזמינים לשתות. בקבוק מבודד מסיליקון בנפח 620 מ\\\"ל הוא גודל נוח לנשיאה, וההבדל בין בקבוק רגיל לבקבוק מבודד מורגש בעיקר כשהשמש עולה. הוא מיועד במקור לרכיבה ולספורט, ולכן נבנה כך שיהיה קל לאחוז בו ולשתות ממנו.\\n\\n[[ae-1005009229050928]]\\n\\n## איפה שמים טלפון ומפתחות כשנכנסים למים\\n\\nהשאלה הקלאסית בכל יום חוף: מה עושים עם הטלפון והמפתחות כשרוצים לזוז. תיק מותניים עם כיס לטלפון ולמפתחות שומר אותם קרוב אליכם במקום להשאיר אותם על המגבת. התיק עמיד למים, עשוי בד נושם ומתכוונן, כך שאפשר להתאים אותו למותניים שלכם.\\n\\n[[ae-1005012172791436]]\\n\\n## איזה שעון מתאים לים\\n\\nשעון שאפשר להרטיב בלי לחשוב פעמיים הוא אחד הפריטים הכי שימושיים ליום חוף, במיוחד כשרוצים לדעת מתי הגיע הזמן לחזור הביתה בלי להוציא את הטלפון מהתיק. שעון היד האנלוגי הזה עמיד למים, עם רצועת סיליקון ולוח זוהר ותאריך, והוא מתאים גם לספורט.\\n\\n[[ae-1005010806621191]]\\n\\n## מה עושים נגד יתושים כשנשארים עד הערב\\n\\nאם אתם נשארים בחוף או בשטח פתוח לצד המים ויש יתושים במקום, כובע עם רשת מגן יכול לחסוך הרבה גירוד. הכובע כולל רשת נגד יתושים וחרקים ומיועד לטיולים, לדייג ולגינון. הוא לא תחליף לתכנון נכון של המקום שבו יושבים, אבל הוא פתרון קל לנשיאה לכל מי שנוטה לצאת עם עקיצות.\\n\\n[[ae-1005012308494629]]\\n\\n## איך תולים ציוד על התיק במקום לחפש אותו בחול\\n\\nמגבת קטנה, בקבוק, שקית או כל דבר אחר שמתגלגל בתיק – קרבינר קפיצי קטן פותר את זה. הקליפס החזק מאפשר תלייה מהירה של ציוד על התרמיל או על החגורה, כך שהדברים שאתם צריכים בקלות נשארים בהישג יד ולא קבורים בתחתית התיק.\\n\\n[[ae-1005012918382049]]\\n\\n## שא"
+  }
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -722,31 +755,33 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261213-36f3c",
-  "a-20261216-64097",
-  "ae-1005006848187940",
-  "a-20261217-777de",
-  "a-20261215-a79aa",
-  "a-20261214-e634a",
-  "a-20261215-bb6eb",
-  "a-20261214-bd70b",
-  "a-20261217-74f3c",
-  "a-20261218-dd246",
-  "a-20261214-58a2d",
-  "a-20261213-10bb8a",
-  "a-20261214-199abf",
-  "a-20261215-22c86",
-  "a-20261218-c6de0",
   "a-20261217-1027ea",
-  "a-20261217-dc0fe",
-  "ae-1005009582319690",
-  "a-20261216-44758",
   "a-20261218-17fd85",
+  "a-20261215-a79aa",
+  "a-20261215-794f2",
+  "ae-1005009582319690",
+  "a-20261215-22c86",
+  "a-20261214-58a2d",
+  "a-20261218-c6de0",
   "a-20261216-10106",
   "a-20261215-60f9c",
-  "a-20261215-794f2",
+  "a-20261214-e634a",
+  "a-20261217-dc0fe",
   "a-20261218-10bdb2",
+  "a-20261219-120218",
+  "a-20261216-64097",
+  "ae-1005006848187940",
+  "a-20261215-bb6eb",
+  "a-20261214-199abf",
+  "a-20261217-74f3c",
+  "a-20261217-777de",
+  "a-20261214-bd70b",
+  "a-20261218-dd246",
+  "a-20261213-36f3c",
+  "a-20261216-44758",
+  "a-20261213-10bb8a",
   "a-20261219-a30cf",
-  "a-20261219-120218"
+  "a-20261219-13a7d8",
+  "a-20261219-6a644"
  ]
 }
