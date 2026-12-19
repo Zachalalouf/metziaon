@@ -131,7 +131,7 @@ async function stats(env, url) {
   await ensureSchema(db);
   const days = Math.min(90, Math.max(1, +url.searchParams.get("days") || 30));
   const from = today(days - 1);
-  const [views, uniq, clicks, pages, top, refs, searched, missed] = await Promise.all([
+  const [views, uniq, clicks, pages, top, refs, searched, missed, subs] = await Promise.all([
     db.prepare("SELECT day, SUM(n) AS n FROM views WHERE day >= ?1 GROUP BY day").bind(from).all(),
     db.prepare("SELECT day, COUNT(*) AS n FROM visitors WHERE day >= ?1 GROUP BY day").bind(from).all(),
     db.prepare("SELECT day, SUM(n) AS n FROM clicks WHERE day >= ?1 GROUP BY day").bind(from).all(),
@@ -140,6 +140,7 @@ async function stats(env, url) {
     db.prepare("SELECT src, SUM(n) AS n FROM refs WHERE day >= ?1 GROUP BY src ORDER BY n DESC LIMIT 10").bind(from).all(),
     db.prepare("SELECT q, SUM(n) AS n, MIN(results) AS results FROM searches WHERE day >= ?1 GROUP BY q ORDER BY n DESC LIMIT 15").bind(from).all(),
     db.prepare("SELECT q, SUM(n) AS n FROM searches WHERE day >= ?1 GROUP BY q HAVING MAX(results) <= 1 ORDER BY n DESC LIMIT 15").bind(from).all(),
+    db.prepare("SELECT status, freq, cats FROM subs").all(),
   ]);
   // keep the visitor table small: only daily hashes of the last 100 days
   await db.prepare("DELETE FROM visitors WHERE day < ?1").bind(today(100)).run();
@@ -150,8 +151,12 @@ async function stats(env, url) {
     const d = today(i);
     series.push({ day: d, views: v[d] || 0, visitors: u[d] || 0, clicks: c[d] || 0 });
   }
+  const sr = subs.results || [], byCat = {};
+  for (const x of sr.filter(x => x.status === "active")) for (const c of (x.cats || "").split(",").filter(Boolean).concat(x.cats ? [] : ["*"])) byCat[c] = (byCat[c] || 0) + 1;
   return { ready: true, series, pages: pages.results || [], clicks: top.results || [], refs: refs.results || [],
-           searched: searched.results || [], missed: missed.results || [] };
+           searched: searched.results || [], missed: missed.results || [],
+           subs: { active: sr.filter(x => x.status === "active").length, pending: sr.filter(x => x.status === "pending").length,
+                   unsub: sr.filter(x => x.status === "unsub").length, daily: sr.filter(x => x.status === "active" && x.freq === "daily").length, byCat } };
 }
 
 async function catalog(env) {
@@ -315,7 +320,7 @@ export async function onRequest(ctx) {
     if (route === "logout" && method === "POST") return json({ ok: true }, 200, { "set-cookie": cookie("", 0) });
     if (!(await validSession(req, env))) return json({ error: "צריך להתחבר" }, 401);
     const url = new URL(req.url);
-    if (route === "me") return json({ ok: true, github: !!env.GITHUB_TOKEN, stats: !!env.DB });
+    if (route === "me") return json({ ok: true, github: !!env.GITHUB_TOKEN, stats: !!env.DB, mail: !!env.RESEND_API_KEY });
     if (route === "stats" && method === "GET") return json(await stats(env, url));
     if (route === "catalog" && method === "GET") return json(await catalog(env));
     if (route === "item" && method === "GET") return item(env, url);

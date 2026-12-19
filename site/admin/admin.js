@@ -71,6 +71,7 @@
     const notes = [];
     if (!me.github) notes.push("כדי לשמור שינויים ולהפעיל את הסוכן מכאן חסר <b>GITHUB_TOKEN</b> בהגדרות Cloudflare.");
     if (!me.stats) notes.push("ספירת הכניסות עוד לא מחוברת: חסר חיבור למסד הנתונים (DB) בהגדרות Cloudflare.");
+    if (!me.mail) notes.push("העדכונים במייל עוד לא שולחים: חסר <b>RESEND_API_KEY</b> בהגדרות Cloudflare.");
     $("#setupNotes").innerHTML = notes.map(n => `<div class="note">${n}</div>`).join("");
     tab(["home", "products", "articles", "settings"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
     loadStats();
@@ -105,7 +106,10 @@
     $("#searched").innerHTML = (s.searched || []).map(x => `<li><span>${esc(x.q)}<em>${x.results ? `${num(x.results)} תוצאות` : "אין תוצאות"}</em></span><b>${num(x.n)}</b></li>`).join("") || empty;
     $("#missed").innerHTML = (s.missed || []).map(x => `<li><span>${esc(x.q)}<em>${num(x.n)} פעמים</em></span><button type="button" class="small" data-want="${esc(x.q)}">למצוא</button></li>`).join("")
       || '<li class="muted">אין חיפושים בלי תוצאות</li>';
-    const SRC = { direct: "ישיר / קישור שמור", search: "מנועי חיפוש", telegram: "טלגרם" };
+    const sb = s.subs || { active: 0, pending: 0, unsub: 0, daily: 0, byCat: {} };
+    $("#subsBox").innerHTML = `<b style="font-size:26px;color:var(--ink)">${num(sb.active)}</b> פעילים · ${num(sb.daily)} יומי · ${num(sb.pending)} ממתינים לאישור · ${num(sb.unsub)} הוסרו`;
+    $("#subsCats").innerHTML = Object.entries(sb.byCat).sort((a, b) => b[1] - a[1]).map(([c, n]) => `<li><span>${c === "*" ? "כל התחומים" : esc(CAT[c] || c)}</span><b>${num(n)}</b></li>`).join("");
+    const SRC = { direct: "ישיר / קישור שמור", search: "מנועי חיפוש", telegram: "טלגרם", email: "מייל" };
     $("#refs").innerHTML = s.refs.map(r => row(SRC[r.src] || r.src, r.n)).join("") || empty;
   }
   let topClicks = [];

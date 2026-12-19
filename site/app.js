@@ -88,3 +88,70 @@
     if (a) send('/api/click', { id: a.dataset.pid });
   });
 })();
+
+
+// email updates: short forms (home, departments) and the full /subscribe page (sign up or manage)
+(() => {
+  const post = (url, body) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    .then(r => r.json().then(d => (r.ok ? d : Promise.reject(new Error(d.error || 'משהו השתבש')))));
+  const params = new URLSearchParams(location.search), token = params.get('t');
+  const full = document.getElementById('subFull');
+  const say = (form, text, ok) => { const m = form.querySelector('.sub-msg'); m.textContent = text; m.className = 'sub-msg ' + (ok ? 'ok' : 'bad'); };
+  const checked = (form, name) => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(i => i.value);
+
+  document.querySelectorAll('.sub-form').forEach(form => form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (form === full && token) return; // manage mode is handled below
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say(form, 'כתובת המייל לא נראית תקינה');
+    if (!form.consent.checked) return say(form, 'כדי להירשם צריך לסמן את תיבת ההסכמה');
+    const cats = form.dataset.cats ? [form.dataset.cats] : checked(form, 'cats');
+    const freq = (checked(form, 'freq')[0]) || 'weekly';
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    try {
+      const r = await post('/api/sub/subscribe', { email, cats, freq, consent: true, website: form.website ? form.website.value : '' });
+      say(form, r.message, true);
+      form.email.value = '';
+    } catch (e) { say(form, e.message); } finally { btn.disabled = false; }
+  }));
+
+  if (!full) return;
+  const flash = document.getElementById('subFlash');
+  const show = t => { flash.textContent = t; flash.hidden = false; };
+  if (params.get('ok') === 'confirmed') show('ההרשמה אושרה. מעכשיו תקבלו עדכונים במייל לפי מה שבחרתם.');
+  if (params.get('ok') === 'unsub') show('הוסרתם מרשימת התפוצה ולא תקבלו יותר מיילים. אפשר להירשם שוב בכל רגע.');
+  if (params.get('err') === 'link') show('הקישור לא תקין או שפג תוקפו. אפשר להירשם מחדש כאן.');
+  if (!token) return;
+  // manage mode
+  document.getElementById('subH').textContent = 'ניהול העדכונים';
+  document.getElementById('subLead').textContent = 'אפשר לשנות כאן תחומים ותדירות, או להפסיק לקבל מיילים.';
+  full.querySelector('.sub-email').hidden = true;
+  full.querySelector('.sub-consent').hidden = true;
+  const btn = document.getElementById('subBtn'), unsub = document.getElementById('unsubBtn');
+  btn.textContent = 'שמירת השינויים';
+  fetch('/api/sub/me?t=' + encodeURIComponent(token)).then(r => r.json()).then(d => {
+    if (d.error) return say(full, d.error);
+    full.querySelectorAll('input[name=cats]').forEach(i => (i.checked = d.cats.includes(i.value)));
+    full.querySelectorAll('input[name=freq]').forEach(i => (i.checked = i.value === d.freq));
+    unsub.hidden = d.status === 'unsub';
+    say(full, `העדכונים נשלחים ל־${d.email}` + (d.status === 'unsub' ? ' (כרגע מוסרים מהרשימה; שמירה תחזיר אתכם)' : d.status === 'pending' ? ' (ממתין לאישור במייל)' : ''), true);
+  });
+  full.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    btn.disabled = true;
+    try {
+      await post('/api/sub/update', { t: token, cats: checked(full, 'cats'), freq: checked(full, 'freq')[0] || 'weekly' });
+      say(full, 'נשמר.', true);
+      unsub.hidden = false;
+    } catch (e) { say(full, e.message); } finally { btn.disabled = false; }
+  });
+  unsub.addEventListener('click', async () => {
+    unsub.disabled = true;
+    try {
+      await fetch('/api/sub/unsubscribe?t=' + encodeURIComponent(token), { method: 'POST' });
+      say(full, 'הוסרתם מרשימת התפוצה. אפשר לחזור בכל רגע בלחיצה על "שמירת השינויים".', true);
+      unsub.hidden = true;
+    } finally { unsub.disabled = false; }
+  });
+})();

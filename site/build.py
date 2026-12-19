@@ -226,6 +226,24 @@ def tg_band():
             f'<a class="btn tg-btn" href="{e(TG)}" target="_blank" rel="noopener">{TG_ICON}הצטרפות לערוץ</a></div></section>')
 
 
+MAIL_ICON = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>'
+
+
+def sub_band(r, cid=None):
+    """Email updates about new products; on a department page it signs up for that department."""
+    name = CATS[cid]["name"] if cid else ""
+    title = f"מוצרים חדשים ב{name}, ישר למייל" if cid else "המוצרים החדשים, ישר למייל"
+    text = (f"פעם בשבוע נשלח לכם את המוצרים החדשים ב{name} שהסוכן שלנו בחר. בלי ספאם, ואפשר להסיר בלחיצה."
+            if cid else "בוחרים את התחומים שמעניינים אתכם, ופעם בשבוע מקבלים את המוצרים החדשים בהם. בלי ספאם, ואפשר להסיר בלחיצה.")
+    return (f'<section class="mail-band"><div class="wrap mail-in"><div class="mail-ic">{MAIL_ICON}</div><div><h2>{e(title)}</h2><p>{e(text)}</p></div>'
+            f'<form class="sub-form sub-mini" data-cats="{e(cid or "")}" novalidate>'
+            f'<label class="vh" for="se-{e(cid or "all")}">כתובת מייל</label><input id="se-{e(cid or "all")}" type="email" name="email" required autocomplete="email" placeholder="כתובת המייל שלכם" dir="ltr">'
+            f'<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+            f'<button type="submit" class="btn">להרשמה</button>'
+            f'<label class="consent"><input type="checkbox" name="consent" required> אני מסכים/ה לקבל במייל עדכונים ופרסומות על מוצרים מהאתר. <a href="{r}subscribe.html">בחירת תחומים ותדירות</a></label>'
+            f'<p class="sub-msg" role="status"></p></form></div></section>')
+
+
 def tg_line():
     return (f'<a class="tg-line" href="{e(TG)}" target="_blank" rel="noopener">{TG_ICON}רוצים לדעת כשהמחיר יורד? הצטרפו לערוץ הטלגרם</a>') if TG else ""
 
@@ -319,7 +337,7 @@ def page(path, title, desc, body, r, image="", on="", mbar="", ld=(), og_type="w
 <main id="main" tabindex="-1">{body}</main>
 <footer class="ft"><div class="wrap"><div class="ft-in"><div><a class="logo" href="{r}index.html"><b>{e(SITE)}</b><small>SHAVE</small></a>
 <p>מוצרים ששווה להכיר מאליאקספרס, עם הסבר בעברית ומדריכים למי שקונה מחו"ל בפעם הראשונה. מתעדכן פעמיים ביום.</p></div>
-<div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a><a href="{r}coupons.html">קופונים</a></div>
+<div><h3>קטגוריות</h3>{fcats}</div><div><h3>עזרה בקנייה</h3>{fguides}<a href="{r}guides.html">כל הכתבות</a><a href="{r}coupons.html">קופונים</a><a href="{r}subscribe.html">עדכונים במייל</a></div>
 <div><h3>מידע משפטי</h3>{flegal}</div></div>
 <div class="legal">גילוי נאות: האתר משתמש בקישורי שותפים. כשקונים דרך קישור שלנו, אנחנו עשויים לקבל עמלה קטנה, בלי עלות נוספת לכם (<a href="{r}disclosure.html">פרטים</a>). המחירים משוערים ומשתנים בחנות. התוכן נכתב בעזרת בינה מלאכותית על בסיס נתוני החנות. האתר עצמאי ואינו קשור רשמית לאליאקספרס. © {NOW.year} צח אללוף. האתר והסוכן נבנו על ידי <a href="https://www.zach-tech.co.il/">ZACH TECH</a>.</div></div></footer>
 {mbar}{ld_json(ld)}<script src="{r}app.js" defer></script><script src="{r}assistant.js" defer></script></body></html>'''
@@ -456,7 +474,7 @@ def build():
     home = (hero
             + f'<section class="sec" id="new"><div class="wrap"><div class="sec-h"><div><h2>חדש על המדף</h2><p>המוצרים שהסוכן שלנו בחר בימים האחרונים.</p></div></div>{grid(P[:8], r)}</div></section>'
             + (f'<section class="sec cp-band"><div class="wrap"><div class="sec-h"><div><h2>קופונים פעילים</h2><p>קודי הנחה שהסוכן מצא הבוקר על מוצרים עם דירוג גבוה. מעתיקים, ומדביקים בקופה.</p></div><a class="more" href="coupons.html">לכל הקופונים</a></div>{general_block(compact=True) if GEN else ""}<div class="cps">{"".join(coupon_card(c, r) for c in C[:3])}</div></div></section>' if C or GEN else "")
-            + tg_band()
+            + tg_band() + sub_band(r)
             + f'<section class="sec band-shelf"><div class="wrap"><div class="sec-h"><h2>מחלקות</h2></div><div class="cats">{cat_tiles}</div></div></section>'
             + (f'<section class="sec"><div class="wrap"><div class="sec-h"><div><h2>כתבות והמלצות</h2><p>רעיונות, רשימות ומדריכי בחירה סביב נושא אחד.</p></div><a class="more" href="guides.html">לכל הכתבות</a></div><div class="arts">{"".join(acard(a, r) for a in arts)}</div></div></section>' if arts else "")
             + f'<section class="sec band-ultra"><div class="wrap"><div class="sec-h"><div><h2>קונים מחו"ל בפעם הראשונה?</h2><p>שלושה מדריכים קצרים שעונים על כל מה שמלחיץ: הזמנה, משלוח, מכס והחזרים.</p></div></div>{guide_cards(r)}</div></section>'
@@ -477,7 +495,7 @@ def build():
                      f'<div class="arts">{"".join(acard(a, r) for a in cat_arts)}</div></div></section>') if cat_arts else ""
         body = (crumb(r, e(c["name"])) + f'<section class="wrap" style="padding-bottom:64px"><div class="lh"><div><h1>{e(c["name"])}</h1><p class="mute" style="margin:8px 0 0;max-width:68ch">{e(intro)}</p><p class="mute" style="margin:6px 0 0">{len(lst)} מוצרים</p></div>'
                 f'<div class="sort" role="group" aria-label="מיון"><button aria-pressed="true" data-sort="new">הכי חדש</button><button aria-pressed="false" data-sort="orders">הכי נמכר</button><button aria-pressed="false" data-sort="price">מחיר: מהזול</button></div></div>'
-                f'{grid(lst, r)}</section>' + arts_html)
+                f'{grid(lst, r)}</section>' + arts_html + sub_band(r, cid))
         page(f"c/{cid}.html", f"{c['name']} – מציאות מאליאקספרס | {SITE}", intro, body, r, on=cid,
              ld=[breadcrumb_ld((c["name"], f"c/{cid}"))])
 
@@ -610,8 +628,30 @@ def build():
     idx = [{"i": safe_id(p["id"]), "t": p["title"], "s": p.get("short", ""), "k": " ".join(p.get("keywords") or []) + " " + cat(p.get("cat"))["name"],
             "p": nis(p.get("price")), "m": thumb(p), "f": https(p.get("img")), "r": round(p.get("rating") or 0), "o": int(p.get("orders") or 0), "c": p.get("cat", "")} for p in P]
     (OUT / "search.json").write_text(json.dumps(idx, ensure_ascii=False), "utf-8")
+    # products of the last 8 days for the email updates (read by functions/api/sub)
+    week = (NOW.timestamp() - 8 * 86400) * 1000
+    feed = {"cats": {cid: c["name"] for cid, c in CATS.items()}, "built": int(NOW.timestamp() * 1000),
+            "products": [{"id": p["id"], "t": p["title"], "s": (p.get("short") or "")[:140], "p": p.get("price"), "m": https(p.get("thumb") or p.get("img")),
+                          "c": p.get("cat"), "o": int(p.get("orders") or 0), "r": p.get("rating"), "at": p.get("created", 0)}
+                         for p in P if p.get("created", 0) >= week]}
+    (OUT / "feed.json").write_text(json.dumps(feed, ensure_ascii=False), "utf-8")
     page("search.html", f"חיפוש | {SITE}", "חיפוש מוצרים",
          '<section class="wrap" style="padding-block:32px 64px"><div class="lh"><h1 id="sh">חיפוש</h1></div><div id="res" class="grid"></div></section>', r, noindex=True)
+    cat_boxes = "".join(f'<label class="chip-box"><input type="checkbox" name="cats" value="{e(cid)}"><span>{e(c["name"])}</span></label>' for cid, c in CATS.items())
+    page("subscribe.html", f"עדכונים במייל | {SITE}", "קבלו במייל את המוצרים החדשים באתר, רק בתחומים שבחרתם.",
+         f'''<section class="wrap sub-page"><div class="lh"><div><h1 id="subH">עדכונים במייל</h1>
+<p class="lead" id="subLead">בוחרים תחומים ותדירות, ומקבלים במייל רק את המוצרים החדשים שמתאימים לכם. בלי ספאם, ואפשר להסיר בכל רגע.</p></div></div>
+<p class="sub-flash" id="subFlash" role="status" hidden></p>
+<form class="sub-form sub-full" id="subFull" novalidate>
+<div class="sub-email"><label for="sEmail">כתובת מייל</label><input id="sEmail" type="email" name="email" autocomplete="email" dir="ltr" placeholder="name@example.com"></div>
+<fieldset><legend>אילו תחומים מעניינים אתכם?</legend><p class="mute">בלי בחירה, תקבלו מכל התחומים.</p><div class="chips">{cat_boxes}</div></fieldset>
+<fieldset><legend>באיזו תדירות?</legend><div class="chips">
+<label class="chip-box"><input type="radio" name="freq" value="weekly" checked><span>פעם בשבוע</span></label>
+<label class="chip-box"><input type="radio" name="freq" value="daily"><span>כל יום שיש חדשים</span></label></div></fieldset>
+<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="consent sub-consent"><input type="checkbox" name="consent"> אני מסכים/ה לקבל מהאתר שווה עדכונים ופרסומות במייל על מוצרים חדשים, לפי מה שבחרתי. אפשר להסיר את ההסכמה בכל רגע בקישור שבכל מייל. פרטים ב<a href="{r}privacy.html">מדיניות הפרטיות</a>.</label>
+<div class="sub-actions"><button type="submit" class="btn" id="subBtn">להרשמה</button><button type="button" class="btn line" id="unsubBtn" hidden>הסרה מרשימת התפוצה</button></div>
+<p class="sub-msg" role="status"></p></form></section>''', r, noindex=True)
     # a real 404 page: without it Cloudflare Pages answers unknown addresses with the home page (a "soft 404" for Google)
     page("404.html", f"הדף לא נמצא | {SITE}", "הדף לא נמצא", '<section class="wrap" style="padding-block:56px 80px"><div class="lh"><h1>הדף לא נמצא</h1>'
          '<p class="lead">ייתכן שהמוצר כבר לא זמין, או שהכתובת השתנתה.</p><p><a class="btn" href="/">לדף הבית</a> <a class="btn line" href="/search.html">לחיפוש מוצרים</a></p></div></section>', "/", noindex=True)
