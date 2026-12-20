@@ -296,7 +296,7 @@ def scene_theme_hook(images, title, n):
     d = ImageDraw.Draw(tx)
     main, sub = split_title(title)
     # the title may promise a number of products; say how many the video really shows
-    main, sub = (re.sub(r"(^|\s)\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג))", lambda m: m.group(1) + str(n), x) for x in (main, sub))
+    main, sub = (re.sub(r"(^|\s|\()\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג|המלצות|רעיונות|טיפים|פתרונות|שיטות|דרכים))", lambda m: m.group(1) + str(n), x) for x in (main, sub))
     f_tag = font("bold", 42)
     tag = sub or f"{n} מוצרים ששווה להכיר"
     tag_lines = wrap(tag, f_tag, W - 220, 2)
@@ -374,7 +374,7 @@ def scene_theme_end(images, n):
 def theme_caption(article, items):
     tags = ["#אליאקספרס", "#מציאות", "#שווה", "#קניותאונליין", "#" + CAT_TAGS.get(article.get("cat"), "מוצריםשווים")]
     n = len(items)
-    lines = [re.sub(r"(^|\s)\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג))", lambda m: m.group(1) + str(n), article["title"]), ""]
+    lines = [re.sub(r"(^|\s|\()\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג|המלצות|רעיונות|טיפים|פתרונות|שיטות|דרכים))", lambda m: m.group(1) + str(n), article["title"]), ""]
     for i, p in enumerate(items, 1):
         lines.append(f"{i}. {p['title']}" + (f" – בערך ₪{p['price']}" if p.get("price") else ""))
     lines += ["", "הקישורים בביו, ועוד מציאות כל יום בערוץ הטלגרם", "", " ".join(tags)]
@@ -579,6 +579,7 @@ def main():
     ap.add_argument("--ids", default="")
     ap.add_argument("--send", action="store_true")
     ap.add_argument("--single", action="store_true", help="one product per video instead of themed videos")
+    ap.add_argument("--articles", default="", help="make themed videos for these article ids (comma separated)")
     a = ap.parse_args()
     if not features.check("raqm"):
         print("WARNING: Pillow has no libraqm – Hebrew text would render backwards. Install libraqm0.")
@@ -596,6 +597,10 @@ def main():
     made = []
     # themed videos: several products around one problem / audience / niche (from the agent's articles)
     themes = [] if (a.ids or a.single) else pick_themes(articles, products, count, done)
+    if a.articles:
+        want = a.articles.split(",")
+        themes = [t for t in pick_themes([x for x in articles if x["id"] in want], products, len(want), set())]
+        count = len(themes)
     for art, items in themes:
         tmp = Path(tempfile.mkdtemp(prefix="reel-"))
         try:

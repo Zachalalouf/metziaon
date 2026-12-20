@@ -9,6 +9,9 @@ on:
       ids:
         description: "מזהי מוצרים (אופציונלי, מופרדים בפסיק)"
         default: ""
+      articles:
+        description: "מזהי כתבות לסרטונים לפי נושא (אופציונלי)"
+        default: ""
   push:
     branches: [main]
     paths: ["trigger/reels.txt", "tools/reels.py"]
@@ -34,12 +37,14 @@ jobs:
           TELEGRAM_REELS_CHAT: ${{ secrets.TELEGRAM_REELS_CHAT }}
           COUNT: ${{ github.event.inputs.count }}
           IDS: ${{ github.event.inputs.ids }}
+          ARTICLES: ${{ github.event.inputs.articles }}
         run: |
           sudo apt-get install -y -qq libraqm0 libfribidi0 > /dev/null 2>&1 || true
           which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q Pillow
           python -c "from PIL import features; print('raqm:', features.check('raqm'))"
-          if [ -n "$IDS" ]; then python tools/reels.py --ids "$IDS" --send; else python tools/reels.py --pick "${COUNT:-2}" --send; fi
+          if [ -n "$ARTICLES" ]; then python tools/reels.py --articles "$ARTICLES" --pick 9 --send;
+          elif [ -n "$IDS" ]; then python tools/reels.py --ids "$IDS" --send; else python tools/reels.py --pick "${COUNT:-2}" --send; fi
       # the latest videos also go to the "reels" branch (replaced each time), easy to open from a phone
       - name: הסרטונים האחרונים לענף reels
         if: always()
