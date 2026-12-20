@@ -67,7 +67,12 @@
     "ergonomic footrest under desk",
     "desk cable clip set",
     "magnetic pen tray for fridge",
-    "dual monitor arm clamp"
+    "dual monitor arm clamp",
+    "wooden desk tidy box",
+    "rolling file cart desk",
+    "led clip reading light",
+    "acrylic desk privacy screen",
+    "portable phone stand adjustable"
    ]
   },
   "pets": {
@@ -120,7 +125,10 @@
     "pet nail clipper",
     "cat food storage container",
     "dog raincoat waterproof",
-    "pet carrier backpack"
+    "pet carrier backpack",
+    "cat litter scoop",
+    "dog leash retractable",
+    "pet hair roller"
    ]
   },
   "sport": {
@@ -183,7 +191,10 @@
     "folding shovel outdoor",
     "paracord bracelet survival",
     "fire starter kit",
-    "sun shade canopy"
+    "sun shade canopy",
+    "cooling towel sports",
+    "ankle support brace",
+    "trail running gaiters"
    ]
   },
   "beauty": {
@@ -249,7 +260,10 @@
     "beard trimmer mini",
     "razor shaving stand",
     "sunscreen spray lightweight",
-    "pimple patch hydrocolloid"
+    "pimple patch hydrocolloid",
+    "hair roller set velcro",
+    "ear wax removal tool",
+    "makeup remover towel"
    ]
   },
   "car": {
@@ -302,7 +316,10 @@
     "car seat gap filler",
     "car steering wheel cover",
     "car headrest hook",
-    "car air freshener vent clip"
+    "car air freshener vent clip",
+    "car emergency hammer tool",
+    "car cup holder expander",
+    "car license plate frame"
    ]
   },
   "kitchen": {
@@ -336,47 +353,22 @@
     "butter dish with lid",
     "pepper grinder manual",
     "kitchen timer magnetic",
-    "tortilla press cast iron"
+    "tortilla press cast iron",
+    "jar opener silicone grip",
+    "tomato slicer tool",
+    "herb stripper leaves",
+    "pot strainer colander",
+    "bottle opener wall mounted",
+    "sushi mat rolling",
+    "cookie cutter set stainless",
+    "dough scraper bench",
+    "ladle soup serving",
+    "cheese grater box"
    ],
    "used": [
     "kitchen gadgets",
     "kitchen organizer",
-    "coffee accessories",
-    "silicone kitchen utensils",
-    "vegetable chopper",
-    "spice rack",
-    "baking tools",
-    "food storage containers",
-    "kitchen scale digital",
-    "oil sprayer bottle",
-    "egg separator tool",
-    "herb scissors multi blade",
-    "garlic press stainless steel",
-    "pot lid holder rack",
-    "dish drying rack foldable",
-    "fruit peeler swivel",
-    "measuring cups stackable set",
-    "bread knife serrated",
-    "tea infuser strainer",
-    "cutting board non slip",
-    "mandoline slicer adjustable",
-    "onion holder chopping",
-    "salad spinner large",
-    "pizza cutter wheel",
-    "knife sharpener manual",
-    "spatula heat resistant set",
-    "popcorn maker stovetop",
-    "meat tenderizer mallet",
-    "vegetable steamer basket",
-    "egg cooker boiler",
-    "ice cube tray silicone",
-    "magnetic knife strip wall",
-    "lemon squeezer manual",
-    "corn stripper kernel tool",
-    "pasta drying rack",
-    "under cabinet paper towel holder",
-    "butter dish with lid",
-    "pepper grinder manual"
+    "coffee accessories"
    ]
   },
   "tools": {
@@ -432,7 +424,10 @@
     "wire stripper pliers",
     "heat gun",
     "caulk gun",
-    "cable tie gun"
+    "cable tie gun",
+    "mini hand saw",
+    "rubber mallet hammer",
+    "plumber pipe cutter"
    ]
   },
   "tech": {
@@ -498,7 +493,8 @@
     "hand vacuum cleaner mini",
     "garlic press stainless steel",
     "drawer organizer bamboo",
-    "bluetooth shower speaker"
+    "bluetooth shower speaker",
+    "kitchen gadget egg separator"
    ]
   },
   "home": {
@@ -558,7 +554,10 @@
     "corner shelf rack",
     "dish drying rack",
     "bathroom shower caddy",
-    "fabric storage bins"
+    "fabric storage bins",
+    "bedside caddy organizer",
+    "rolling utility cart",
+    "kitchen utensil holder"
    ]
   },
   "kids": {
@@ -624,7 +623,8 @@
     "baby crib mobile musical",
     "kids table and chairs wood",
     "children's rocking horse wooden",
-    "kids pretend kitchen set"
+    "kids pretend kitchen set",
+    "kids learning clock toy"
    ]
   },
   "baby": {
@@ -666,7 +666,8 @@
     "baby nail trimmer electric",
     "stroller organizer bag",
     "baby bath thermometer",
-    "baby bottle drying rack"
+    "baby bottle drying rack",
+    "portable changing pad"
    ]
   }
  },
@@ -687,13 +688,13 @@
   "pets": 1797693862,
   "car": 1797607490,
   "sport": 1797693862,
-  "kids": 1797607490,
-  "tech": 1797571458,
+  "kids": 1797744551,
+  "tech": 1797744551,
   "beauty": 1797657891,
   "home": 1797693862,
   "office": 1797607490,
   "tools": 1797657891,
-  "baby": 1797571458
+  "baby": 1797744551
  },
  "style_i": 5,
  "topics_used": [
@@ -715,39 +716,38 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-19 15:31 UTC",
-  "products": 23,
+  "at": "2026-12-20 05:36 UTC",
+  "products": 26,
   "by_category": {
-   "kitchen": 2,
+   "kitchen": 3,
    "home": 3,
-   "tools": 3,
-   "tech": 2,
-   "car": 2,
+   "tools": 2,
+   "tech": 3,
+   "car": 0,
    "kids": 3,
-   "baby": 2,
+   "baby": 3,
    "beauty": 2,
-   "sport": 0,
+   "sport": 2,
    "pets": 2,
-   "office": 2
+   "office": 3
   },
   "articles": [
-   "צעצועים לחתול שמעסיקים אותו כשאתם בעבודה: 4 המלצות"
+   "מה צריך לתינוק בחודשים הראשונים: 6 דברים שבאמת שווים",
+   "איך לבחור מטען נייד: כמה mAh צריך ומה חשוב לבדוק",
+   "מתנה לילד בן 5: 6 רעיונות לפי סוג הילד והתקציב"
   ],
-  "coupons": 21,
+  "coupons": 23,
   "claude": {
-   "calls": 14,
-   "input": 30592,
-   "output": 25845,
+   "calls": 15,
+   "input": 31231,
+   "output": 22879,
    "batched": 14
   },
   "telegram": {
-   "sent": 6,
+   "sent": 8,
    "errors": []
   },
-  "last_bad_answer": {
-   "stop": "max_tokens",
-   "text": " על החוף מייבשות מהר, ומים פושרים לא מזמינים לשתות. בקבוק מבודד מסיליקון בנפח 620 מ\\\"ל הוא גודל נוח לנשיאה, וההבדל בין בקבוק רגיל לבקבוק מבודד מורגש בעיקר כשהשמש עולה. הוא מיועד במקור לרכיבה ולספורט, ולכן נבנה כך שיהיה קל לאחוז בו ולשתות ממנו.\\n\\n[[ae-1005009229050928]]\\n\\n## איפה שמים טלפון ומפתחות כשנכנסים למים\\n\\nהשאלה הקלאסית בכל יום חוף: מה עושים עם הטלפון והמפתחות כשרוצים לזוז. תיק מותניים עם כיס לטלפון ולמפתחות שומר אותם קרוב אליכם במקום להשאיר אותם על המגבת. התיק עמיד למים, עשוי בד נושם ומתכוונן, כך שאפשר להתאים אותו למותניים שלכם.\\n\\n[[ae-1005012172791436]]\\n\\n## איזה שעון מתאים לים\\n\\nשעון שאפשר להרטיב בלי לחשוב פעמיים הוא אחד הפריטים הכי שימושיים ליום חוף, במיוחד כשרוצים לדעת מתי הגיע הזמן לחזור הביתה בלי להוציא את הטלפון מהתיק. שעון היד האנלוגי הזה עמיד למים, עם רצועת סיליקון ולוח זוהר ותאריך, והוא מתאים גם לספורט.\\n\\n[[ae-1005010806621191]]\\n\\n## מה עושים נגד יתושים כשנשארים עד הערב\\n\\nאם אתם נשארים בחוף או בשטח פתוח לצד המים ויש יתושים במקום, כובע עם רשת מגן יכול לחסוך הרבה גירוד. הכובע כולל רשת נגד יתושים וחרקים ומיועד לטיולים, לדייג ולגינון. הוא לא תחליף לתכנון נכון של המקום שבו יושבים, אבל הוא פתרון קל לנשיאה לכל מי שנוטה לצאת עם עקיצות.\\n\\n[[ae-1005012308494629]]\\n\\n## איך תולים ציוד על התיק במקום לחפש אותו בחול\\n\\nמגבת קטנה, בקבוק, שקית או כל דבר אחר שמתגלגל בתיק – קרבינר קפיצי קטן פותר את זה. הקליפס החזק מאפשר תלייה מהירה של ציוד על התרמיל או על החגורה, כך שהדברים שאתם צריכים בקלות נשארים בהישג יד ולא קבורים בתחתית התיק.\\n\\n[[ae-1005012918382049]]\\n\\n## שא"
-  }
+  "last_bad_answer": null
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -755,33 +755,35 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261217-1027ea",
+  "a-20261214-199abf",
   "a-20261218-17fd85",
-  "a-20261215-a79aa",
-  "a-20261215-794f2",
-  "ae-1005009582319690",
-  "a-20261215-22c86",
+  "a-20261214-bd70b",
   "a-20261214-58a2d",
   "a-20261218-c6de0",
-  "a-20261216-10106",
-  "a-20261215-60f9c",
-  "a-20261214-e634a",
+  "a-20261216-64097",
+  "a-20261219-a30cf",
   "a-20261217-dc0fe",
   "a-20261218-10bdb2",
-  "a-20261219-120218",
-  "a-20261216-64097",
-  "ae-1005006848187940",
-  "a-20261215-bb6eb",
-  "a-20261214-199abf",
+  "a-20261215-22c86",
+  "a-20261216-10106",
+  "a-20261217-1027ea",
   "a-20261217-74f3c",
-  "a-20261217-777de",
-  "a-20261214-bd70b",
-  "a-20261218-dd246",
-  "a-20261213-36f3c",
   "a-20261216-44758",
-  "a-20261213-10bb8a",
-  "a-20261219-a30cf",
+  "a-20261215-bb6eb",
+  "a-20261219-6a644",
+  "a-20261213-36f3c",
   "a-20261219-13a7d8",
-  "a-20261219-6a644"
+  "a-20261219-120218",
+  "a-20261213-10bb8a",
+  "a-20261214-e634a",
+  "a-20261215-794f2",
+  "ae-1005009582319690",
+  "a-20261215-a79aa",
+  "a-20261218-dd246",
+  "a-20261217-777de",
+  "a-20261215-60f9c",
+  "ae-1005006848187940",
+  "a-20261220-6e93d",
+  "a-20261220-52c07"
  ]
 }

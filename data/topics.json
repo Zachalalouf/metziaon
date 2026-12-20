@@ -280,7 +280,10 @@
    "power bank 10000mah",
    "magnetic power bank"
   ],
-  "style": "מדריך בחירה"
+  "style": "מדריך בחירה",
+  "tries": 1,
+  "done": 1797744981925,
+  "article": "a-20261220-52c07"
  },
  {
   "cat": "tech",
@@ -304,7 +307,9 @@
    "building blocks set"
   ],
   "style": "רעיונות למתנה",
-  "tries": 1
+  "tries": 2,
+  "done": 1797744981926,
+  "article": "a-20261220-6e93d"
  },
  {
   "cat": "kids",
@@ -346,7 +351,10 @@
    "baby bath support",
    "baby nail trimmer"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797744981925,
+  "article": "a-20261220-4d0a3"
  },
  {
   "cat": "baby",
