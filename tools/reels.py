@@ -32,6 +32,9 @@ W, H, FPS = 1080, 1920, 30
 GREEN, GREEN_D, YELLOW, INK, WHITE = (23, 74, 60), (15, 58, 46), (255, 212, 59), (20, 32, 27), (255, 255, 255)
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 SITE = "zeshave.co.il"
+# TikTok / Reels cover the bottom (caption, name, sound) and the right edge (like, comment, share): keep text inside
+SAFE_TOP, SAFE_BOTTOM, SAFE_L, SAFE_R = 180, H - 520, 60, W - 160
+SAFE_CX = (SAFE_L + SAFE_R) // 2
 
 HOOKS = ["מצאתי את זה באליאקספרס", "המוצר הזה שווה כל שקל", "לא תאמינו כמה זה עולה", "למה לא הכרתי את זה קודם?",
          "מוצר קטן, הבדל גדול", "שווה להכיר"]
@@ -158,18 +161,18 @@ def rounded(im, r):
     return out
 
 
-def background(im, top=0.19, max_h=0.62):
+def background(im, top=0.19, max_h=0.62, max_w=W - 80, cx=W // 2):
     """Product photo in front of a blurred, darkened copy of itself: fills 9:16 without cropping the product."""
     bg = cover(im, W // 4, H // 4).filter(ImageFilter.GaussianBlur(10)).resize((W, H), Image.BILINEAR)
     bg = Image.blend(bg, Image.new("RGB", (W, H), GREEN_D), 0.45)
-    fg = contain(im, W - 80, int(H * max_h))
+    fg = contain(im, max_w, int(H * max_h))
     card = rounded(fg, 36)
     shadow = Image.new("RGBA", (card.width + 80, card.height + 80), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle((40, 50, card.width + 40, card.height + 50), 36, fill=(0, 0, 0, 120))
     shadow = shadow.filter(ImageFilter.GaussianBlur(22))
     top = int(H * top)
-    bg.paste(shadow, ((W - shadow.width) // 2, top - 40), shadow)
-    bg.paste(card, ((W - card.width) // 2, top), card)
+    bg.paste(shadow, (cx - shadow.width // 2, top - 40), shadow)
+    bg.paste(card, (cx - card.width // 2, top), card)
     return bg
 
 
@@ -197,7 +200,7 @@ def check_icon(d, x, y, s, color):
 
 # ---------- scenes: (still background, transparent text layer) ----------
 def scene_hook(im, p, hook):
-    bg = background(im, top=0.29, max_h=0.56)
+    bg = background(im, top=0.27, max_h=0.42, max_w=SAFE_R - SAFE_L, cx=SAFE_CX)
     tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     tx.paste(Image.new("RGBA", (W, 520), (*GREEN_D, 255)), (0, 0), gradient(520, 235, 0))
     d = ImageDraw.Draw(tx)
@@ -208,27 +211,27 @@ def scene_hook(im, p, hook):
     draw_text(d, (W - 98, 120), tag, f_tag, INK)
     block(d, wrap(hook, font("disp", 96), W - 140, 2), font("disp", 96), W - 70, 215, WHITE, shadow=(0, 0, 0, 110))
     if p.get("price"):
-        price_tag(d, 230, H - 380, p["price"])
+        price_tag(d, 230, SAFE_BOTTOM - 170, p["price"])
     return bg, tx
 
 
 def scene_point(im, text, idx):
-    bg = background(im)
+    bg = background(im, top=0.10, max_h=0.42, max_w=SAFE_R - SAFE_L, cx=SAFE_CX)
     tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     tx.paste(Image.new("RGBA", (W, 640), (*GREEN_D, 255)), (0, H - 640), gradient(640, 0, 240))
     d = ImageDraw.Draw(tx)
     f = font("bold", 66)
-    lines = wrap(text, f, W - 300, 2)
+    lines = wrap(text, f, SAFE_R - SAFE_L - 200, 2)
     lh = int(f.size * 1.25)
     box_h = 70 + lh * len(lines)
-    y0 = H - 260 - box_h
-    d.rounded_rectangle((60, y0, W - 60, y0 + box_h), 40, fill=WHITE)
-    d.ellipse((W - 190, y0 + box_h // 2 - 50, W - 90, y0 + box_h // 2 + 50), fill=GREEN)
-    check_icon(d, W - 168, y0 + box_h // 2 - 26, 56, WHITE)
-    block(d, lines, f, W - 220, y0 + 34, INK, gap=1.25)
+    y0 = SAFE_BOTTOM - 40 - box_h
+    d.rounded_rectangle((SAFE_L, y0, SAFE_R, y0 + box_h), 40, fill=WHITE)
+    d.ellipse((SAFE_R - 130, y0 + box_h // 2 - 50, SAFE_R - 30, y0 + box_h // 2 + 50), fill=GREEN)
+    check_icon(d, SAFE_R - 108, y0 + box_h // 2 - 26, 56, WHITE)
+    block(d, lines, f, SAFE_R - 160, y0 + 34, INK, gap=1.25)
     for i in range(3):  # progress dots
         cx = W // 2 + (i - 1) * 34
-        d.ellipse((cx - 8, H - 172, cx + 8, H - 156), fill=(255, 255, 255, 235 if i < idx else 90))
+        d.ellipse((cx - 8, SAFE_BOTTOM - 20, cx + 8, SAFE_BOTTOM - 4), fill=(255, 255, 255, 235 if i < idx else 90))
     return bg, tx
 
 
@@ -237,35 +240,39 @@ def scene_end(im, p):
     d0 = ImageDraw.Draw(bg)
     for r, a in ((900, 18), (650, 14)):
         d0.ellipse((W - r // 2, -r // 2, W + r // 2, r // 2), fill=tuple(min(255, c + a) for c in GREEN))
-    card = Image.new("RGB", (W - 200, int((W - 200) * 0.9)), WHITE)
+    card = Image.new("RGB", (680, 600), WHITE)
     ph = contain(im, card.width - 60, card.height - 60)
     card.paste(ph, ((card.width - ph.width) // 2, (card.height - ph.height) // 2))
     card = rounded(card, 44)
-    bg.paste(card, (100, 170), card)
+    bg.paste(card, (SAFE_CX - card.width // 2, SAFE_TOP), card)
     tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(tx)
-    y = 170 + card.height + 110
-    y = block(d, wrap(p["title"], font("disp", 70), W - 160, 2), font("disp", 70), W - 80, y, WHITE)
+    y = SAFE_TOP + card.height + 50
+    y = block(d, wrap(p["title"], font("disp", 64), SAFE_R - SAFE_L, 2), font("disp", 64), SAFE_R, y, WHITE)
     stats = []
     if p.get("rating"):
         stats.append(f"דירוג {p['rating']:g}%")
     if p.get("orders"):
         stats.append(f"{p['orders']:,} הזמנות")
     if stats:
-        draw_text(d, (W - 80, y + 14), " · ".join(stats), font("text", 42), (215, 235, 226))
+        draw_text(d, (SAFE_R, y + 10), " · ".join(stats), font("text", 40), (215, 235, 226))
+        y += 60
     if p.get("price"):
-        price_tag(d, 215, 170 + card.height - 50, p["price"], size=124)
+        price_tag(d, SAFE_CX - card.width // 2 + 40, SAFE_TOP + card.height - 40, p["price"], size=110)
     f_cta = font("bold", 56)
-    d.rounded_rectangle((80, H - 330, W - 80, H - 200), 65, fill=YELLOW)
-    draw_text(d, (W // 2, H - 300), "עקבו לעוד מציאות כל יום", f_cta, INK, anchor="ma")
-    f_logo, f_site = font("disp", 52), font("text", 40)
-    d.rounded_rectangle((W - 80 - 170, H - 150, W - 80, H - 70), 22, fill=WHITE)
-    draw_text(d, (W - 80 - 85, H - 142), "שווה", f_logo, GREEN, anchor="ma")
-    d.text((80, H - 110), SITE, font=f_site, fill=WHITE, anchor="lm")
+    cy = min(y + 30, SAFE_BOTTOM - 240)
+    d.rounded_rectangle((SAFE_L, cy, SAFE_R, cy + 120), 60, fill=YELLOW)
+    draw_text(d, (SAFE_CX, cy + 32), "עקבו לעוד מציאות כל יום", font("bold", 52), INK, anchor="ma")
+    d.rounded_rectangle((SAFE_R - 170, cy + 160, SAFE_R, cy + 240), 22, fill=WHITE)
+    draw_text(d, (SAFE_R - 85, cy + 168), "שווה", font("disp", 52), GREEN, anchor="ma")
+    d.text((SAFE_L, cy + 200), SITE, font=font("bold", 42), fill=WHITE, anchor="lm")
     return bg, tx
 
 
 # ---------- themed videos: one problem / audience / niche, several products ----------
+COUNT_RE = r"(^|\s|\()\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג|המלצות|רעיונות|טיפים|פתרונות|שיטות|דרכים))"
+
+
 def split_title(title):
     """'Kids who love the outdoors: 4 products under 50' -> ('Kids who love the outdoors', '4 products under 50')."""
     for sep in (":", " – ", " - "):
@@ -276,105 +283,117 @@ def split_title(title):
     return title.strip(), ""
 
 
+# TikTok / Reels cover the bottom of the screen (caption, name, sound) and the right edge (like, comment, share).
+# Everything that matters stays inside this box.
+
+
+def centered(d, lines, f, y, fill, gap=1.15, shadow=None):
+    lh = int(f.size * gap)
+    for i, line in enumerate(lines):
+        draw_text(d, (SAFE_CX, y + i * lh), line, f, fill, shadow, anchor="ma")
+    return y + len(lines) * lh
+
+
+def card(im, size, radius=30, pad=30):
+    c = Image.new("RGB", (size, size), WHITE)
+    ph = contain(im, size - pad, size - pad)
+    c.paste(ph, ((size - ph.width) // 2, (size - ph.height) // 2))
+    return rounded(c, radius)
+
+
+def paste_shadowed(bg, c, x, y, radius=30):
+    sh = Image.new("RGBA", (c.width + 60, c.height + 60), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((30, 40, c.width + 30, c.height + 40), radius, fill=(0, 0, 0, 90))
+    sh = sh.filter(ImageFilter.GaussianBlur(16))
+    bg.paste(sh, (x - 30, y - 30), sh)
+    bg.paste(c, (x, y), c)
+
+
 def scene_theme_hook(images, title, n):
     bg = Image.new("RGB", (W, H), GREEN)
-    d0 = ImageDraw.Draw(bg)
-    d0.ellipse((W - 520, -420, W + 420, 520), fill=tuple(min(255, c + 16) for c in GREEN))
-    # 2x2 board of the products
-    cell, gap, x0, y0 = 430, 30, (W - 2 * 430 - 30) // 2, 760
-    for i, im in enumerate(images[:4]):
-        c = Image.new("RGB", (cell, cell), WHITE)
-        ph = contain(im, cell - 30, cell - 30)
-        c.paste(ph, ((cell - ph.width) // 2, (cell - ph.height) // 2))
-        c = rounded(c, 34)
-        x, y = x0 + (i % 2) * (cell + gap), y0 + (i // 2) * (cell + gap)
-        sh = Image.new("RGBA", (cell + 60, cell + 60), (0, 0, 0, 0))
-        ImageDraw.Draw(sh).rounded_rectangle((30, 40, cell + 30, cell + 40), 34, fill=(0, 0, 0, 90))
-        bg.paste(sh.filter(ImageFilter.GaussianBlur(16)), (x - 30, y - 30), sh.filter(ImageFilter.GaussianBlur(16)))
-        bg.paste(c, (x, y), c)
+    ImageDraw.Draw(bg).ellipse((W - 520, -420, W + 420, 520), fill=tuple(min(255, c + 16) for c in GREEN))
     tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(tx)
     main, sub = split_title(title)
-    # the title may promise a number of products; say how many the video really shows
-    main, sub = (re.sub(r"(^|\s|\()\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג|המלצות|רעיונות|טיפים|פתרונות|שיטות|דרכים))", lambda m: m.group(1) + str(n), x) for x in (main, sub))
+    main, sub = (re.sub(COUNT_RE, lambda m: m.group(1) + str(n), x) for x in (main, sub))
     f_tag = font("bold", 42)
-    tag = sub or f"{n} מוצרים ששווה להכיר"
-    tag_lines = wrap(tag, f_tag, W - 220, 2)
+    tag_lines = wrap(sub or f"{n} מוצרים ששווה להכיר", f_tag, W - 220, 2)
     th = 30 + int(f_tag.size * 1.2) * len(tag_lines)
     tw = max(tlen(l, f_tag) for l in tag_lines) + 60
-    d.rounded_rectangle((W - 70 - tw, 120, W - 70, 120 + th), 30, fill=YELLOW)
-    block(d, tag_lines, f_tag, W - 100, 132, INK, gap=1.2)
-    f_main = font("disp", 92 if len(main) < 34 else 80)
-    block(d, wrap(main, f_main, W - 140, 3), f_main, W - 70, 120 + th + 40, WHITE, gap=1.12, shadow=(0, 0, 0, 90))
-    f_sw = font("bold", 44)
-    draw_text(d, (W // 2, H - 150), "שמרו את הסרטון לפעם הבאה", f_sw, (230, 242, 236), anchor="ma")
+    d.rounded_rectangle((W - 70 - tw, SAFE_TOP, W - 70, SAFE_TOP + th), 30, fill=YELLOW)
+    block(d, tag_lines, f_tag, W - 100, SAFE_TOP + 12, INK, gap=1.2)
+    f_main = font("disp", 88 if len(main) < 34 else 76)
+    y = block(d, wrap(main, f_main, W - 140, 3), f_main, W - 70, SAFE_TOP + th + 30, WHITE, gap=1.12, shadow=(0, 0, 0, 90))
+    # 2x2 board of the products, inside the safe box
+    gap = 30
+    cell = min(380, (SAFE_R - SAFE_L - gap) // 2, (SAFE_BOTTOM - (y + 40) - gap) // 2)
+    x0 = SAFE_CX - cell - gap // 2
+    y0 = max(y + 40, SAFE_BOTTOM - 2 * cell - gap - 10)
+    for i, im in enumerate(images[:4]):
+        paste_shadowed(bg, card(im, cell, 30), x0 + (i % 2) * (cell + gap), y0 + (i // 2) * (cell + gap))
     return bg, tx
 
 
 def scene_item(im, p, idx, n):
-    bg = background(im, top=0.12, max_h=0.55)
+    bg = background(im, top=0.10, max_h=0.40, max_w=SAFE_R - SAFE_L, cx=SAFE_CX)
     tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    tx.paste(Image.new("RGBA", (W, 760), (*GREEN_D, 255)), (0, H - 760), gradient(760, 0, 245))
+    tx.paste(Image.new("RGBA", (W, 700), (*GREEN_D, 255)), (0, H - 700), gradient(700, 0, 200))
     d = ImageDraw.Draw(tx)
-    # big number
-    d.ellipse((W - 210, 70, W - 70, 210), fill=YELLOW)
-    d.text((W - 140, 142), str(idx), font=font("disp", 96), fill=INK, anchor="mm")
-    # name, one reason, price
-    f_t, f_r = font("bold", 58), font("text", 42)
-    t_lines = wrap(p["title"], f_t, W - 200, 2)
+    # big number, top left (the top right is TikTok's search button)
+    d.ellipse((SAFE_L, SAFE_TOP, SAFE_L + 130, SAFE_TOP + 130), fill=YELLOW)
+    d.text((SAFE_L + 65, SAFE_TOP + 67), str(idx), font=font("disp", 88), fill=INK, anchor="mm")
+    f_t, f_r = font("bold", 54), font("text", 40)
+    inner_r, inner_w = SAFE_R - 44, SAFE_R - SAFE_L - 88
+    t_lines = wrap(p["title"], f_t, inner_w, 2)
     reason = next((str(x) for x in (p.get("pros") or []) if str(x).strip()), p.get("short", ""))
-    r_lines = wrap(reason, f_r, W - 200, 1) if reason else []
+    r_lines = wrap(reason, f_r, inner_w - 50, 1) if reason else []
     lh_t, lh_r = int(f_t.size * 1.22), int(f_r.size * 1.3)
-    box_h = 60 + lh_t * len(t_lines) + (lh_r * len(r_lines) + 10 if r_lines else 0) + 90
-    y0 = H - 230 - box_h
-    d.rounded_rectangle((60, y0, W - 60, y0 + box_h), 40, fill=WHITE)
-    y = block(d, t_lines, f_t, W - 110, y0 + 34, INK, gap=1.22)
+    box_h = 56 + lh_t * len(t_lines) + (lh_r + 10 if r_lines else 0) + 92
+    y0 = SAFE_BOTTOM - box_h - 40
+    d.rounded_rectangle((SAFE_L, y0, SAFE_R, y0 + box_h), 36, fill=WHITE)
+    y = block(d, t_lines, f_t, inner_r, y0 + 30, INK, gap=1.22)
     if r_lines:
-        check_icon(d, W - 150, y + 14, 34, GREEN)
-        y = block(d, r_lines, f_r, W - 170, y + 6, (70, 90, 82), gap=1.3) + 10
+        check_icon(d, inner_r - 36, y + 12, 32, GREEN)
+        y = block(d, r_lines, f_r, inner_r - 50, y + 4, (70, 90, 82), gap=1.3) + 10
     if p.get("price"):
-        f_p, f_c = font("disp", 56), font("bold", 36)
+        f_p, f_c = font("disp", 54), font("bold", 34)
         num = str(p["price"])
         wn, wc = f_p.getlength(num), f_c.getlength("₪")
         cw = wn + wc + 56
-        d.rounded_rectangle((W - 110 - cw, y + 4, W - 110, y + 76), 36, fill=YELLOW)
-        d.text((W - 110 - cw + 24, y + 44), "₪", font=f_c, fill=INK, anchor="lm")
-        d.text((W - 110 - cw + 28 + wc, y + 40), num, font=f_p, fill=INK, anchor="lm")
-    for i in range(n):  # progress dots
-        cx = W // 2 + int((i - (n - 1) / 2) * 34)
-        d.ellipse((cx - 8, H - 160, cx + 8, H - 144), fill=(255, 255, 255, 235 if i < idx else 90))
+        d.rounded_rectangle((inner_r - cw, y + 4, inner_r, y + 74), 35, fill=YELLOW)
+        d.text((inner_r - cw + 24, y + 43), "₪", font=f_c, fill=INK, anchor="lm")
+        d.text((inner_r - cw + 28 + wc, y + 39), num, font=f_p, fill=INK, anchor="lm")
+    for i in range(n):  # progress dots, just under the box
+        cx = SAFE_CX + int((i - (n - 1) / 2) * 34)
+        d.ellipse((cx - 8, y0 + box_h + 18, cx + 8, y0 + box_h + 34), fill=(255, 255, 255, 235 if i < idx else 90))
     return bg, tx
 
 
 def scene_theme_end(images, n):
     bg = Image.new("RGB", (W, H), GREEN)
-    d0 = ImageDraw.Draw(bg)
-    d0.ellipse((-380, H - 700, 560, H + 240), fill=tuple(min(255, c + 14) for c in GREEN))
-    # a fan of the products
-    for i, im in enumerate(images[:3]):
-        c = Image.new("RGB", (380, 380), WHITE)
-        ph = contain(im, 340, 340)
-        c.paste(ph, ((380 - ph.width) // 2, (380 - ph.height) // 2))
-        c = rounded(c, 30).rotate((-9, 0, 9)[i], expand=True, resample=Image.BICUBIC)
-        bg.paste(c, (int(W / 2 - c.width / 2 + (-260, 0, 260)[i]), 300 + (60, 0, 60)[i]), c)
+    ImageDraw.Draw(bg).ellipse((-380, H - 700, 560, H + 240), fill=tuple(min(255, c + 14) for c in GREEN))
+    for i, im in enumerate(images[:3]):  # a fan of the products
+        c = card(im, 330, 28).rotate((-9, 0, 9)[i], expand=True, resample=Image.BICUBIC)
+        bg.paste(c, (int(SAFE_CX - c.width / 2 + (-230, 0, 230)[i]), SAFE_TOP + 40 + (50, 0, 50)[i]), c)
     tx = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(tx)
-    f_h = font("disp", 84)
-    block(d, wrap(f"כל ה־{n} עם הסבר בעברית", f_h, W - 160, 2), f_h, W // 2, 900, WHITE, center=True)
-    f_s = font("text", 46)
-    block(d, wrap("כל המוצרים עם מחירים וקישורים באתר", f_s, W - 200, 2), f_s, W // 2, 1110, (215, 235, 226), center=True)
-    d.rounded_rectangle((80, H - 420, W - 80, H - 290), 65, fill=YELLOW)
-    draw_text(d, (W // 2, H - 390), "עקבו לעוד מציאות כל יום", font("bold", 54), INK, anchor="ma")
-    d.rounded_rectangle((W - 80 - 170, H - 200, W - 80, H - 120), 22, fill=WHITE)
-    draw_text(d, (W - 80 - 85, H - 192), "שווה", font("disp", 52), GREEN, anchor="ma")
-    d.text((80, H - 160), SITE, font=font("text", 40), fill=WHITE, anchor="lm")
+    f_h, f_s = font("disp", 78), font("text", 44)
+    y = centered(d, wrap(f"כל ה־{n} עם הסבר בעברית", f_h, SAFE_R - SAFE_L - 40, 2), f_h, SAFE_TOP + 470, WHITE)
+    y = centered(d, wrap("מחירים וקישורים באתר", f_s, SAFE_R - SAFE_L - 40, 1), f_s, y + 16, (215, 235, 226))
+    y += 50
+    d.rounded_rectangle((SAFE_L, y, SAFE_R, y + 120), 60, fill=YELLOW)
+    draw_text(d, (SAFE_CX, y + 30), "עקבו לעוד מציאות כל יום", font("bold", 52), INK, anchor="ma")
+    y += 170
+    d.rounded_rectangle((SAFE_R - 170, y, SAFE_R, y + 80), 22, fill=WHITE)
+    draw_text(d, (SAFE_R - 85, y + 8), "שווה", font("disp", 52), GREEN, anchor="ma")
+    d.text((SAFE_L, y + 40), SITE, font=font("bold", 44), fill=WHITE, anchor="lm")
     return bg, tx
 
 
 def theme_caption(article, items):
     tags = ["#אליאקספרס", "#מציאות", "#שווה", "#קניותאונליין", "#" + CAT_TAGS.get(article.get("cat"), "מוצריםשווים")]
     n = len(items)
-    lines = [re.sub(r"(^|\s|\()\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג|המלצות|רעיונות|טיפים|פתרונות|שיטות|דרכים))", lambda m: m.group(1) + str(n), article["title"]), ""]
+    lines = [re.sub(COUNT_RE, lambda m: m.group(1) + str(n), article["title"]), ""]
     for i, p in enumerate(items, 1):
         lines.append(f"{i}. {p['title']}" + (f" – בערך ₪{p['price']}" if p.get("price") else ""))
     lines += ["", "📌 שמרו לפעם הבאה ועקבו לעוד מציאות כל יום", "כל המוצרים עם קישורים באתר zeshave.co.il", "", " ".join(tags)]
