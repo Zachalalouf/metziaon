@@ -257,7 +257,7 @@ def scene_end(im, p):
         price_tag(d, 215, 170 + card.height - 50, p["price"], size=124)
     f_cta = font("bold", 56)
     d.rounded_rectangle((80, H - 330, W - 80, H - 200), 65, fill=YELLOW)
-    draw_text(d, (W // 2, H - 300), "הקישור בביו", f_cta, INK, anchor="ma")
+    draw_text(d, (W // 2, H - 300), "עקבו לעוד מציאות כל יום", f_cta, INK, anchor="ma")
     f_logo, f_site = font("disp", 52), font("text", 40)
     d.rounded_rectangle((W - 80 - 170, H - 150, W - 80, H - 70), 22, fill=WHITE)
     draw_text(d, (W - 80 - 85, H - 142), "שווה", f_logo, GREEN, anchor="ma")
@@ -307,7 +307,7 @@ def scene_theme_hook(images, title, n):
     f_main = font("disp", 92 if len(main) < 34 else 80)
     block(d, wrap(main, f_main, W - 140, 3), f_main, W - 70, 120 + th + 40, WHITE, gap=1.12, shadow=(0, 0, 0, 90))
     f_sw = font("bold", 44)
-    draw_text(d, (W // 2, H - 150), "צפו עד הסוף", f_sw, (230, 242, 236), anchor="ma")
+    draw_text(d, (W // 2, H - 150), "שמרו את הסרטון לפעם הבאה", f_sw, (230, 242, 236), anchor="ma")
     return bg, tx
 
 
@@ -362,9 +362,9 @@ def scene_theme_end(images, n):
     f_h = font("disp", 84)
     block(d, wrap(f"כל ה־{n} עם הסבר בעברית", f_h, W - 160, 2), f_h, W // 2, 900, WHITE, center=True)
     f_s = font("text", 46)
-    block(d, wrap("קישורים, מחירים וטיפים לפני שקונים", f_s, W - 200, 2), f_s, W // 2, 1110, (215, 235, 226), center=True)
+    block(d, wrap("כל המוצרים עם מחירים וקישורים באתר", f_s, W - 200, 2), f_s, W // 2, 1110, (215, 235, 226), center=True)
     d.rounded_rectangle((80, H - 420, W - 80, H - 290), 65, fill=YELLOW)
-    draw_text(d, (W // 2, H - 390), "הקישור בביו", font("bold", 58), INK, anchor="ma")
+    draw_text(d, (W // 2, H - 390), "עקבו לעוד מציאות כל יום", font("bold", 54), INK, anchor="ma")
     d.rounded_rectangle((W - 80 - 170, H - 200, W - 80, H - 120), 22, fill=WHITE)
     draw_text(d, (W - 80 - 85, H - 192), "שווה", font("disp", 52), GREEN, anchor="ma")
     d.text((80, H - 160), SITE, font=font("text", 40), fill=WHITE, anchor="lm")
@@ -377,7 +377,7 @@ def theme_caption(article, items):
     lines = [re.sub(r"(^|\s|\()\d{1,2}(?=\s+(מוצרים|כלים|פריטים|דברים|אביזרים|מתנות|גאדג|המלצות|רעיונות|טיפים|פתרונות|שיטות|דרכים))", lambda m: m.group(1) + str(n), article["title"]), ""]
     for i, p in enumerate(items, 1):
         lines.append(f"{i}. {p['title']}" + (f" – בערך ₪{p['price']}" if p.get("price") else ""))
-    lines += ["", "הקישורים בביו, ועוד מציאות כל יום בערוץ הטלגרם", "", " ".join(tags)]
+    lines += ["", "📌 שמרו לפעם הבאה ועקבו לעוד מציאות כל יום", "כל המוצרים עם קישורים באתר zeshave.co.il", "", " ".join(tags)]
     return "\n".join(lines)
 
 
@@ -388,9 +388,9 @@ def make_theme_reel(article, items, cfg, tmp):
         raise RuntimeError("not enough working images")
     items, images = [p for p, _ in pairs], [im for _, im in pairs]
     n = len(items)
-    scenes = [(scene_theme_hook(images, article["title"], n), 3.0)]
+    scenes = [(scene_theme_hook(images, article["title"], n), 2.6)]
     for i, (p, im) in enumerate(pairs, 1):
-        scenes.append((scene_item(im, p, i, n), 2.5))
+        scenes.append((scene_item(im, p, i, n), 2.3))
     scenes.append((scene_theme_end(images, n), 3.0))
     clips, durs = [], []
     for i, ((bg, tx), sec) in enumerate(scenes):
@@ -473,7 +473,7 @@ def caption(p, cfg):
     lines = [p["title"], "", p.get("short", "")]
     if p.get("price"):
         lines += ["", f"בערך ₪{p['price']}" + (f" · דירוג {p['rating']:g}%" if p.get("rating") else "")]
-    lines += ["", "הקישור בביו, ועוד מציאות כל יום בערוץ הטלגרם", "", " ".join(tags)]
+    lines += ["", "📌 שמרו לפעם הבאה ועקבו לעוד מציאות כל יום", "המוצר עם קישור באתר zeshave.co.il", "", " ".join(tags)]
     return "\n".join(lines).strip()
 
 
