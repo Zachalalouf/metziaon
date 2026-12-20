@@ -44,7 +44,10 @@
    "car tablet holder headrest",
    "car seat organizer kids"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797780814514,
+  "article": "a-20261220-219fa"
  },
  {
   "cat": "car",
@@ -125,7 +128,8 @@
    "key holder wall"
   ],
   "style": "רשימת המלצות",
-  "tries": 1
+  "tries": 2,
+  "done": 1797780814515
  },
  {
   "cat": "home",
@@ -205,7 +209,10 @@
    "kitchen utensil set",
    "measuring cups set"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797780814514,
+  "article": "a-20261220-a2abe"
  },
  {
   "cat": "tools",
