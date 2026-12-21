@@ -15,6 +15,12 @@ on:
       demo:
         description: "סרטוני הדגמה מהסרטונים של המוכרים: כמה (0 = לא)"
         default: "0"
+      demo_ids:
+        description: "סרטון הדגמה ממוצרים מסוימים (מזהים מופרדים בפסיק)"
+        default: ""
+      hook:
+        description: "שורת פתיחה לסרטון ההדגמה (אופציונלי)"
+        default: ""
   push:
     branches: [main]
     paths: ["trigger/reels.txt"]
@@ -43,6 +49,8 @@ jobs:
           IDS: ${{ github.event.inputs.ids }}
           ARTICLES: ${{ github.event.inputs.articles }}
           DEMO: ${{ github.event.inputs.demo }}
+          DEMO_IDS: ${{ github.event.inputs.demo_ids }}
+          HOOK: ${{ github.event.inputs.hook }}
         run: |
           sudo apt-get install -y -qq libraqm0 libfribidi0 > /dev/null 2>&1 || true
           which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
@@ -53,7 +61,10 @@ jobs:
             REQ=$(head -1 trigger/reels.txt | tr -cd 'a-z0-9=,-')
             case "$REQ" in articles=*) ARTICLES="${REQ#articles=}";; count=*) COUNT="${REQ#count=}";; demo=*) DEMO="${REQ#demo=}";; esac
           fi
-          if [ "${DEMO:-0}" != "0" ]; then
+          if [ -n "$DEMO_IDS" ]; then
+            sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim > /dev/null 2>&1 || true
+            python tools/demo.py --ids "$DEMO_IDS" --hook "$HOOK" --send
+          elif [ "${DEMO:-0}" != "0" ]; then
             sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim > /dev/null 2>&1 || true
             python tools/demo.py --count "$DEMO" --send
           elif [ -n "$ARTICLES" ]; then python tools/reels.py --articles "$ARTICLES" --pick 9 --send;

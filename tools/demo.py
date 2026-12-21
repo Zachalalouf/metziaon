@@ -110,7 +110,7 @@ HEBREW_RULES = """כללי עברית (חובה):
 - שמות מוצרים בעברית פשוטה (אפשר מותג או מונח לועזי מוכר כמו LED או USB)."""
 
 
-def script(items):
+def script(items, hook=None):
     """Two Claude calls: write (an opening line; per product a short name and four beats), then proofread the Hebrew."""
     fallback = {"hook": "", "items": [{"name": p["title"], "beats": [x for x in [p.get("short")] + (p.get("pros") or []) if x][:4]} for p in items]}
     if not os.environ.get("ANTHROPIC_API_KEY"):
@@ -125,7 +125,8 @@ def script(items):
 {desc}
 
 כתוב:
-1. "hook": שורת פתיחה שעוצרת גלילה ומתאימה לכל המוצרים יחד. 3 עד 7 מילים, נוגעת בבעיה או ברצון מוכר.
+1. "hook": שורת פתיחה שעוצרת גלילה. היא חייבת להתאים לכל המוצרים יחד (לא רק לראשון), ולא לסתור את מה שמוצג:
+   אם מוכרים כלים למטבח, לא כותבים "המטבח מלא בכלים מיותרים". 3 עד 7 מילים, נוגעת בבעיה או ברצון מוכר.
    טובות: "אין לכם מקום לכלום בבית?", "הילדים משתעממים בנסיעות?", "מחפשים את המתג בחושך?".
    גרועות: "הבית נראה אחרי הביקור?", "פתרונות חכמים לחיים", "מחפשים מתג בחושך?".
 2. לכל מוצר: "name" – שם קצר וברור בעברית (2 עד 5 מילים), ו־"beats" – בדיוק 4 שורות שמופיעות זו אחר זו בזמן שרואים
@@ -157,6 +158,9 @@ def script(items):
             data = fixed
     except Exception as e:
         print("proofreading failed:", e)
+    if hook:
+        data["hook"] = hook
+    data["items"] = [{**x, "beats": [str(b).strip().rstrip(".") for b in x["beats"]]} for x in data["items"]]
     return data
 
 
@@ -326,7 +330,7 @@ def prepare(p, tmp):
     return {"p": p, "src": src, "start": start, "speed": speed, "length": length, "chinese": chinese}
 
 
-def make_demo(cands, tmp):
+def make_demo(cands, tmp, hook=None):
     prepared = [x for x in (prepare(p, tmp) for p in cands) if x]
     prepared = [x for x in prepared if x["chinese"] < 12] or prepared  # skip videos full of Chinese writing
     prepared = sorted(prepared, key=lambda x: x["chinese"])[:PER_VIDEO]
@@ -335,7 +339,7 @@ def make_demo(cands, tmp):
     prepared.sort(key=lambda x: cands.index(x["p"]))
     items = [x["p"] for x in prepared]
     images = [R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)) for p in items]
-    sc = script(items)
+    sc = script(items, hook)
     hook = sc.get("hook") or R.split_title(items[0]["title"])[0]
     n = len(items)
     parts, cues, t0 = [], [], 0.0
@@ -405,6 +409,7 @@ def main():
     ap.add_argument("--count", type=int, default=1)
     ap.add_argument("--ids", default="", help="products for one video, comma separated")
     ap.add_argument("--send", action="store_true")
+    ap.add_argument("--hook", default="", help="the opening line, instead of a written one")
     a = ap.parse_args()
     products = json.loads((ROOT / "data/products.json").read_text("utf-8"))
     state_f = ROOT / "data/state.json"
@@ -422,7 +427,7 @@ def main():
             continue
         tmp = Path(tempfile.mkdtemp(prefix="demo-"))
         try:
-            out, items = make_demo(items, tmp)
+            out, items = make_demo(items, tmp, a.hook or None)
             print("made", out, f"{out.stat().st_size // 1024} KB", round(probe(out)[0], 1), "s")
             done.update(p["id"] for p in items)
             state.setdefault("demo_cats", []).append(items[0]["cat"])
