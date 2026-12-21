@@ -6,7 +6,10 @@ from ali import Ali
 P = [p for p in json.loads(Path("data/products.json").read_text("utf-8")) if not p.get("hidden")]
 P = sorted(P, key=lambda p: -p.get("created", 0))[:40]
 a = Ali()
-det = a.details([p["ali_id"] for p in P])
+import time
+det = []
+for i in range(0, len(P), 20):
+    det += a.details([p["ali_id"] for p in P[i:i + 20]]); time.sleep(2)
 print("details:", len(det))
 keys = set()
 for d in det:
@@ -14,6 +17,7 @@ for d in det:
 print("keys:", sorted(keys))
 withv = [d for d in det if d.get("product_video_url")]
 print("with video:", len(withv), "of", len(det))
+time.sleep(2)
 res = a.search("kitchen organizer", page_size=50)
 print("search with video:", sum(1 for d in res if d.get("product_video_url")), "of", len(res))
 for d in (withv or [d for d in res if d.get("product_video_url")])[:4]:
