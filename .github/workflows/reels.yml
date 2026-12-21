@@ -53,7 +53,9 @@ jobs:
             REQ=$(head -1 trigger/reels.txt | tr -cd 'a-z0-9=,-')
             case "$REQ" in articles=*) ARTICLES="${REQ#articles=}";; count=*) COUNT="${REQ#count=}";; demo=*) DEMO="${REQ#demo=}";; esac
           fi
-          if [ "${DEMO:-0}" != "0" ]; then python tools/demo.py --count "$DEMO" --send;
+          if [ "${DEMO:-0}" != "0" ]; then
+            sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim > /dev/null 2>&1 || true
+            python tools/demo.py --count "$DEMO" --send
           elif [ -n "$ARTICLES" ]; then python tools/reels.py --articles "$ARTICLES" --pick 9 --send;
           elif [ -n "$IDS" ]; then python tools/reels.py --ids "$IDS" --send; else python tools/reels.py --pick "${COUNT:-2}" --send; fi
       # remember the Telegram chat and which articles already got a video

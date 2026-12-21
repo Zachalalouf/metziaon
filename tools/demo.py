@@ -33,7 +33,8 @@ GREEN, YELLOW, INK, WHITE = R.GREEN, R.YELLOW, R.INK, R.WHITE
 SAFE_TOP, SAFE_BOTTOM, SAFE_L, SAFE_R, SAFE_CX = R.SAFE_TOP, R.SAFE_BOTTOM, R.SAFE_L, R.SAFE_R, R.SAFE_CX
 VID_TOP, VID_BOTTOM = 330, 1150  # the product video sits here; the explaining lines under it
 CAP_TOP = 1180
-MAX_PER_PRODUCT, MIN_PER_PRODUCT = 26.0, 9.0
+MAX_PER_PRODUCT, MIN_PER_PRODUCT = 18.0, 9.0
+PER_VIDEO = 3
 
 
 # ---------- which products ----------
@@ -77,51 +78,86 @@ def pick_pairs(cands, n, done, last_cats):
         if p["id"] not in done:
             by_cat.setdefault(p["cat"], []).append(p)
     score = lambda p: (p.get("orders") or 0) ** 0.5 * (p.get("rating") or 90)
-    cats = sorted((c for c, ps in by_cat.items() if len(ps) >= 2), key=lambda c: (c in last_cats, -max(map(score, by_cat[c]))))
+    cats = sorted((c for c, ps in by_cat.items() if len(ps) >= PER_VIDEO), key=lambda c: (c in last_cats, -max(map(score, by_cat[c]))))
     out = []
-    for c in cats[:n]:
+    for c in cats:
+        if len(out) >= n:
+            break
         ps = sorted(by_cat[c], key=lambda p: -score(p))
-        out.append(ps[:2])
+        if len(ps) >= 2:
+            out.append(ps[:PER_VIDEO + 2])  # a spare or two, in case a video is unusable
     return out
 
 
 # ---------- the words ----------
-def script(items):
-    """One Claude call: an opening line, and for each product a short name and four beats."""
-    fallback = {"hook": "", "items": [{"name": p["title"], "beats": [x for x in [p.get("short")] + (p.get("pros") or []) if x][:4]} for p in items]}
+def claude(prompt, max_tokens=1200, effort="medium"):
     key = os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
+    body = json.dumps({"model": "claude-sonnet-5-5", "max_tokens": max_tokens, "output_config": {"effort": effort},
+                       "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        text = "".join(c.get("text", "") for c in json.loads(r.read())["content"] if c.get("type") == "text")
+    return json.loads(text[text.index("{"):text.rindex("}") + 1])
+
+
+HEBREW_RULES = """כללי עברית (חובה):
+- עברית תקנית וטבעית, כמו שכותב קופירייטר ישראלי מקצועי. לא תרגום מאנגלית.
+- ה' הידיעה ומילות יחס במקומן: "מחפשים את המתג בחושך?" ולא "מחפשים מתג בחושך?"; "הרכב שלכם מלא בלגן?" ולא "הרכב מלא בלגן?".
+- התאמה מלאה במין ובמספר (מנורה עובדת, מתקן עובד, כפפות רכות).
+- פנייה ברבים לקהל ("אתם"), באופן עקבי.
+- משפטים שלמים וברורים בלי הקשר. בלי קיצורים, בלי סלנג גס, בלי סימני קריאה כפולים, בלי אימוג'י.
+- שמות מוצרים בעברית פשוטה (אפשר מותג או מונח לועזי מוכר כמו LED או USB)."""
+
+
+def script(items):
+    """Two Claude calls: write (an opening line; per product a short name and four beats), then proofread the Hebrew."""
+    fallback = {"hook": "", "items": [{"name": p["title"], "beats": [x for x in [p.get("short")] + (p.get("pros") or []) if x][:4]} for p in items]}
+    if not os.environ.get("ANTHROPIC_API_KEY"):
         return fallback
     desc = "\n\n".join(f"מוצר {i}: {p['title']}\nתקציר: {p.get('short', '')}\nיתרונות: {'; '.join(p.get('pros') or [])}\n"
                        f"חסרונות: {'; '.join(p.get('cons') or [])}\nתיאור: {str(p.get('desc', ''))[:500]}\nמחיר: ₪{p.get('price')}"
                        for i, p in enumerate(items, 1))
-    prompt = f"""אתה קופירייטר ישראלי שכותב לטיקטוק. אנחנו עורכים סרטון של עד דקה שמראה {len(items)} מוצרים בשימוש
-(הסרטונים המקוריים של המוכרים), כ־25 שניות לכל מוצר, ועל המסך מופיעות שורות קצרות בעברית.
+    prompt = f"""אתה קופירייטר ישראלי שכותב לטיקטוק. אנחנו עורכים סרטון של כדקה שמראה {len(items)} מוצרים בשימוש
+(הסרטונים המקוריים של המוכרים), כ־18 שניות לכל מוצר, ועל המסך מופיעות שורות קצרות בעברית.
+הסרטון נפתח ב־3 שניות שבהן רואים את תמונות כל המוצרים ואת שורת הפתיחה.
 
 {desc}
 
 כתוב:
-1. "hook": שורת פתיחה שמופיעה בשנייה הראשונה ועוצרת גלילה. עברית מדוברת וטבעית, משפט שלם וברור בלי שום הקשר,
-   3 עד 7 מילים, נוגע בבעיה או ברצון מוכר. טובות: "אין לכם מקום לכלום בבית?", "הילדים משתעממים בנסיעות?".
-   גרועות: "הבית נראה אחרי הביקור?", "פתרונות חכמים לחיים".
+1. "hook": שורת פתיחה שעוצרת גלילה ומתאימה לכל המוצרים יחד. 3 עד 7 מילים, נוגעת בבעיה או ברצון מוכר.
+   טובות: "אין לכם מקום לכלום בבית?", "הילדים משתעממים בנסיעות?", "מחפשים את המתג בחושך?".
+   גרועות: "הבית נראה אחרי הביקור?", "פתרונות חכמים לחיים", "מחפשים מתג בחושך?".
 2. לכל מוצר: "name" – שם קצר וברור בעברית (2 עד 5 מילים), ו־"beats" – בדיוק 4 שורות שמופיעות זו אחר זו בזמן שרואים
    את המוצר: (א) הבעיה המוכרת שהוא פותר, (ב) מה הוא עושה ואיך, (ג) היתרון שהכי ישכנע לקנות, (ד) למי הוא מתאים או טיפ קצר.
-   כל שורה עד 9 מילים, עברית מדוברת, בלי אימוג'י, בלי סימני קריאה כפולים, בלי הבטחות שלא כתובות בתיאור, בלי מחיר.
+   כל שורה עד 9 מילים. בלי מחיר ובלי הבטחות שלא כתובות בתיאור.
+
+{HEBREW_RULES}
 
 החזר JSON בלבד: {{"hook": "...", "items": [{{"name": "...", "beats": ["...", "...", "...", "..."]}}]}}"""
-    body = json.dumps({"model": "claude-sonnet-5-5", "max_tokens": 900, "output_config": {"effort": "low"},
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
-        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=90) as r:
-            text = "".join(c.get("text", "") for c in json.loads(r.read())["content"] if c.get("type") == "text")
-        data = json.loads(text[text.index("{"):text.rindex("}") + 1])
+        data = claude(prompt)
         assert len(data["items"]) == len(items) and all(len(x["beats"]) >= 3 for x in data["items"])
-        return data
     except Exception as e:
         print("script failed:", e)
         return fallback
+    try:  # a second pair of eyes on the Hebrew
+        fixed = claude(f"""אתה עורך לשון ומגיה עברית. לפניך טקסטים שיופיעו על המסך בסרטון טיקטוק.
+תקן כל שגיאה: דקדוק, ה' הידיעה, מילות יחס, התאמת מין ומספר, ניסוח לא טבעי או מתורגם, וחוסר בהירות.
+אל תשנה את המשמעות ואל תאריך: כל שורה נשארת עד 9 מילים, השמות עד 5 מילים, שורת הפתיחה עד 7 מילים.
+אם שורה כבר תקינה וטבעית, השאר אותה כמו שהיא.
+
+{HEBREW_RULES}
+
+הטקסטים:
+{json.dumps(data, ensure_ascii=False)}
+
+החזר JSON בלבד באותו מבנה בדיוק.""", effort="medium")
+        if len(fixed["items"]) == len(data["items"]) and fixed.get("hook"):
+            data = fixed
+    except Exception as e:
+        print("proofreading failed:", e)
+    return data
 
 
 # ---------- overlays (transparent PNGs, full frame) ----------
@@ -205,7 +241,7 @@ def plan(dur):
     """Where to start (past the logo intro), how fast, and how long the part is on our timeline."""
     start = min(2.5, dur * 0.08) if dur > 14 else 0.3
     usable = max(0.0, dur - start - 0.4)
-    speed = 1.15 if usable / 1.15 >= 16 else 1.0
+    speed = 1.15 if usable / 1.15 >= MAX_PER_PRODUCT else 1.0
     out_len = min(MAX_PER_PRODUCT, usable / speed)
     return start, speed, out_len
 
@@ -241,41 +277,92 @@ def frames_part(draw, dur, out):
         raise RuntimeError("ffmpeg failed")
 
 
-def make_demo(items, tmp):
-    images, srcs = [], []
-    for p in items:
+def cjk_counts(src, dur, tmp, step=1.5):
+    """How much Chinese writing shows on screen, sampled every `step` seconds (tesseract; empty if missing)."""
+    if not shutil.which("tesseract"):
+        return []
+    counts = []
+    t = 0.0
+    while t < dur - 0.2:
+        img = tmp / "ocr.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(src), "-frames:v", "1",
+                        "-vf", "crop=iw:ih*0.9:0:0,scale=640:-2", str(img)], capture_output=True)
+        r = subprocess.run(["tesseract", str(img), "stdout", "-l", "chi_sim", "--psm", "11"], capture_output=True, text=True)
+        counts.append(sum(1 for ch in r.stdout if "\u4e00" <= ch <= "\u9fff"))
+        t += step
+    return counts
+
+
+def best_window(counts, dur, length, speed, min_start, step=1.5):
+    """The start where the part we use shows the least Chinese writing."""
+    span = length * speed
+    if not counts or dur - span <= min_start:
+        return min_start, sum(counts) / max(1, len(counts)) if counts else 0
+    best = None
+    s0 = min_start
+    while s0 + span <= dur - 0.3:
+        a, b = int(s0 / step), int((s0 + span) / step) + 1
+        score = sum(counts[a:b]) / max(1, b - a)
+        if best is None or score < best[1] - 0.01:
+            best = (s0, score)
+        s0 += 0.5
+    return best or (min_start, 0)
+
+
+def prepare(p, tmp):
+    """Download one seller video and choose its part. None if it is unusable."""
+    try:
         src = download(p["video"], tmp / f"{p['id']}.mp4")
-        dur, w, h = probe(src)
-        if dur < MIN_PER_PRODUCT + 1 or not w:
-            raise RuntimeError(f"video too short or unreadable for {p['id']}")
-        srcs.append((src, dur))
-        images.append(R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)))
+    except Exception as e:
+        print("download failed", p["id"], e)
+        return None
+    dur, w, h = probe(src)
+    if dur < MIN_PER_PRODUCT + 1 or not w:
+        return None
+    start, speed, length = plan(dur)
+    counts = cjk_counts(src, dur, tmp)
+    start, chinese = best_window(counts, dur, length, speed, start)
+    print(f"{p['id']}: {dur:.0f}s, part from {start:.1f}s, chinese per frame {chinese:.1f}")
+    return {"p": p, "src": src, "start": start, "speed": speed, "length": length, "chinese": chinese}
+
+
+def make_demo(cands, tmp):
+    prepared = [x for x in (prepare(p, tmp) for p in cands) if x]
+    prepared = [x for x in prepared if x["chinese"] < 12] or prepared  # skip videos full of Chinese writing
+    prepared = sorted(prepared, key=lambda x: x["chinese"])[:PER_VIDEO]
+    if len(prepared) < 2:
+        raise RuntimeError("fewer than two usable videos")
+    prepared.sort(key=lambda x: cands.index(x["p"]))
+    items = [x["p"] for x in prepared]
+    images = [R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)) for p in items]
     sc = script(items)
     hook = sc.get("hook") or R.split_title(items[0]["title"])[0]
     n = len(items)
     parts, cues, t0 = [], [], 0.0
-    for i, (p, (src, dur), words) in enumerate(zip(items, srcs, sc["items"]), 1):
-        start, speed, length = plan(dur)
-        intro = 2.6 if i == 1 else 0.0  # the opening line sits over the first product's video
+    # the opening: the main pictures of all the products with the opening line (the first 3 seconds)
+    dur_h, draw_h, cues_h = M.scene_hook(hook, images, n, dur=3.0)
+    frames_part(draw_h, dur_h, tmp / "hook.mp4")
+    parts.append(tmp / "hook.mp4")
+    cues += cues_h
+    t0 += dur_h
+    for i, (x, words) in enumerate(zip(prepared, sc["items"]), 1):
+        p, length = x["p"], x["length"]
         ov = []
-        if intro:
-            hook_png(hook, tmp / "hook.png")
-            ov.append((tmp / "hook.png", 0.0, intro))
         header_png(i, n, words["name"], p.get("price"), tmp / f"h{i}.png")
-        ov.append((tmp / f"h{i}.png", intro, length))
+        ov.append((tmp / f"h{i}.png", 0.0, length))
         beats = [b for b in words["beats"] if str(b).strip()][:4]
-        step = (length - intro) / max(1, len(beats))
+        step = length / max(1, len(beats))
         for k, b in enumerate(beats):
             caption_png(b, tmp / f"c{i}_{k}.png")
-            ov.append((tmp / f"c{i}_{k}.png", intro + k * step, intro + (k + 1) * step))
-            cues.append((t0 + intro + k * step + 0.05, "tick"))
+            ov.append((tmp / f"c{i}_{k}.png", k * step, (k + 1) * step))
+            cues.append((t0 + k * step + 0.05, "tick"))
         if p.get("price"):
             price_png(p["price"], tmp / f"p{i}.png")
-            pa = intro + step * max(1, len(beats) - 2)
+            pa = step * max(1, len(beats) - 2)
             ov.append((tmp / f"p{i}.png", pa, length))
             cues.append((t0 + pa, "pop"))
         out = tmp / f"part{i}.mp4"
-        product_part(src, start, speed, length, ov, out)
+        product_part(x["src"], x["start"], x["speed"], length, ov, out)
         parts.append(out)
         cues.append((t0, "whoosh"))
         t0 += length
@@ -292,13 +379,13 @@ def make_demo(items, tmp):
     R.ffmpeg("-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-c", "copy", str(tmp / "joined.mp4"))
     M.write_audio(cues, t0, tmp / "sfx.wav")
     OUT.mkdir(parents=True, exist_ok=True)
-    vid = "d-" + "-".join(p["id"].replace("ae-", "") for p in items)
+    vid = "d-" + "-".join(p["id"].replace("ae-", "")[-6:] for p in items)
     out = OUT / f"{vid}.mp4"
     R.ffmpeg("-i", str(tmp / "joined.mp4"), "-i", str(tmp / "sfx.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
              "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out))
     cover.save(OUT / f"{vid}-cover.jpg", quality=92)
     (OUT / f"{vid}.txt").write_text(demo_caption(items, sc, hook), "utf-8")
-    return out
+    return out, items
 
 
 def demo_caption(items, sc, hook):
@@ -308,7 +395,7 @@ def demo_caption(items, sc, hook):
         lines.append(f"{i}. {w['name']}" + (f" – בערך ₪{p['price']}" if p.get("price") else ""))
         if w.get("beats"):
             lines.append("   " + str(w["beats"][min(2, len(w["beats"]) - 1)]))
-    lines += ["", "איזה מהם הייתם קונים? כתבו 1 או 2 בתגובות 👇" if len(items) == 2 else "איזה מהם הייתם קונים? כתבו מספר בתגובות 👇",
+    lines += ["", f"איזה מהם הייתם קונים? כתבו מספר מ־1 עד {len(items)} בתגובות 👇",
               "📌 שמרו ועקבו לעוד מציאות כל יום", "כל המוצרים עם קישורים באתר zeshave.co.il", "", " ".join(tags)]
     return "\n".join(lines)
 
@@ -335,7 +422,7 @@ def main():
             continue
         tmp = Path(tempfile.mkdtemp(prefix="demo-"))
         try:
-            out = make_demo(items, tmp)
+            out, items = make_demo(items, tmp)
             print("made", out, f"{out.stat().st_size // 1024} KB", round(probe(out)[0], 1), "s")
             done.update(p["id"] for p in items)
             state.setdefault("demo_cats", []).append(items[0]["cat"])

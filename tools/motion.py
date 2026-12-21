@@ -182,8 +182,7 @@ def hook_text(article, items):
 
 
 # ---------- scenes: each returns (duration, draw(t) -> frame, sound cues) ----------
-def scene_hook(hook, images, n):
-    dur = 2.5
+def scene_hook(hook, images, n, dur=2.5):
     bg = green_bg(1)
     f = None
     for size in (112, 100, 90, 80):
@@ -200,6 +199,8 @@ def scene_hook(hook, images, n):
     cards = [square_card(im, cell) for im in images[:4]]
     gap = 26
     centers = [(SAFE_CX + (cell + gap) / 2 * (1 if i % 2 == 0 else -1), grid_top + cell / 2 + (i // 2) * (cell + gap)) for i in range(len(cards))]
+    if len(cards) == 3:  # the third one in the middle of the second row
+        centers[2] = (SAFE_CX, centers[2][1])
 
     def draw(t):
         fr = pan(bg, t, dur, 1, 0)
@@ -208,10 +209,10 @@ def scene_hook(hook, images, n):
         k = out_back(prog(t, 0.20, 0.35))
         put(fr, tag, SAFE_CX, tag_y, k)
         for i, (c, (cx, cy)) in enumerate(zip(cards, centers)):
-            k = prog(t, 0.15 + i * 0.1, 0.42)
-            put(fr, c, cx, cy + (1 - out_back(k, 1.4)) * 700, 1, clamp(k * 3))
+            k = prog(t, i * 0.06, 0.32)
+            put(fr, c, cx, cy + (1 - out_back(k, 1.4)) * 500, 1, clamp(0.35 + k * 3))
         return fr
-    cues = [(0.0, "whoosh"), (0.20, "pop")] + [(0.15 + i * 0.1 + 0.2, "tick") for i in range(len(cards))]
+    cues = [(0.0, "whoosh"), (0.20, "pop")] + [(i * 0.06 + 0.2, "tick") for i in range(len(cards))]
     return dur, draw, cues
 
 
