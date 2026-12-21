@@ -1,4 +1,4 @@
-# Videos on demand: run from the Actions tab, or by changing trigger/reels.txt. Downloads stay 7 days.
+# Videos on demand: from the admin panel (it writes trigger/reels.txt) or the Actions tab. Downloads stay 7 days.
 name: reels
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ on:
         default: ""
   push:
     branches: [main]
-    paths: ["trigger/reels.txt", "tools/reels.py"]
+    paths: ["trigger/reels.txt"]
 
 permissions:
   contents: write
@@ -44,6 +44,11 @@ jobs:
           which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q Pillow
           python -c "from PIL import features; print('raqm:', features.check('raqm'))"
+          # a request from the admin panel: trigger/reels.txt holds "articles=..." or "count=N"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            REQ=$(head -1 trigger/reels.txt | tr -cd 'a-z0-9=,-')
+            case "$REQ" in articles=*) ARTICLES="${REQ#articles=}";; count=*) COUNT="${REQ#count=}";; esac
+          fi
           if [ -n "$ARTICLES" ]; then python tools/reels.py --articles "$ARTICLES" --pick 9 --send;
           elif [ -n "$IDS" ]; then python tools/reels.py --ids "$IDS" --send; else python tools/reels.py --pick "${COUNT:-2}" --send; fi
       # remember the Telegram chat and which articles already got a video

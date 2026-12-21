@@ -138,6 +138,29 @@
     }).join("");
   }
 
+  function fillReels() {
+    const done = new Set(DATA.reels_done || []);
+    const list = DATA.articles.filter(a => a.kind !== "guide" && (a.np || 0) >= 3 && !(DATA.overrides.articles[a.id] || {}).hidden)
+      .sort((a, b) => (b.created || 0) - (a.created || 0)).slice(0, 60);
+    $("#reelArt").innerHTML = `<option value="">הכתבות הבאות בתור (בלי סרטון עדיין)</option>` +
+      list.map(a => `<option value="${esc(a.id)}">${done.has(a.id) ? "✓ " : ""}${esc(a.title)}</option>`).join("");
+  }
+
+  $("#reelForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const f = ev.target, b = f.querySelector("button");
+    b.disabled = true;
+    $("#reelMsg").className = "msg full";
+    try {
+      await api("reels", { body: f.article.value ? { articles: [f.article.value] } : { count: f.count.value } });
+      $("#reelMsg").textContent = "בהכנה. הסרטון יגיע אליכם בטלגרם תוך 5 עד 10 דקות.";
+    } catch (e) {
+      $("#reelMsg").textContent = e.message;
+      $("#reelMsg").classList.add("bad");
+    }
+    b.disabled = false;
+  });
+
   $("#runForm").addEventListener("submit", async ev => {
     ev.preventDefault();
     const f = ev.target, b = f.querySelector("button");
@@ -219,6 +242,7 @@
       return;
     }
     CAT = Object.fromEntries(DATA.categories.map(c => [c.id, c.name]));
+    fillReels();
     $("#pcat").innerHTML = '<option value="">כל הקטגוריות</option>' + DATA.categories.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
     const lr = DATA.last_run;
     $("#lastRun").innerHTML = lr

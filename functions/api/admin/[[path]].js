@@ -175,7 +175,8 @@ async function catalog(env) {
       id: x.id, title: x.title, cat: x.cat, price: x.price, img: x.thumb || x.img, orders: x.orders, rating: x.rating,
       created: x.created, auto_hidden: x.hidden ? (x.hidden_reason || "auto") : "",
     })),
-    articles: a.data.map(x => ({ id: x.id, title: x.title, cat: x.cat, kind: x.kind, created: x.created })),
+    articles: a.data.map(x => ({ id: x.id, title: x.title, cat: x.cat, kind: x.kind, created: x.created, np: (x.products || []).length })),
+    reels_done: ((s.data || {}).reels_done || []).slice(-300),
     overrides: { products: ov.products || {}, articles: ov.articles || {} },
     settings: {
       products_per_category: cfg.products_per_category, articles_per_run: cfg.articles_per_run,
@@ -263,6 +264,21 @@ async function runAgent(env, b) {
   return { ok: true, message: parts.join(" ") };
 }
 
+// a video on request: writes trigger/reels.txt, which starts the "reels" workflow; the video arrives on Telegram
+async function makeReels(env, b) {
+  const ids = (Array.isArray(b.articles) ? b.articles : []).map(String).filter(x => /^a-\d{8}-[0-9a-f]{3,12}$/.test(x)).slice(0, 4);
+  const line = ids.length ? `articles=${ids.join(",")}` : `count=${int(b.count, 1, 3)}`;
+  const path = "trigger/reels.txt";
+  let sha;
+  try {
+    sha = (await (await gh(env, `contents/${path}?ref=main`)).json()).sha;
+  } catch (e) {
+    if (e.status !== 404) throw e;
+  }
+  await writeFile(env, path, line + "\n" + new Date().toISOString() + "\n", sha, "סרטון מהפאנל");
+  return { ok: true };
+}
+
 // products visitors looked for and did not find: the agent searches for them on its next run
 async function wanted(env, b) {
   const term = clean(b.term, 60).replace(/[<>]/g, "").trim();
@@ -331,6 +347,7 @@ export async function onRequest(ctx) {
     if (route === "run" && method === "POST") return json(await runAgent(env, body));
     if (route === "wanted" && method === "POST") return json(await wanted(env, body));
     if (route === "topic" && method === "POST") return json(await topic(env, body));
+    if (route === "reels" && method === "POST") return json(await makeReels(env, body));
     return json({ error: "לא נמצא" }, 404);
   } catch (e) {
     return json({ error: String(e.message || e) }, e.status && e.status < 500 ? 400 : 500);

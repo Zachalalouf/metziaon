@@ -66,6 +66,16 @@
         <ul class="runs" id="runs"></ul>
       </div>
       <div class="card">
+        <h2>סרטון לפי בקשה</h2>
+        <p class="muted">בוחרים כתבה, והסרטון מגיע אליכם בטלגרם תוך 5 עד 10 דקות.</p>
+        <form id="reelForm" class="grid2">
+          <label class="full">כתבה<select name="article" id="reelArt"><option value="">הכתבות הבאות בתור (בלי סרטון עדיין)</option></select></label>
+          <label>כמה סרטונים<select name="count"><option>1</option><option selected>2</option><option>3</option></select></label>
+          <button type="submit">יצירת סרטון</button>
+          <p class="msg full" id="reelMsg" role="status"></p>
+        </form>
+      </div>
+      <div class="card">
         <h2>הרצה עכשיו</h2>
         <form id="runForm" class="grid2">
           <label>מוצרים לכל קטגוריה<input name="products" type="number" min="0" max="15" placeholder="לפי ההגדרות"></label>
