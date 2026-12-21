@@ -147,12 +147,12 @@ def hook_text(article, items):
               "כתוב שורת פתיחה לסרטון טיקטוק בעברית על הרשימה הזאת: 3 עד 7 מילים, משפט שגורם לעצור לגלול "
               "(שאלה ישירה לצופה, בעיה מוכרת או הפתעה). בלי אימוג'י, בלי מירכאות, בלי הבטחות שקריות, בלי מספרים. "
               "דוגמאות לסגנון: 'עברתם דירה? אל תקנו בסופר', 'הילדים משתעממים באוטו?'. החזר רק את השורה.")
-    body = json.dumps({"model": "claude-haiku-5-5", "max_tokens": 60, "messages": [{"role": "user", "content": prompt}]}).encode()
+    body = json.dumps({"model": "claude-haiku-5-5", "max_tokens": 80, "thinking": {"type": "disabled"}, "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=40) as r:
-            text = json.loads(r.read())["content"][0]["text"].strip().strip('"\'״׳').splitlines()[0].strip()
+            text = next(c["text"] for c in json.loads(r.read())["content"] if c.get("type") == "text").strip().strip('"\'״׳').splitlines()[0].strip()
         if 2 <= len(text.split()) <= 9 and len(text) <= 48:
             return text
     except Exception as e:
