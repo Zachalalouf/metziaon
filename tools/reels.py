@@ -309,6 +309,36 @@ def paste_shadowed(bg, c, x, y, radius=30):
     bg.paste(c, (x, y), c)
 
 
+# The cover: the same layout on every video, so the profile grid looks like one series.
+# The profile grid shows the middle 3:4 of the frame (about y 240-1680), so everything sits there.
+def scene_cover(images, title, n):
+    bg = Image.new("RGB", (W, H), GREEN)
+    ImageDraw.Draw(bg).ellipse((W - 520, 120, W + 420, 1060), fill=tuple(min(255, c + 16) for c in GREEN))
+    for i in (0, 2, 1):  # a fan of three products, the middle one on top
+        if i >= len(images):
+            continue
+        c = card(images[i], 400, 30).rotate((-10, 0, 10)[i], expand=True, resample=Image.BICUBIC)
+        bg.paste(c, (int(W / 2 - c.width / 2 + (-250, 0, 250)[i]), 300 + (60, 0, 60)[i]), c)
+    d = ImageDraw.Draw(bg)
+    main, _ = split_title(title)
+    main = re.sub(COUNT_RE, lambda m: m.group(1) + str(n), main)
+    for size in (118, 104, 92, 82):
+        f = font("disp", size)
+        lines = wrap(main, f, W - 140, 3)
+        if len(lines) <= 3 and all(tlen(l, f) <= W - 140 for l in lines):
+            break
+    lh = int(f.size * 1.08)
+    y = 1180 - (len(lines) * lh) // 2
+    for i, line in enumerate(lines):
+        draw_text(d, (W // 2, y + i * lh), line, f, WHITE, (0, 0, 0, 90), anchor="ma")
+    f_p = font("bold", 54)
+    label = f"{n} מוצרים ששווה להכיר"
+    pw = tlen(label, f_p) + 90
+    d.rounded_rectangle((W // 2 - pw // 2, 1500, W // 2 + pw // 2, 1610), 55, fill=YELLOW)
+    draw_text(d, (W // 2, 1525), label, f_p, INK, anchor="ma")
+    return bg
+
+
 def scene_theme_hook(images, title, n):
     bg = Image.new("RGB", (W, H), GREEN)
     ImageDraw.Draw(bg).ellipse((W - 520, -420, W + 420, 520), fill=tuple(min(255, c + 16) for c in GREEN))
@@ -407,19 +437,22 @@ def make_theme_reel(article, items, cfg, tmp):
         raise RuntimeError("not enough working images")
     items, images = [p for p, _ in pairs], [im for _, im in pairs]
     n = len(items)
-    scenes = [(scene_theme_hook(images, article["title"], n), 2.6)]
+    cover = scene_cover(images, article["title"], n)
+    empty = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    scenes = [((cover, empty), 0.9), (scene_theme_hook(images, article["title"], n), 2.6)]
     for i, (p, im) in enumerate(pairs, 1):
         scenes.append((scene_item(im, p, i, n), 2.3))
     scenes.append((scene_theme_end(images, n), 3.0))
     clips, durs = [], []
     for i, ((bg, tx), sec) in enumerate(scenes):
         c = tmp / f"s{i}.mp4"
-        clip(bg, tx, sec, c, zoom_in=i % 2 == 0, tmp=tmp)
+        clip(bg, tx, sec, c, zoom_in=i % 2 == 0, tmp=tmp, still=i == 0)
         clips.append(c)
         durs.append(sec)
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"{article['id']}.mp4"
     join(clips, durs, out)
+    cover.save(OUT / f"{article['id']}-cover.jpg", quality=92)
     (OUT / f"{article['id']}.txt").write_text(theme_caption(article, items), "utf-8")
     return out
 
@@ -457,16 +490,16 @@ def ffmpeg(*args):
         raise RuntimeError(r.stderr[-800:])
 
 
-def clip(bg, tx, seconds, path, zoom_in=True, tmp=None):
+def clip(bg, tx, seconds, path, zoom_in=True, tmp=None, still=False):
     """One scene: the background slowly zooms, the text layer fades in on top and does not move."""
     b, t = tmp / (path.stem + "_bg.jpg"), tmp / (path.stem + "_tx.png")
     bg.resize((W * 2, H * 2), Image.BICUBIC).save(b, quality=92)  # a larger source keeps the slow zoom smooth
     tx.save(t)
     n = int(seconds * FPS)
-    z = f"1+0.07*on/{n}" if zoom_in else f"1.07-0.07*on/{n}"
+    z = "1" if still else (f"1+0.07*on/{n}" if zoom_in else f"1.07-0.07*on/{n}")
     ffmpeg("-loop", "1", "-i", str(b), "-loop", "1", "-i", str(t), "-filter_complex",
            f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}[bg];"
-           f"[1:v]format=rgba,fade=t=in:st=0.15:d=0.35:alpha=1[tx];[bg][tx]overlay=0:0:shortest=1,format=yuv420p[v]",
+           f"[1:v]format=rgba{'' if still else ',fade=t=in:st=0.15:d=0.35:alpha=1'}[tx];[bg][tx]overlay=0:0:shortest=1,format=yuv420p[v]",
            "-map", "[v]", "-t", f"{seconds}", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", str(path))
 
 
