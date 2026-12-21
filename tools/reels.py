@@ -1,7 +1,7 @@
 """Short vertical videos (TikTok / Instagram Reels / Shorts) for products on the site.
 
 No Claude tokens: everything comes from the product data the agent already wrote.
-Each video is about 14 seconds, 1080x1920, H.264, with no music (add a trending sound in the app).
+Themed videos are animated in tools/motion.py (about 21 seconds, with sound effects; add a trending sound in the app).
 
     python tools/reels.py --pick 2            # newest strong products -> out/reels/*.mp4 + captions
     python tools/reels.py --ids ae-123,ae-456 # specific products
@@ -420,10 +420,11 @@ def scene_theme_end(images, n):
     return bg, tx
 
 
-def theme_caption(article, items):
+def theme_caption(article, items, hook=None):
     tags = ["#אליאקספרס", "#מציאות", "#שווה", "#קניותאונליין", "#" + CAT_TAGS.get(article.get("cat"), "מוצריםשווים")]
     n = len(items)
-    lines = [re.sub(COUNT_RE, lambda m: m.group(1) + str(n), article["title"]), ""]
+    title = re.sub(COUNT_RE, lambda m: m.group(1) + str(n), article["title"])
+    lines = ([hook, title, ""] if hook and hook not in title else [title, ""])
     for i, p in enumerate(items, 1):
         lines.append(f"{i}. {p['title']}" + (f" – בערך ₪{p['price']}" if p.get("price") else ""))
     lines += ["", "📌 שמרו לפעם הבאה ועקבו לעוד מציאות כל יום", "כל המוצרים עם קישורים באתר zeshave.co.il", "", " ".join(tags)]
@@ -438,6 +439,17 @@ def make_theme_reel(article, items, cfg, tmp):
     items, images = [p for p, _ in pairs], [im for _, im in pairs]
     n = len(items)
     cover = scene_cover(images, article["title"], n)
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / f"{article['id']}.mp4"
+    try:  # the animated version (tools/motion.py); the simpler one below if it fails
+        sys.path.insert(0, str(Path(__file__).parent))
+        import motion
+        hook = motion.render(article, items, images, cover, out, tmp)
+        cover.save(OUT / f"{article['id']}-cover.jpg", quality=92)
+        (OUT / f"{article['id']}.txt").write_text(theme_caption(article, items, hook), "utf-8")
+        return out
+    except Exception as e:
+        print("motion render failed, using the simple version:", e)
     empty = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     scenes = [((cover, empty), 0.8), (scene_theme_hook(images, article["title"], n), 2.4)]
     for i, (p, im) in enumerate(pairs, 1):

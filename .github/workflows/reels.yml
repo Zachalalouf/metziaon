@@ -35,6 +35,7 @@ jobs:
           ALI_TRACKING_ID: ${{ secrets.ALI_TRACKING_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_REELS_CHAT: ${{ secrets.TELEGRAM_REELS_CHAT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           COUNT: ${{ github.event.inputs.count }}
           IDS: ${{ github.event.inputs.ids }}
           ARTICLES: ${{ github.event.inputs.articles }}

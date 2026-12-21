@@ -84,6 +84,7 @@ jobs:
           ALI_TRACKING_ID: ${{ secrets.ALI_TRACKING_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_REELS_CHAT: ${{ secrets.TELEGRAM_REELS_CHAT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           sudo apt-get install -y -qq libraqm0 libfribidi0 > /dev/null 2>&1 || true
           which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
