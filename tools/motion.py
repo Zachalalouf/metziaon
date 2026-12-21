@@ -263,9 +263,9 @@ def scene_end(images, n):
     def draw(t):
         fr = pan(bg, t, dur, -1, 1)
         for i, c in enumerate(fan):
-            k = prog(t, i * 0.08, 0.4)
+            k = prog(t, i * 0.06 - 0.06, 0.34)
             put(fr, c, SAFE_CX + (-230, 0, 230)[i], fan_y + (50, 0, 50)[i] + (1 - out_back(k, 1.5)) * -500, 1, clamp(k * 3))
-        put(fr, head, SAFE_CX, head_y, out_back(prog(t, 0.25, 0.35)))
+        put(fr, head, SAFE_CX, head_y, out_back(prog(t, 0.12, 0.32)))
         put(fr, sub, SAFE_CX, sub_y + sub.height / 2, 1, prog(t, 0.45, 0.3))
         pulse = 1 + 0.045 * math.sin(max(0, t - 0.9) * 7) if t > 0.9 else out_back(prog(t, 0.55, 0.35))
         put(fr, cta, SAFE_CX, cta_y, pulse)
