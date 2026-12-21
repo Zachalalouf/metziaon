@@ -45,6 +45,11 @@ for d in allv[:10]:
         Path("/tmp/v.mp4").write_bytes(data)
         info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", "/tmp/v.mp4"], capture_output=True, text=True).stdout)
         st = info["streams"][0]
+        n = len(list(Path("/tmp/fr").glob("*"))) if Path("/tmp/fr").exists() else 0
+        Path("/tmp/fr").mkdir(exist_ok=True)
+        dur = float(info["format"]["duration"])
+        for j, t in enumerate((1, dur * 0.35, dur * 0.7)):
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", "/tmp/v.mp4", "-frames:v", "1", "-vf", "scale=320:-1", f"/tmp/fr/{n:02d}_{j}.jpg"])
         print("video", len(data) // 1024, "KB", st["width"], "x", st["height"], round(float(info["format"]["duration"]), 1), "s", d["product_title"][:50])
     except Exception as e:
         print("download failed:", e)
