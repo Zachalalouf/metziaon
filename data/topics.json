@@ -84,7 +84,8 @@
    "closet organizer hanger",
    "foldable storage box clothes"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1
  },
  {
   "cat": "home",
@@ -326,7 +327,10 @@
    "kids craft kit",
    "drawing board kids"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797831220865,
+  "article": "a-20261221-771db"
  },
  {
   "cat": "kids",
@@ -436,7 +440,10 @@
    "resistance bands set",
    "yoga mat"
   ],
-  "style": "רשימת המלצות"
+  "style": "רשימת המלצות",
+  "tries": 1,
+  "done": 1797831220864,
+  "article": "a-20261221-1488e5"
  },
  {
   "cat": "sport",

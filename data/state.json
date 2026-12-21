@@ -46,7 +46,10 @@
    "used": [
     "desk organizer",
     "laptop stand",
-    "cable management"
+    "cable management",
+    "planner notebook",
+    "pencil case",
+    "monitor light bar"
    ]
   },
   "pets": {
@@ -105,7 +108,10 @@
     "pet hair roller",
     "pet stain remover spray",
     "dog ear cleaning wipes",
-    "cat water fountain filter"
+    "cat water fountain filter",
+    "dog car seat cover",
+    "pet hair vacuum attachment",
+    "cat litter box liner"
    ]
   },
   "sport": {
@@ -174,7 +180,8 @@
     "trail running gaiters",
     "bicycle repair tool kit",
     "outdoor cooling neck fan",
-    "camping solar power bank"
+    "camping solar power bank",
+    "hiking trekking shoes waterproof"
    ]
   },
   "beauty": {
@@ -246,7 +253,10 @@
     "makeup remover towel",
     "nail dust collector",
     "face massage gua sha",
-    "hair bonnet silk sleep"
+    "hair bonnet silk sleep",
+    "eyebrow trimmer women",
+    "blackhead remover vacuum",
+    "bath bomb gift set"
    ]
   },
   "car": {
@@ -303,7 +313,10 @@
     "car emergency hammer tool",
     "car cup holder expander",
     "car license plate frame",
-    "car roof rack bag"
+    "car roof rack bag",
+    "car seat back protector",
+    "car door handle cover",
+    "car key fob case"
    ]
   },
   "kitchen": {
@@ -353,7 +366,10 @@
     "kitchen gadgets",
     "kitchen organizer",
     "coffee accessories",
-    "silicone kitchen utensils"
+    "silicone kitchen utensils",
+    "vegetable chopper",
+    "spice rack",
+    "baking tools"
    ]
   },
   "tools": {
@@ -415,7 +431,10 @@
     "plumber pipe cutter",
     "tile grout tool",
     "wood chisel set",
-    "mini clamp set"
+    "mini clamp set",
+    "wall plug anchor kit",
+    "sandpaper sheet pack",
+    "thread repair tap set"
    ]
   },
   "tech": {
@@ -485,7 +504,10 @@
     "kitchen gadget egg separator",
     "reusable silicone ice cube tray",
     "magnetic fridge organizer shelf",
-    "led motion sensor night light"
+    "led motion sensor night light",
+    "collapsible silicone colander",
+    "under sink drawer slide",
+    "desk cable management box"
    ]
   },
   "home": {
@@ -549,7 +571,8 @@
     "bedside caddy organizer",
     "rolling utility cart",
     "kitchen utensil holder",
-    "wardrobe hanging organizer"
+    "wardrobe hanging organizer",
+    "garbage bag dispenser"
    ]
   },
   "kids": {
@@ -621,7 +644,8 @@
     "kids tool workbench set",
     "children's easel double sided",
     "kids dinosaur figure set",
-    "baby teether silicone toy"
+    "baby teether silicone toy",
+    "kids cleaning toy set"
    ]
   },
   "baby": {
@@ -667,7 +691,10 @@
     "portable changing pad",
     "baby food freezer tray",
     "maternity pillow",
-    "baby hair brush set"
+    "baby hair brush set",
+    "nursing cover",
+    "baby bottle warmer portable",
+    "baby wipes dispenser"
    ]
   }
  },
@@ -687,11 +714,11 @@
   "kitchen": 1797780391,
   "pets": 1797693862,
   "car": 1797780391,
-  "sport": 1797693862,
-  "kids": 1797744551,
+  "sport": 1797830816,
+  "kids": 1797830816,
   "tech": 1797744551,
   "beauty": 1797657891,
-  "home": 1797780391,
+  "home": 1797830816,
   "office": 1797607490,
   "tools": 1797657891,
   "baby": 1797744551
@@ -716,39 +743,39 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-20 15:33 UTC",
-  "products": 26,
+  "at": "2026-12-21 05:34 UTC",
+  "products": 23,
   "by_category": {
-   "kitchen": 3,
-   "home": 2,
+   "kitchen": 2,
+   "home": 3,
    "tools": 3,
    "tech": 2,
-   "car": 2,
-   "kids": 3,
-   "baby": 3,
-   "beauty": 3,
-   "sport": 2,
-   "pets": 1,
+   "car": 3,
+   "kids": 0,
+   "baby": 1,
+   "beauty": 2,
+   "sport": 3,
+   "pets": 2,
    "office": 2
   },
   "articles": [
-   "נסיעה ארוכה עם ילדים ברכב: מה כדאי לקחת (6 המלצות)",
-   "ציוד למטבח לדירה ראשונה: 5 פריטים קטנים שכדאי להכיר"
+   "אימון בבית בלי מכון: 4 פריטים שעוזרים להתחיל",
+   "מה לעשות עם ילדים בבית ביום גשום: 6 רעיונות פשוטים"
   ],
   "coupons": 23,
   "claude": {
-   "calls": 15,
-   "input": 31880,
-   "output": 23441,
+   "calls": 14,
+   "input": 31324,
+   "output": 23281,
    "batched": 14
   },
   "telegram": {
-   "sent": 6,
+   "sent": 8,
    "errors": []
   },
   "last_bad_answer": {
    "stop": "max_tokens",
-   "text": "אר: מפתחות, תיקים ומעילים עוברים לקיר או לארון.\\n\\nהשלב האחרון הוא המקום שבו המוצרים הבאים נכנסים לתמונה.\\n\\n## איפה שמים מפתחות בכניסה כדי שלא יאבדו\\n\\nמפתחות שנזרקים על השידה או בתוך תיק הם הסיבה להתחלה מבולבלת של הבוקר. ארבעה הוקים מנירוסטה להדבקה על הקיר נותנים להם מקום קבוע ליד הדלת. לפי התיאור הם מיועדים לתלייה של מפתחות, מגבות וחפצים קלים, אז הם מתאימים לחפצים קטנים ולא לדברים כבדים. אפשר להקצות וו לכל בן בית.\\n\\n[[ae-1005007792425988]]\\n\\n## איך תולים מפתחות ושאר חפצים בלי לקדוח בקיר\\n\\nבדירה שכורה, או כשלא רוצים לקדוח, וו הדבקה עצמית הוא פתרון נוח. הוא מיועד לתליית מפתחות, מגבות וחלוקים, ולכן אפשר להשתמש בו גם לחפצים קלים נוספים ליד הדלת. המארז מגיע בכמה כמויות, ואפשר לבחור לפי מספר הווים שצריך.\\n\\n[[ae-1005009384553210]]\\n\\n## איך מארגנים תיקים בארון הכניסה\\n\\nתיקי יד נוטים להיערם על הרצפה ליד הנעליים ולהפוך את הפינה לבלגן. מארגן רב-שכבתי לתלייה בארון נועד לאחסון תיקי יד, ארנקים ותכשיטים. הוא מתאים אם יש ארון בכניסה או בקרבתה, וכך התיקים מקבלים מקום משלהם והרצפה נשארת פנויה לנעליים.\\n\\n[[ae-1005010352022575]]\\n\\n## שאלות נפוצות\\n\\nכמה זוגות נעליים כדאי להשאיר בכניסה? בדרך כלל זוג או שניים לכל בן בית, אלה שמשתמשים בהם כל יום. שאר הזוגות מתאימים לארון או למדף בחדר, כדי שהכניסה לא תיראה עמוסה.\\n\\nאפשר לארגן כניסה בלי לקדוח בקיר? כן, יש וו הדבקה עצמית שמיועד לתלייה בלי קידוח. כדאי להשתמש בו לחפצים קלים כמו מפתחות, ולא לתלות עליו דברים כבדים.\\n\\nמה עושים עם תיקים שנערמים ליד הדלת? נותנים להם מקום קבוע, למשל מארגן תלוי בארון. כשלכל תיק יש מקום, קל יותר להחזיר אותו אליו כש"
+   "text": "30583982]]\\n\\n## התיקים תופסים את כל הרצפה? מארגן תיקים לתלייה בארון\\n\\nתיקי יד נוטים להיערם בתחתית הארון או על המדף העליון. מארגן רב-שכבתי לתלייה בארון מאפשר לאחסן תיקי יד, ארנקים ותכשיטים בתוך הארון במקום אחד, ולפנות את הרצפה והמדפים לדברים אחרים.\\n\\n[[ae-1005010352022575]]\\n\\n## חגורות, תיקים קטנים ואביזרים מסתבכים? מתלה מסתובב עם ווים\\n\\nחגורות ואביזרים קטנים הם הגורם הקלאסי לבלגן במגירה. מתלה מתכת קטן עם ווים מסתובבים, שמתאים לחגורות, תיקים וכלים שונים, נותן לכל אחד מהם וו משלו. הסיבוב מאפשר לראות מה תלוי ולהוציא מה שצריך בלי לחטט.\\n\\n[[ae-1005010439354486]]\\n\\n## אין מקום לחלוק, למגבת או לבגד של מחר? ווי הדבקה\\n\\nלפעמים הפתרון נמצא על הקיר ליד הארון. וו הדבקה עצמית מאפשר לתלות מפתחות, מגבות וחלוקים בלי קידוח, כך שאפשר לנסות מיקום ולהתאים אותו לחדר. זה שימושי גם למי ששוכר דירה ולא רוצה לקדוח.\\n\\n[[ae-1005009384553210]]\\n\\n## צריכים עוד אחסון ליד הארון? עגלה צרה על גלגלים\\n\\nכשהארון באמת מלא, אפשר להוסיף נפח מחוצה לו. עגלת אחסון צרה עם כמה קומות וגלגלים מתאימה לשימוש בין המטבח, האמבטיה והחדרים, ולכן קל להזיז אותה למקום שבו צריך אותה. היא מתאימה למי שיש פינה פנויה וצרה בחדר.\\n\\n[[ae-1005007010238825]]\\n\\n## שאלות נפוצות\\n\\n**איך מסדרים ארון בגדים קטן כשאין מקום?** מתחילים בלהוציא ולמיין, ואז מנצלים גובה וקירות: מתלים שמונעים החלקה, ווים לאביזרים ומארגן תלוי לתיקים. מה שלא נכנס עדיף להעביר למקום אחר ולא לדחוס.\\n\\n**אפשר לתלות דברים בלי לקדוח?** כן, יש ווי הדבקה שמיועדים לתלייה בלי קידוח, למשל למפתחות, מגבות וחלוקים. כדאי לקרוא את הוראות ההתקנה במוצר ולוודא שהמשטח מתאים.\\n\\n"
   }
  },
  "telegram_test": {
@@ -757,37 +784,38 @@
   "errors": []
  },
  "reels_done": [
-  "ae-1005006848187940",
-  "a-20261220-6e93d",
-  "a-20261214-58a2d",
   "a-20261217-dc0fe",
-  "a-20261218-17fd85",
-  "a-20261214-bd70b",
-  "ae-1005009582319690",
-  "a-20261216-44758",
-  "a-20261216-64097",
-  "a-20261219-6a644",
-  "a-20261217-74f3c",
-  "a-20261216-10106",
-  "a-20261218-dd246",
+  "a-20261217-777de",
+  "a-20261215-a79aa",
+  "a-20261220-52c07",
+  "a-20261220-219fa",
+  "a-20261220-6e93d",
+  "ae-1005006848187940",
   "a-20261215-bb6eb",
   "a-20261214-e634a",
-  "a-20261220-52c07",
+  "a-20261214-199abf",
+  "a-20261219-6a644",
+  "a-20261219-120218",
+  "a-20261218-c6de0",
+  "a-20261220-a2abe",
+  "a-20261216-10106",
+  "a-20261218-dd246",
+  "a-20261215-22c86",
+  "a-20261215-60f9c",
+  "a-20261216-64097",
+  "a-20261219-a30cf",
+  "a-20261218-17fd85",
+  "a-20261214-58a2d",
+  "a-20261216-44758",
+  "a-20261217-74f3c",
+  "a-20261219-13a7d8",
+  "a-20261217-1027ea",
+  "a-20261218-10bdb2",
+  "a-20261214-bd70b",
+  "a-20261213-36f3c",
   "a-20261213-10bb8a",
   "a-20261215-794f2",
-  "a-20261215-60f9c",
-  "a-20261214-199abf",
-  "a-20261219-13a7d8",
-  "a-20261218-10bdb2",
-  "a-20261219-a30cf",
-  "a-20261217-1027ea",
-  "a-20261219-120218",
-  "a-20261215-22c86",
-  "a-20261213-36f3c",
-  "a-20261217-777de",
-  "a-20261218-c6de0",
-  "a-20261215-a79aa",
-  "a-20261220-a2abe",
-  "a-20261220-219fa"
+  "ae-1005009582319690",
+  "a-20261221-771db"
  ]
 }
