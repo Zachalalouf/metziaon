@@ -318,7 +318,7 @@ def scene_cover(images, title, n):
         if i >= len(images):
             continue
         c = card(images[i], 400, 30).rotate((-10, 0, 10)[i], expand=True, resample=Image.BICUBIC)
-        bg.paste(c, (int(W / 2 - c.width / 2 + (-250, 0, 250)[i]), 300 + (60, 0, 60)[i]), c)
+        bg.paste(c, (int(W / 2 - c.width / 2 + (-250, 0, 250)[i]), 270 + (60, 0, 60)[i]), c)
     d = ImageDraw.Draw(bg)
     main, _ = split_title(title)
     main = re.sub(COUNT_RE, lambda m: m.group(1) + str(n), main)
@@ -328,14 +328,14 @@ def scene_cover(images, title, n):
         if len(lines) <= 3 and all(tlen(l, f) <= W - 140 for l in lines):
             break
     lh = int(f.size * 1.08)
-    y = 1180 - (len(lines) * lh) // 2
+    y = 1210 - (len(lines) * lh) // 2
     for i, line in enumerate(lines):
         draw_text(d, (W // 2, y + i * lh), line, f, WHITE, (0, 0, 0, 90), anchor="ma")
     f_p = font("bold", 54)
     label = f"{n} מוצרים ששווה להכיר"
     pw = tlen(label, f_p) + 90
-    d.rounded_rectangle((W // 2 - pw // 2, 1500, W // 2 + pw // 2, 1610), 55, fill=YELLOW)
-    draw_text(d, (W // 2, 1525), label, f_p, INK, anchor="ma")
+    d.rounded_rectangle((W // 2 - pw // 2, y - 150, W // 2 + pw // 2, y - 40), 55, fill=YELLOW)
+    draw_text(d, (W // 2, y - 125), label, f_p, INK, anchor="ma")
     return bg
 
 
@@ -439,10 +439,10 @@ def make_theme_reel(article, items, cfg, tmp):
     n = len(items)
     cover = scene_cover(images, article["title"], n)
     empty = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    scenes = [((cover, empty), 0.9), (scene_theme_hook(images, article["title"], n), 2.6)]
+    scenes = [((cover, empty), 0.8), (scene_theme_hook(images, article["title"], n), 2.4)]
     for i, (p, im) in enumerate(pairs, 1):
-        scenes.append((scene_item(im, p, i, n), 2.3))
-    scenes.append((scene_theme_end(images, n), 3.0))
+        scenes.append((scene_item(im, p, i, n), 3.1))
+    scenes.append((scene_theme_end(images, n), 2.6))
     clips, durs = [], []
     for i, ((bg, tx), sec) in enumerate(scenes):
         c = tmp / f"s{i}.mp4"
