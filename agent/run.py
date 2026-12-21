@@ -112,6 +112,7 @@ def build_product(raw, cat, w):
         "img": raw["_img"], "thumb": raw.get("_thumb") or raw["_img"],
         "price": price(raw), "rating": rating(raw), "orders": orders(raw), "ship": "",
         "created": now, "checked": now, "hidden": False, "coupon": parse_promo(raw),
+        **({"video": https(raw["product_video_url"])} if raw.get("product_video_url") else {}),
     }
 
 
@@ -156,6 +157,10 @@ def refresh(ali, products, n):
         p["rating"], p["orders"] = rating(r) or p.get("rating"), orders(r) or p.get("orders")
         p["coupon"] = parse_promo(r)
         p["url"] = https(r.get("promotion_link")) or p.get("url")
+        if r.get("product_video_url"):  # the seller's own video: used for the demo videos (tools/demo.py)
+            p["video"] = https(r["product_video_url"])
+        else:
+            p.pop("video", None)
         img, thumb = verified_image(r)
         if img:
             p["img"], p["thumb"] = img, thumb

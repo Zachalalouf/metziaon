@@ -1,0 +1,350 @@
+"""Demo videos: the sellers' own product videos, edited into one video of up to a minute.
+
+Usually 2 products from the same department, about 22-26 seconds each. The product is shown in use,
+with Hebrew lines on screen that explain it step by step (the problem, how it works, why it is worth it,
+the price). The original soundtrack is removed (music rights); our own sound effects mark each beat and a
+trending sound is added in the app. Text stays inside the TikTok / Reels safe area.
+
+    python tools/demo.py --count 1 --send
+    python tools/demo.py --ids ae-1,ae-2
+"""
+import argparse
+import json
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "agent"))
+import motion as M  # noqa: E402
+import reels as R  # noqa: E402
+
+ROOT, OUT = R.ROOT, R.OUT
+W, H, FPS = R.W, R.H, R.FPS
+GREEN, YELLOW, INK, WHITE = R.GREEN, R.YELLOW, R.INK, R.WHITE
+SAFE_TOP, SAFE_BOTTOM, SAFE_L, SAFE_R, SAFE_CX = R.SAFE_TOP, R.SAFE_BOTTOM, R.SAFE_L, R.SAFE_R, R.SAFE_CX
+VID_TOP, VID_BOTTOM = 330, 1150  # the product video sits here; the explaining lines under it
+CAP_TOP = 1180
+MAX_PER_PRODUCT, MIN_PER_PRODUCT = 26.0, 9.0
+
+
+# ---------- which products ----------
+def with_videos(products):
+    """Products whose seller video we know. The agent stores it on every check; if the catalog does not
+    have them yet, ask the API once here (20 products per call)."""
+    live = [p for p in products if not p.get("hidden") and p.get("ali_id") and R.safe_for_social(p) and p.get("img")]
+    if sum(1 for p in live if p.get("video")) >= 10:
+        return [p for p in live if p.get("video")]
+    try:
+        from ali import Ali
+        ali = Ali()
+    except Exception as e:
+        print("no AliExpress access:", e)
+        return [p for p in live if p.get("video")]
+    got = {}
+    for i in range(0, len(live), 20):
+        for attempt in range(8):
+            try:
+                got.update({str(r["product_id"]): r for r in ali.details([p["ali_id"] for p in live[i:i + 20]])})
+                break
+            except Exception as e:
+                if "ApiCallLimit" not in str(e):
+                    print("details failed:", e)
+                    break
+                time.sleep(2 + attempt * 2)
+        time.sleep(1.2)
+    out = []
+    for p in live:
+        u = (got.get(p["ali_id"]) or {}).get("product_video_url")
+        if u:
+            p["video"] = "https:" + u if u.startswith("//") else u
+            out.append(p)
+    print(f"{len(out)} of {len(live)} products have a seller video")
+    return out
+
+
+def pick_pairs(cands, n, done, last_cats):
+    by_cat = {}
+    for p in cands:
+        if p["id"] not in done:
+            by_cat.setdefault(p["cat"], []).append(p)
+    score = lambda p: (p.get("orders") or 0) ** 0.5 * (p.get("rating") or 90)
+    cats = sorted((c for c, ps in by_cat.items() if len(ps) >= 2), key=lambda c: (c in last_cats, -max(map(score, by_cat[c]))))
+    out = []
+    for c in cats[:n]:
+        ps = sorted(by_cat[c], key=lambda p: -score(p))
+        out.append(ps[:2])
+    return out
+
+
+# ---------- the words ----------
+def script(items):
+    """One Claude call: an opening line, and for each product a short name and four beats."""
+    fallback = {"hook": "", "items": [{"name": p["title"], "beats": [x for x in [p.get("short")] + (p.get("pros") or []) if x][:4]} for p in items]}
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        return fallback
+    desc = "\n\n".join(f"מוצר {i}: {p['title']}\nתקציר: {p.get('short', '')}\nיתרונות: {'; '.join(p.get('pros') or [])}\n"
+                       f"חסרונות: {'; '.join(p.get('cons') or [])}\nתיאור: {str(p.get('desc', ''))[:500]}\nמחיר: ₪{p.get('price')}"
+                       for i, p in enumerate(items, 1))
+    prompt = f"""אתה קופירייטר ישראלי שכותב לטיקטוק. אנחנו עורכים סרטון של עד דקה שמראה {len(items)} מוצרים בשימוש
+(הסרטונים המקוריים של המוכרים), כ־25 שניות לכל מוצר, ועל המסך מופיעות שורות קצרות בעברית.
+
+{desc}
+
+כתוב:
+1. "hook": שורת פתיחה שמופיעה בשנייה הראשונה ועוצרת גלילה. עברית מדוברת וטבעית, משפט שלם וברור בלי שום הקשר,
+   3 עד 7 מילים, נוגע בבעיה או ברצון מוכר. טובות: "אין לכם מקום לכלום בבית?", "הילדים משתעממים בנסיעות?".
+   גרועות: "הבית נראה אחרי הביקור?", "פתרונות חכמים לחיים".
+2. לכל מוצר: "name" – שם קצר וברור בעברית (2 עד 5 מילים), ו־"beats" – בדיוק 4 שורות שמופיעות זו אחר זו בזמן שרואים
+   את המוצר: (א) הבעיה המוכרת שהוא פותר, (ב) מה הוא עושה ואיך, (ג) היתרון שהכי ישכנע לקנות, (ד) למי הוא מתאים או טיפ קצר.
+   כל שורה עד 9 מילים, עברית מדוברת, בלי אימוג'י, בלי סימני קריאה כפולים, בלי הבטחות שלא כתובות בתיאור, בלי מחיר.
+
+החזר JSON בלבד: {{"hook": "...", "items": [{{"name": "...", "beats": ["...", "...", "...", "..."]}}]}}"""
+    body = json.dumps({"model": "claude-sonnet-5-5", "max_tokens": 900, "output_config": {"effort": "low"},
+                       "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
+        "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            text = "".join(c.get("text", "") for c in json.loads(r.read())["content"] if c.get("type") == "text")
+        data = json.loads(text[text.index("{"):text.rindex("}") + 1])
+        assert len(data["items"]) == len(items) and all(len(x["beats"]) >= 3 for x in data["items"])
+        return data
+    except Exception as e:
+        print("script failed:", e)
+        return fallback
+
+
+# ---------- overlays (transparent PNGs, full frame) ----------
+def layer():
+    return Image.new("RGBA", (W, H), (0, 0, 0, 0))
+
+
+def header_png(idx, n, name, price, path):
+    im = layer()
+    d = ImageDraw.Draw(im)
+    f = R.font("disp", 64)
+    lines = R.wrap(name, f, SAFE_R - SAFE_L - 150, 1)
+    d.rounded_rectangle((SAFE_L, SAFE_TOP, SAFE_R, SAFE_TOP + 120), 36, fill=GREEN)
+    d.ellipse((SAFE_R - 108, SAFE_TOP + 12, SAFE_R - 12, SAFE_TOP + 108), fill=YELLOW)
+    d.text((SAFE_R - 60, SAFE_TOP + 62), str(idx), font=R.font("disp", 64), fill=INK, anchor="mm")
+    R.draw_text(d, (SAFE_R - 130, SAFE_TOP + 22), lines[0], f, WHITE)
+    if n > 1:
+        d.text((SAFE_L + 30, SAFE_TOP + 60), f"{idx}/{n}", font=R.font("bold", 38), fill=(200, 225, 214), anchor="lm")
+    im.save(path)
+
+
+def caption_png(text, path, accent=False):
+    im = layer()
+    d = ImageDraw.Draw(im)
+    f = R.font("bold", 54)
+    lines = R.wrap(text, f, SAFE_R - SAFE_L - 80, 2)
+    lh = int(f.size * 1.25)
+    h = 50 + lh * len(lines)
+    y0 = CAP_TOP + (SAFE_BOTTOM - 30 - CAP_TOP - h) // 2
+    d.rounded_rectangle((SAFE_L, y0, SAFE_R, y0 + h), 34, fill=YELLOW if accent else WHITE)
+    for i, line in enumerate(lines):
+        R.draw_text(d, (SAFE_CX, y0 + 24 + i * lh), line, f, INK, anchor="ma")
+    im.save(path)
+
+
+def price_png(price, path):
+    im = layer()
+    d = ImageDraw.Draw(im)
+    R.price_tag(d, SAFE_L + 120, VID_BOTTOM - 110, price, size=112)
+    im.save(path)
+
+
+def hook_png(text, path):
+    im = layer()
+    d = ImageDraw.Draw(im)
+    for size in (96, 86, 76):
+        f = R.font("disp", size)
+        lines = R.wrap(text, f, SAFE_R - SAFE_L - 80, 3)
+        if len(lines) <= 2 or size == 76:
+            break
+    lh = int(f.size * 1.12)
+    h = 70 + lh * len(lines)
+    y0 = (VID_TOP + VID_BOTTOM) // 2 - h // 2
+    d.rounded_rectangle((SAFE_L, y0, SAFE_R, y0 + h), 44, fill=YELLOW)
+    for i, line in enumerate(lines):
+        R.draw_text(d, (SAFE_CX, y0 + 30 + i * lh), line, f, INK, anchor="ma")
+    im.save(path)
+
+
+# ---------- video ----------
+def probe(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration",
+                        "-of", "json", str(path)], capture_output=True, text=True)
+    info = json.loads(r.stdout or "{}")
+    st = (info.get("streams") or [{}])[0]
+    return float((info.get("format") or {}).get("duration") or 0), st.get("width", 0), st.get("height", 0)
+
+
+def download(url, path):
+    req = urllib.request.Request(url, headers={"User-Agent": R.UA})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        path.write_bytes(r.read())
+    return path
+
+
+def plan(dur):
+    """Where to start (past the logo intro), how fast, and how long the part is on our timeline."""
+    start = min(2.5, dur * 0.08) if dur > 14 else 0.3
+    usable = max(0.0, dur - start - 0.4)
+    speed = 1.15 if usable / 1.15 >= 16 else 1.0
+    out_len = min(MAX_PER_PRODUCT, usable / speed)
+    return start, speed, out_len
+
+
+def product_part(src, start, speed, length, overlays, out):
+    """overlays: list of (png, t_from, t_to) on this part's own timeline."""
+    args = ["-ss", f"{start:.2f}", "-t", f"{length * speed + 0.2:.2f}", "-i", str(src)]
+    for png, _, _ in overlays:
+        args += ["-loop", "1", "-t", f"{length:.2f}", "-i", str(png)]
+    fg_w, fg_h = W, VID_BOTTOM - VID_TOP
+    f = [f"[0:v]setpts=(PTS-STARTPTS)/{speed},fps={FPS},crop=iw:ih*0.9:0:0,split[a][b]",
+         f"[a]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},boxblur=8:2,"
+         f"eq=brightness=-0.18:saturation=0.8,scale={W}:{H}[bg]",
+         f"[b]scale={fg_w}:{fg_h}:force_original_aspect_ratio=decrease[fg]",
+         f"[bg][fg]overlay=(W-w)/2:{VID_TOP}+({fg_h}-h)/2[v0]"]
+    last = "v0"
+    for i, (_, a, b) in enumerate(overlays, 1):
+        f.append(f"[{i}:v]format=rgba,fade=t=in:st={a:.2f}:d=0.25:alpha=1,fade=t=out:st={max(a, b - 0.25):.2f}:d=0.25:alpha=1[o{i}]")
+        f.append(f"[{last}][o{i}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{i}]")
+        last = f"v{i}"
+    R.ffmpeg(*args, "-filter_complex", ";".join(f), "-map", f"[{last}]", "-t", f"{length:.2f}", "-an",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS), str(out))
+
+
+def frames_part(draw, dur, out):
+    proc = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+                             "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+    for i in range(int(round(dur * FPS))):
+        proc.stdin.write(draw(i / FPS).convert("RGB").tobytes())
+    proc.stdin.close()
+    if proc.wait():
+        raise RuntimeError("ffmpeg failed")
+
+
+def make_demo(items, tmp):
+    images, srcs = [], []
+    for p in items:
+        src = download(p["video"], tmp / f"{p['id']}.mp4")
+        dur, w, h = probe(src)
+        if dur < MIN_PER_PRODUCT + 1 or not w:
+            raise RuntimeError(f"video too short or unreadable for {p['id']}")
+        srcs.append((src, dur))
+        images.append(R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)))
+    sc = script(items)
+    hook = sc.get("hook") or R.split_title(items[0]["title"])[0]
+    n = len(items)
+    parts, cues, t0 = [], [], 0.0
+    for i, (p, (src, dur), words) in enumerate(zip(items, srcs, sc["items"]), 1):
+        start, speed, length = plan(dur)
+        intro = 2.6 if i == 1 else 0.0  # the opening line sits over the first product's video
+        ov = []
+        if intro:
+            hook_png(hook, tmp / "hook.png")
+            ov.append((tmp / "hook.png", 0.0, intro))
+        header_png(i, n, words["name"], p.get("price"), tmp / f"h{i}.png")
+        ov.append((tmp / f"h{i}.png", intro, length))
+        beats = [b for b in words["beats"] if str(b).strip()][:4]
+        step = (length - intro) / max(1, len(beats))
+        for k, b in enumerate(beats):
+            caption_png(b, tmp / f"c{i}_{k}.png")
+            ov.append((tmp / f"c{i}_{k}.png", intro + k * step, intro + (k + 1) * step))
+            cues.append((t0 + intro + k * step + 0.05, "tick"))
+        if p.get("price"):
+            price_png(p["price"], tmp / f"p{i}.png")
+            pa = intro + step * max(1, len(beats) - 2)
+            ov.append((tmp / f"p{i}.png", pa, length))
+            cues.append((t0 + pa, "pop"))
+        out = tmp / f"part{i}.mp4"
+        product_part(src, start, speed, length, ov, out)
+        parts.append(out)
+        cues.append((t0, "whoosh"))
+        t0 += length
+    dur_end, draw_end, end_cues = M.scene_end(images, n)
+    frames_part(draw_end, dur_end, tmp / "end.mp4")
+    parts.append(tmp / "end.mp4")
+    cues += [(t0 + t, k) for t, k in end_cues]
+    t0 += dur_end
+    cover = R.scene_cover(images, hook, n)
+    frames_part(lambda t: cover, 0.5, tmp / "cover.mp4")
+    parts.append(tmp / "cover.mp4")
+    t0 += 0.5
+    (tmp / "list.txt").write_text("".join(f"file '{p}'\n" for p in parts))
+    R.ffmpeg("-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-c", "copy", str(tmp / "joined.mp4"))
+    M.write_audio(cues, t0, tmp / "sfx.wav")
+    OUT.mkdir(parents=True, exist_ok=True)
+    vid = "d-" + "-".join(p["id"].replace("ae-", "") for p in items)
+    out = OUT / f"{vid}.mp4"
+    R.ffmpeg("-i", str(tmp / "joined.mp4"), "-i", str(tmp / "sfx.wav"), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+             "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out))
+    cover.save(OUT / f"{vid}-cover.jpg", quality=92)
+    (OUT / f"{vid}.txt").write_text(demo_caption(items, sc, hook), "utf-8")
+    return out
+
+
+def demo_caption(items, sc, hook):
+    tags = ["#אליאקספרס", "#מציאות", "#שווה", "#קניותאונליין", "#" + R.CAT_TAGS.get(items[0].get("cat"), "מוצריםשווים")]
+    lines = [hook + " 👇", ""]
+    for i, (p, w) in enumerate(zip(items, sc["items"]), 1):
+        lines.append(f"{i}. {w['name']}" + (f" – בערך ₪{p['price']}" if p.get("price") else ""))
+        if w.get("beats"):
+            lines.append("   " + str(w["beats"][min(2, len(w["beats"]) - 1)]))
+    lines += ["", "איזה מהם הייתם קונים? כתבו 1 או 2 בתגובות 👇" if len(items) == 2 else "איזה מהם הייתם קונים? כתבו מספר בתגובות 👇",
+              "📌 שמרו ועקבו לעוד מציאות כל יום", "כל המוצרים עם קישורים באתר zeshave.co.il", "", " ".join(tags)]
+    return "\n".join(lines)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--count", type=int, default=1)
+    ap.add_argument("--ids", default="", help="products for one video, comma separated")
+    ap.add_argument("--send", action="store_true")
+    a = ap.parse_args()
+    products = json.loads((ROOT / "data/products.json").read_text("utf-8"))
+    state_f = ROOT / "data/state.json"
+    state = json.loads(state_f.read_text("utf-8")) if state_f.exists() else {}
+    done = set(state.get("demo_done", []))
+    if a.ids:
+        want = a.ids.split(",")
+        cands = with_videos([p for p in products if p["id"] in want])
+        groups = [[p for w in want for p in cands if p["id"] == w]]
+    else:
+        groups = pick_pairs(with_videos(products), a.count, done, state.get("demo_cats", [])[-3:])
+    chat = os.environ.get("TELEGRAM_REELS_CHAT") or state.get("reels_chat")
+    for items in groups:
+        if len(items) < 1:
+            continue
+        tmp = Path(tempfile.mkdtemp(prefix="demo-"))
+        try:
+            out = make_demo(items, tmp)
+            print("made", out, f"{out.stat().st_size // 1024} KB", round(probe(out)[0], 1), "s")
+            done.update(p["id"] for p in items)
+            state.setdefault("demo_cats", []).append(items[0]["cat"])
+            if a.send and chat:
+                print("sent to telegram:", R.send_telegram(out, out.with_suffix(".txt").read_text("utf-8"), chat))
+        except Exception as e:
+            print("demo failed:", [p["id"] for p in items], e)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    state["demo_done"] = list(done)[-400:]
+    state["demo_cats"] = state.get("demo_cats", [])[-20:]
+    state_f.write_text(json.dumps(state, ensure_ascii=False, indent=1), "utf-8")
+
+
+if __name__ == "__main__":
+    main()

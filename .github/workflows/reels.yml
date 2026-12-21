@@ -12,6 +12,9 @@ on:
       articles:
         description: "מזהי כתבות לסרטונים לפי נושא (אופציונלי)"
         default: ""
+      demo:
+        description: "סרטוני הדגמה מהסרטונים של המוכרים: כמה (0 = לא)"
+        default: "0"
   push:
     branches: [main]
     paths: ["trigger/reels.txt"]
@@ -39,6 +42,7 @@ jobs:
           COUNT: ${{ github.event.inputs.count }}
           IDS: ${{ github.event.inputs.ids }}
           ARTICLES: ${{ github.event.inputs.articles }}
+          DEMO: ${{ github.event.inputs.demo }}
         run: |
           sudo apt-get install -y -qq libraqm0 libfribidi0 > /dev/null 2>&1 || true
           which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
@@ -47,9 +51,10 @@ jobs:
           # a request from the admin panel: trigger/reels.txt holds "articles=..." or "count=N"
           if [ "${{ github.event_name }}" = "push" ]; then
             REQ=$(head -1 trigger/reels.txt | tr -cd 'a-z0-9=,-')
-            case "$REQ" in articles=*) ARTICLES="${REQ#articles=}";; count=*) COUNT="${REQ#count=}";; esac
+            case "$REQ" in articles=*) ARTICLES="${REQ#articles=}";; count=*) COUNT="${REQ#count=}";; demo=*) DEMO="${REQ#demo=}";; esac
           fi
-          if [ -n "$ARTICLES" ]; then python tools/reels.py --articles "$ARTICLES" --pick 9 --send;
+          if [ "${DEMO:-0}" != "0" ]; then python tools/demo.py --count "$DEMO" --send;
+          elif [ -n "$ARTICLES" ]; then python tools/reels.py --articles "$ARTICLES" --pick 9 --send;
           elif [ -n "$IDS" ]; then python tools/reels.py --ids "$IDS" --send; else python tools/reels.py --pick "${COUNT:-2}" --send; fi
       # remember the Telegram chat and which articles already got a video
       - name: שמירת מצב
