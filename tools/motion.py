@@ -137,22 +137,43 @@ def pan(bg, t, dur, dx=1, dy=1):
 
 # ---------- the hook line ----------
 def hook_text(article, items):
-    """A short scroll-stopping line from Claude (one tiny call); falls back to the article title."""
+    """The opening line. A manual one from data/hooks.json wins; otherwise Claude writes several options and picks
+    the clearest (one small call); otherwise the article title."""
     main, _ = R.split_title(article["title"])
+    try:
+        manual = json.loads((R.ROOT / "data" / "hooks.json").read_text("utf-8")).get(article["id"])
+        if manual:
+            return manual
+    except Exception:
+        pass
     key = os.environ.get("ANTHROPIC_API_KEY")
     if not key:
         return main
     names = "\n".join(f"- {p['title']}" for p in items)
-    prompt = (f"כותרת הכתבה: {article['title']}\nהמוצרים:\n{names}\n\n"
-              "כתוב שורת פתיחה לסרטון טיקטוק בעברית על הרשימה הזאת: 3 עד 7 מילים, משפט שגורם לעצור לגלול "
-              "(שאלה ישירה לצופה, בעיה מוכרת או הפתעה). בלי אימוג'י, בלי מירכאות, בלי הבטחות שקריות, בלי מספרים. "
-              "דוגמאות לסגנון: 'עברתם דירה? אל תקנו בסופר', 'הילדים משתעממים באוטו?'. החזר רק את השורה.")
-    body = json.dumps({"model": "claude-haiku-5-5", "max_tokens": 80, "thinking": {"type": "disabled"}, "messages": [{"role": "user", "content": prompt}]}).encode()
+    prompt = f"""אתה קופירייטר ישראלי שכותב לטיקטוק. כתוב שורת פתיחה לסרטון קצר שמציג את המוצרים האלה.
+נושא: {article['title']}
+המוצרים:
+{names}
+
+השורה מופיעה על המסך בשנייה הראשונה, לפני שהצופה יודע משהו על הסרטון. לכן:
+- עברית מדוברת וטבעית, כמו שישראלי אומר לחבר. לא תרגום, לא שפה של פרסומת.
+- משפט שלם וברור לגמרי בלי שום הקשר: מי שגולל מבין מיד על מה הסרטון ולמי הוא מיועד.
+- נוגע בבעיה או ברצון מוכר של הצופה (בלגן, חוסר מקום, חיסכון, ילדים משועממים).
+- 3 עד 7 מילים. בלי אימוג'י, בלי מספרים, בלי מירכאות, בלי הבטחות שקריות.
+
+טובות: "אין לכם מקום לכלום בבית?", "הילדים משתעממים בנסיעות?", "עברתם דירה? תתחילו מזה", "המטבח שלכם קטן מדי?"
+גרועות (לא ברורות בלי הקשר או לא טבעיות): "הבית נראה אחרי הביקור?", "פתרונות חכמים לחיים", "המוצר שישנה לכם הכל".
+
+כתוב 6 אפשרויות, כל אחת בשורה. אחר כך, בשורה האחרונה, כתוב "נבחרה: " ואת הברורה והטבעית ביותר."""
+    body = json.dumps({"model": "claude-sonnet-5-5", "max_tokens": 400, "output_config": {"effort": "low"},
+                       "messages": [{"role": "user", "content": prompt}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=40) as r:
-            text = next(c["text"] for c in json.loads(r.read())["content"] if c.get("type") == "text").strip().strip('"\'״׳').splitlines()[0].strip()
+        with urllib.request.urlopen(req, timeout=60) as r:
+            out = "".join(c.get("text", "") for c in json.loads(r.read())["content"] if c.get("type") == "text")
+        line = [l for l in out.splitlines() if "נבחרה" in l][-1]
+        text = line.split(":", 1)[1].strip().strip('"\'״׳ .-')
         if 2 <= len(text.split()) <= 9 and len(text) <= 48:
             return text
     except Exception as e:
