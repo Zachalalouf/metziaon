@@ -21,7 +21,10 @@
    "car seat back organizer",
    "car trash can"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797867075970,
+  "article": "a-20261221-dcb41"
  },
  {
   "cat": "car",
@@ -177,7 +180,9 @@
    "produce saver container"
   ],
   "style": "פתרון לבעיה",
-  "tries": 1
+  "tries": 2,
+  "done": 1797867075969,
+  "article": "a-20261221-1522b6"
  },
  {
   "cat": "kitchen",
@@ -352,7 +357,10 @@
    "toy storage bin",
    "storage organizer kids"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797867075971,
+  "article": "a-20261221-b6616"
  },
  {
   "cat": "baby",

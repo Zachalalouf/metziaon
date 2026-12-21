@@ -49,7 +49,10 @@
     "cable management",
     "planner notebook",
     "pencil case",
-    "monitor light bar"
+    "monitor light bar",
+    "ergonomic mouse",
+    "sticky notes",
+    "desk lamp"
    ]
   },
   "pets": {
@@ -111,7 +114,10 @@
     "cat water fountain filter",
     "dog car seat cover",
     "pet hair vacuum attachment",
-    "cat litter box liner"
+    "cat litter box liner",
+    "dog nail grinder electric",
+    "pet paw cleaner cup",
+    "cat hammock radiator bed"
    ]
   },
   "sport": {
@@ -181,7 +187,10 @@
     "bicycle repair tool kit",
     "outdoor cooling neck fan",
     "camping solar power bank",
-    "hiking trekking shoes waterproof"
+    "hiking trekking shoes waterproof",
+    "outdoor first aid kit",
+    "camping mosquito repellent device",
+    "folding camping stool lightweight"
    ]
   },
   "beauty": {
@@ -215,48 +224,22 @@
     "eyebrow trimmer women",
     "blackhead remover vacuum",
     "bath bomb gift set",
-    "hair detangler brush wet"
+    "hair detangler brush wet",
+    "lash serum growth",
+    "hair scalp scrubber",
+    "face ice roller cooling",
+    "retractable makeup brush",
+    "waterproof mascara dupe",
+    "hair ionic straightener comb",
+    "skin tone corrector cream",
+    "magnetic eyelash kit",
+    "foot callus remover pumice",
+    "portable mini hair dryer"
    ],
    "used": [
     "makeup brush set",
     "hair curler",
-    "nail art kit",
-    "facial cleansing brush",
-    "makeup organizer",
-    "hair clips",
-    "scalp massager",
-    "heatless curls",
-    "makeup mirror led",
-    "eyelash curler",
-    "travel toiletry bag",
-    "bathroom storage rack",
-    "shower caddy organizer",
-    "nail clippers set",
-    "hair dryer diffuser",
-    "facial steamer device",
-    "cotton pads reusable",
-    "hair straightener brush",
-    "silicone shower cap",
-    "electric foot file",
-    "face roller jade",
-    "under eye patches gel",
-    "lip exfoliator scrub",
-    "hair oil serum argan",
-    "body brush exfoliating",
-    "toenail clipper stainless",
-    "beard trimmer mini",
-    "razor shaving stand",
-    "sunscreen spray lightweight",
-    "pimple patch hydrocolloid",
-    "hair roller set velcro",
-    "ear wax removal tool",
-    "makeup remover towel",
-    "nail dust collector",
-    "face massage gua sha",
-    "hair bonnet silk sleep",
-    "eyebrow trimmer women",
-    "blackhead remover vacuum",
-    "bath bomb gift set"
+    "nail art kit"
    ]
   },
   "car": {
@@ -316,7 +299,8 @@
     "car roof rack bag",
     "car seat back protector",
     "car door handle cover",
-    "car key fob case"
+    "car key fob case",
+    "car trunk net storage"
    ]
   },
   "kitchen": {
@@ -369,7 +353,9 @@
     "silicone kitchen utensils",
     "vegetable chopper",
     "spice rack",
-    "baking tools"
+    "baking tools",
+    "food storage containers",
+    "kitchen scale digital"
    ]
   },
   "tools": {
@@ -434,7 +420,10 @@
     "mini clamp set",
     "wall plug anchor kit",
     "sandpaper sheet pack",
-    "thread repair tap set"
+    "thread repair tap set",
+    "tape measure pocket",
+    "hand planer tool",
+    "rotary tool attachments"
    ]
   },
   "tech": {
@@ -507,7 +496,10 @@
     "led motion sensor night light",
     "collapsible silicone colander",
     "under sink drawer slide",
-    "desk cable management box"
+    "desk cable management box",
+    "portable hand held blender",
+    "wall mounted towel rack",
+    "rechargeable led bicycle light"
    ]
   },
   "home": {
@@ -572,7 +564,11 @@
     "rolling utility cart",
     "kitchen utensil holder",
     "wardrobe hanging organizer",
-    "garbage bag dispenser"
+    "garbage bag dispenser",
+    "wall mounted towel rack",
+    "stackable pantry bins",
+    "lazy susan turntable",
+    "clothes hanger hooks"
    ]
   },
   "kids": {
@@ -645,7 +641,8 @@
     "children's easel double sided",
     "kids dinosaur figure set",
     "baby teether silicone toy",
-    "kids cleaning toy set"
+    "kids cleaning toy set",
+    "toddler stacking cups"
    ]
   },
   "baby": {
@@ -694,7 +691,10 @@
     "baby hair brush set",
     "nursing cover",
     "baby bottle warmer portable",
-    "baby wipes dispenser"
+    "baby wipes dispenser",
+    "pregnancy belly support belt",
+    "baby monitor camera",
+    "baby sleep sack"
    ]
   }
  },
@@ -711,11 +711,11 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1797780391,
+  "kitchen": 1797866672,
   "pets": 1797693862,
-  "car": 1797780391,
+  "car": 1797866672,
   "sport": 1797830816,
-  "kids": 1797830816,
+  "kids": 1797866672,
   "tech": 1797744551,
   "beauty": 1797657891,
   "home": 1797830816,
@@ -743,40 +743,38 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-21 05:34 UTC",
-  "products": 23,
+  "at": "2026-12-21 15:31 UTC",
+  "products": 19,
   "by_category": {
-   "kitchen": 2,
-   "home": 3,
+   "kitchen": 1,
+   "home": 0,
    "tools": 3,
-   "tech": 2,
-   "car": 3,
-   "kids": 0,
-   "baby": 1,
+   "tech": 3,
+   "car": 1,
+   "kids": 3,
+   "baby": 2,
    "beauty": 2,
-   "sport": 3,
+   "sport": 2,
    "pets": 2,
-   "office": 2
+   "office": 0
   },
   "articles": [
-   "אימון בבית בלי מכון: 4 פריטים שעוזרים להתחיל",
-   "מה לעשות עם ילדים בבית ביום גשום: 6 רעיונות פשוטים"
+   "איך לשמור ירקות טריים יותר זמן במקרר: 2 פתרונות פשוטים",
+   "ניקיון רכב עם ילדים: 4 פתרונות פשוטים למושב האחורי",
+   "סידור צעצועים בחדר ילדים: שיטה פשוטה ו־4 עזרים שווים"
   ],
-  "coupons": 23,
+  "coupons": 24,
   "claude": {
-   "calls": 14,
-   "input": 31324,
-   "output": 23281,
+   "calls": 15,
+   "input": 31983,
+   "output": 21353,
    "batched": 14
   },
   "telegram": {
    "sent": 8,
    "errors": []
   },
-  "last_bad_answer": {
-   "stop": "max_tokens",
-   "text": "30583982]]\\n\\n## התיקים תופסים את כל הרצפה? מארגן תיקים לתלייה בארון\\n\\nתיקי יד נוטים להיערם בתחתית הארון או על המדף העליון. מארגן רב-שכבתי לתלייה בארון מאפשר לאחסן תיקי יד, ארנקים ותכשיטים בתוך הארון במקום אחד, ולפנות את הרצפה והמדפים לדברים אחרים.\\n\\n[[ae-1005010352022575]]\\n\\n## חגורות, תיקים קטנים ואביזרים מסתבכים? מתלה מסתובב עם ווים\\n\\nחגורות ואביזרים קטנים הם הגורם הקלאסי לבלגן במגירה. מתלה מתכת קטן עם ווים מסתובבים, שמתאים לחגורות, תיקים וכלים שונים, נותן לכל אחד מהם וו משלו. הסיבוב מאפשר לראות מה תלוי ולהוציא מה שצריך בלי לחטט.\\n\\n[[ae-1005010439354486]]\\n\\n## אין מקום לחלוק, למגבת או לבגד של מחר? ווי הדבקה\\n\\nלפעמים הפתרון נמצא על הקיר ליד הארון. וו הדבקה עצמית מאפשר לתלות מפתחות, מגבות וחלוקים בלי קידוח, כך שאפשר לנסות מיקום ולהתאים אותו לחדר. זה שימושי גם למי ששוכר דירה ולא רוצה לקדוח.\\n\\n[[ae-1005009384553210]]\\n\\n## צריכים עוד אחסון ליד הארון? עגלה צרה על גלגלים\\n\\nכשהארון באמת מלא, אפשר להוסיף נפח מחוצה לו. עגלת אחסון צרה עם כמה קומות וגלגלים מתאימה לשימוש בין המטבח, האמבטיה והחדרים, ולכן קל להזיז אותה למקום שבו צריך אותה. היא מתאימה למי שיש פינה פנויה וצרה בחדר.\\n\\n[[ae-1005007010238825]]\\n\\n## שאלות נפוצות\\n\\n**איך מסדרים ארון בגדים קטן כשאין מקום?** מתחילים בלהוציא ולמיין, ואז מנצלים גובה וקירות: מתלים שמונעים החלקה, ווים לאביזרים ומארגן תלוי לתיקים. מה שלא נכנס עדיף להעביר למקום אחר ולא לדחוס.\\n\\n**אפשר לתלות דברים בלי לקדוח?** כן, יש ווי הדבקה שמיועדים לתלייה בלי קידוח, למשל למפתחות, מגבות וחלוקים. כדאי לקרוא את הוראות ההתקנה במוצר ולוודא שהמשטח מתאים.\\n\\n"
-  }
+  "last_bad_answer": null
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -784,43 +782,42 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261221-771db",
+  "a-20261216-44758",
+  "a-20261215-bb6eb",
   "a-20261217-74f3c",
+  "a-20261215-22c86",
+  "a-20261221-1488e5",
+  "a-20261219-6a644",
+  "a-20261220-a2abe",
+  "a-20261218-10bdb2",
+  "a-20261214-e634a",
+  "a-20261214-58a2d",
+  "a-20261213-36f3c",
+  "ae-1005006848187940",
+  "a-20261214-199abf",
   "a-20261217-1027ea",
   "a-20261220-219fa",
-  "a-20261215-bb6eb",
-  "a-20261213-36f3c",
-  "a-20261220-4d0a3",
-  "a-20261220-6e93d",
-  "a-20261216-64097",
-  "a-20261214-58a2d",
-  "a-20261214-bd70b",
   "a-20261215-60f9c",
-  "ae-1005009582319690",
-  "a-20261217-dc0fe",
+  "a-20261215-a79aa",
+  "a-20261216-64097",
+  "a-20261220-52c07",
+  "a-20261219-13a7d8",
   "a-20261213-10bb8a",
   "a-20261218-17fd85",
-  "a-20261219-120218",
-  "a-20261220-52c07",
-  "a-20261219-a30cf",
-  "a-20261215-a79aa",
-  "ae-1005006848187940",
-  "a-20261218-c6de0",
-  "a-20261216-44758",
   "a-20261216-10106",
-  "a-20261221-1488e5",
+  "a-20261221-771db",
+  "ae-1005009582319690",
+  "a-20261219-120218",
   "a-20261215-794f2",
+  "a-20261214-bd70b",
   "a-20261217-777de",
-  "a-20261219-6a644",
+  "a-20261217-dc0fe",
+  "a-20261218-c6de0",
+  "a-20261220-6e93d",
+  "a-20261220-4d0a3",
+  "a-20261219-a30cf",
   "a-20261218-dd246",
-  "a-20261219-13a7d8",
-  "a-20261215-22c86",
-  "a-20261220-a2abe",
-  "a-20261214-e634a",
-  "a-20261218-10bdb2",
-  "a-20261214-199abf",
-  "a-20261221-1488e5",
-  "a-20261220-4d0a3"
+  "a-20261221-b6616"
  ],
  "reels_chat": 688784541
 }
