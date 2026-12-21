@@ -132,12 +132,16 @@ def layer():
 def header_png(idx, n, name, price, path):
     im = layer()
     d = ImageDraw.Draw(im)
-    f = R.font("disp", 64)
-    lines = R.wrap(name, f, SAFE_R - SAFE_L - 150, 1)
+    room = SAFE_R - SAFE_L - 150 - (90 if n > 1 else 0)
+    for size in (64, 56, 50, 44):  # the whole name, smaller if needed
+        f = R.font("disp", size)
+        if R.tlen(name, f) <= room:
+            break
+    lines = R.wrap(name, f, room, 1)
     d.rounded_rectangle((SAFE_L, SAFE_TOP, SAFE_R, SAFE_TOP + 120), 36, fill=GREEN)
     d.ellipse((SAFE_R - 108, SAFE_TOP + 12, SAFE_R - 12, SAFE_TOP + 108), fill=YELLOW)
     d.text((SAFE_R - 60, SAFE_TOP + 62), str(idx), font=R.font("disp", 64), fill=INK, anchor="mm")
-    R.draw_text(d, (SAFE_R - 130, SAFE_TOP + 22), lines[0], f, WHITE)
+    R.draw_text(d, (SAFE_R - 130, SAFE_TOP + 60), lines[0], f, WHITE, anchor="rm")
     if n > 1:
         d.text((SAFE_L + 30, SAFE_TOP + 60), f"{idx}/{n}", font=R.font("bold", 38), fill=(200, 225, 214), anchor="lm")
     im.save(path)
