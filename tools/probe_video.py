@@ -28,19 +28,23 @@ for d in det:
 print("keys:", sorted(keys))
 withv = [d for d in det if d.get("product_video_url")]
 print("with video:", len(withv), "of", len(det))
-time.sleep(2)
-res = a.search("kitchen organizer", page_size=50)
-print("search with video:", sum(1 for d in res if d.get("product_video_url")), "of", len(res))
-for d in (withv or [d for d in res if d.get("product_video_url")])[:4]:
+import subprocess
+allv = list(withv)
+for kw in ["shoe organizer", "car seat organizer", "baby bath", "cable organizer", "kitchen gadget"]:
+    time.sleep(2)
+    res = a.search(kw, page_size=50)
+    v = [d for d in res if d.get("product_video_url")]
+    print("search", kw, ":", len(v), "of", len(res))
+    allv += v[:2]
+for d in allv[:10]:
     u = d["product_video_url"]
-    print("url:", u[:160])
     try:
         req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=30) as r:
             data = r.read()
         Path("/tmp/v.mp4").write_bytes(data)
-        import subprocess
-        info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height,codec_name:format=duration", "-of", "json", "/tmp/v.mp4"], capture_output=True, text=True).stdout
-        print("downloaded", len(data) // 1024, "KB", info.replace("\n", " ")[:300])
+        info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:format=duration", "-of", "json", "/tmp/v.mp4"], capture_output=True, text=True).stdout)
+        st = info["streams"][0]
+        print("video", len(data) // 1024, "KB", st["width"], "x", st["height"], round(float(info["format"]["duration"]), 1), "s", d["product_title"][:50])
     except Exception as e:
         print("download failed:", e)

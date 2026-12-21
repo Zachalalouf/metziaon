@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: which ffprobe || sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: python tools/probe_video.py
         env:
           ALI_APP_KEY: ${{ secrets.ALI_APP_KEY }}
