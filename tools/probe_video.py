@@ -7,6 +7,17 @@ P = [p for p in json.loads(Path("data/products.json").read_text("utf-8")) if not
 P = sorted(P, key=lambda p: -p.get("created", 0))[:40]
 a = Ali()
 import time
+_call = a.call
+def call(*x, **k):
+    for i in range(8):
+        try:
+            return _call(*x, **k)
+        except Exception as e:
+            if "ApiCallLimit" not in str(e): raise
+            time.sleep(3 + i * 2)
+    return _call(*x, **k)
+a.call = call
+import time
 det = []
 for i in range(0, len(P), 20):
     det += a.details([p["ali_id"] for p in P[i:i + 20]]); time.sleep(2)
