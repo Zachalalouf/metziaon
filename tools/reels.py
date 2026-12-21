@@ -479,13 +479,13 @@ def safe_for_social(p):
     return not any(w in text for w in RISKY)
 
 
-def pick_themes(articles, products, n, done):
+def pick_themes(articles, products, n, done, max_days=4):
     """Newest articles (each is one problem / audience / niche) with at least 3 live products."""
     by_id = {p["id"]: p for p in products if not p.get("hidden") and p.get("img") and safe_for_social(p)}
     now = time.time() * 1000
     out = []
     for a in sorted(articles, key=lambda a: -a.get("created", 0)):
-        if a["id"] in done or a.get("kind") == "guide" or now - a.get("created", 0) > 4 * 86400000:
+        if a["id"] in done or a.get("kind") == "guide" or now - a.get("created", 0) > max_days * 86400000:
             continue
         items = [by_id[i] for i in a.get("products") or [] if i in by_id][:5]
         if len(items) >= 3:
@@ -663,7 +663,7 @@ def main():
     themes = [] if (a.ids or a.single) else pick_themes(articles, products, count, done)
     if a.articles:
         want = a.articles.split(",")
-        themes = [t for t in pick_themes([x for x in articles if x["id"] in want], products, len(want), set())]
+        themes = [t for t in pick_themes([x for x in articles if x["id"] in want], products, len(want), set(), max_days=10000)]
         count = len(themes)
     for art, items in themes:
         tmp = Path(tempfile.mkdtemp(prefix="reel-"))
