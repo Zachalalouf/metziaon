@@ -45,6 +45,14 @@ jobs:
           python -c "from PIL import features; print('raqm:', features.check('raqm'))"
           if [ -n "$ARTICLES" ]; then python tools/reels.py --articles "$ARTICLES" --pick 9 --send;
           elif [ -n "$IDS" ]; then python tools/reels.py --ids "$IDS" --send; else python tools/reels.py --pick "${COUNT:-2}" --send; fi
+      # remember the Telegram chat and which articles already got a video
+      - name: שמירת מצב
+        if: always()
+        run: |
+          git diff --quiet data/state.json && exit 0
+          git config user.name "metziaon-agent" && git config user.email "agent@users.noreply.github.com"
+          git add data/state.json && git commit -qm "reels state"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
       # the latest videos also go to the "reels" branch (replaced each time), easy to open from a phone
       - name: הסרטונים האחרונים לענף reels
         if: always()
