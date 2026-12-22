@@ -383,6 +383,7 @@ def make_demo(cands, tmp, hook=None):
         manual = json.loads((ROOT / "data" / "voice.json").read_text("utf-8"))
     except Exception:
         manual = {}
+    used = []
     for x, words in zip(prepared, sc["items"]):  # the voice-over, timed to what is on screen
         m = manual.get(x["p"]["id"])
         if isinstance(m, dict):
@@ -392,8 +393,9 @@ def make_demo(cands, tmp, hook=None):
             words["timed"] = fit_times([{"t": float(l["t"]), "text": l["text"]} for l in m], x["length"])
             words["manual"] = True
             continue
-        timed = timed_voice(x, words["name"], tmp)
+        timed = timed_voice(x, words["name"], tmp, len(used) + 1, used)
         if timed:
+            used.append(timed[0]["text"])
             words["timed"] = timed
             words["vo"] = " ".join(l["text"] + "," for l in timed).rstrip(",") + "."
     sc = proofread_timed(sc)
@@ -486,9 +488,13 @@ def watch(x, tmp, step=1.5):
     return frames
 
 
-def timed_voice(x, name, tmp):
+OPENERS = ['"זה..." / "זאת..."', '"אם ... – ..." (בעיה מוכרת)', '"במקום ל... – ..."', '"וזה..." / "וזאת..."', '"ואם ... – ..."']
+
+
+def timed_voice(x, name, tmp, idx=1, used=()):
     """Claude watches the part and writes the voice-over line by line, each line timed to what is on screen."""
     p, L = x["p"], x["length"]
+    opener, before = OPENERS[(idx - 1) % len(OPENERS)], " | ".join(used) or "אין"
     frames = watch(x, tmp)
     if not frames or not os.environ.get("ANTHROPIC_API_KEY"):
         return None
@@ -505,7 +511,8 @@ def timed_voice(x, name, tmp):
 דוגמאות: "זה פח שמחליף לבד את השקית, וכשהוא מתמלא הוא אוטם אותה",
 "זאת ביצה אלקטרונית שעוזרת לדעת מתי להוציא את הביצה, רכה, בינונית או קשה, לפי הטעם שלכם",
 "אם נמאס לכם לחפש את המתג בחושך, המנורה הזאת נדלקת לבד כשאתם עוברים".
-פתיחות מגוונות: "זה...", "זאת...", "אם נמאס לכם מ... – ...", "במקום ל... – ...".
+פתיחה למוצר הזה: {opener}. משפטי הפתיחה של המוצרים הקודמים בסרטון: {before} –
+אל תחזור על אותה התחלה.
 - חלק את המשפט לשורות כתוביות של 3 עד 7 מילים, לכל שורה "t" – השנייה שבה היא מתחילה, ככל האפשר בזמן שרואים את מה שהיא מתארת.
 - בסך הכול כ־{int(L * 2.3)} מילים. השורה הראשונה ב־t=0.2. בין תחילת שורה לתחילת הבאה לפחות (מספר המילים ÷ 2.7) שניות.
   השורה האחרונה מתחילה לפחות 1.5 שניות לפני {L:.1f}.
@@ -527,13 +534,19 @@ def timed_voice(x, name, tmp):
 
 
 def fit_times(lines, L):
-    """Keep the lines in order, inside the part, and each long enough to say."""
+    """Keep the lines in order and long enough to say. Nothing is dropped: if they run past the end of the
+    part, the starts are squeezed proportionally so the whole sentence fits."""
     out, t = [], 0.2
     for l in lines:
-        start = max(t, min(l["t"], L - 1.0))
-        out.append({"t": round(start, 2), "text": l["text"]})
+        start = max(t, l["t"])
+        out.append({"t": start, "text": l["text"]})
         t = start + max(1.6, len(l["text"].split()) / 2.5)
-    return [l for l in out if l["t"] < L - 0.6]
+    end_needed = t
+    if end_needed > L - 0.2 and len(out) > 1:
+        k = (L - 0.2 - 0.2) / (end_needed - 0.2)
+        for l in out:
+            l["t"] = 0.2 + (l["t"] - 0.2) * k
+    return [{"t": round(l["t"], 2), "text": l["text"]} for l in out]
 
 
 def proofread_timed(sc):
