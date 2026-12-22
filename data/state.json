@@ -52,7 +52,10 @@
     "monitor light bar",
     "ergonomic mouse",
     "sticky notes",
-    "desk lamp"
+    "desk lamp",
+    "school backpack",
+    "magnetic whiteboard fridge",
+    "adjustable document holder"
    ]
   },
   "pets": {
@@ -117,7 +120,8 @@
     "cat litter box liner",
     "dog nail grinder electric",
     "pet paw cleaner cup",
-    "cat hammock radiator bed"
+    "cat hammock radiator bed",
+    "dog training treat pouch"
    ]
   },
   "sport": {
@@ -190,7 +194,10 @@
     "hiking trekking shoes waterproof",
     "outdoor first aid kit",
     "camping mosquito repellent device",
-    "folding camping stool lightweight"
+    "folding camping stool lightweight",
+    "fishing tackle box set",
+    "swimming goggles anti fog",
+    "climbing carabiner set"
    ]
   },
   "beauty": {
@@ -239,7 +246,10 @@
    "used": [
     "makeup brush set",
     "hair curler",
-    "nail art kit"
+    "nail art kit",
+    "facial cleansing brush",
+    "makeup organizer",
+    "hair clips"
    ]
   },
   "car": {
@@ -300,7 +310,10 @@
     "car seat back protector",
     "car door handle cover",
     "car key fob case",
-    "car trunk net storage"
+    "car trunk net storage",
+    "car mirror blind spot",
+    "car tire pressure monitor",
+    "car window tint film"
    ]
   },
   "kitchen": {
@@ -355,7 +368,8 @@
     "spice rack",
     "baking tools",
     "food storage containers",
-    "kitchen scale digital"
+    "kitchen scale digital",
+    "oil sprayer bottle"
    ]
   },
   "tools": {
@@ -423,7 +437,10 @@
     "thread repair tap set",
     "tape measure pocket",
     "hand planer tool",
-    "rotary tool attachments"
+    "rotary tool attachments",
+    "tile cutter manual",
+    "paint roller extension",
+    "door hinge installation jig"
    ]
   },
   "tech": {
@@ -457,49 +474,22 @@
     "desk cable management box",
     "portable hand held blender",
     "wall mounted towel rack",
-    "rechargeable led bicycle light"
+    "rechargeable led bicycle light",
+    "mini label printer",
+    "rechargeable tooth cleaner",
+    "solar garden lights",
+    "digital luggage scale",
+    "pet hair remover roller",
+    "magnetic phone wall mount",
+    "usb car vacuum cleaner",
+    "reusable cling wrap",
+    "smart fridge thermometer",
+    "foldable laptop table bed"
    ],
    "used": [
     "wireless earbuds",
     "power bank",
-    "usb c charger gan",
-    "phone stand",
-    "smart plug",
-    "bluetooth tracker",
-    "mini projector",
-    "mechanical keyboard",
-    "webcam",
-    "smart watch",
-    "led strip lights",
-    "electric milk frother",
-    "magnetic cable organizer",
-    "portable neck fan",
-    "wall mounted phone charger",
-    "adjustable laptop riser",
-    "rechargeable mosquito zapper",
-    "under cabinet motion light",
-    "silicone food storage bags",
-    "retractable hose nozzle",
-    "smart door lock",
-    "digital kitchen scale",
-    "bathroom shower head filter",
-    "car phone holder magnetic",
-    "wireless doorbell camera",
-    "led desk lamp usb",
-    "hand vacuum cleaner mini",
-    "garlic press stainless steel",
-    "drawer organizer bamboo",
-    "bluetooth shower speaker",
-    "kitchen gadget egg separator",
-    "reusable silicone ice cube tray",
-    "magnetic fridge organizer shelf",
-    "led motion sensor night light",
-    "collapsible silicone colander",
-    "under sink drawer slide",
-    "desk cable management box",
-    "portable hand held blender",
-    "wall mounted towel rack",
-    "rechargeable led bicycle light"
+    "usb c charger gan"
    ]
   },
   "home": {
@@ -568,7 +558,8 @@
     "wall mounted towel rack",
     "stackable pantry bins",
     "lazy susan turntable",
-    "clothes hanger hooks"
+    "clothes hanger hooks",
+    "drawer dividers insert"
    ]
   },
   "kids": {
@@ -602,47 +593,22 @@
     "kids cleaning toy set",
     "toddler stacking cups",
     "kids craft beads kit",
-    "children's alphabet flash cards"
+    "children's alphabet flash cards",
+    "kids ride on scooter",
+    "toddler sensory fidget toys",
+    "kids plush stuffed animal",
+    "children's water bottle",
+    "kids swim float toy",
+    "baby activity gym",
+    "kids magnetic drawing board",
+    "toddler bath toy organizer",
+    "kids card game set",
+    "children's play dough tools"
    ],
    "used": [
     "montessori toys",
     "magnetic building tiles",
-    "lcd drawing tablet kids",
-    "kids puzzle",
-    "bath toys",
-    "kids art supplies",
-    "stem toys",
-    "kids backpack",
-    "baby feeding",
-    "outdoor toys kids",
-    "kids storage bins",
-    "toddler step stool",
-    "kids drawing mat",
-    "baby safety gate",
-    "kids night light",
-    "children's reading pillow",
-    "toddler play mat",
-    "kids chair set",
-    "sensory bin toys",
-    "kids wall stickers",
-    "kids bedroom organizer shelf",
-    "wooden toy storage cart",
-    "children's play tent indoor",
-    "kids sand and water table",
-    "toddler ride on balance bike",
-    "kids dress up costume set",
-    "baby crib mobile musical",
-    "kids table and chairs wood",
-    "children's rocking horse wooden",
-    "kids pretend kitchen set",
-    "kids learning clock toy",
-    "toddler shape sorter box",
-    "kids tool workbench set",
-    "children's easel double sided",
-    "kids dinosaur figure set",
-    "baby teether silicone toy",
-    "kids cleaning toy set",
-    "toddler stacking cups"
+    "lcd drawing tablet kids"
    ]
   },
   "baby": {
@@ -694,7 +660,10 @@
     "baby wipes dispenser",
     "pregnancy belly support belt",
     "baby monitor camera",
-    "baby sleep sack"
+    "baby sleep sack",
+    "toddler learning toys",
+    "baby safety gate",
+    "kids car seat cover"
    ]
   }
  },
@@ -711,14 +680,14 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1797866672,
-  "pets": 1797693862,
+  "kitchen": 1797917210,
+  "pets": 1797917210,
   "car": 1797866672,
   "sport": 1797830816,
   "kids": 1797866672,
   "tech": 1797744551,
   "beauty": 1797657891,
-  "home": 1797830816,
+  "home": 1797917210,
   "office": 1797607490,
   "tools": 1797657891,
   "baby": 1797744551
@@ -743,38 +712,39 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-21 15:31 UTC",
-  "products": 19,
+  "at": "2026-12-22 05:33 UTC",
+  "products": 24,
   "by_category": {
-   "kitchen": 1,
-   "home": 0,
-   "tools": 3,
-   "tech": 3,
-   "car": 1,
-   "kids": 3,
-   "baby": 2,
+   "kitchen": 2,
+   "home": 2,
+   "tools": 2,
+   "tech": 2,
+   "car": 2,
+   "kids": 1,
+   "baby": 3,
    "beauty": 2,
-   "sport": 2,
-   "pets": 2,
-   "office": 0
+   "sport": 3,
+   "pets": 3,
+   "office": 2
   },
   "articles": [
-   "איך לשמור ירקות טריים יותר זמן במקרר: 2 פתרונות פשוטים",
-   "ניקיון רכב עם ילדים: 4 פתרונות פשוטים למושב האחורי",
-   "סידור צעצועים בחדר ילדים: שיטה פשוטה ו־4 עזרים שווים"
+   "הכנת סלט מהר: 4 כלים שמקצרים סלט ישראלי לחמש דקות"
   ],
   "coupons": 24,
   "claude": {
-   "calls": 15,
-   "input": 31983,
-   "output": 21353,
+   "calls": 17,
+   "input": 36046,
+   "output": 25137,
    "batched": 14
   },
   "telegram": {
    "sent": 8,
    "errors": []
   },
-  "last_bad_answer": null
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "תאים לארון קטן.\\n\\n[[ae-1005008830583982]]\\n\\n## מגירת הגרביים והתחתונים בלגן אחד גדול\\n\\nפריטים קטנים הם הראשונים שמתערבבים. מארגן בד עם מחיצות מחלק את המגירה לתאים לתחתונים, חזיות וגרביים, ככה שרואים הכול במבט אחד ולא מחפשים זוג בתוך ערימה.\\n\\n[[ae-1005013255433191]]\\n\\n## חגורות ותיקים קטנים מפוזרים בכל מקום\\n\\nחגורות נוטות להיעלם בתחתית הארון. מתלה מתכת עם ווים מסתובבים, שלפי התיאור מתאים לחגורות, תיקים וכלים שונים, מאפשר לתלות אותם במקום אחד ולהגיע אליהם בקלות.\\n\\n[[ae-1005010439354486]]\\n\\n## התיקים והתכשיטים תופסים מדף שלם\\n\\nתיקי יד, ארנקים ותכשיטים לא חייבים לשכב על המדף. מארגן רב-שכבתי לתלייה בארון מאפשר לאחסן אותם בגובה במקום לערום אותם, וכך מתפנה מדף לבגדים מקופלים.\\n\\n[[ae-1005010352022575]]\\n\\n## חלוק ומגבת בלי מקום משלהם\\n\\nלפעמים מה שממלא את הארון הם פריטים שלא באמת שייכים לשם, כמו חלוק או מגבת. וו הדבקה עצמית, שלפי התיאור מתאים למגבות וחלוקים ולא דורש קידוח, מאפשר לתלות אותם על קיר פנוי ליד הארון ולפנות עוד מקום בפנים.\\n\\n[[ae-1005009384553210]]\\n\\n## שאלות נפוצות\\n\\nאיך מסדרים ארון בגדים קטן כשאין מקום? מתחילים בתלייה אנכית: מכנסיים על מתלה עם מהדקים, תיקים ואביזרים על מתלים ייעודיים, ומקפלים רק מה שחייבים. כך מנצלים את הגובה במקום את המדפים.\\n\\nמה כדאי לתלות ומה לקפל? כדאי לתלות פריטים שמתקמטים בקלות או שקשה לשמור מסודרים בערימה, ולקפל פריטים קטנים או גמישים. את הפריטים הקטנים מאוד עדיף לחלק בתאים.\\n\\nאיך שומרים על הסדר לאורך זמן? נותנים לכל קבוצה מקום קבוע, ומחזירים כל פריט לאותו מקום. מארגנים עם תאים מקלים על כך, כי ברור איפה כל דבר שייך.\\n\\nטיפ אחרון: לפ"
+  }
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -782,46 +752,46 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261213-10bb8a",
-  "a-20261221-1488e5",
-  "a-20261221-771db",
-  "a-20261217-777de",
-  "a-20261220-52c07",
-  "a-20261218-17fd85",
-  "a-20261214-58a2d",
-  "a-20261218-dd246",
-  "a-20261216-10106",
-  "a-20261217-dc0fe",
-  "a-20261215-bb6eb",
-  "a-20261219-6a644",
-  "a-20261216-64097",
+  "a-20261221-b6616",
+  "a-20261215-60f9c",
   "a-20261219-a30cf",
+  "a-20261213-10bb8a",
+  "ae-1005009582319690",
+  "a-20261208-2a18d",
+  "a-20261216-44758",
+  "a-20261219-120218",
+  "ae-1005006848187940",
+  "a-20261214-199abf",
+  "a-20261221-1488e5",
+  "a-20261218-dd246",
+  "a-20261216-64097",
+  "a-20261216-10106",
+  "a-20261213-36f3c",
+  "a-20261219-13a7d8",
+  "a-20261219-6a644",
+  "a-20261212-6851b",
+  "a-20261220-219fa",
+  "a-20261214-e634a",
+  "a-20261220-a2abe",
+  "a-20261220-6e93d",
+  "a-20261220-52c07",
+  "a-20261221-771db",
+  "a-20261215-a79aa",
+  "a-20261214-58a2d",
+  "a-20261220-4d0a3",
+  "a-20261218-10bdb2",
+  "a-20261218-17fd85",
+  "a-20261217-777de",
+  "a-20261209-bffe",
+  "a-20261215-bb6eb",
   "a-20261215-794f2",
   "a-20261215-22c86",
   "a-20261217-74f3c",
-  "a-20261215-60f9c",
-  "a-20261221-b6616",
-  "a-20261214-bd70b",
-  "a-20261216-44758",
-  "a-20261215-a79aa",
-  "a-20261220-a2abe",
-  "a-20261220-6e93d",
-  "a-20261208-2a18d",
-  "a-20261220-4d0a3",
   "a-20261218-c6de0",
+  "a-20261217-dc0fe",
+  "a-20261214-bd70b",
   "a-20261217-1027ea",
-  "a-20261218-10bdb2",
-  "a-20261219-120218",
-  "a-20261214-199abf",
-  "a-20261220-219fa",
-  "a-20261219-13a7d8",
-  "a-20261214-e634a",
-  "ae-1005009582319690",
-  "a-20261213-36f3c",
-  "ae-1005006848187940",
-  "a-20261212-6851b",
-  "a-20261209-bffe",
-  "a-20261208-2a18d"
+  "a-20261222-b867d"
  ],
  "reels_chat": 688784541,
  "demo_cats": [

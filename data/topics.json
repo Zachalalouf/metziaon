@@ -88,7 +88,8 @@
    "foldable storage box clothes"
   ],
   "style": "פתרון לבעיה",
-  "tries": 1
+  "tries": 2,
+  "done": 1797917597295
  },
  {
   "cat": "home",
@@ -192,7 +193,10 @@
    "vegetable dicer",
    "salad spinner"
   ],
-  "style": "פתרון לבעיה"
+  "style": "פתרון לבעיה",
+  "tries": 1,
+  "done": 1797917597294,
+  "article": "a-20261222-b867d"
  },
  {
   "cat": "kitchen",
