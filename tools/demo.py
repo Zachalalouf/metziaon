@@ -168,6 +168,14 @@ def script(items, hook=None, lengths=None):
         print("proofreading failed:", e)
     if hook:
         data["hook"] = hook
+    data["hook_vo"] = data["hook"]  # what is said is what is on screen
+    try:  # voice-over texts written by hand, per product (data/voice.json)
+        manual = json.loads((ROOT / "data" / "voice.json").read_text("utf-8"))
+        for p, x in zip(items, data["items"]):
+            if manual.get(p["id"]):
+                x["vo"] = manual[p["id"]]
+    except Exception:
+        pass
     data["items"] = [{**x, "beats": [str(b).strip().rstrip(".") for b in x["beats"]]} for x in data["items"]]
     return data
 
@@ -362,15 +370,22 @@ def make_demo(cands, tmp, hook=None):
         ov = []
         header_png(i, n, words["name"], p.get("price"), tmp / f"h{i}.png")
         ov.append((tmp / f"h{i}.png", 0.0, length))
-        beats = [b for b in words["beats"] if str(b).strip()][:4]
-        step = length / max(1, len(beats))
-        for k, b in enumerate(beats):
-            caption_png(b, tmp / f"c{i}_{k}.png")
-            ov.append((tmp / f"c{i}_{k}.png", k * step, (k + 1) * step))
-            cues.append((t0 + k * step + 0.05, "tick"))
+        # on screen: the voice-over itself, piece by piece at speaking pace (subtitles for viewers, a prompter
+        # for whoever records the voice); without a voice-over text, the four short lines
+        pieces = chunks(words["vo"]) if words.get("vo") else [b for b in words["beats"] if str(b).strip()][:4]
+        weights = [len(c.split()) + 1.5 for c in pieces]
+        span = length - 0.4
+        t = 0.2
+        for k, (c, wgt) in enumerate(zip(pieces, weights)):
+            d = span * wgt / sum(weights)
+            caption_png(c, tmp / f"c{i}_{k}.png")
+            ov.append((tmp / f"c{i}_{k}.png", t, t + d))
+            t += d
+        if not words.get("vo"):
+            cues += [(t0 + a + 0.05, "tick") for _, a, _ in ov[1:]]
         if p.get("price"):
             price_png(p["price"], tmp / f"p{i}.png")
-            pa = step * max(1, len(beats) - 2)
+            pa = length * 0.45
             ov.append((tmp / f"p{i}.png", pa, length))
             cues.append((t0 + pa, "pop"))
         out = tmp / f"part{i}.mp4"
@@ -401,13 +416,26 @@ def make_demo(cands, tmp, hook=None):
     return out, items
 
 
+def chunks(text, max_words=6):
+    """The spoken text in short on-screen pieces, split at punctuation where possible."""
+    import re as _re
+    out = []
+    for sent in _re.split(r"(?<=[.!?,:;])\s+", str(text).strip()):
+        words = sent.split()
+        while words:
+            n = len(words) if len(words) <= max_words else (max_words if len(words) - max_words >= 3 else (len(words) + 1) // 2)
+            out.append(" ".join(words[:n]).rstrip(".,;:"))
+            words = words[n:]
+    return [c for c in out if c]
+
+
 def mmss(t):
     return f"{int(t) // 60}:{int(t) % 60:02d}"
 
 
 def narration(sc, lengths, intro, end):
     """The script for recording the voice over the video, with the time each part starts."""
-    lines = ["🎙️ תמלול לקריינות", "מקליטים בטיקטוק: עריכה ← קריינות (Voiceover). מתחילים כל קטע בזמן שלידו.", ""]
+    lines = ["🎙️ תמלול לקריינות", "בסרטון עצמו הכתוביות הן בדיוק הטקסט הזה, בקצב הדיבור: מקליטים בטיקטוק (קריינות / Voiceover) וקוראים מהמסך.", ""]
     t = 0.0
     lines += [f"[{mmss(t)}] פתיחה", sc.get("hook_vo") or sc.get("hook", ""), ""]
     t += intro
