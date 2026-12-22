@@ -90,10 +90,17 @@ def pick_pairs(cands, n, done, last_cats):
 
 
 # ---------- the words ----------
-def claude(prompt, max_tokens=1200, effort="medium"):
+def claude(prompt, max_tokens=1200, effort="medium", images=None):
+    """images: list of (label, jpeg bytes), placed before the prompt."""
+    import base64
     key = os.environ.get("ANTHROPIC_API_KEY")
+    content = []
+    for label, data in images or []:
+        content.append({"type": "text", "text": label})
+        content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(data).decode()}})
+    content.append({"type": "text", "text": prompt})
     body = json.dumps({"model": "claude-sonnet-5-5", "max_tokens": max_tokens, "output_config": {"effort": effort},
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
+                       "messages": [{"role": "user", "content": content}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
@@ -356,6 +363,12 @@ def make_demo(cands, tmp, hook=None):
     items = [x["p"] for x in prepared]
     images = [R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)) for p in items]
     sc = script(items, hook, [x["length"] for x in prepared])
+    for x, words in zip(prepared, sc["items"]):  # the voice-over, timed to what is on screen
+        timed = timed_voice(x, words["name"], tmp)
+        if timed:
+            words["timed"] = timed
+            words["vo"] = " ".join(l["text"] + "," for l in timed).rstrip(",") + "."
+    sc = proofread_timed(sc)
     hook = sc.get("hook") or R.split_title(items[0]["title"])[0]
     n = len(items)
     parts, cues, t0 = [], [], 0.0
@@ -372,15 +385,18 @@ def make_demo(cands, tmp, hook=None):
         ov.append((tmp / f"h{i}.png", 0.0, length))
         # on screen: the voice-over itself, piece by piece at speaking pace (subtitles for viewers, a prompter
         # for whoever records the voice); without a voice-over text, the four short lines
-        pieces = chunks(words["vo"]) if words.get("vo") else [b for b in words["beats"] if str(b).strip()][:4]
-        weights = [len(c.split()) + 1.5 for c in pieces]
-        span = length - 0.4
-        t = 0.2
-        for k, (c, wgt) in enumerate(zip(pieces, weights)):
-            d = span * wgt / sum(weights)
-            caption_png(c, tmp / f"c{i}_{k}.png")
-            ov.append((tmp / f"c{i}_{k}.png", t, t + d))
-            t += d
+        timed = words.get("timed")
+        if not timed:
+            pieces = chunks(words["vo"]) if words.get("vo") else [b for b in words["beats"] if str(b).strip()][:4]
+            weights = [len(c.split()) + 1.5 for c in pieces]
+            t, timed = 0.2, []
+            for c, wgt in zip(pieces, weights):
+                timed.append({"t": t, "text": c})
+                t += (length - 0.4) * wgt / sum(weights)
+        for k, line in enumerate(timed):
+            end = timed[k + 1]["t"] if k + 1 < len(timed) else length - 0.1
+            caption_png(line["text"], tmp / f"c{i}_{k}.png")
+            ov.append((tmp / f"c{i}_{k}.png", line["t"], end))
         if not words.get("vo"):
             cues += [(t0 + a + 0.05, "tick") for _, a, _ in ov[1:]]
         if p.get("price"):
@@ -429,6 +445,84 @@ def chunks(text, max_words=6):
     return [c for c in out if c]
 
 
+def watch(x, tmp, step=1.5):
+    """Frames of the part we use, on our own timeline (t=0 is where the product appears)."""
+    frames, t = [], 0.3
+    while t < x["length"] - 0.2:
+        img = tmp / "watch.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{x['start'] + t * x['speed']:.2f}", "-i", str(x["src"]),
+                        "-frames:v", "1", "-vf", "crop=iw:ih*0.9:0:0,scale=448:-2", "-q:v", "5", str(img)], capture_output=True)
+        if img.exists():
+            frames.append((t, img.read_bytes()))
+        t += step
+    return frames
+
+
+def timed_voice(x, name, tmp):
+    """Claude watches the part and writes the voice-over line by line, each line timed to what is on screen."""
+    p, L = x["p"], x["length"]
+    frames = watch(x, tmp)
+    if not frames or not os.environ.get("ANTHROPIC_API_KEY"):
+        return None
+    prompt = f"""לפניך תמונות מקטע וידאו של {L:.0f} שניות שמציג מוצר בשימוש (מהסרטון של המוכר). ליד כל תמונה מופיע הרגע שלה בשניות.
+המוצר: {p['title']} (על המסך: "{name}")
+תקציר: {p.get('short', '')}
+יתרונות: {'; '.join(p.get('pros') or [])}
+תיאור: {str(p.get('desc', ''))[:400]}
+
+כתוב קריינות בעברית שבעל הערוץ יקריא בקולו מעל הקטע, ותופיע גם ככתוביות. העיקרון: מה שאומרים הוא מה שרואים באותו רגע.
+כשרואים שהבקבוק מרסס – אומרים שהוא מרסס; כשרואים שהוא שופך – אומרים שהוא שופך; כשרואים שחותכים צ'יפס – מציינים את זה.
+- חלק את הקריינות לשורות קצרות של 3 עד 7 מילים. לכל שורה "t" – השנייה שבה היא מתחילה, לפי התמונה שהיא מתארת.
+- קצב דיבור רגוע: בין תחילת שורה לתחילת הבאה לפחות (מספר המילים בשורה ÷ 2.5) שניות. בסך הכול כ־{int(L * 2.1)} מילים.
+- השורה הראשונה ב־t=0.2 ומציגה את המוצר או את הבעיה שהוא פותר; האחרונה מתחילה לפחות 1.5 שניות לפני {L:.1f}.
+- תאר רק מה שבאמת רואים או מה שכתוב בתיאור. בלי מחיר (הוא מופיע על המסך). פנייה לצופים ברבים, בגוף ראשון של מי שמדבר.
+- אם יש בתמונות טקסט בשפה זרה, אל תתרגם אותו מילה במילה; תאר את מה שקורה.
+
+{HEBREW_RULES}
+
+החזר JSON בלבד: {{"lines": [{{"t": 0.2, "text": "..."}}, ...]}}"""
+    try:
+        data = claude(prompt, max_tokens=1500, images=[(f"t={t:.1f}s", b) for t, b in frames])
+        lines = sorted(({"t": float(l["t"]), "text": str(l["text"]).strip().rstrip(".")} for l in data["lines"] if str(l.get("text", "")).strip()),
+                       key=lambda l: l["t"])
+        return fit_times(lines, L) if lines else None
+    except Exception as e:
+        print("timed voice failed:", p["id"], e)
+        return None
+
+
+def fit_times(lines, L):
+    """Keep the lines in order, inside the part, and each long enough to say."""
+    out, t = [], 0.2
+    for l in lines:
+        start = max(t, min(l["t"], L - 1.0))
+        out.append({"t": round(start, 2), "text": l["text"]})
+        t = start + max(1.0, len(l["text"].split()) / 2.8)
+    return [l for l in out if l["t"] < L - 0.6]
+
+
+def proofread_timed(sc):
+    timed = [(i, k, l["text"]) for i, x in enumerate(sc["items"]) for k, l in enumerate(x.get("timed") or [])]
+    if not timed or not os.environ.get("ANTHROPIC_API_KEY"):
+        return sc
+    try:
+        fixed = claude(f"""אתה עורך לשון ומגיה עברית. אלה שורות קריינות קצרות לסרטון טיקטוק (כל שורה מוקראת ומופיעה ככתובית).
+תקן דקדוק, ה' הידיעה, מילות יחס, התאמת מין ומספר וניסוח לא טבעי. אל תשנה את המשמעות, אל תאחד ואל תפצל שורות,
+ושמור על אורך דומה (עד 7 מילים). שורה תקינה – השאר כמו שהיא.
+
+{HEBREW_RULES}
+
+{json.dumps([t for _, _, t in timed], ensure_ascii=False)}
+
+החזר JSON בלבד: {{"lines": ["...", ...]}} באותו מספר שורות ובאותו סדר.""")
+        if len(fixed["lines"]) == len(timed):
+            for (i, k, _), new in zip(timed, fixed["lines"]):
+                sc["items"][i]["timed"][k]["text"] = str(new).strip().rstrip(".")
+    except Exception as e:
+        print("proofreading timed lines failed:", e)
+    return sc
+
+
 def mmss(t):
     return f"{int(t) // 60}:{int(t) % 60:02d}"
 
@@ -440,7 +534,12 @@ def narration(sc, lengths, intro, end):
     lines += [f"[{mmss(t)}] פתיחה", sc.get("hook_vo") or sc.get("hook", ""), ""]
     t += intro
     for i, (x, L) in enumerate(zip(sc["items"], lengths), 1):
-        lines += [f"[{mmss(t)}] מוצר {i}: {x['name']}", x.get("vo") or " ".join(x["beats"]), ""]
+        lines.append(f"מוצר {i}: {x['name']}")
+        if x.get("timed"):
+            lines += [f"[{mmss(t + l['t'])}] {l['text']}" for l in x["timed"]]
+        else:
+            lines += [f"[{mmss(t)}]", x.get("vo") or " ".join(x["beats"])]
+        lines.append("")
         t += L
     lines += [f"[{mmss(t)}] סיום", sc.get("outro_vo") or "עקבו לעוד מציאות, וכל הקישורים באתר שווה"]
     return "\n".join(lines)
