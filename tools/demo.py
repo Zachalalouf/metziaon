@@ -32,7 +32,10 @@ ROOT, OUT = R.ROOT, R.OUT
 W, H, FPS = R.W, R.H, R.FPS
 GREEN, YELLOW, INK, WHITE = R.GREEN, R.YELLOW, R.INK, R.WHITE
 SAFE_TOP, SAFE_BOTTOM, SAFE_L, SAFE_R, SAFE_CX = R.SAFE_TOP, R.SAFE_BOTTOM, R.SAFE_L, R.SAFE_R, R.SAFE_CX
-VID_TOP, VID_BOTTOM = 330, 1150  # the product video sits here; the explaining lines under it
+# like the big product channels: only the product's name on screen, the explanation is in the voice.
+# SUBTITLES = True puts the spoken lines on screen as well (under a smaller video).
+SUBTITLES = False
+VID_TOP, VID_BOTTOM = (330, 1150) if SUBTITLES else (330, SAFE_BOTTOM - 30)
 CAP_TOP = 1180
 MAX_PER_PRODUCT, MIN_PER_PRODUCT = 10.0, 6.0
 PER_VIDEO = 5
@@ -274,7 +277,7 @@ def plan(dur):
     return start, speed, out_len
 
 
-def product_part(src, start, speed, length, overlays, out):
+def product_part(src, start, speed, length, overlays, out, aspect=1.0):
     """overlays: list of (png, t_from, t_to) on this part's own timeline."""
     args = ["-ss", f"{start:.2f}", "-t", f"{length * speed + 0.2:.2f}", "-i", str(src)]
     for png, _, _ in overlays:
@@ -283,7 +286,9 @@ def product_part(src, start, speed, length, overlays, out):
     f = [f"[0:v]setpts=(PTS-STARTPTS)/{speed},fps={FPS},crop=iw:ih*0.9:0:0,split[a][b]",
          f"[a]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},boxblur=8:2,"
          f"eq=brightness=-0.18:saturation=0.8,scale={W}:{H}[bg]",
-         f"[b]scale={fg_w}:{fg_h}:force_original_aspect_ratio=decrease[fg]",
+         # a wide video is shown taller, its sides trimmed a little (at most about a quarter of the width)
+         (f"[b]scale=-2:{min(fg_h, int(W / aspect * 1.33))},crop='min(iw,{W})':ih[fg]" if aspect > 1.05 and not SUBTITLES
+          else f"[b]scale={fg_w}:{fg_h}:force_original_aspect_ratio=decrease[fg]"),
          f"[bg][fg]overlay=(W-w)/2:{VID_TOP}+({fg_h}-h)/2[v0]"]
     last = "v0"
     for i, (_, a, b) in enumerate(overlays, 1):
@@ -351,7 +356,7 @@ def prepare(p, tmp):
     counts = cjk_counts(src, dur, tmp)
     start, chinese = best_window(counts, dur, length, speed, start)
     print(f"{p['id']}: {dur:.0f}s, part from {start:.1f}s, chinese per frame {chinese:.1f}")
-    return {"p": p, "src": src, "start": start, "speed": speed, "length": length, "chinese": chinese}
+    return {"p": p, "src": src, "start": start, "speed": speed, "length": length, "chinese": chinese, "aspect": w / max(1, h * 0.9)}
 
 
 def make_demo(cands, tmp, hook=None):
@@ -406,7 +411,7 @@ def make_demo(cands, tmp, hook=None):
             for c, wgt in zip(pieces, weights):
                 timed.append({"t": t, "text": c})
                 t += (length - 0.4) * wgt / sum(weights)
-        for k, line in enumerate(timed):
+        for k, line in enumerate(timed if SUBTITLES else []):
             end = timed[k + 1]["t"] if k + 1 < len(timed) else length - 0.1
             caption_png(line["text"], tmp / f"c{i}_{k}.png")
             ov.append((tmp / f"c{i}_{k}.png", line["t"], end))
@@ -418,7 +423,7 @@ def make_demo(cands, tmp, hook=None):
             ov.append((tmp / f"p{i}.png", pa, length))
             cues.append((t0 + pa, "pop"))
         out = tmp / f"part{i}.mp4"
-        product_part(x["src"], x["start"], x["speed"], length, ov, out)
+        product_part(x["src"], x["start"], x["speed"], length, ov, out, x.get("aspect", 1.0))
         parts.append(out)
         cues.append((t0, "whoosh"))
         t0 += length
@@ -584,20 +589,20 @@ def mmss(t):
 
 def narration(sc, lengths, intro, end):
     """The script for recording the voice over the video, with the time each part starts."""
-    lines = ["🎙️ תמלול לקריינות", "בסרטון עצמו הכתוביות הן בדיוק הטקסט הזה, בקצב הדיבור: מקליטים בטיקטוק (קריינות / Voiceover) וקוראים מהמסך.", ""]
+    lines = ["🎙️ תמלול לקריינות", "מקליטים בטיקטוק (קריינות / Voiceover). כשהשם של מוצר מופיע על המסך, מקריאים את המשפט שלו.", ""]
     t = 0.0
     lines += [f"[{mmss(t)}] פתיחה", sc.get("hook_vo") or sc.get("hook", ""), ""]
     t += intro
     for i, (x, L) in enumerate(zip(sc["items"], lengths), 1):
-        lines.append(f"מוצר {i}: {x['name']}")
+        lines.append(f"[{mmss(t)}] {i}. {x['name']}")
         if x.get("timed"):
-            lines += [f"[{mmss(t + l['t'])}] {l['text']}" for l in x["timed"]]
+            lines.append(" ".join(l["text"] for l in x["timed"]))
         else:
-            lines += [f"[{mmss(t)}]", x.get("vo") or " ".join(x["beats"])]
+            lines.append(x.get("vo") or " ".join(x["beats"]))
         lines.append("")
         t += L
-    lines.append("סיום")
-    lines += [f"[{mmss(t + a)}] {txt}" for a, txt in OUTRO]
+    lines.append(f"[{mmss(t)}] סיום")
+    lines.append(" ".join(txt + "." for _, txt in OUTRO))
     return "\n".join(lines)
 
 
