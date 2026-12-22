@@ -79,7 +79,26 @@ def with_videos(products):
     return out
 
 
-def scout(cat_id, keywords, products, want=7):
+def fits_theme(raws, theme):
+    """One small call: which of these really fit the video's theme and would make people want them."""
+    if not os.environ.get("ANTHROPIC_API_KEY") or not raws:
+        return raws
+    lines = "\n".join(f"{i}. {str(r.get('product_title', ''))[:110]}" for i, r in enumerate(raws))
+    try:
+        data = claude(f"""נושא הסרטון: "{theme}". אלה מוצרים מאליאקספרס (הכותרות באנגלית):
+{lines}
+
+בחר רק מוצרים שבאמת מתאימים לנושא, שקהל ישראלי רחב ירצה (לא נישה כמו אקווריום, לא קוסמטיקה מקצועית),
+ושונים זה מזה (לא שני מוצרים מאותו סוג). סדר מהמושך ביותר. החזר JSON בלבד: {{"ids": [מספרים]}}""", max_tokens=300, effort="low")
+        keep = [raws[int(i)] for i in data["ids"] if 0 <= int(i) < len(raws)]
+        print("fits theme:", len(keep), "of", len(raws))
+        return keep
+    except Exception as e:
+        print("theme filter failed:", e)
+        return raws
+
+
+def scout(cat_id, keywords, products, want=7, theme=""):
     """Trend products for a theme: AliExpress search sorted by sales in the last 30 days, only ones with a seller
     video and good ratings. New ones get a Hebrew page from the agent's writer and join the catalog (and the site)."""
     import run as A  # the agent
@@ -111,10 +130,11 @@ def scout(cat_id, keywords, products, want=7):
             r["_kw"] = kw
             raws.append(r)
         time.sleep(1.2)
-    # the best seller of each search first, then the rest by sales
     raws.sort(key=lambda r: -orders(r))
+    raws = fits_theme(raws[:30], theme or cat_id) or raws
+    # the best seller of each search first, then the rest by sales
     picked, used_kw = [], set()
-    for r in raws:
+    for r in raws:  # in the order chosen above, one per search first
         if r["_kw"] not in used_kw:
             picked.append(r)
             used_kw.add(r["_kw"])
@@ -732,7 +752,7 @@ def main():
     done = set(state.get("demo_done", []))
     if a.search:
         cat_id, kws = a.search.split("|", 1)
-        found = scout(cat_id.strip(), [k.strip() for k in kws.split(",") if k.strip()], products)
+        found = scout(cat_id.strip(), [k.strip() for k in kws.split(",") if k.strip()], products, theme=a.hook)
         (ROOT / "data/products.json").write_text(json.dumps(products, ensure_ascii=False, indent=1), "utf-8")
         groups = [found] if len(found) >= 3 else []
         if not groups:
