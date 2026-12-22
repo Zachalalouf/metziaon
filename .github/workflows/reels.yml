@@ -62,10 +62,10 @@ jobs:
             case "$REQ" in articles=*) ARTICLES="${REQ#articles=}";; count=*) COUNT="${REQ#count=}";; demo=*) DEMO="${REQ#demo=}";; esac
           fi
           if [ -n "$DEMO_IDS" ]; then
-            sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim > /dev/null 2>&1 || true
+            sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng > /dev/null 2>&1 || true
             python tools/demo.py --ids "$DEMO_IDS" --hook "$HOOK" --send
           elif [ "${DEMO:-0}" != "0" ]; then
-            sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim > /dev/null 2>&1 || true
+            sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng > /dev/null 2>&1 || true
             python tools/demo.py --count "$DEMO" --send
           elif [ -n "$ARTICLES" ]; then python tools/reels.py --articles "$ARTICLES" --pick 9 --send;
           elif [ -n "$IDS" ]; then python tools/reels.py --ids "$IDS" --send; else python tools/reels.py --pick "${COUNT:-2}" --send; fi

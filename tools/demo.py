@@ -32,6 +32,9 @@ ROOT, OUT = R.ROOT, R.OUT
 W, H, FPS = R.W, R.H, R.FPS
 GREEN, YELLOW, INK, WHITE = R.GREEN, R.YELLOW, R.INK, R.WHITE
 SAFE_TOP, SAFE_BOTTOM, SAFE_L, SAFE_R, SAFE_CX = R.SAFE_TOP, R.SAFE_BOTTOM, R.SAFE_L, R.SAFE_R, R.SAFE_CX
+# the seller's logo and captions usually sit at the edges and corners: trim them
+EDGE_CROP = "crop=iw*0.88:ih*0.80:iw*0.06:ih*0.07"
+
 # like the big product channels: only the product's name on screen, the explanation is in the voice.
 # SUBTITLES = True puts the spoken lines on screen as well (under a smaller video).
 SUBTITLES = False
@@ -118,7 +121,12 @@ HEBREW_RULES = """כללי עברית (חובה):
 - התאמה מלאה במין ובמספר (מנורה עובדת, מתקן עובד, כפפות רכות).
 - פנייה ברבים לקהל ("אתם"), באופן עקבי.
 - משפטים שלמים וברורים בלי הקשר. בלי קיצורים, בלי סלנג גס, בלי סימני קריאה כפולים, בלי אימוג'י.
-- שמות מוצרים בעברית פשוטה (אפשר מותג או מונח לועזי מוכר כמו LED או USB)."""
+- הכול בעברית שכל ישראלי מבין, בלי מונחים לועזיים כשיש מילה עברית מקובלת:
+  פאוורבנק ← מטען נייד; סמארט פלאג ← שקע חכם; היילייטר ← מרקר; גאדג'ט ← אביזר (בשורת פתיחה מותר "גאדג'טים");
+  ספליטר ← מפצל; הולדר ← מעמד; אורגנייזר ← מארגן. מותר רק מונחים שכולם אומרים: USB, LED, וייפיי, בלוטות'.
+- בלי שמות מותגים ובלי מספרי דגם או מפרט טכני (UGREEN, MT-79, 25000mAh, 100W). במקום מפרט – מה הוא נותן:
+  "מטען נייד חזק שטוען גם מחשב נייד", "מספיק לכמה טעינות מלאות של הטלפון".
+- שמות מוצרים בעברית פשוטה וקצרה."""
 
 
 def script(items, hook=None, lengths=None):
@@ -283,7 +291,7 @@ def product_part(src, start, speed, length, overlays, out, aspect=1.0):
     for png, _, _ in overlays:
         args += ["-loop", "1", "-t", f"{length:.2f}", "-i", str(png)]
     fg_w, fg_h = W, VID_BOTTOM - VID_TOP
-    f = [f"[0:v]setpts=(PTS-STARTPTS)/{speed},fps={FPS},crop=iw:ih*0.9:0:0,split[a][b]",
+    f = [f"[0:v]setpts=(PTS-STARTPTS)/{speed},fps={FPS},{EDGE_CROP},split[a][b]",
          f"[a]scale={W // 4}:{H // 4}:force_original_aspect_ratio=increase,crop={W // 4}:{H // 4},boxblur=8:2,"
          f"eq=brightness=-0.18:saturation=0.8,scale={W}:{H}[bg]",
          # a wide video is shown taller, its sides trimmed a little (at most about a quarter of the width)
@@ -319,9 +327,11 @@ def cjk_counts(src, dur, tmp, step=1.5):
     while t < dur - 0.2:
         img = tmp / "ocr.png"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(src), "-frames:v", "1",
-                        "-vf", "crop=iw:ih*0.9:0:0,scale=640:-2", str(img)], capture_output=True)
-        r = subprocess.run(["tesseract", str(img), "stdout", "-l", "chi_sim", "--psm", "11"], capture_output=True, text=True)
-        counts.append(sum(1 for ch in r.stdout if "\u4e00" <= ch <= "\u9fff"))
+                        "-vf", f"{EDGE_CROP},scale=640:-2", str(img)], capture_output=True)
+        r = subprocess.run(["tesseract", str(img), "stdout", "-l", "chi_sim+eng", "--psm", "11"], capture_output=True, text=True)
+        # Chinese characters, and Latin words (logos, captions); single stray letters do not count
+        latin = sum(len(w) for w in r.stdout.split() if len(w) >= 3 and w.isascii() and w.isalpha())
+        counts.append(sum(1 for ch in r.stdout if "\u4e00" <= ch <= "\u9fff") + latin * 0.5)
         t += step
     return counts
 
@@ -356,12 +366,12 @@ def prepare(p, tmp):
     counts = cjk_counts(src, dur, tmp)
     start, chinese = best_window(counts, dur, length, speed, start)
     print(f"{p['id']}: {dur:.0f}s, part from {start:.1f}s, chinese per frame {chinese:.1f}")
-    return {"p": p, "src": src, "start": start, "speed": speed, "length": length, "chinese": chinese, "aspect": w / max(1, h * 0.9)}
+    return {"p": p, "src": src, "start": start, "speed": speed, "length": length, "chinese": chinese, "aspect": w * 0.88 / max(1, h * 0.80)}
 
 
 def make_demo(cands, tmp, hook=None):
     prepared = [x for x in (prepare(p, tmp) for p in cands) if x]
-    prepared = [x for x in prepared if x["chinese"] < 12] or prepared  # skip videos full of Chinese writing
+    prepared = [x for x in prepared if x["chinese"] < 10] or prepared  # skip videos full of writing and logos
     prepared = sorted(prepared, key=lambda x: x["chinese"])[:PER_VIDEO]
     if len(prepared) < 3:
         raise RuntimeError("fewer than three usable videos")
@@ -469,7 +479,7 @@ def watch(x, tmp, step=1.5):
     while t < x["length"] - 0.2:
         img = tmp / "watch.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{x['start'] + t * x['speed']:.2f}", "-i", str(x["src"]),
-                        "-frames:v", "1", "-vf", "crop=iw:ih*0.9:0:0,scale=448:-2", "-q:v", "5", str(img)], capture_output=True)
+                        "-frames:v", "1", "-vf", f"{EDGE_CROP},scale=448:-2", "-q:v", "5", str(img)], capture_output=True)
         if img.exists():
             frames.append((t, img.read_bytes()))
         t += step
@@ -490,6 +500,8 @@ def timed_voice(x, name, tmp):
 
 כתוב קריינות בעברית שבעל הערוץ יקריא בקולו מעל הקטע, ותופיע גם ככתוביות, בסגנון של ערוצי המוצרים הגדולים:
 כל מוצר מקבל משפט אחד חזק, לכל היותר שניים: מה זה + מה מיוחד בו + מה זה נותן לכם.
+המטרה: שהצופה ירצה לקנות. לכן תמיד: הבעיה שהמוצר פותר או התועלת הממשית בחיים (חוסך זמן, כסף, מקום, בלגן, מאמץ),
+ולא תיאור יבש של מה רואים בסרטון.
 דוגמאות: "זה פח שמחליף לבד את השקית, וכשהוא מתמלא הוא אוטם אותה",
 "זאת ביצה אלקטרונית שעוזרת לדעת מתי להוציא את הביצה, רכה, בינונית או קשה, לפי הטעם שלכם",
 "אם נמאס לכם לחפש את המתג בחושך, המנורה הזאת נדלקת לבד כשאתם עוברים".
