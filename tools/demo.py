@@ -492,6 +492,7 @@ def timed_voice(x, name, tmp):
 - חלק את המשפט לשורות כתוביות של 3 עד 7 מילים, לכל שורה "t" – השנייה שבה היא מתחילה, ככל האפשר בזמן שרואים את מה שהיא מתארת.
 - בסך הכול כ־{int(L * 2.3)} מילים. השורה הראשונה ב־t=0.2. בין תחילת שורה לתחילת הבאה לפחות (מספר המילים ÷ 2.7) שניות.
   השורה האחרונה מתחילה לפחות 1.5 שניות לפני {L:.1f}.
+- המשפט שלם ומובן עד סופו. כל מוצר צריך להתאים לשורת הפתיחה של הסרטון.
 - בלי תיאור של כל תנועה, בלי מילוי, בלי מחיר (הוא מופיע על המסך). רק מה שבאמת רואים או מה שכתוב בתיאור. פנייה לצופים ברבים.
 - אם יש בתמונות טקסט בשפה זרה, אל תתרגם אותו מילה במילה.
 
@@ -514,7 +515,7 @@ def fit_times(lines, L):
     for l in lines:
         start = max(t, min(l["t"], L - 1.0))
         out.append({"t": round(start, 2), "text": l["text"]})
-        t = start + max(1.0, len(l["text"].split()) / 2.7)
+        t = start + max(1.6, len(l["text"].split()) / 2.5)
     return [l for l in out if l["t"] < L - 0.6]
 
 
@@ -522,10 +523,12 @@ def proofread_timed(sc):
     timed = [(i, k, l["text"]) for i, x in enumerate(sc["items"]) if not x.get("manual") for k, l in enumerate(x.get("timed") or [])]
     if not timed or not os.environ.get("ANTHROPIC_API_KEY"):
         return sc
-    try:
+    for attempt in range(2):
+      try:
         fixed = claude(f"""אתה עורך לשון ומגיה עברית. אלה שורות קריינות קצרות לסרטון טיקטוק (כל שורה מוקראת ומופיעה ככתובית).
 תקן דקדוק, ה' הידיעה, מילות יחס, התאמת מין ומספר וניסוח לא טבעי. אל תשנה את המשמעות, אל תאחד ואל תפצל שורות,
 ושמור על אורך דומה (עד 7 מילים). שורה תקינה – השאר כמו שהיא.
+כל משפט חייב להיות שלם ומובן (לא "הוא מזמין אתכם ואת הילדים" בלי להשלים למה). בלי מירכאות כפולות בתוך השורות.
 
 {HEBREW_RULES}
 
@@ -535,7 +538,8 @@ def proofread_timed(sc):
         if len(fixed["lines"]) == len(timed):
             for (i, k, _), new in zip(timed, fixed["lines"]):
                 sc["items"][i]["timed"][k]["text"] = str(new).strip().rstrip(".")
-    except Exception as e:
+            break
+      except Exception as e:
         print("proofreading timed lines failed:", e)
     return sc
 
