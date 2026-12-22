@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.parse
 import urllib.request
 import uuid
 from pathlib import Path
@@ -620,6 +621,19 @@ def send_telegram(path, text, chat):
             return json.loads(r.read()).get("ok", False)
     except Exception as e:
         print("telegram send failed:", e)
+        return False
+
+
+def send_text(text, chat):
+    token = os.environ.get("TELEGRAM_TOKEN") or os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not (token and chat):
+        return False
+    body = urllib.parse.urlencode({"chat_id": str(chat), "text": text[:4000]}).encode()
+    try:
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data=body, timeout=30) as r:
+            return json.loads(r.read()).get("ok", False)
+    except Exception as e:
+        print("telegram text failed:", e)
         return False
 
 

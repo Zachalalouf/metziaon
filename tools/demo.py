@@ -110,7 +110,7 @@ HEBREW_RULES = """כללי עברית (חובה):
 - שמות מוצרים בעברית פשוטה (אפשר מותג או מונח לועזי מוכר כמו LED או USB)."""
 
 
-def script(items, hook=None):
+def script(items, hook=None, lengths=None):
     """Two Claude calls: write (an opening line; per product a short name and four beats), then proofread the Hebrew."""
     fallback = {"hook": "", "items": [{"name": p["title"], "beats": [x for x in [p.get("short")] + (p.get("pros") or []) if x][:4]} for p in items]}
     if not os.environ.get("ANTHROPIC_API_KEY"):
@@ -125,6 +125,11 @@ def script(items, hook=None):
 {desc}
 
 כתוב:
+0. טקסט לקריינות: בעל הערוץ יקריא אותו בקולו מעל הסרטון, בקצב רגוע של כ־2.3 מילים בשנייה.
+   "hook_vo" – מה שהוא אומר ב־3 שניות הפתיחה (5 עד 7 מילים, אפשר כמו שורת הפתיחה או קרוב אליה).
+   לכל מוצר "vo" – קטע דיבור רציף וטבעי, בגוף ראשון ובפנייה לצופים ("תראו את זה", "אני אוהב ש..."),
+   שמסביר את הבעיה, מה המוצר עושה ולמה כדאי לקנות. אורך: {VO_WORDS}. בלי מחיר (הוא מופיע על המסך).
+   "outro_vo" – סיום של כ־6 מילים שמזמין לעקוב ולהיכנס לאתר שווה.
 1. "hook": שורת פתיחה שעוצרת גלילה. היא חייבת להתאים לכל המוצרים יחד (לא רק לראשון), ולא לסתור את מה שמוצג:
    אם מוכרים כלים למטבח, לא כותבים "המטבח מלא בכלים מיותרים". 3 עד 7 מילים, נוגעת בבעיה או ברצון מוכר.
    טובות: "אין לכם מקום לכלום בבית?", "הילדים משתעממים בנסיעות?", "מחפשים את המתג בחושך?".
@@ -135,9 +140,11 @@ def script(items, hook=None):
 
 {HEBREW_RULES}
 
-החזר JSON בלבד: {{"hook": "...", "items": [{{"name": "...", "beats": ["...", "...", "...", "..."]}}]}}"""
+החזר JSON בלבד: {{"hook": "...", "hook_vo": "...", "items": [{{"name": "...", "beats": ["...", "...", "...", "..."], "vo": "..."}}], "outro_vo": "..."}}"""
+    words = [max(18, int(L * 2.2)) for L in (lengths or [18.0] * len(items))]
+    prompt = prompt.replace("{VO_WORDS}", ", ".join(f"מוצר {i}: כ־{w} מילים" for i, w in enumerate(words, 1)))
     try:
-        data = claude(prompt)
+        data = claude(prompt, max_tokens=2000)
         assert len(data["items"]) == len(items) and all(len(x["beats"]) >= 3 for x in data["items"])
     except Exception as e:
         print("script failed:", e)
@@ -146,6 +153,7 @@ def script(items, hook=None):
         fixed = claude(f"""אתה עורך לשון ומגיה עברית. לפניך טקסטים שיופיעו על המסך בסרטון טיקטוק.
 תקן כל שגיאה: דקדוק, ה' הידיעה, מילות יחס, התאמת מין ומספר, ניסוח לא טבעי או מתורגם, וחוסר בהירות.
 אל תשנה את המשמעות ואל תאריך: כל שורה נשארת עד 9 מילים, השמות עד 5 מילים, שורת הפתיחה עד 7 מילים.
+בטקסטי הקריינות (hook_vo, vo, outro_vo) שמור על אותו אורך בערך, ודאג שיישמעו טבעיים כשקוראים אותם בקול.
 אם שורה כבר תקינה וטבעית, השאר אותה כמו שהיא.
 
 {HEBREW_RULES}
@@ -339,7 +347,7 @@ def make_demo(cands, tmp, hook=None):
     prepared.sort(key=lambda x: cands.index(x["p"]))
     items = [x["p"] for x in prepared]
     images = [R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)) for p in items]
-    sc = script(items, hook)
+    sc = script(items, hook, [x["length"] for x in prepared])
     hook = sc.get("hook") or R.split_title(items[0]["title"])[0]
     n = len(items)
     parts, cues, t0 = [], [], 0.0
@@ -389,7 +397,25 @@ def make_demo(cands, tmp, hook=None):
              "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(out))
     cover.save(OUT / f"{vid}-cover.jpg", quality=92)
     (OUT / f"{vid}.txt").write_text(demo_caption(items, sc, hook), "utf-8")
+    (OUT / f"{vid}-vo.txt").write_text(narration(sc, [x["length"] for x in prepared], dur_h, dur_end), "utf-8")
     return out, items
+
+
+def mmss(t):
+    return f"{int(t) // 60}:{int(t) % 60:02d}"
+
+
+def narration(sc, lengths, intro, end):
+    """The script for recording the voice over the video, with the time each part starts."""
+    lines = ["🎙️ תמלול לקריינות", "מקליטים בטיקטוק: עריכה ← קריינות (Voiceover). מתחילים כל קטע בזמן שלידו.", ""]
+    t = 0.0
+    lines += [f"[{mmss(t)}] פתיחה", sc.get("hook_vo") or sc.get("hook", ""), ""]
+    t += intro
+    for i, (x, L) in enumerate(zip(sc["items"], lengths), 1):
+        lines += [f"[{mmss(t)}] מוצר {i}: {x['name']}", x.get("vo") or " ".join(x["beats"]), ""]
+        t += L
+    lines += [f"[{mmss(t)}] סיום", sc.get("outro_vo") or "עקבו לעוד מציאות, וכל הקישורים באתר שווה"]
+    return "\n".join(lines)
 
 
 def demo_caption(items, sc, hook):
@@ -433,6 +459,9 @@ def main():
             state.setdefault("demo_cats", []).append(items[0]["cat"])
             if a.send and chat:
                 print("sent to telegram:", R.send_telegram(out, out.with_suffix(".txt").read_text("utf-8"), chat))
+                vo = out.with_name(out.stem + "-vo.txt")
+                if vo.exists():
+                    R.send_text(vo.read_text("utf-8"), chat)
         except Exception as e:
             print("demo failed:", [p["id"] for p in items], e)
         finally:
