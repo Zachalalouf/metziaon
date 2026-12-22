@@ -195,12 +195,18 @@ def scene_hook(hook, images, n, dur=2.5):
     ty = SAFE_TOP + 30
     tag_y = ty + title.height + 40
     grid_top = tag_y + tag.height // 2 + 50
-    cell = min(420, (SAFE_BOTTOM - grid_top - 40) // 2, (SAFE_R - SAFE_L - 26) // 2)
-    cards = [square_card(im, cell) for im in images[:4]]
     gap = 26
-    centers = [(SAFE_CX + (cell + gap) / 2 * (1 if i % 2 == 0 else -1), grid_top + cell / 2 + (i // 2) * (cell + gap)) for i in range(len(cards))]
-    if len(cards) == 3:  # the third one in the middle of the second row
-        centers[2] = (SAFE_CX, centers[2][1])
+    k = min(len(images), 6)
+    cols = 2 if k <= 4 else 3
+    rows = (k + cols - 1) // cols
+    cell = min(420, (SAFE_BOTTOM - grid_top - 40 - gap * (rows - 1)) // rows, (SAFE_R - SAFE_L - gap * (cols - 1)) // cols)
+    cards = [square_card(im, cell) for im in images[:k]]
+    centers = []
+    for i in range(k):  # right to left, rows centered (a short last row sits in the middle)
+        r, c = divmod(i, cols)
+        in_row = min(cols, k - r * cols)
+        x = SAFE_CX + ((in_row - 1) / 2 - c) * (cell + gap)
+        centers.append((x, grid_top + cell / 2 + r * (cell + gap)))
 
     def draw(t):
         fr = pan(bg, t, dur, 1, 0)

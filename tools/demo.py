@@ -34,8 +34,8 @@ GREEN, YELLOW, INK, WHITE = R.GREEN, R.YELLOW, R.INK, R.WHITE
 SAFE_TOP, SAFE_BOTTOM, SAFE_L, SAFE_R, SAFE_CX = R.SAFE_TOP, R.SAFE_BOTTOM, R.SAFE_L, R.SAFE_R, R.SAFE_CX
 VID_TOP, VID_BOTTOM = 330, 1150  # the product video sits here; the explaining lines under it
 CAP_TOP = 1180
-MAX_PER_PRODUCT, MIN_PER_PRODUCT = 18.0, 9.0
-PER_VIDEO = 3
+MAX_PER_PRODUCT, MIN_PER_PRODUCT = 10.0, 6.0
+PER_VIDEO = 5
 
 
 # ---------- which products ----------
@@ -79,14 +79,14 @@ def pick_pairs(cands, n, done, last_cats):
         if p["id"] not in done:
             by_cat.setdefault(p["cat"], []).append(p)
     score = lambda p: (p.get("orders") or 0) ** 0.5 * (p.get("rating") or 90)
-    cats = sorted((c for c, ps in by_cat.items() if len(ps) >= PER_VIDEO), key=lambda c: (c in last_cats, -max(map(score, by_cat[c]))))
+    cats = sorted((c for c, ps in by_cat.items() if len(ps) >= 4), key=lambda c: (c in last_cats, -max(map(score, by_cat[c]))))
     out = []
     for c in cats:
         if len(out) >= n:
             break
         ps = sorted(by_cat[c], key=lambda p: -score(p))
-        if len(ps) >= 2:
-            out.append(ps[:PER_VIDEO + 2])  # a spare or two, in case a video is unusable
+        if len(ps) >= 3:
+            out.append(ps[:PER_VIDEO + 3])  # a spare or two, in case a video is unusable
     return out
 
 
@@ -127,7 +127,7 @@ def script(items, hook=None, lengths=None):
                        f"חסרונות: {'; '.join(p.get('cons') or [])}\nתיאור: {str(p.get('desc', ''))[:500]}\nמחיר: ₪{p.get('price')}"
                        for i, p in enumerate(items, 1))
     prompt = f"""אתה קופירייטר ישראלי שכותב לטיקטוק. אנחנו עורכים סרטון של כדקה שמראה {len(items)} מוצרים בשימוש
-(הסרטונים המקוריים של המוכרים), כ־18 שניות לכל מוצר, ועל המסך מופיעות שורות קצרות בעברית.
+(הסרטונים המקוריים של המוכרים), כ־10 שניות לכל מוצר, ועל המסך מופיעות שורות קצרות בעברית.
 הסרטון נפתח ב־3 שניות שבהן רואים את תמונות כל המוצרים ואת שורת הפתיחה.
 
 {desc}
@@ -149,7 +149,7 @@ def script(items, hook=None, lengths=None):
 {HEBREW_RULES}
 
 החזר JSON בלבד: {{"hook": "...", "hook_vo": "...", "items": [{{"name": "...", "beats": ["...", "...", "...", "..."], "vo": "..."}}], "outro_vo": "..."}}"""
-    words = [max(18, int(L * 2.2)) for L in (lengths or [18.0] * len(items))]
+    words = [max(14, int(L * 2.3)) for L in (lengths or [10.0] * len(items))]
     prompt = prompt.replace("{VO_WORDS}", ", ".join(f"מוצר {i}: כ־{w} מילים" for i, w in enumerate(words, 1)))
     try:
         data = claude(prompt, max_tokens=2000)
@@ -358,8 +358,8 @@ def make_demo(cands, tmp, hook=None):
     prepared = [x for x in (prepare(p, tmp) for p in cands) if x]
     prepared = [x for x in prepared if x["chinese"] < 12] or prepared  # skip videos full of Chinese writing
     prepared = sorted(prepared, key=lambda x: x["chinese"])[:PER_VIDEO]
-    if len(prepared) < 2:
-        raise RuntimeError("fewer than two usable videos")
+    if len(prepared) < 3:
+        raise RuntimeError("fewer than three usable videos")
     prepared.sort(key=lambda x: cands.index(x["p"]))
     items = [x["p"] for x in prepared]
     images = [R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)) for p in items]
@@ -483,22 +483,17 @@ def timed_voice(x, name, tmp):
 יתרונות: {'; '.join(p.get('pros') or [])}
 תיאור: {str(p.get('desc', ''))[:400]}
 
-כתוב קריינות בעברית שבעל הערוץ יקריא בקולו מעל הקטע, ותופיע גם ככתוביות, בסגנון של ערוצי מוצרים מצליחים:
-1. שורת הפתיחה (ב־t=0.2) מסכמת את המוצר במשפט אחד: "זה / זאת / אלה" + מה זה + הדבר שהכי מיוחד בו או למה הוא טוב.
-   עד 11 מילים. דוגמאות: "זה מכשיר לבדיקת סוכר שעובד בלי סוללות, על טעינה סולארית",
-   "זאת ביצה אלקטרונית שעוזרת לדעת מתי להוציא את הביצה", "זה בקבוק שמן 2 ב־1, שגם שופך וגם מרסס".
-2. אחר כך: איך משתמשים בו ומה מקבלים, בשורות של 3 עד 8 מילים, כל אחת בזמן שבו רואים את הפעולה שהיא מתארת
-   (כשרואים שהבקבוק מרסס – אומרים שהוא מרסס; כשרואים שחותכים צ'יפס – מציינים את זה).
-   דיבור רציף ומשכנע, כמו חבר שמראה מציאה: "שמים אותה בסיר עם הביצים", "ועוקבים אחרי הצבע".
-3. השורה האחרונה: למה כדאי לקנות, או התוצאה ("רכה, בינונית או קשה – בדיוק לפי הטעם שלכם").
-סגנון (כמו ערוצי המוצרים הגדולים): כל משפט = מה זה + מה מיוחד בו + מה זה נותן לך ("...כך ש...", "...ככה ש...").
-פתיחות מגוונות: "זה...", "אם נמאס לכם מ... – זה...", "במקום ל... – הנה...". מעבר שמגביר עניין: "אבל זה לא הכול:".
-בלי מילוי ובלי תיאור טכני של כל תנועה: כל שורה צריכה לגרום לרצות את המוצר.
-- לכל שורה "t" – השנייה שבה היא מתחילה. בין תחילת שורה לתחילת הבאה לפחות (מספר המילים ÷ 2.6) שניות.
-  בסך הכול כ־{int(L * 2.2)} מילים. השורה האחרונה מתחילה לפחות 1.8 שניות לפני {L:.1f}.
-- דלג על פעולות שוליות שלא מוכרות את המוצר (ניגוב, הנחה על השולחן).
-- רק מה שבאמת רואים או מה שכתוב בתיאור. בלי מחיר (הוא מופיע על המסך). פנייה לצופים ברבים.
-- אם יש בתמונות טקסט בשפה זרה, אל תתרגם אותו מילה במילה; תאר את מה שקורה.
+כתוב קריינות בעברית שבעל הערוץ יקריא בקולו מעל הקטע, ותופיע גם ככתוביות, בסגנון של ערוצי המוצרים הגדולים:
+כל מוצר מקבל משפט אחד חזק, לכל היותר שניים: מה זה + מה מיוחד בו + מה זה נותן לכם.
+דוגמאות: "זה פח שמחליף לבד את השקית, וכשהוא מתמלא הוא אוטם אותה",
+"זאת ביצה אלקטרונית שעוזרת לדעת מתי להוציא את הביצה, רכה, בינונית או קשה, לפי הטעם שלכם",
+"אם נמאס לכם לחפש את המתג בחושך, המנורה הזאת נדלקת לבד כשאתם עוברים".
+פתיחות מגוונות: "זה...", "זאת...", "אם נמאס לכם מ... – ...", "במקום ל... – ...".
+- חלק את המשפט לשורות כתוביות של 3 עד 7 מילים, לכל שורה "t" – השנייה שבה היא מתחילה, ככל האפשר בזמן שרואים את מה שהיא מתארת.
+- בסך הכול כ־{int(L * 2.3)} מילים. השורה הראשונה ב־t=0.2. בין תחילת שורה לתחילת הבאה לפחות (מספר המילים ÷ 2.7) שניות.
+  השורה האחרונה מתחילה לפחות 1.5 שניות לפני {L:.1f}.
+- בלי תיאור של כל תנועה, בלי מילוי, בלי מחיר (הוא מופיע על המסך). רק מה שבאמת רואים או מה שכתוב בתיאור. פנייה לצופים ברבים.
+- אם יש בתמונות טקסט בשפה זרה, אל תתרגם אותו מילה במילה.
 
 {HEBREW_RULES}
 
