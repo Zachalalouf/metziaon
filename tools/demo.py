@@ -90,10 +90,10 @@ def scout(cat_id, keywords, products, want=7):
     ali = Ali()
     have = {p.get("ali_id"): p for p in products if not p.get("hidden")}
     raws, seen = [], set()
-    for kw in keywords:
+    for kw, page in [(k, pg) for k in keywords for pg in (1, 2)]:
         for attempt in range(6):
             try:
-                found = ali.search(kw, max_price_ils=q["max_price_ils"], page=1)
+                found = ali.search(kw, max_price_ils=q["max_price_ils"], page=page)
                 break
             except Exception as e:
                 if "ApiCallLimit" not in str(e):
@@ -105,7 +105,7 @@ def scout(cat_id, keywords, products, want=7):
             pid = str(r.get("product_id"))
             if pid in seen or not r.get("product_video_url") or blocked.search(str(r.get("product_title", "")).lower()):
                 continue
-            if orders(r) < q["min_orders"] or rating(r) < q["min_rating_percent"]:
+            if orders(r) < 100 or rating(r) < 90:  # sales in the last 30 days: 100+ is a real trend
                 continue
             seen.add(pid)
             r["_kw"] = kw
