@@ -10,6 +10,7 @@ trending sound is added in the app. Text stays inside the TikTok / Reels safe ar
 """
 import argparse
 import json
+import math
 import os
 import random
 import shutil
@@ -363,7 +364,16 @@ def make_demo(cands, tmp, hook=None):
     items = [x["p"] for x in prepared]
     images = [R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)) for p in items]
     sc = script(items, hook, [x["length"] for x in prepared])
+    try:  # lines written by hand: {"<product id>": [{"t": 0.2, "text": "..."}, ...]} in data/voice.json
+        manual = json.loads((ROOT / "data" / "voice.json").read_text("utf-8"))
+    except Exception:
+        manual = {}
     for x, words in zip(prepared, sc["items"]):  # the voice-over, timed to what is on screen
+        m = manual.get(x["p"]["id"])
+        if isinstance(m, list) and m:
+            words["timed"] = fit_times([{"t": float(l["t"]), "text": l["text"]} for l in m], x["length"])
+            words["manual"] = True
+            continue
         timed = timed_voice(x, words["name"], tmp)
         if timed:
             words["timed"] = timed
@@ -409,7 +419,7 @@ def make_demo(cands, tmp, hook=None):
         parts.append(out)
         cues.append((t0, "whoosh"))
         t0 += length
-    dur_end, draw_end, end_cues = M.scene_end(images, n)
+    dur_end, draw_end, end_cues = scene_outro(images)
     frames_part(draw_end, dur_end, tmp / "end.mp4")
     parts.append(tmp / "end.mp4")
     cues += [(t0 + t, k) for t, k in end_cues]
@@ -504,7 +514,7 @@ def fit_times(lines, L):
 
 
 def proofread_timed(sc):
-    timed = [(i, k, l["text"]) for i, x in enumerate(sc["items"]) for k, l in enumerate(x.get("timed") or [])]
+    timed = [(i, k, l["text"]) for i, x in enumerate(sc["items"]) if not x.get("manual") for k, l in enumerate(x.get("timed") or [])]
     if not timed or not os.environ.get("ANTHROPIC_API_KEY"):
         return sc
     try:
@@ -525,6 +535,40 @@ def proofread_timed(sc):
     return sc
 
 
+# the closing words, said and shown the same way in every video
+OUTRO = [(0.2, "הלינק למוצרים נמצא באתר שלנו"), (2.5, "הקישור בתגובה הראשונה"), (4.3, "ומוזמנים לעקוב לעוד מוצרים שווים")]
+
+
+def scene_outro(images):
+    """The closing card: each closing line appears when it is said and stays; the site address underneath."""
+    dur = OUTRO[-1][0] + 2.6
+    bg = M.green_bg(7)
+    fan = [M.square_card(im, 280).rotate((-10, 0, 10)[i], expand=True, resample=Image.BICUBIC) for i, im in enumerate(images[:3])]
+    f = R.font("disp", 62)
+    texts = [M.text_sprite(R.wrap(txt, f, SAFE_R - SAFE_L, 2), f, WHITE, SAFE_R - SAFE_L + 40, shadow=(0, 0, 0, 90)) for _, txt in OUTRO]
+    site = M.pill(R.SITE, R.font("bold", 52), YELLOW, INK, h=104)
+    fan_y = SAFE_TOP + 170
+    y = fan_y + 230
+    ys = []
+    for t in texts:
+        ys.append(y + t.height / 2)
+        y += t.height + 24
+    site_y = min(y + 70, SAFE_BOTTOM - 60)
+
+    def draw(t):
+        fr = M.pan(bg, t, dur, -1, 1)
+        for i, c in enumerate(fan):
+            k = M.prog(t, i * 0.06, 0.34)
+            fr_y = fan_y + (40, 0, 40)[i] + (1 - M.out_back(k, 1.5)) * -400
+            M.put(fr, c, SAFE_CX + (-220, 0, 220)[i], fr_y, 1, M.clamp(k * 3))
+        for (a, _), spr, cy in zip(OUTRO, texts, ys):
+            M.put(fr, spr, SAFE_CX, cy, M.out_back(M.prog(t, a, 0.3)))
+        pulse = 1 + 0.04 * math.sin(max(0, t - 1) * 6)
+        M.put(fr, site, SAFE_CX, site_y, pulse * M.out_back(M.prog(t, 0.4, 0.3)))
+        return fr
+    return dur, draw, [(0.0, "whoosh")] + [(a, "pop") for a, _ in OUTRO]
+
+
 def mmss(t):
     return f"{int(t) // 60}:{int(t) % 60:02d}"
 
@@ -543,7 +587,8 @@ def narration(sc, lengths, intro, end):
             lines += [f"[{mmss(t)}]", x.get("vo") or " ".join(x["beats"])]
         lines.append("")
         t += L
-    lines += [f"[{mmss(t)}] סיום", sc.get("outro_vo") or "עקבו לעוד מציאות, וכל הקישורים באתר שווה"]
+    lines.append("סיום")
+    lines += [f"[{mmss(t + a)}] {txt}" for a, txt in OUTRO]
     return "\n".join(lines)
 
 
