@@ -79,6 +79,75 @@ def with_videos(products):
     return out
 
 
+def scout(cat_id, keywords, products, want=7):
+    """Trend products for a theme: AliExpress search sorted by sales in the last 30 days, only ones with a seller
+    video and good ratings. New ones get a Hebrew page from the agent's writer and join the catalog (and the site)."""
+    import run as A  # the agent
+    from ali import Ali, orders, rating
+    cfg = json.loads((ROOT / "config.json").read_text("utf-8"))
+    q = cfg["quality"]
+    blocked = A.blocked_re(q)
+    ali = Ali()
+    have = {p.get("ali_id"): p for p in products if not p.get("hidden")}
+    raws, seen = [], set()
+    for kw in keywords:
+        for attempt in range(6):
+            try:
+                found = ali.search(kw, max_price_ils=q["max_price_ils"], page=1)
+                break
+            except Exception as e:
+                if "ApiCallLimit" not in str(e):
+                    print("search failed:", kw, e)
+                    found = []
+                    break
+                time.sleep(2 + attempt * 2)
+        for r in found:
+            pid = str(r.get("product_id"))
+            if pid in seen or not r.get("product_video_url") or blocked.search(str(r.get("product_title", "")).lower()):
+                continue
+            if orders(r) < q["min_orders"] or rating(r) < q["min_rating_percent"]:
+                continue
+            seen.add(pid)
+            r["_kw"] = kw
+            raws.append(r)
+        time.sleep(1.2)
+    # the best seller of each search first, then the rest by sales
+    raws.sort(key=lambda r: -orders(r))
+    picked, used_kw = [], set()
+    for r in raws:
+        if r["_kw"] not in used_kw:
+            picked.append(r)
+            used_kw.add(r["_kw"])
+    picked += [r for r in raws if r not in picked]
+    picked = picked[:want]
+    print(f"scout {cat_id}: {len(raws)} with video; picked", [(r['_kw'], orders(r)) for r in picked])
+    out, new = [], []
+    for r in picked:
+        pid = str(r["product_id"])
+        if pid in have:
+            have[pid]["video"] = A.https(r["product_video_url"])
+            out.append(have[pid])
+            continue
+        img, thumb = A.verified_image(r)
+        if img:
+            r["_img"], r["_thumb"] = img, thumb
+            new.append(r)
+    if new:
+        from writer import Writer
+        cat = next(c for c in cfg["categories"] if c["id"] == cat_id)
+        pages = Writer(cfg).pick_and_write(cat["name"], new, [p["title"] for p in products if p.get("cat") == cat_id], len(new))
+        for r in new:
+            w = pages.get(str(r["product_id"]))
+            if w:
+                p = A.build_product(r, cat, w)
+                p["found_by"] = "trend: " + r["_kw"]
+                products.append(p)
+                out.append(p)
+    order = {str(r["product_id"]): i for i, r in enumerate(picked)}
+    out.sort(key=lambda p: order.get(p["ali_id"], 99))
+    return [p for p in out if p.get("video") and R.safe_for_social(p)]
+
+
 def pick_pairs(cands, n, done, last_cats):
     by_cat = {}
     for p in cands:
@@ -655,12 +724,20 @@ def main():
     ap.add_argument("--ids", default="", help="products for one video, comma separated")
     ap.add_argument("--send", action="store_true")
     ap.add_argument("--hook", default="", help="the opening line, instead of a written one")
+    ap.add_argument("--search", default="", help='a trend theme: "cat|keyword, keyword, ..."')
     a = ap.parse_args()
     products = json.loads((ROOT / "data/products.json").read_text("utf-8"))
     state_f = ROOT / "data/state.json"
     state = json.loads(state_f.read_text("utf-8")) if state_f.exists() else {}
     done = set(state.get("demo_done", []))
-    if a.ids:
+    if a.search:
+        cat_id, kws = a.search.split("|", 1)
+        found = scout(cat_id.strip(), [k.strip() for k in kws.split(",") if k.strip()], products)
+        (ROOT / "data/products.json").write_text(json.dumps(products, ensure_ascii=False, indent=1), "utf-8")
+        groups = [found] if len(found) >= 3 else []
+        if not groups:
+            print("scout: fewer than 3 usable products")
+    elif a.ids:
         want = a.ids.split(",")
         cands = with_videos([p for p in products if p["id"] in want])
         groups = [[p for w in want for p in cands if p["id"] == w]]

@@ -21,6 +21,9 @@ on:
       hook:
         description: "שורת פתיחה לסרטון ההדגמה (אופציונלי)"
         default: ""
+      demo_search:
+        description: "סרטון הדגמה ממוצרי טרנד: קטגוריה|מילות חיפוש באנגלית, מופרדות בפסיק"
+        default: ""
   push:
     branches: [main]
     paths: ["trigger/reels.txt"]
@@ -51,6 +54,7 @@ jobs:
           DEMO: ${{ github.event.inputs.demo }}
           DEMO_IDS: ${{ github.event.inputs.demo_ids }}
           HOOK: ${{ github.event.inputs.hook }}
+          DEMO_SEARCH: ${{ github.event.inputs.demo_search }}
         run: |
           sudo apt-get install -y -qq libraqm0 libfribidi0 > /dev/null 2>&1 || true
           which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
@@ -61,7 +65,10 @@ jobs:
             REQ=$(head -1 trigger/reels.txt | tr -cd 'a-z0-9=,-')
             case "$REQ" in articles=*) ARTICLES="${REQ#articles=}";; count=*) COUNT="${REQ#count=}";; demo=*) DEMO="${REQ#demo=}";; esac
           fi
-          if [ -n "$DEMO_IDS" ]; then
+          if [ -n "$DEMO_SEARCH" ]; then
+            sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng > /dev/null 2>&1 || true
+            python tools/demo.py --search "$DEMO_SEARCH" --hook "$HOOK" --send
+          elif [ -n "$DEMO_IDS" ]; then
             sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng > /dev/null 2>&1 || true
             python tools/demo.py --ids "$DEMO_IDS" --hook "$HOOK" --send
           elif [ "${DEMO:-0}" != "0" ]; then
@@ -73,9 +80,9 @@ jobs:
       - name: שמירת מצב
         if: always()
         run: |
-          git diff --quiet data/state.json && exit 0
+          git diff --quiet data/state.json data/products.json && exit 0
           git config user.name "metziaon-agent" && git config user.email "agent@users.noreply.github.com"
-          git add data/state.json && git commit -qm "reels state"
+          git add data/state.json data/products.json && git commit -qm "reels state (and trend products)"
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
       # the latest videos also go to the "reels" branch (replaced each time), easy to open from a phone
       - name: הסרטונים האחרונים לענף reels
