@@ -112,7 +112,13 @@ def claude(prompt, max_tokens=1200, effort="medium", images=None):
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=120) as r:
         text = "".join(c.get("text", "") for c in json.loads(r.read())["content"] if c.get("type") == "text")
-    return json.loads(text[text.index("{"):text.rindex("}") + 1])
+    raw = text[text.index("{"):text.rindex("}") + 1]
+    try:
+        return json.loads(raw)
+    except json.JSONDecodeError:
+        # usually a Hebrew abbreviation with an unescaped quote (ש"ח); swap those for the Hebrew gershayim
+        import re as _re
+        return json.loads(_re.sub(r'(?<=[\u0590-\u05FF])"(?=[\u0590-\u05FF])', "״", raw))
 
 
 HEBREW_RULES = """כללי עברית (חובה):
