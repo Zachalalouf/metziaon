@@ -55,7 +55,12 @@
     "desk lamp",
     "school backpack",
     "magnetic whiteboard fridge",
-    "adjustable document holder"
+    "adjustable document holder",
+    "wireless desk pad mat",
+    "pen holder cup set",
+    "file folder storage box",
+    "monitor riser shelf",
+    "foldable study cushion"
    ]
   },
   "pets": {
@@ -121,7 +126,10 @@
     "dog nail grinder electric",
     "pet paw cleaner cup",
     "cat hammock radiator bed",
-    "dog training treat pouch"
+    "dog training treat pouch",
+    "pet bowl slow feeder",
+    "cat window perch",
+    "dog bed washable"
    ]
   },
   "sport": {
@@ -155,49 +163,22 @@
     "folding camping stool lightweight",
     "fishing tackle box set",
     "swimming goggles anti fog",
-    "climbing carabiner set"
+    "climbing carabiner set",
+    "outdoor drinking water pouch",
+    "reflective safety vest cycling",
+    "pocket multitool knife",
+    "mini air pump bicycle",
+    "bike phone mount holder",
+    "dry bag phone case",
+    "camping lantern solar",
+    "portable fan rechargeable outdoor",
+    "hiking stick cork",
+    "wind resistant lighter outdoor"
    ],
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat",
-    "insulated water bottle",
-    "bike light",
-    "hiking backpack",
-    "camping chair",
-    "jump rope",
-    "running belt",
-    "hammock camping",
-    "foldable camping table",
-    "portable gas stove",
-    "sleeping bag liner",
-    "trekking pole set",
-    "waterproof dry bag",
-    "headlamp rechargeable",
-    "picnic blanket waterproof",
-    "camping cookware set",
-    "water filter portable",
-    "mosquito net camping",
-    "tactical flashlight",
-    "compass with lanyard",
-    "emergency survival blanket",
-    "folding shovel outdoor",
-    "paracord bracelet survival",
-    "fire starter kit",
-    "sun shade canopy",
-    "cooling towel sports",
-    "ankle support brace",
-    "trail running gaiters",
-    "bicycle repair tool kit",
-    "outdoor cooling neck fan",
-    "camping solar power bank",
-    "hiking trekking shoes waterproof",
-    "outdoor first aid kit",
-    "camping mosquito repellent device",
-    "folding camping stool lightweight",
-    "fishing tackle box set",
-    "swimming goggles anti fog",
-    "climbing carabiner set"
+    "yoga mat"
    ]
   },
   "beauty": {
@@ -249,7 +230,8 @@
     "nail art kit",
     "facial cleansing brush",
     "makeup organizer",
-    "hair clips"
+    "hair clips",
+    "scalp massager"
    ]
   },
   "car": {
@@ -313,7 +295,10 @@
     "car trunk net storage",
     "car mirror blind spot",
     "car tire pressure monitor",
-    "car window tint film"
+    "car window tint film",
+    "car interior storage box",
+    "car sunglasses holder clip",
+    "car seat crevice storage"
    ]
   },
   "kitchen": {
@@ -369,7 +354,11 @@
     "baking tools",
     "food storage containers",
     "kitchen scale digital",
-    "oil sprayer bottle"
+    "oil sprayer bottle",
+    "egg separator tool",
+    "herb scissors multi blade",
+    "garlic press stainless steel",
+    "pot lid holder rack"
    ]
   },
   "tools": {
@@ -440,7 +429,8 @@
     "rotary tool attachments",
     "tile cutter manual",
     "paint roller extension",
-    "door hinge installation jig"
+    "door hinge installation jig",
+    "wall stud spacer"
    ]
   },
   "tech": {
@@ -489,7 +479,10 @@
    "used": [
     "wireless earbuds",
     "power bank",
-    "usb c charger gan"
+    "usb c charger gan",
+    "phone stand",
+    "smart plug",
+    "bluetooth tracker"
    ]
   },
   "home": {
@@ -559,7 +552,8 @@
     "stackable pantry bins",
     "lazy susan turntable",
     "clothes hanger hooks",
-    "drawer dividers insert"
+    "drawer dividers insert",
+    "shoe storage cabinet"
    ]
   },
   "kids": {
@@ -608,7 +602,10 @@
    "used": [
     "montessori toys",
     "magnetic building tiles",
-    "lcd drawing tablet kids"
+    "lcd drawing tablet kids",
+    "kids puzzle",
+    "bath toys",
+    "kids art supplies"
    ]
   },
   "baby": {
@@ -663,7 +660,12 @@
     "baby sleep sack",
     "toddler learning toys",
     "baby safety gate",
-    "kids car seat cover"
+    "kids car seat cover",
+    "baby milk powder dispenser",
+    "toddler silicone plate set",
+    "baby crib bedding set",
+    "baby teething toy",
+    "kids reusable snack container"
    ]
   }
  },
@@ -686,10 +688,10 @@
   "sport": 1797830816,
   "kids": 1797866672,
   "tech": 1797744551,
-  "beauty": 1797657891,
-  "home": 1797917210,
+  "beauty": 1797953152,
+  "home": 1797953152,
   "office": 1797607490,
-  "tools": 1797657891,
+  "tools": 1797953152,
   "baby": 1797744551
  },
  "style_i": 5,
@@ -712,29 +714,30 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-22 05:33 UTC",
-  "products": 24,
+  "at": "2026-12-22 15:33 UTC",
+  "products": 20,
   "by_category": {
-   "kitchen": 2,
+   "kitchen": 3,
    "home": 2,
    "tools": 2,
-   "tech": 2,
+   "tech": 1,
    "car": 2,
    "kids": 1,
    "baby": 3,
-   "beauty": 2,
-   "sport": 3,
+   "beauty": 1,
+   "sport": 0,
    "pets": 3,
    "office": 2
   },
   "articles": [
-   "הכנת סלט מהר: 4 כלים שמקצרים סלט ישראלי לחמש דקות"
+   "אחסון בלי לקדוח: 5 פתרונות לדירה קטנה ולדירת שכירות",
+   "סט כלים בסיסי לבית: מה באמת צריך כדי לתקן דברים קטנים"
   ],
-  "coupons": 24,
+  "coupons": 23,
   "claude": {
-   "calls": 17,
-   "input": 36046,
-   "output": 25137,
+   "calls": 16,
+   "input": 35000,
+   "output": 23554,
    "batched": 14
   },
   "telegram": {
@@ -743,7 +746,7 @@
   },
   "last_bad_answer": {
    "stop": "max_tokens",
-   "text": "תאים לארון קטן.\\n\\n[[ae-1005008830583982]]\\n\\n## מגירת הגרביים והתחתונים בלגן אחד גדול\\n\\nפריטים קטנים הם הראשונים שמתערבבים. מארגן בד עם מחיצות מחלק את המגירה לתאים לתחתונים, חזיות וגרביים, ככה שרואים הכול במבט אחד ולא מחפשים זוג בתוך ערימה.\\n\\n[[ae-1005013255433191]]\\n\\n## חגורות ותיקים קטנים מפוזרים בכל מקום\\n\\nחגורות נוטות להיעלם בתחתית הארון. מתלה מתכת עם ווים מסתובבים, שלפי התיאור מתאים לחגורות, תיקים וכלים שונים, מאפשר לתלות אותם במקום אחד ולהגיע אליהם בקלות.\\n\\n[[ae-1005010439354486]]\\n\\n## התיקים והתכשיטים תופסים מדף שלם\\n\\nתיקי יד, ארנקים ותכשיטים לא חייבים לשכב על המדף. מארגן רב-שכבתי לתלייה בארון מאפשר לאחסן אותם בגובה במקום לערום אותם, וכך מתפנה מדף לבגדים מקופלים.\\n\\n[[ae-1005010352022575]]\\n\\n## חלוק ומגבת בלי מקום משלהם\\n\\nלפעמים מה שממלא את הארון הם פריטים שלא באמת שייכים לשם, כמו חלוק או מגבת. וו הדבקה עצמית, שלפי התיאור מתאים למגבות וחלוקים ולא דורש קידוח, מאפשר לתלות אותם על קיר פנוי ליד הארון ולפנות עוד מקום בפנים.\\n\\n[[ae-1005009384553210]]\\n\\n## שאלות נפוצות\\n\\nאיך מסדרים ארון בגדים קטן כשאין מקום? מתחילים בתלייה אנכית: מכנסיים על מתלה עם מהדקים, תיקים ואביזרים על מתלים ייעודיים, ומקפלים רק מה שחייבים. כך מנצלים את הגובה במקום את המדפים.\\n\\nמה כדאי לתלות ומה לקפל? כדאי לתלות פריטים שמתקמטים בקלות או שקשה לשמור מסודרים בערימה, ולקפל פריטים קטנים או גמישים. את הפריטים הקטנים מאוד עדיף לחלק בתאים.\\n\\nאיך שומרים על הסדר לאורך זמן? נותנים לכל קבוצה מקום קבוע, ומחזירים כל פריט לאותו מקום. מארגנים עם תאים מקלים על כך, כי ברור איפה כל דבר שייך.\\n\\nטיפ אחרון: לפ"
+   "text": "שהעור כבר עייף.\\n\\nמטליות פנים חד-פעמיות לניקוי והסרת איפור הן פתרון נוח לימים עמוסים. לפי התיאור, אלה מטליות כותנה רטובות ויבשות שנוחות גם לנסיעות, כך שאפשר לשמור חבילה בתיק ולא לוותר על ניקוי בסוף היום. אחרי הניקוי אל תשכחו למרוח קרם פנים.\\n\\n[[ae-1005006982736718]]\\n\\n## איך הופכים מריחת קרם לרגע של עיסוי\\n\\nכשמוסיפים עיסוי עדין למריחה, קל יותר להפוך אותה להרגל קבוע, ובמיוחד באזורים שאנחנו נוטים לדלג עליהם. עיסוי מעגלי נעים, ואפשר לעשות אותו אחרי שמורחים קרם.\\n\\nמכשיר עיסוי פנים ולימפה מיועד לפנים ולגוף, ולפי התיאור הוא עוזר בעיסוי מעגלי ובהחלקה על העור. אפשר להשתמש בו ברוגע בערב, יחד עם הקרם שלכם.\\n\\n[[ae-1005012986764161]]\\n\\n## איך מטפלים באזורים גדולים בגוף, כמו רגליים וידיים\\n\\nבחורף היובש מורגש במיוחד בשוקיים, בירכיים ובזרועות. לאזורים כאלה כלי עיסוי רחב יכול להקל על המריחה ולהפוך אותה לרגע נעים יותר.\\n\\nכלי הגואה שה מרזין מיועד, לפי התיאור, לעיסוי מעגלי של אזורים גדולים בגוף. כדאי להשתמש בו בעדינות, בלי ללחוץ חזק, ולשלב אותו עם קרם גוף.\\n\\n[[ae-1005010109598612]]\\n\\n## שאלות נפוצות\\n\\nהאם כדאי להתקלח במים חמים כשהעור יבש? עדיף מים פושרים ומקלחת קצרה, כי מים חמים מאוד מייבשים את העור עוד יותר. אחרי המקלחת מייבשים בטפיחות עדינות ומורחים קרם.\\n\\nכמה פעמים ביום מורחים קרם לחות? אין מספר אחד שמתאים לכולם, אבל רצוי למרוח לפחות אחרי כל מקלחת ושוב בערב. באזורים שמתייבשים במיוחד, כמו ידיים, אפשר להוסיף מריחה במהלך היום.\\n\\nמתי לפנות לרופא או לרוקח? אם היובש מלווה בגרד חזק, אדמומיות, סדקים או פצעים, או שהוא לא משתפר גם אחרי כמה שבועות של טיפול קבוע, כדאי להתייעץ עם רופא או רו"
   }
  },
  "telegram_test": {
@@ -752,46 +755,47 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261221-b6616",
-  "a-20261215-60f9c",
-  "a-20261219-a30cf",
-  "a-20261213-10bb8a",
-  "ae-1005009582319690",
-  "a-20261208-2a18d",
-  "a-20261216-44758",
-  "a-20261219-120218",
-  "ae-1005006848187940",
-  "a-20261214-199abf",
-  "a-20261221-1488e5",
-  "a-20261218-dd246",
-  "a-20261216-64097",
-  "a-20261216-10106",
-  "a-20261213-36f3c",
-  "a-20261219-13a7d8",
-  "a-20261219-6a644",
-  "a-20261212-6851b",
-  "a-20261220-219fa",
-  "a-20261214-e634a",
-  "a-20261220-a2abe",
-  "a-20261220-6e93d",
-  "a-20261220-52c07",
-  "a-20261221-771db",
-  "a-20261215-a79aa",
   "a-20261214-58a2d",
-  "a-20261220-4d0a3",
-  "a-20261218-10bdb2",
+  "a-20261220-a2abe",
+  "a-20261214-199abf",
+  "ae-1005006848187940",
+  "a-20261214-e634a",
   "a-20261218-17fd85",
-  "a-20261217-777de",
-  "a-20261209-bffe",
-  "a-20261215-bb6eb",
-  "a-20261215-794f2",
+  "a-20261220-4d0a3",
+  "a-20261208-2a18d",
+  "a-20261213-36f3c",
   "a-20261215-22c86",
-  "a-20261217-74f3c",
-  "a-20261218-c6de0",
-  "a-20261217-dc0fe",
   "a-20261214-bd70b",
+  "a-20261216-10106",
+  "a-20261218-dd246",
+  "a-20261222-b867d",
+  "a-20261217-777de",
+  "a-20261218-10bdb2",
+  "a-20261216-44758",
+  "a-20261209-bffe",
   "a-20261217-1027ea",
-  "a-20261222-b867d"
+  "a-20261219-a30cf",
+  "a-20261219-13a7d8",
+  "ae-1005009582319690",
+  "a-20261219-120218",
+  "a-20261217-dc0fe",
+  "a-20261221-b6616",
+  "a-20261221-1488e5",
+  "a-20261220-52c07",
+  "a-20261216-64097",
+  "a-20261215-60f9c",
+  "a-20261215-bb6eb",
+  "a-20261220-219fa",
+  "a-20261215-794f2",
+  "a-20261213-10bb8a",
+  "a-20261215-a79aa",
+  "a-20261217-74f3c",
+  "a-20261212-6851b",
+  "a-20261221-771db",
+  "a-20261218-c6de0",
+  "a-20261220-6e93d",
+  "a-20261219-6a644",
+  "a-20261222-176c3"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
