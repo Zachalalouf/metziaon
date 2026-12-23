@@ -95,7 +95,7 @@ def choose_set(titles, theme, want):
 - לא מוצרים לקהל מצומצם: לא לדגם או מותג מסוים (טסלה, אייפון 15, BMW), לא נישה (אקווריום, טיפוח וקוסמטיקה, פרפין, ציוד מקצועי).
 - כל מוצר חייב להתאים לנושא בעצמו (בקבוק תרמי לא מתאים לנושא "חימום", מקרן לרכב לא מתאים ל"מתנות לבית").
 - אין שני מוצרים מאותו סוג (לא שתי מנורות, לא שני מברגים, לא שתי סוליות). לכל מוצר כתוב את הסוג שלו במילה או שתיים.
-החזר JSON בלבד, מהמושך ביותר: {{"items": [{{"id": 0, "type": "..."}}]}}""", max_tokens=1500, effort="low")
+החזר JSON בלבד, מהמושך ביותר: {{"items": [{{"id": 0, "type": "..."}}]}}""", max_tokens=600, model="claude-haiku-5-5")
         out, types = [], set()
         for it in data["items"]:
             i, kind = int(it["id"]), str(it.get("type", "")).strip()
@@ -128,7 +128,7 @@ def fits_theme(raws, theme):
         return raws
 
 
-def scout(cat_id, keywords, products, want=6, theme=""):
+def scout(cat_id, keywords, products, want=6, theme="", exclude=()):
     """Trend products for a theme: AliExpress search sorted by sales in the last 30 days, only ones with a seller
     video and good ratings. New ones get a Hebrew page from the agent's writer and join the catalog (and the site)."""
     import run as A  # the agent
@@ -152,6 +152,8 @@ def scout(cat_id, keywords, products, want=6, theme=""):
                 time.sleep(2 + attempt * 2)
         for r in found:
             pid = str(r.get("product_id"))
+            if pid in have and have[pid]["id"] in exclude:  # already shown in an earlier video
+                continue
             if pid in seen or not r.get("product_video_url") or blocked.search(str(r.get("product_title", "")).lower()):
                 continue
             if orders(r) < 100 or rating(r) < 90:  # sales in the last 30 days: 100+ is a real trend
@@ -210,15 +212,15 @@ def pick_pairs(cands, n, done, last_cats):
 
 
 # ---------- the words ----------
-def claude(prompt, max_tokens=1200, effort="medium", images=None):
+def claude(prompt, max_tokens=1200, effort="medium", images=None, model="claude-sonnet-5-5"):
     """Asks once more if the reply is not valid JSON."""
     try:
-        return _claude(prompt, max_tokens, effort, images)
+        return _claude(prompt, max_tokens, effort, images, model)
     except (json.JSONDecodeError, ValueError):
-        return _claude(prompt + "\n\nחשוב: JSON תקין בלבד. בתוך הטקסטים אל תשתמש במירכאות כפולות (\"), רק ב־״ או ׳.", max_tokens, effort, images)
+        return _claude(prompt + "\n\nחשוב: JSON תקין בלבד. בתוך הטקסטים אל תשתמש במירכאות כפולות (\"), רק ב־״ או ׳.", max_tokens, effort, images, model)
 
 
-def _claude(prompt, max_tokens=1200, effort="medium", images=None):
+def _claude(prompt, max_tokens=1200, effort="medium", images=None, model="claude-sonnet-5-5"):
     """images: list of (label, jpeg bytes), placed before the prompt."""
     import base64
     key = os.environ.get("ANTHROPIC_API_KEY")
@@ -227,7 +229,8 @@ def _claude(prompt, max_tokens=1200, effort="medium", images=None):
         content.append({"type": "text", "text": label})
         content.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(data).decode()}})
     content.append({"type": "text", "text": prompt})
-    body = json.dumps({"model": "claude-sonnet-5-5", "max_tokens": max_tokens, "output_config": {"effort": effort},
+    opts = {"thinking": {"type": "disabled"}} if "haiku" in model else {"output_config": {"effort": effort}}
+    body = json.dumps({"model": model, "max_tokens": max_tokens, **opts,
                        "messages": [{"role": "user", "content": content}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -262,8 +265,8 @@ HEBREW_RULES = """כללי עברית (חובה):
 
 def script(items, hook=None, lengths=None):
     """Two Claude calls: write (an opening line; per product a short name and four beats), then proofread the Hebrew."""
-    fallback = {"hook": "", "items": [{"name": p["title"], "beats": [x for x in [p.get("short")] + (p.get("pros") or []) if x][:4]} for p in items]}
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    fallback = {"hook": hook or "", "items": [{"name": p["title"], "beats": [x for x in [p.get("short")] + (p.get("pros") or []) if x][:4]} for p in items]}
+    if hook or not os.environ.get("ANTHROPIC_API_KEY"):  # names and lines come from watching the videos
         return fallback
     desc = "\n\n".join(f"מוצר {i}: {p['title']}\nתקציר: {p.get('short', '')}\nיתרונות: {'; '.join(p.get('pros') or [])}\n"
                        f"חסרונות: {'; '.join(p.get('cons') or [])}\nתיאור: {str(p.get('desc', ''))[:500]}\nמחיר: ₪{p.get('price')}"
@@ -661,51 +664,60 @@ def direct(x, name, tmp):
 
 
 def timed_voice(x, name, tmp, idx=1, used=(), theme=""):
-    """Claude watches the part and writes the voice-over line by line, each line timed to what is on screen."""
-    direct(x, name, tmp)
-    p, L = x["p"], x["length"]
-    opener, before = OPENERS[(idx - 1) % len(OPENERS)], " | ".join(used) or "אין"
-    frames = watch(x, tmp)
-    if not frames or not os.environ.get("ANTHROPIC_API_KEY"):
+    """One look at the whole seller video: Claude picks the part that shows the product doing its job best (little
+    writing on screen), names the product and writes the voice-over for that part, each line at the moment it shows."""
+    p, L, speed, dur = x["p"], x["length"], x["speed"], x["dur"]
+    if not os.environ.get("ANTHROPIC_API_KEY"):
         return None
-    prompt = f"""לפניך תמונות מקטע וידאו של {L:.0f} שניות שמציג מוצר בשימוש (מהסרטון של המוכר). ליד כל תמונה מופיע הרגע שלה בשניות.
+    span = L * speed
+    lo = min(2.0, dur * 0.08) if dur > 14 else 0.3
+    hi = max(lo, dur - span - 0.3)
+    step = max(1.2, (dur - 0.3 - lo) / 14)
+    counts = x.get("counts") or []
+    frames, t = [], lo
+    while t < dur - 0.3:
+        img = tmp / "look.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(x["src"]), "-frames:v", "1",
+                        "-vf", f"{EDGE_CROP},scale=384:-2", "-q:v", "6", str(img)], capture_output=True)
+        if img.exists():
+            c = counts[int(t / 1.5)] if counts and int(t / 1.5) < len(counts) else 0
+            frames.append((f"שנייה {t:.1f}{' (הרבה כיתוב)' if c >= 8 else ''}", img.read_bytes()))
+        t += step
+    if not frames:
+        return None
+    opener, before = OPENERS[(idx - 1) % len(OPENERS)], " | ".join(used) or "אין"
+    prompt = f"""לפניך תמונות מכל אורך הסרטון של המוכר (ליד כל תמונה – השנייה שלה בסרטון).
 המוצר: {p['title']}
-נושא הסרטון: "{theme}" – המשפט צריך להתאים לנושא הזה.
-תקציר: {p.get('short', '')}
 יתרונות: {'; '.join(p.get('pros') or [])}
-תיאור: {str(p.get('desc', ''))[:400]}
+תיאור: {str(p.get('desc', ''))[:300]}
+נושא הסרטון שלנו: "{theme}".
 
-כתוב קריינות בעברית שבעל הערוץ יקריא בקולו מעל הקטע, ותופיע גם ככתוביות, בסגנון של ערוצי המוצרים הגדולים:
-כל מוצר מקבל משפט אחד חזק, לכל היותר שניים: מה זה + מה מיוחד בו + מה זה נותן לכם.
-המטרה: שהצופה ירצה לקנות. לכן תמיד: הבעיה שהמוצר פותר או התועלת הממשית בחיים (חוסך זמן, כסף, מקום, בלגן, מאמץ),
-ולא תיאור יבש של מה רואים בסרטון.
-דוגמאות: "זה פח שמחליף לבד את השקית, וכשהוא מתמלא הוא אוטם אותה",
-"זאת ביצה אלקטרונית שעוזרת לדעת מתי להוציא את הביצה, רכה, בינונית או קשה, לפי הטעם שלכם",
-"אם נמאס לכם לחפש את המתג בחושך, המנורה הזאת נדלקת לבד כשאתם עוברים".
-פתיחה למוצר הזה: {opener}. משפטי הפתיחה של המוצרים הקודמים בסרטון: {before} –
-אל תחזור על אותה התחלה.
-- חלק את המשפט לשורות כתוביות של 3 עד 7 מילים, לכל שורה "t" – השנייה שבה היא מתחילה, ככל האפשר בזמן שרואים את מה שהיא מתארת.
-- בסך הכול כ־{int(L * 2.3)} מילים. השורה הראשונה ב־t=0.2. בין תחילת שורה לתחילת הבאה לפחות (מספר המילים ÷ 2.7) שניות.
-  השורה האחרונה מתחילה לפחות 1.5 שניות לפני {L:.1f}.
-- המשפט שלם ומובן עד סופו. כל מוצר צריך להתאים לשורת הפתיחה של הסרטון.
-- דבר רק על מה שהצופה רואה באותו רגע או על התוצאה שלו. אם אומרים "שואב", רואים שאיבה; אם אומרים "מטעין", רואים טעינה.
-  יתרון שלא רואים בקטע – אל תזכיר.
-- בלי תיאור של כל תנועה, בלי מילוי, בלי מחיר (הוא מופיע על המסך). רק מה שבאמת רואים או מה שכתוב בתיאור. פנייה לצופים ברבים.
-- אם יש בתמונות טקסט בשפה זרה, אל תתרגם אותו מילה במילה.
+1. "start": בחר קטע רציף של {span:.0f} שניות שמתחיל בין {lo:.1f} ל־{hi:.1f}, שהכי טוב מראה את המוצר עובד ואת היתרון העיקרי שלו
+   (הדגמה אמיתית, לא מסך פתיחה או צילום סטטי), ועם הכי מעט כיתוב ולוגואים.
+2. "name": שם קצר ומדויק בעברית (2 עד 4 מילים) למוצר כפי שהוא נראה בקטע. יופיע ככותרת.
+3. "lines": הקריינות לקטע, בסגנון ערוצי המוצרים הגדולים: משפט אחד חזק, לכל היותר שניים – מה זה + מה מיוחד בו + מה זה נותן לכם.
+   המטרה: שהצופה ירצה לקנות – הבעיה שהמוצר פותר או התועלת בחיים, ולא תיאור יבש.
+   דוגמאות: "זה פח שמחליף לבד את השקית, וכשהוא מתמלא הוא אוטם אותה",
+   "זאת ביצה אלקטרונית שעוזרת לדעת מתי להוציא את הביצה, רכה, בינונית או קשה, לפי הטעם שלכם".
+   פתיחה למוצר הזה: {opener}. פתיחות המוצרים הקודמים: {before} – אל תחזור עליהן.
+   - שורות של 3 עד 7 מילים; לכל שורה "at" – השנייה בסרטון המקורי (בתוך הקטע שבחרת) שבה רואים את מה שהיא אומרת.
+   - בסך הכול כ־{int(L * 2.3)} מילים, משפט שלם עד סופו, ומתאים לנושא הסרטון.
+   - רק מה שרואים בקטע או התוצאה שלו; יתרון שלא רואים – אל תזכיר. בלי מחיר. פנייה לצופים ברבים.
 
 {HEBREW_RULES}
 
-בנוסף "name": שם קצר וברור בעברית (2 עד 4 מילים) למוצר כפי שהוא נראה בסרטון; הוא יופיע ככותרת, וחייב להתאים למה שנאמר.
-החזר JSON בלבד: {{"name": "...", "lines": [{{"t": 0.2, "text": "..."}}, ...]}}"""
+החזר JSON בלבד: {{"start": 0.0, "name": "...", "lines": [{{"at": 0.0, "text": "..."}}]}}"""
     try:
-        data = claude(prompt, max_tokens=1500, images=[(f"t={t:.1f}s", b) for t, b in frames])
+        data = claude(prompt, max_tokens=1500, effort="low", images=frames)
+        x["start"] = max(lo, min(hi, float(data.get("start", x["start"]))))
         if str(data.get("name", "")).strip():
             x["name"] = str(data["name"]).strip()
-        lines = sorted(({"t": float(l["t"]), "text": str(l["text"]).strip().rstrip(".")} for l in data["lines"] if str(l.get("text", "")).strip()),
-                       key=lambda l: l["t"])
+        lines = sorted(({"t": (float(l["at"]) - x["start"]) / speed, "text": str(l["text"]).strip().rstrip(".")}
+                        for l in data["lines"] if str(l.get("text", "")).strip()), key=lambda l: l["t"])
+        print(f"{p['id']}: part from {x['start']:.1f}s, {x.get('name', '')}")
         return fit_times(lines, L) if lines else None
     except Exception as e:
-        print("timed voice failed:", p["id"], e)
+        print("watching failed:", p["id"], e)
         return None
 
 
@@ -833,7 +845,7 @@ def main():
     done = set(state.get("demo_done", []))
     if a.search:
         cat_id, kws = a.search.split("|", 1)
-        found = scout(cat_id.strip(), [k.strip() for k in kws.split(",") if k.strip()], products, theme=a.hook)
+        found = scout(cat_id.strip(), [k.strip() for k in kws.split(",") if k.strip()], products, theme=a.hook, exclude=done)
         (ROOT / "data/products.json").write_text(json.dumps(products, ensure_ascii=False, indent=1), "utf-8")
         groups = [found] if len(found) >= 3 else []
         if not groups:
