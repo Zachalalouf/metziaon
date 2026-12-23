@@ -43,6 +43,7 @@ VID_TOP, VID_BOTTOM = (330, 1150) if SUBTITLES else (330, SAFE_BOTTOM - 30)
 CAP_TOP = 1180
 MAX_PER_PRODUCT, MIN_PER_PRODUCT = 10.0, 6.0
 PER_VIDEO = 5
+MIN_CLARITY = 7  # a product is shown only if its video makes it clear what it does and why it is good
 
 
 # ---------- which products ----------
@@ -129,7 +130,7 @@ def fits_theme(raws, theme):
         return raws
 
 
-def scout(cat_id, keywords, products, want=6, theme="", exclude=()):
+def scout(cat_id, keywords, products, want=10, theme="", exclude=()):
     """Trend products for a theme: AliExpress search sorted by sales in the last 30 days, only ones with a seller
     video and good ratings. New ones get a Hebrew page from the agent's writer and join the catalog (and the site)."""
     import run as A  # the agent
@@ -208,7 +209,7 @@ def pick_pairs(cands, n, done, last_cats):
             break
         ps = sorted(by_cat[c], key=lambda p: -score(p))
         if len(ps) >= 3:
-            out.append(ps[:PER_VIDEO + 3])  # a spare or two, in case a video is unusable
+            out.append(ps[:PER_VIDEO + 7])  # a spare or two, in case a video is unusable
     return out
 
 
@@ -507,38 +508,49 @@ def prepare(p, tmp):
 
 def make_demo(cands, tmp, hook=None, chosen=False):
     if not chosen and len(cands) > 3:
-        idx = choose_set([p["title"] for p in cands], hook or cands[0].get("cat", ""), PER_VIDEO + 1)
+        idx = choose_set([p["title"] for p in cands], hook or cands[0].get("cat", ""), PER_VIDEO + 4)
         cands = [cands[i] for i in idx] if idx and len(idx) >= 3 else cands
     prepared = [x for x in (prepare(p, tmp) for p in cands) if x]
     prepared = [x for x in prepared if x["chinese"] < 10] or prepared  # skip videos full of writing and logos
-    prepared = prepared[:PER_VIDEO]  # in the chosen order: the most appealing first
-    if len(prepared) < 3:
-        raise RuntimeError("fewer than three usable videos")
-    prepared.sort(key=lambda x: cands.index(x["p"]))
-    items = [x["p"] for x in prepared]
-    images = [R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)) for p in items]
-    sc = script(items, hook, [x["length"] for x in prepared])
     try:  # lines written by hand: {"<product id>": [{"t": 0.2, "text": "..."}, ...]} in data/voice.json
         manual = json.loads((ROOT / "data" / "voice.json").read_text("utf-8"))
     except Exception:
         manual = {}
-    used = []
-    for x, words in zip(prepared, sc["items"]):  # the voice-over, timed to what is on screen
+    theme = hook or ""
+    if not theme:
+        theme = script([x["p"] for x in prepared[:PER_VIDEO]]).get("hook", "")
+    # the most appealing first; each product has to pass the clarity test, the next one takes its place if not
+    accepted, used = [], []
+    for x in prepared:
+        if len(accepted) >= PER_VIDEO:
+            break
         m = manual.get(x["p"]["id"])
         if isinstance(m, dict):
-            words["name"] = m.get("name") or words["name"]
-            m = m.get("lines")
+            x["name"], m = m.get("name"), m.get("lines")
         if isinstance(m, list) and m:
-            words["timed"] = fit_times([{"t": float(l["t"]), "text": l["text"]} for l in m], x["length"])
-            words["manual"] = True
+            x["timed"], x["manual"] = fit_times([{"t": float(l["t"]), "text": l["text"]} for l in m], x["length"]), True
+            accepted.append(x)
             continue
-        timed = timed_voice(x, words["name"], tmp, len(used) + 1, used, sc.get("hook", ""))
+        timed = timed_voice(x, x["p"]["title"], tmp, len(used) + 1, used, theme)
+        if timed or not os.environ.get("ANTHROPIC_API_KEY"):
+            x["timed"] = timed
+            if timed:
+                used.append(timed[0]["text"])
+            accepted.append(x)
+    if len(accepted) < 3:
+        raise RuntimeError("fewer than three products with a clear video")
+    prepared = accepted
+    items = [x["p"] for x in prepared]
+    images = [R.fetch_image(p["img"]) or Image.new("RGB", (600, 600), (240, 240, 236)) for p in items]
+    sc = script(items, theme or None, [x["length"] for x in prepared])
+    for x, words in zip(prepared, sc["items"]):
         if x.get("name"):
             words["name"] = x["name"]
-        if timed:
-            used.append(timed[0]["text"])
-            words["timed"] = timed
-            words["vo"] = " ".join(l["text"] + "," for l in timed).rstrip(",") + "."
+        if x.get("manual"):
+            words["manual"] = True
+        if x.get("timed"):
+            words["timed"] = x["timed"]
+            words["vo"] = " ".join(l["text"] + "," for l in x["timed"]).rstrip(",") + "."
     sc = proofread_timed(sc)
     hook = sc.get("hook") or R.split_title(items[0]["title"])[0]
     n = len(items)
@@ -695,6 +707,10 @@ def timed_voice(x, name, tmp, idx=1, used=(), theme=""):
 
 1. "start": בחר קטע רציף של {span:.0f} שניות שמתחיל בין {lo:.1f} ל־{hi:.1f}, שהכי טוב מראה את המוצר עובד ואת היתרון העיקרי שלו
    (הדגמה אמיתית, לא מסך פתיחה או צילום סטטי), ועם הכי מעט כיתוב ולוגואים.
+0. "score": מ־1 עד 10 – עד כמה הקטע הכי טוב בסרטון ממחיש את המוצר לצופה שגולל בלי קול, כמו בערוצי המוצרים הגדולים:
+   רואים בבירור מה המוצר ולמה הוא משמש, רואים אותו בפעולה (אדם משתמש בו, או התוצאה לפני ואחרי), והיתרון מובן תוך 2 שניות.
+   ציון נמוך (1–5): רק צילום סטטי של המוצר, מסך פתיחה, בד או חלקים בלי שימוש, הדגמה מוזרה שלא מסבירה (בגד בתוך דלי מים),
+   טקסט רב על המסך, או משהו שלא ברור מה רואים. "why": משפט קצר שמסביר את הציון.
 2. "name": שם קצר ומדויק בעברית (2 עד 4 מילים) – מה המוצר באמת, לפי הכותרת שלו ומה שרואים (מכנסיים תרמיים, לא תחתונים;
    מדרסים, לא כרית). יופיע ככותרת, וחייב להתאים בדיוק למה שנאמר בקריינות.
 3. "lines": הקריינות לקטע, בסגנון ערוצי המוצרים הגדולים: משפט אחד חזק, לכל היותר שניים – מה זה + מה מיוחד בו + מה זה נותן לכם.
@@ -708,9 +724,14 @@ def timed_voice(x, name, tmp, idx=1, used=(), theme=""):
 
 {HEBREW_RULES}
 
-החזר JSON בלבד: {{"start": 0.0, "name": "...", "lines": [{{"at": 0.0, "text": "..."}}]}}"""
+אם הציון מתחת ל־7, מספיק להחזיר score ו־why.
+החזר JSON בלבד: {{"score": 8, "why": "...", "start": 0.0, "name": "...", "lines": [{{"at": 0.0, "text": "..."}}]}}"""
     try:
         data = claude(prompt, max_tokens=1500, effort="low", images=frames)
+        x["score"] = float(data.get("score", 0) or 0)
+        print(f"{p['id']}: clarity {x['score']:.0f} – {str(data.get('why', ''))[:90]}")
+        if x["score"] < MIN_CLARITY:
+            return None
         x["start"] = max(lo, min(hi, float(data.get("start", x["start"]))))
         if str(data.get("name", "")).strip():
             x["name"] = str(data["name"]).strip()
