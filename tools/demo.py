@@ -79,6 +79,34 @@ def with_videos(products):
     return out
 
 
+def choose_set(titles, theme, want):
+    """Indices of up to `want` products for one video: they fit the theme, suit a broad audience (nothing made for
+    one car or phone model), and no two are the same kind of product. None if the call fails."""
+    if not os.environ.get("ANTHROPIC_API_KEY") or not titles:
+        return None
+    lines = "\n".join(f"{i}. {t[:110]}" for i, t in enumerate(titles))
+    try:
+        data = claude(f"""נושא הסרטון: "{theme}". אלה מוצרים מאליאקספרס, מסודרים לפי פופולריות:
+{lines}
+
+בחר עד {want} מוצרים לסרטון אחד:
+- מתאימים באמת לנושא, ומושכים קהל ישראלי רחב.
+- לא מוצרים לקהל מצומצם: לא לדגם או מותג מסוים (טסלה, אייפון 15, BMW), לא נישה (אקווריום, קוסמטיקה מקצועית).
+- אין שני מוצרים מאותו סוג (לא שתי מנורות, לא שני מברגים, לא שתי סוליות). לכל מוצר כתוב את הסוג שלו במילה או שתיים.
+החזר JSON בלבד, מהמושך ביותר: {{"items": [{{"id": 0, "type": "..."}}]}}""", max_tokens=500, effort="low")
+        out, types = [], set()
+        for it in data["items"]:
+            i, kind = int(it["id"]), str(it.get("type", "")).strip()
+            if 0 <= i < len(titles) and kind not in types and i not in out:
+                out.append(i)
+                types.add(kind)
+        print("chosen:", [(i, t) for i, t in zip(out, [it.get("type") for it in data["items"]])])
+        return out[:want]
+    except Exception as e:
+        print("choosing the set failed:", e)
+        return None
+
+
 def fits_theme(raws, theme):
     """One small call: which of these really fit the video's theme and would make people want them."""
     if not os.environ.get("ANTHROPIC_API_KEY") or not raws:
@@ -98,7 +126,7 @@ def fits_theme(raws, theme):
         return raws
 
 
-def scout(cat_id, keywords, products, want=7, theme=""):
+def scout(cat_id, keywords, products, want=6, theme=""):
     """Trend products for a theme: AliExpress search sorted by sales in the last 30 days, only ones with a seller
     video and good ratings. New ones get a Hebrew page from the agent's writer and join the catalog (and the site)."""
     import run as A  # the agent
@@ -131,15 +159,9 @@ def scout(cat_id, keywords, products, want=7, theme=""):
             raws.append(r)
         time.sleep(1.2)
     raws.sort(key=lambda r: -orders(r))
-    raws = fits_theme(raws[:30], theme or cat_id) or raws
-    # the best seller of each search first, then the rest by sales
-    picked, used_kw = [], set()
-    for r in raws:  # in the order chosen above, one per search first
-        if r["_kw"] not in used_kw:
-            picked.append(r)
-            used_kw.add(r["_kw"])
-    picked += [r for r in raws if r not in picked]
-    picked = picked[:want]
+    raws = raws[:30]
+    idx = choose_set([str(r.get("product_title", "")) for r in raws], theme or cat_id, want)
+    picked = [raws[i] for i in idx] if idx else raws[:want]
     print(f"scout {cat_id}: {len(raws)} with video; picked", [(r['_kw'], orders(r)) for r in picked])
     out, new = [], []
     for r in picked:
@@ -187,6 +209,14 @@ def pick_pairs(cands, n, done, last_cats):
 
 # ---------- the words ----------
 def claude(prompt, max_tokens=1200, effort="medium", images=None):
+    """Asks once more if the reply is not valid JSON."""
+    try:
+        return _claude(prompt, max_tokens, effort, images)
+    except (json.JSONDecodeError, ValueError):
+        return _claude(prompt + "\n\nחשוב: JSON תקין בלבד. בתוך הטקסטים אל תשתמש במירכאות כפולות (\"), רק ב־״ או ׳.", max_tokens, effort, images)
+
+
+def _claude(prompt, max_tokens=1200, effort="medium", images=None):
     """images: list of (label, jpeg bytes), placed before the prompt."""
     import base64
     key = os.environ.get("ANTHROPIC_API_KEY")
@@ -221,7 +251,8 @@ HEBREW_RULES = """כללי עברית (חובה):
   ספליטר ← מפצל; הולדר ← מעמד; אורגנייזר ← מארגן. מותר רק מונחים שכולם אומרים: USB, LED, וייפיי, בלוטות'.
 - בלי שמות מותגים ובלי מספרי דגם או מפרט טכני (UGREEN, MT-79, 25000mAh, 100W). במקום מפרט – מה הוא נותן:
   "מטען נייד חזק שטוען גם מחשב נייד", "מספיק לכמה טעינות מלאות של הטלפון".
-- שמות מוצרים בעברית פשוטה וקצרה."""
+- שמות מוצרים בעברית פשוטה וקצרה.
+- בלי מירכאות כפולות (") בתוך הטקסט; לקיצורים ולציטוט השתמש ב־״ או ׳."""
 
 
 def script(items, hook=None, lengths=None):
@@ -461,10 +492,14 @@ def prepare(p, tmp):
     counts = cjk_counts(src, dur, tmp)
     start, chinese = best_window(counts, dur, length, speed, start)
     print(f"{p['id']}: {dur:.0f}s, part from {start:.1f}s, chinese per frame {chinese:.1f}")
-    return {"p": p, "src": src, "start": start, "speed": speed, "length": length, "chinese": chinese, "aspect": w * 0.88 / max(1, h * 0.80)}
+    return {"p": p, "src": src, "start": start, "speed": speed, "length": length, "chinese": chinese,
+            "aspect": w * 0.88 / max(1, h * 0.80), "dur": dur, "counts": counts}
 
 
-def make_demo(cands, tmp, hook=None):
+def make_demo(cands, tmp, hook=None, chosen=False):
+    if not chosen and len(cands) > 3:
+        idx = choose_set([p["title"] for p in cands], hook or cands[0].get("cat", ""), PER_VIDEO + 1)
+        cands = [cands[i] for i in idx] if idx and len(idx) >= 3 else cands
     prepared = [x for x in (prepare(p, tmp) for p in cands) if x]
     prepared = [x for x in prepared if x["chinese"] < 10] or prepared  # skip videos full of writing and logos
     prepared = sorted(prepared, key=lambda x: x["chinese"])[:PER_VIDEO]
@@ -586,8 +621,41 @@ def watch(x, tmp, step=1.5):
 OPENERS = ['"זה..." / "זאת..."', '"אם ... – ..." (בעיה מוכרת)', '"במקום ל... – ..."', '"וזה..." / "וזאת..."', '"ואם ... – ..."']
 
 
+def direct(x, name, tmp):
+    """Claude looks through the whole seller video and picks the part that shows the product doing its job best
+    (a clear demonstration of the main benefit, little writing on screen). Moves x["start"] there."""
+    dur, span = x["dur"], x["length"] * x["speed"]
+    lo, hi = min(2.0, dur * 0.08) if dur > 14 else 0.3, dur - span - 0.3
+    if hi - lo < 2 or not os.environ.get("ANTHROPIC_API_KEY"):
+        return
+    step = max(1.5, (dur - lo) / 18)
+    frames, t = [], lo
+    counts = x.get("counts") or []
+    while t < dur - 0.3:
+        img = tmp / "direct.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(x["src"]), "-frames:v", "1",
+                        "-vf", f"{EDGE_CROP},scale=384:-2", "-q:v", "6", str(img)], capture_output=True)
+        if img.exists():
+            c = counts[int(t / 1.5)] if counts and int(t / 1.5) < len(counts) else 0
+            frames.append((f"שנייה {t:.1f} (כיתוב על המסך: {'הרבה' if c >= 8 else 'מעט' if c >= 2 else 'אין'})", img.read_bytes()))
+        t += step
+    p = x["p"]
+    try:
+        data = claude(f"""לפניך תמונות מכל אורך הסרטון של המוכר עבור: {p['title']} ("{name}").
+יתרונות: {'; '.join(p.get('pros') or [])}
+בחר קטע רציף של {span:.0f} שניות (מתחיל בין {lo:.1f} ל־{hi:.1f}) שהכי טוב מראה את המוצר עובד ואת היתרון העיקרי שלו בפעולה,
+ושיש בו הכי מעט כיתוב ולוגואים. העדף הדגמה אמיתית על פני צילום סטטי של המוצר או מסך פתיחה.
+החזר JSON בלבד: {{"start": שנייה, "shows": "מה רואים בקטע, במשפט"}}""", max_tokens=300, effort="low", images=frames)
+        x["start"] = max(lo, min(hi, float(data["start"])))
+        x["shows"] = str(data.get("shows", ""))
+        print(f"{p['id']}: part from {x['start']:.1f}s – {x['shows'][:80]}")
+    except Exception as e:
+        print("choosing the part failed:", p["id"], e)
+
+
 def timed_voice(x, name, tmp, idx=1, used=()):
     """Claude watches the part and writes the voice-over line by line, each line timed to what is on screen."""
+    direct(x, name, tmp)
     p, L = x["p"], x["length"]
     opener, before = OPENERS[(idx - 1) % len(OPENERS)], " | ".join(used) or "אין"
     frames = watch(x, tmp)
@@ -612,6 +680,8 @@ def timed_voice(x, name, tmp, idx=1, used=()):
 - בסך הכול כ־{int(L * 2.3)} מילים. השורה הראשונה ב־t=0.2. בין תחילת שורה לתחילת הבאה לפחות (מספר המילים ÷ 2.7) שניות.
   השורה האחרונה מתחילה לפחות 1.5 שניות לפני {L:.1f}.
 - המשפט שלם ומובן עד סופו. כל מוצר צריך להתאים לשורת הפתיחה של הסרטון.
+- דבר רק על מה שהצופה רואה באותו רגע או על התוצאה שלו. אם אומרים "שואב", רואים שאיבה; אם אומרים "מטעין", רואים טעינה.
+  יתרון שלא רואים בקטע – אל תזכיר.
 - בלי תיאור של כל תנועה, בלי מילוי, בלי מחיר (הוא מופיע על המסך). רק מה שבאמת רואים או מה שכתוב בתיאור. פנייה לצופים ברבים.
 - אם יש בתמונות טקסט בשפה זרה, אל תתרגם אותו מילה במילה.
 
@@ -769,7 +839,7 @@ def main():
             continue
         tmp = Path(tempfile.mkdtemp(prefix="demo-"))
         try:
-            out, items = make_demo(items, tmp, a.hook or None)
+            out, items = make_demo(items, tmp, a.hook or None, chosen=bool(a.search or a.ids))
             print("made", out, f"{out.stat().st_size // 1024} KB", round(probe(out)[0], 1), "s")
             done.update(p["id"] for p in items)
             state.setdefault("demo_cats", []).append(items[0]["cat"])
