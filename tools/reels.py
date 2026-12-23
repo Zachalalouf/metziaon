@@ -616,12 +616,14 @@ def send_telegram(path, text, chat):
     parts.append(f"--{boundary}--\r\n".encode())
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendVideo", data=b"".join(parts),
                                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return json.loads(r.read()).get("ok", False)
-    except Exception as e:
-        print("telegram send failed:", e)
-        return False
+    for attempt in range(3):  # big videos sometimes time out: try again
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return json.loads(r.read()).get("ok", False)
+        except Exception as e:
+            print("telegram send failed:", e)
+            time.sleep(10)
+    return False
 
 
 def send_text(text, chat):

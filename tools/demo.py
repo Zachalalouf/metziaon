@@ -93,7 +93,7 @@ def choose_set(titles, theme, want):
 - מתאימים באמת לנושא, ומושכים קהל ישראלי רחב.
 - לא מוצרים לקהל מצומצם: לא לדגם או מותג מסוים (טסלה, אייפון 15, BMW), לא נישה (אקווריום, קוסמטיקה מקצועית).
 - אין שני מוצרים מאותו סוג (לא שתי מנורות, לא שני מברגים, לא שתי סוליות). לכל מוצר כתוב את הסוג שלו במילה או שתיים.
-החזר JSON בלבד, מהמושך ביותר: {{"items": [{{"id": 0, "type": "..."}}]}}""", max_tokens=500, effort="low")
+החזר JSON בלבד, מהמושך ביותר: {{"items": [{{"id": 0, "type": "..."}}]}}""", max_tokens=1500, effort="low")
         out, types = [], set()
         for it in data["items"]:
             i, kind = int(it["id"]), str(it.get("type", "")).strip()
@@ -645,7 +645,7 @@ def direct(x, name, tmp):
 יתרונות: {'; '.join(p.get('pros') or [])}
 בחר קטע רציף של {span:.0f} שניות (מתחיל בין {lo:.1f} ל־{hi:.1f}) שהכי טוב מראה את המוצר עובד ואת היתרון העיקרי שלו בפעולה,
 ושיש בו הכי מעט כיתוב ולוגואים. העדף הדגמה אמיתית על פני צילום סטטי של המוצר או מסך פתיחה.
-החזר JSON בלבד: {{"start": שנייה, "shows": "מה רואים בקטע, במשפט"}}""", max_tokens=300, effort="low", images=frames)
+החזר JSON בלבד: {{"start": שנייה, "shows": "מה רואים בקטע, במשפט"}}""", max_tokens=1500, effort="low", images=frames)
         x["start"] = max(lo, min(hi, float(data["start"])))
         x["shows"] = str(data.get("shows", ""))
         print(f"{p['id']}: part from {x['start']:.1f}s – {x['shows'][:80]}")
