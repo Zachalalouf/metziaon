@@ -550,7 +550,7 @@ def make_demo(cands, tmp, hook=None, chosen=False):
             words["manual"] = True
         if x.get("timed"):
             words["timed"] = x["timed"]
-            words["vo"] = " ".join(l["text"] + "," for l in x["timed"]).rstrip(",") + "."
+            words["vo"] = " ".join(l["text"] for l in x["timed"])
     sc = proofread_timed(sc)
     hook = sc.get("hook") or R.split_title(items[0]["title"])[0]
     n = len(items)
@@ -736,7 +736,7 @@ def timed_voice(x, name, tmp, idx=1, used=(), theme=""):
         x["start"] = max(lo, min(hi, float(data.get("start", x["start"]))))
         if str(data.get("name", "")).strip():
             x["name"] = str(data["name"]).strip()
-        lines = sorted(({"t": (float(l["at"]) - x["start"]) / speed, "text": str(l["text"]).strip().rstrip(".")}
+        lines = sorted(({"t": (float(l["at"]) - x["start"]) / speed, "text": str(l["text"]).strip()}
                         for l in data["lines"] if str(l.get("text", "")).strip()), key=lambda l: l["t"])
         print(f"{p['id']}: part from {x['start']:.1f}s, {x.get('name', '')}")
         return fit_times(lines, L) if lines else None
@@ -779,7 +779,7 @@ def proofread_timed(sc):
 החזר JSON בלבד: {{"lines": ["...", ...]}} באותו מספר שורות ובאותו סדר.""")
         if len(fixed["lines"]) == len(timed):
             for (i, k, _), new in zip(timed, fixed["lines"]):
-                sc["items"][i]["timed"][k]["text"] = str(new).strip().rstrip(".")
+                sc["items"][i]["timed"][k]["text"] = str(new).strip()
             break
       except Exception as e:
         print("proofreading timed lines failed:", e)
