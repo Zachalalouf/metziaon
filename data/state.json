@@ -60,7 +60,12 @@
     "pen holder cup set",
     "file folder storage box",
     "monitor riser shelf",
-    "foldable study cushion"
+    "foldable study cushion",
+    "bookend metal stand",
+    "label maker tape",
+    "desk drawer organizer tray",
+    "mini whiteboard for kids",
+    "tablet holder for desk"
    ]
   },
   "pets": {
@@ -129,7 +134,10 @@
     "dog training treat pouch",
     "pet bowl slow feeder",
     "cat window perch",
-    "dog bed washable"
+    "dog bed washable",
+    "pet grooming glove",
+    "dog tug toy rope",
+    "cat laser toy"
    ]
   },
   "sport": {
@@ -178,7 +186,10 @@
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat"
+    "yoga mat",
+    "insulated water bottle",
+    "bike light",
+    "hiking backpack"
    ]
   },
   "beauty": {
@@ -231,7 +242,10 @@
     "facial cleansing brush",
     "makeup organizer",
     "hair clips",
-    "scalp massager"
+    "scalp massager",
+    "heatless curls",
+    "makeup mirror led",
+    "eyelash curler"
    ]
   },
   "car": {
@@ -298,7 +312,10 @@
     "car window tint film",
     "car interior storage box",
     "car sunglasses holder clip",
-    "car seat crevice storage"
+    "car seat crevice storage",
+    "car armrest console organizer",
+    "car door pocket organizer",
+    "car windshield squeegee"
    ]
   },
   "kitchen": {
@@ -358,7 +375,12 @@
     "egg separator tool",
     "herb scissors multi blade",
     "garlic press stainless steel",
-    "pot lid holder rack"
+    "pot lid holder rack",
+    "dish drying rack foldable",
+    "fruit peeler swivel",
+    "measuring cups stackable set",
+    "bread knife serrated",
+    "tea infuser strainer"
    ]
   },
   "tools": {
@@ -430,7 +452,10 @@
     "tile cutter manual",
     "paint roller extension",
     "door hinge installation jig",
-    "wall stud spacer"
+    "wall stud spacer",
+    "tool bag canvas",
+    "hole saw kit wood",
+    "angle grinder disc set"
    ]
   },
   "tech": {
@@ -482,7 +507,10 @@
     "usb c charger gan",
     "phone stand",
     "smart plug",
-    "bluetooth tracker"
+    "bluetooth tracker",
+    "mini projector",
+    "mechanical keyboard",
+    "webcam"
    ]
   },
   "home": {
@@ -553,7 +581,8 @@
     "lazy susan turntable",
     "clothes hanger hooks",
     "drawer dividers insert",
-    "shoe storage cabinet"
+    "shoe storage cabinet",
+    "bathroom corner shelf"
    ]
   },
   "kids": {
@@ -605,7 +634,8 @@
     "lcd drawing tablet kids",
     "kids puzzle",
     "bath toys",
-    "kids art supplies"
+    "kids art supplies",
+    "stem toys"
    ]
   },
   "baby": {
@@ -665,7 +695,9 @@
     "toddler silicone plate set",
     "baby crib bedding set",
     "baby teething toy",
-    "kids reusable snack container"
+    "kids reusable snack container",
+    "baby bath toy organizer",
+    "newborn swaddle blanket"
    ]
   }
  },
@@ -686,13 +718,13 @@
   "pets": 1797917210,
   "car": 1797866672,
   "sport": 1797830816,
-  "kids": 1797866672,
+  "kids": 1798003497,
   "tech": 1797744551,
   "beauty": 1797953152,
-  "home": 1797953152,
+  "home": 1798003497,
   "office": 1797607490,
   "tools": 1797953152,
-  "baby": 1797744551
+  "baby": 1798003497
  },
  "style_i": 5,
  "topics_used": [
@@ -714,39 +746,39 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-22 15:33 UTC",
-  "products": 20,
+  "at": "2026-12-23 05:32 UTC",
+  "products": 18,
   "by_category": {
-   "kitchen": 3,
+   "kitchen": 1,
    "home": 2,
-   "tools": 2,
+   "tools": 3,
    "tech": 1,
-   "car": 2,
-   "kids": 1,
-   "baby": 3,
-   "beauty": 1,
-   "sport": 0,
-   "pets": 3,
-   "office": 2
+   "car": 3,
+   "kids": 2,
+   "baby": 0,
+   "beauty": 3,
+   "sport": 1,
+   "pets": 1,
+   "office": 1
   },
   "articles": [
-   "אחסון בלי לקדוח: 5 פתרונות לדירה קטנה ולדירת שכירות",
-   "סט כלים בסיסי לבית: מה באמת צריך כדי לתקן דברים קטנים"
+   "עובש באמבטיה: איך מנקים ומונעים אותו בלי להתאמץ",
+   "מתנה לילד בן 8: 4 רעיונות למשחקי חשיבה ויצירה"
   ],
   "coupons": 23,
   "claude": {
-   "calls": 16,
-   "input": 35000,
-   "output": 23554,
+   "calls": 15,
+   "input": 34979,
+   "output": 24454,
    "batched": 14
   },
   "telegram": {
-   "sent": 8,
+   "sent": 6,
    "errors": []
   },
   "last_bad_answer": {
    "stop": "max_tokens",
-   "text": "שהעור כבר עייף.\\n\\nמטליות פנים חד-פעמיות לניקוי והסרת איפור הן פתרון נוח לימים עמוסים. לפי התיאור, אלה מטליות כותנה רטובות ויבשות שנוחות גם לנסיעות, כך שאפשר לשמור חבילה בתיק ולא לוותר על ניקוי בסוף היום. אחרי הניקוי אל תשכחו למרוח קרם פנים.\\n\\n[[ae-1005006982736718]]\\n\\n## איך הופכים מריחת קרם לרגע של עיסוי\\n\\nכשמוסיפים עיסוי עדין למריחה, קל יותר להפוך אותה להרגל קבוע, ובמיוחד באזורים שאנחנו נוטים לדלג עליהם. עיסוי מעגלי נעים, ואפשר לעשות אותו אחרי שמורחים קרם.\\n\\nמכשיר עיסוי פנים ולימפה מיועד לפנים ולגוף, ולפי התיאור הוא עוזר בעיסוי מעגלי ובהחלקה על העור. אפשר להשתמש בו ברוגע בערב, יחד עם הקרם שלכם.\\n\\n[[ae-1005012986764161]]\\n\\n## איך מטפלים באזורים גדולים בגוף, כמו רגליים וידיים\\n\\nבחורף היובש מורגש במיוחד בשוקיים, בירכיים ובזרועות. לאזורים כאלה כלי עיסוי רחב יכול להקל על המריחה ולהפוך אותה לרגע נעים יותר.\\n\\nכלי הגואה שה מרזין מיועד, לפי התיאור, לעיסוי מעגלי של אזורים גדולים בגוף. כדאי להשתמש בו בעדינות, בלי ללחוץ חזק, ולשלב אותו עם קרם גוף.\\n\\n[[ae-1005010109598612]]\\n\\n## שאלות נפוצות\\n\\nהאם כדאי להתקלח במים חמים כשהעור יבש? עדיף מים פושרים ומקלחת קצרה, כי מים חמים מאוד מייבשים את העור עוד יותר. אחרי המקלחת מייבשים בטפיחות עדינות ומורחים קרם.\\n\\nכמה פעמים ביום מורחים קרם לחות? אין מספר אחד שמתאים לכולם, אבל רצוי למרוח לפחות אחרי כל מקלחת ושוב בערב. באזורים שמתייבשים במיוחד, כמו ידיים, אפשר להוסיף מריחה במהלך היום.\\n\\nמתי לפנות לרופא או לרוקח? אם היובש מלווה בגרד חזק, אדמומיות, סדקים או פצעים, או שהוא לא משתפר גם אחרי כמה שבועות של טיפול קבוע, כדאי להתייעץ עם רופא או רו"
+   "text": "ת\"], \"specs\": [\"כמות: 5 זוגות\", \"סוג: סיליקון, עיצוב C\", \"שימוש: הרמת ריסים\"], \"tip\": \"השאירו את הפדים על הריסים לפי הזמן המומלץ ואל תשאירו מעבר לכך.\", \"keywords\": [\"פדים סיליקון ריסים\", \"הרמת ריסים C\", \"פדים להרמת ריסים\"]}, {\"id\": \"1005004496036140\", \"title\": \"מסלסל שיער ללא חום עם מוט ורצועת ראש\", \"short\": \"מוט לסלסול שיער בלי מכשיר חם, שנשען על הלילה לתסרוקת גלית.\", \"desc\": \"מוט סלסול עם רצועת ראש שמאפשר לסלסל את השיער בלילה בלי חום או מכשיר חשמלי.\\n\\nמתאים למי שרוצה תסרוקת גלית ונוחה לאורך היום, בלי פגיעה מהחום.\", \"pros\": [\"ללא חום ובלי חשמל\", \"נוח לשינה\", \"מחיר נמוך\"], \"cons\": [\"התוצאה תלויה בסוג השיער ובזמן הלילה\", \"לשיער דק ייתכן שתוצאה תהיה פחות ברורה\"], \"specs\": [\"סוג: ללא חום\", \"שימוש: סלסול שיער\", \"כולל: רצועת ראש\"], \"tip\": \"הרטיבו מעט את השיער לפני הסלסול כדי לקבל תוצאה מחזיקה יותר.\", \"keywords\": [\"סלסול שיער ללא חום\", \"מוט סלסול שיער\", \"סלסול שיער בלילה\"]}, {\"id\": \"1005007901966995\", \"title\": \"סט סטיילינג 5 חלקים לסלסול שיער ללא חום\", \"short\": \"סט של 5 פריטים לסלסול ועיצוב שיער בלילה בלי חום, כולל מסרקים ותפסים.\", \"desc\": \"סט סטיילינג שכולל רצועות, תפסים ומסרק רחב שיניים לעיצוב שיער בלי מכשיר חם.\\n\\nהסט מתאים למי שרוצה פתרון מלא לסלסול בבית ובאופן נוח.\", \"pros\": [\"סט מלא ב-5 חלקים\", \"מתאים לשיער בלילה\", \"מסרק רחב שיניים\"], \"cons\": [\"לא כל החלקים דרושים לכולם\", \"יש להתאים לאורך ולעובי השיער\"], \"specs\": [\"כמות: 5 חלקים\", \"כולל: מסרק רחב שיניים\", \"שימוש: סלסול שיער ללא חום\"], \"tip\": \"מסרקו את השיער בעדינות לפני הלבשה כדי למנוע קשרים.\", \"keywords\": [\"סט סטיילינג שיער"
   }
  },
  "telegram_test": {
@@ -755,47 +787,48 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261214-58a2d",
-  "a-20261220-a2abe",
-  "a-20261214-199abf",
-  "ae-1005006848187940",
-  "a-20261214-e634a",
-  "a-20261218-17fd85",
-  "a-20261220-4d0a3",
-  "a-20261208-2a18d",
   "a-20261213-36f3c",
-  "a-20261215-22c86",
-  "a-20261214-bd70b",
-  "a-20261216-10106",
-  "a-20261218-dd246",
-  "a-20261222-b867d",
   "a-20261217-777de",
-  "a-20261218-10bdb2",
-  "a-20261216-44758",
-  "a-20261209-bffe",
-  "a-20261217-1027ea",
   "a-20261219-a30cf",
+  "a-20261220-52c07",
+  "a-20261214-58a2d",
+  "a-20261222-b867d",
+  "a-20261215-a79aa",
+  "a-20261219-120218",
+  "a-20261209-bffe",
+  "a-20261218-dd246",
   "a-20261219-13a7d8",
   "ae-1005009582319690",
-  "a-20261219-120218",
-  "a-20261217-dc0fe",
-  "a-20261221-b6616",
   "a-20261221-1488e5",
-  "a-20261220-52c07",
-  "a-20261216-64097",
-  "a-20261215-60f9c",
-  "a-20261215-bb6eb",
-  "a-20261220-219fa",
-  "a-20261215-794f2",
-  "a-20261213-10bb8a",
-  "a-20261215-a79aa",
-  "a-20261217-74f3c",
-  "a-20261212-6851b",
+  "a-20261214-e634a",
   "a-20261221-771db",
+  "a-20261215-794f2",
+  "a-20261220-4d0a3",
+  "a-20261216-44758",
+  "a-20261216-64097",
+  "a-20261220-219fa",
+  "a-20261217-1027ea",
+  "a-20261217-dc0fe",
+  "a-20261217-74f3c",
+  "a-20261215-bb6eb",
+  "a-20261216-10106",
+  "a-20261218-10bdb2",
+  "a-20261215-22c86",
+  "a-20261214-bd70b",
+  "a-20261218-17fd85",
+  "a-20261215-60f9c",
+  "a-20261222-176c3",
+  "a-20261221-b6616",
+  "a-20261213-10bb8a",
+  "a-20261208-2a18d",
   "a-20261218-c6de0",
   "a-20261220-6e93d",
+  "a-20261220-a2abe",
+  "a-20261214-199abf",
+  "a-20261212-6851b",
+  "ae-1005006848187940",
   "a-20261219-6a644",
-  "a-20261222-176c3"
+  "a-20261223-e9489"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
