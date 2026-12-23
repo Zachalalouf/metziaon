@@ -893,7 +893,9 @@ def main():
     done = set(state.get("demo_done", []))
     if a.search:
         cat_id, kws = a.search.split("|", 1)
-        found = scout(cat_id.strip(), [k.strip() for k in kws.split(",") if k.strip()], products, theme=a.hook, exclude=done)
+        repeat = cat_id.strip().endswith("!")  # "tech!|..." may use products shown in earlier videos
+        found = scout(cat_id.strip().rstrip("!"), [k.strip() for k in kws.split(",") if k.strip()], products, theme=a.hook,
+                      exclude=() if repeat else done)
         (ROOT / "data/products.json").write_text(json.dumps(products, ensure_ascii=False, indent=1), "utf-8")
         groups = [found] if len(found) >= 3 else []
         if not groups:
