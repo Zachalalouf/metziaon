@@ -18,6 +18,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -230,8 +231,11 @@ def _claude(prompt, max_tokens=1200, effort="medium", images=None):
                        "messages": [{"role": "user", "content": content}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, headers={
         "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        text = "".join(c.get("text", "") for c in json.loads(r.read())["content"] if c.get("type") == "text")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            text = "".join(c.get("text", "") for c in json.loads(r.read())["content"] if c.get("type") == "text")
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code}: {e.read()[:300].decode('utf-8', 'replace')}") from None
     raw = text[text.index("{"):text.rindex("}") + 1]
     try:
         return json.loads(raw)
