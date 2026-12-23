@@ -21,6 +21,9 @@ on:
       hook:
         description: "שורת פתיחה לסרטון ההדגמה (אופציונלי)"
         default: ""
+      clarity:
+        description: "ציון המחשה מינימלי למוצר (ברירת מחדל 8)"
+        default: "8"
       demo_search:
         description: "סרטון הדגמה ממוצרי טרנד: קטגוריה|מילות חיפוש באנגלית, מופרדות בפסיק"
         default: ""
@@ -55,6 +58,7 @@ jobs:
           DEMO_IDS: ${{ github.event.inputs.demo_ids }}
           HOOK: ${{ github.event.inputs.hook }}
           DEMO_SEARCH: ${{ github.event.inputs.demo_search }}
+          MIN_CLARITY: ${{ github.event.inputs.clarity }}
         run: |
           sudo apt-get install -y -qq libraqm0 libfribidi0 > /dev/null 2>&1 || true
           which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null

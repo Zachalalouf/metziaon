@@ -43,7 +43,7 @@ VID_TOP, VID_BOTTOM = (330, 1150) if SUBTITLES else (330, SAFE_BOTTOM - 30)
 CAP_TOP = 1180
 MAX_PER_PRODUCT, MIN_PER_PRODUCT = 10.0, 6.0
 PER_VIDEO = 5
-MIN_CLARITY = 8  # a product is shown only if its video makes it clear what it does and why it is good
+MIN_CLARITY = int(os.environ.get("MIN_CLARITY") or 8)  # a product is shown only if its video makes it clear what it does and why it is good
 
 
 # ---------- which products ----------
