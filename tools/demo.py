@@ -91,7 +91,8 @@ def choose_set(titles, theme, want):
 
 בחר עד {want} מוצרים לסרטון אחד:
 - מתאימים באמת לנושא, ומושכים קהל ישראלי רחב.
-- לא מוצרים לקהל מצומצם: לא לדגם או מותג מסוים (טסלה, אייפון 15, BMW), לא נישה (אקווריום, קוסמטיקה מקצועית).
+- לא מוצרים לקהל מצומצם: לא לדגם או מותג מסוים (טסלה, אייפון 15, BMW), לא נישה (אקווריום, טיפוח וקוסמטיקה, פרפין, ציוד מקצועי).
+- כל מוצר חייב להתאים לנושא בעצמו (בקבוק תרמי לא מתאים לנושא "חימום", מקרן לרכב לא מתאים ל"מתנות לבית").
 - אין שני מוצרים מאותו סוג (לא שתי מנורות, לא שני מברגים, לא שתי סוליות). לכל מוצר כתוב את הסוג שלו במילה או שתיים.
 החזר JSON בלבד, מהמושך ביותר: {{"items": [{{"id": 0, "type": "..."}}]}}""", max_tokens=1500, effort="low")
         out, types = [], set()
@@ -523,7 +524,9 @@ def make_demo(cands, tmp, hook=None, chosen=False):
             words["timed"] = fit_times([{"t": float(l["t"]), "text": l["text"]} for l in m], x["length"])
             words["manual"] = True
             continue
-        timed = timed_voice(x, words["name"], tmp, len(used) + 1, used)
+        timed = timed_voice(x, words["name"], tmp, len(used) + 1, used, sc.get("hook", ""))
+        if x.get("name"):
+            words["name"] = x["name"]
         if timed:
             used.append(timed[0]["text"])
             words["timed"] = timed
@@ -653,7 +656,7 @@ def direct(x, name, tmp):
         print("choosing the part failed:", p["id"], e)
 
 
-def timed_voice(x, name, tmp, idx=1, used=()):
+def timed_voice(x, name, tmp, idx=1, used=(), theme=""):
     """Claude watches the part and writes the voice-over line by line, each line timed to what is on screen."""
     direct(x, name, tmp)
     p, L = x["p"], x["length"]
@@ -662,7 +665,8 @@ def timed_voice(x, name, tmp, idx=1, used=()):
     if not frames or not os.environ.get("ANTHROPIC_API_KEY"):
         return None
     prompt = f"""לפניך תמונות מקטע וידאו של {L:.0f} שניות שמציג מוצר בשימוש (מהסרטון של המוכר). ליד כל תמונה מופיע הרגע שלה בשניות.
-המוצר: {p['title']} (על המסך: "{name}")
+המוצר: {p['title']}
+נושא הסרטון: "{theme}" – המשפט צריך להתאים לנושא הזה.
 תקציר: {p.get('short', '')}
 יתרונות: {'; '.join(p.get('pros') or [])}
 תיאור: {str(p.get('desc', ''))[:400]}
@@ -687,9 +691,12 @@ def timed_voice(x, name, tmp, idx=1, used=()):
 
 {HEBREW_RULES}
 
-החזר JSON בלבד: {{"lines": [{{"t": 0.2, "text": "..."}}, ...]}}"""
+בנוסף "name": שם קצר וברור בעברית (2 עד 4 מילים) למוצר כפי שהוא נראה בסרטון; הוא יופיע ככותרת, וחייב להתאים למה שנאמר.
+החזר JSON בלבד: {{"name": "...", "lines": [{{"t": 0.2, "text": "..."}}, ...]}}"""
     try:
         data = claude(prompt, max_tokens=1500, images=[(f"t={t:.1f}s", b) for t, b in frames])
+        if str(data.get("name", "")).strip():
+            x["name"] = str(data["name"]).strip()
         lines = sorted(({"t": float(l["t"]), "text": str(l["text"]).strip().rstrip(".")} for l in data["lines"] if str(l.get("text", "")).strip()),
                        key=lambda l: l["t"])
         return fit_times(lines, L) if lines else None
