@@ -1,5 +1,113 @@
 [
  {
+  "cat": "tools",
+  "topic": "מד מרחק לייזר: איך בוחרים, ואיזה שווה לקנות",
+  "query": "מד מרחק לייזר",
+  "keywords": [
+   "laser distance meter",
+   "laser measure tool"
+  ],
+  "style": "מדריך בחירה",
+  "admin": true,
+  "from": "search-console"
+ },
+ {
+  "cat": "home",
+  "topic": "מוצרים שחייבים בכל בית: 10 דברים קטנים שעושים הבדל גדול",
+  "query": "מוצרים שחייבים בכל בית",
+  "keywords": [
+   "home gadgets",
+   "household essentials"
+  ],
+  "style": "רשימת המלצות",
+  "admin": true,
+  "from": "search-console"
+ },
+ {
+  "cat": "sport",
+  "topic": "מקלחון נייד לקמפינג ולטיולים: מה כדאי לדעת לפני שקונים",
+  "query": "מקלחון נייד",
+  "keywords": [
+   "portable camping shower",
+   "outdoor shower"
+  ],
+  "style": "מדריך בחירה",
+  "admin": true,
+  "from": "search-console"
+ },
+ {
+  "cat": "baby",
+  "topic": "סנדלים לתינוקות ולפעוטות: איך בוחרים סנדל ראשון",
+  "query": "סנדלים לתינוקות",
+  "keywords": [
+   "baby sandals",
+   "toddler sandals"
+  ],
+  "style": "מדריך בחירה",
+  "admin": true,
+  "from": "search-console"
+ },
+ {
+  "cat": "kitchen",
+  "topic": "מתלה לסירים ומחבתות: 5 פתרונות אחסון למטבח קטן",
+  "query": "מתלה סירים ומחבתות",
+  "keywords": [
+   "pot and pan rack",
+   "pan organizer"
+  ],
+  "style": "פתרון לבעיה",
+  "admin": true,
+  "from": "search-console"
+ },
+ {
+  "cat": "kitchen",
+  "topic": "מתקן לשקיות אשפה על דלת הארון: סוף לבלגן מתחת לכיור",
+  "query": "מתקן לשקיות אשפה על דלת ארון",
+  "keywords": [
+   "cabinet door trash bag holder",
+   "hanging trash can kitchen"
+  ],
+  "style": "פתרון לבעיה",
+  "admin": true,
+  "from": "search-console"
+ },
+ {
+  "cat": "pets",
+  "topic": "ציוד לחיות מחמד מהאינטרנט: מה באמת שווה להזמין",
+  "query": "ציוד לחיות מחמד",
+  "keywords": [
+   "pet supplies",
+   "dog accessories",
+   "cat accessories"
+  ],
+  "style": "רשימת המלצות",
+  "admin": true,
+  "from": "search-console"
+ },
+ {
+  "cat": "baby",
+  "topic": "שקיות לאחסון חלב אם: איך בוחרים ומה חשוב לדעת",
+  "query": "שקיות לאחסון חלב אם",
+  "keywords": [
+   "breast milk storage bags"
+  ],
+  "style": "מדריך בחירה",
+  "admin": true,
+  "from": "search-console"
+ },
+ {
+  "cat": "kitchen",
+  "topic": "חותך צ'יפס: ככה מכינים צ'יפס ביתי בלי מאמץ",
+  "query": "חותך צ'יפס",
+  "keywords": [
+   "french fry cutter",
+   "potato cutter"
+  ],
+  "style": "פתרון לבעיה",
+  "admin": true,
+  "from": "search-console"
+ },
+ {
   "cat": "car",
   "topic": "5 מוצרים שכל רכב חייב שיהיו בו",
   "query": "מוצרים שחייבים ברכב",
