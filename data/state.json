@@ -66,7 +66,10 @@
     "desk drawer organizer tray",
     "mini whiteboard for kids",
     "tablet holder for desk",
-    "desk calendar wall"
+    "desk calendar wall",
+    "pencil sharpener manual",
+    "paper clip organizer",
+    "stapler set with staples"
    ]
   },
   "pets": {
@@ -100,46 +103,21 @@
     "pet door flap",
     "dog bandana cotton",
     "cat litter tray with lid",
-    "pet paw balm"
+    "pet paw balm",
+    "dog bowl stainless steel",
+    "cat bed heated",
+    "pet toothbrush kit",
+    "dog ball launcher",
+    "cat wall shelves",
+    "pet food scale digital",
+    "dog harness reflective",
+    "cat fountain stainless",
+    "pet seat belt car",
+    "dog clothes sweater small"
    ],
    "used": [
     "dog harness",
-    "cat toys interactive",
-    "pet grooming brush",
-    "automatic pet feeder",
-    "dog poop bag holder",
-    "cat scratcher",
-    "pet hair remover",
-    "dog water bottle portable",
-    "pet bed",
-    "cat litter mat",
-    "pet water fountain",
-    "cat tree tower",
-    "dog chew toy durable",
-    "pet nail clipper",
-    "cat food storage container",
-    "dog raincoat waterproof",
-    "pet carrier backpack",
-    "cat litter scoop",
-    "dog leash retractable",
-    "pet hair roller",
-    "pet stain remover spray",
-    "dog ear cleaning wipes",
-    "cat water fountain filter",
-    "dog car seat cover",
-    "pet hair vacuum attachment",
-    "cat litter box liner",
-    "dog nail grinder electric",
-    "pet paw cleaner cup",
-    "cat hammock radiator bed",
-    "dog training treat pouch",
-    "pet bowl slow feeder",
-    "cat window perch",
-    "dog bed washable",
-    "pet grooming glove",
-    "dog tug toy rope",
-    "cat laser toy",
-    "pet door flap"
+    "cat toys interactive"
    ]
   },
   "sport": {
@@ -194,7 +172,10 @@
     "hiking backpack",
     "camping chair",
     "jump rope",
-    "running belt"
+    "running belt",
+    "hammock camping",
+    "foldable camping table",
+    "portable gas stove"
    ]
   },
   "beauty": {
@@ -253,7 +234,10 @@
     "eyelash curler",
     "travel toiletry bag",
     "bathroom storage rack",
-    "shower caddy organizer"
+    "shower caddy organizer",
+    "nail clippers set",
+    "hair dryer diffuser",
+    "facial steamer device"
    ]
   },
   "car": {
@@ -324,7 +308,10 @@
     "car armrest console organizer",
     "car door pocket organizer",
     "car windshield squeegee",
-    "car ice scraper glove"
+    "car ice scraper glove",
+    "car seat cushion lumbar",
+    "car bluetooth aux adapter",
+    "car floor mat liner"
    ]
   },
   "kitchen": {
@@ -392,7 +379,11 @@
     "tea infuser strainer",
     "cutting board non slip",
     "mandoline slicer adjustable",
-    "onion holder chopping"
+    "onion holder chopping",
+    "salad spinner large",
+    "pizza cutter wheel",
+    "knife sharpener manual",
+    "spatula heat resistant set"
    ]
   },
   "tools": {
@@ -441,7 +432,10 @@
    "used": [
     "electric screwdriver",
     "precision screwdriver set",
-    "laser measure"
+    "laser measure",
+    "tool box organizer",
+    "cordless glue gun",
+    "multimeter"
    ]
   },
   "tech": {
@@ -499,7 +493,10 @@
     "webcam",
     "smart watch",
     "led strip lights",
-    "electric milk frother"
+    "electric milk frother",
+    "magnetic cable organizer",
+    "portable neck fan",
+    "wall mounted phone charger"
    ]
   },
   "home": {
@@ -533,49 +530,22 @@
     "magnetic fridge organizer",
     "kitchen knife block holder",
     "closet shelf divider",
-    "foldable laundry hamper"
+    "foldable laundry hamper",
+    "vacuum sealed bags",
+    "under bed storage bag",
+    "magnetic soap dish wall",
+    "cabinet door organizer rack",
+    "toilet paper holder shelf",
+    "bathroom wall storage",
+    "hanging storage basket",
+    "sink drain rack",
+    "kitchen sink caddy",
+    "clothes storage box lid"
    ],
    "used": [
     "closet organizer",
     "drawer organizer",
-    "bathroom accessories",
-    "led night light motion sensor",
-    "cleaning brush set",
-    "vacuum storage bags",
-    "shoe rack",
-    "laundry accessories",
-    "wall hooks adhesive",
-    "home decor lamp",
-    "under sink organizer",
-    "magnetic spice rack",
-    "fridge storage bins",
-    "over door hanger",
-    "kitchen cabinet organizer",
-    "collapsible storage box",
-    "hanging toiletry bag",
-    "bed under storage",
-    "cable management box",
-    "pantry storage container",
-    "corner shelf rack",
-    "dish drying rack",
-    "bathroom shower caddy",
-    "fabric storage bins",
-    "bedside caddy organizer",
-    "rolling utility cart",
-    "kitchen utensil holder",
-    "wardrobe hanging organizer",
-    "garbage bag dispenser",
-    "wall mounted towel rack",
-    "stackable pantry bins",
-    "lazy susan turntable",
-    "clothes hanger hooks",
-    "drawer dividers insert",
-    "shoe storage cabinet",
-    "bathroom corner shelf",
-    "magnetic fridge organizer",
-    "kitchen knife block holder",
-    "closet shelf divider",
-    "foldable laundry hamper"
+    "bathroom accessories"
    ]
   },
   "kids": {
@@ -631,7 +601,12 @@
     "stem toys",
     "kids backpack",
     "baby feeding",
-    "outdoor toys kids"
+    "outdoor toys kids",
+    "kids storage bins",
+    "toddler step stool",
+    "kids drawing mat",
+    "baby safety gate",
+    "kids night light"
    ]
   },
   "baby": {
@@ -696,7 +671,11 @@
     "newborn swaddle blanket",
     "baby feeding spoon set",
     "breast pump accessories",
-    "baby crib mobile"
+    "baby crib mobile",
+    "toddler potty training seat",
+    "baby sun hat",
+    "kids rain boots",
+    "baby shoes soft sole"
    ]
   }
  },
@@ -745,37 +724,37 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-24 05:32 UTC",
-  "products": 18,
+  "at": "2026-12-24 15:30 UTC",
+  "products": 22,
   "by_category": {
-   "kitchen": 2,
-   "home": 2,
-   "tools": 0,
-   "tech": 0,
-   "car": 1,
-   "kids": 3,
+   "kitchen": 1,
+   "home": 3,
+   "tools": 2,
+   "tech": 1,
+   "car": 3,
+   "kids": 1,
    "baby": 2,
-   "beauty": 2,
-   "sport": 3,
+   "beauty": 3,
+   "sport": 2,
    "pets": 2,
-   "office": 1
+   "office": 2
   },
-  "articles": [
-   "איך לנקות פרווה מהבית: 5 פתרונות לבעלי חתולים",
-   "מנורת שולחן ללימודים: איך בוחרים נכון לשיעורי בית ולעבודה"
-  ],
+  "articles": [],
   "coupons": 24,
   "claude": {
-   "calls": 16,
-   "input": 35694,
-   "output": 22960,
-   "batched": 14
+   "calls": 14,
+   "input": 27456,
+   "output": 19306,
+   "batched": 11
   },
   "telegram": {
    "sent": 7,
    "errors": []
   },
-  "last_bad_answer": null
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "```json\n{\"articles\": [\n{\"cat\": \"tech\", \"topic\": \"5 גאדג'טים לבית חכם שמתחילים בקטן: מה כדאי לקנות קודם\", \"query\": \"גאדג'טים לבית חכם\", \"style\": \"רשימת המלצות\", \"keywords\": [\"smart home gadgets\", \"smart plug wifi\"]},\n{\"cat\": \"tech\", \"topic\": \"מתנה טכנולוגית לנער מתחת ל-100 ש״ח: 5 גאדג'טים שימושיים ליום יום\", \"query\": \"מתנה טכנולוגית לנער\", \"style\": \"רעיונות למתנה\", \"keywords\": [\"gadget teen gift\", \"usb desk accessories\"]},\n{\"cat\": \"sport\", \"topic\": \"5 מוצרים שחייבים לקחת לשטח או לחוף עם הילדים ביום אחד\", \"query\": \"ציוד לטיול בשטח עם ילדים\", \"style\": \"רשימת המלצות\", \"keywords\": [\"outdoor kids camping\", \"beach toys sand\"]},\n{\"cat\": \"kitchen\", \"topic\": \"5 מוצרים שחייבים בכל מטבח ישראלי ליום חול עמוס\", \"query\": \"כלים למטבח ליום עמוס\", \"style\": \"רשימת המלצות\", \"keywords\": [\"kitchen gadgets quick cooking\", \"vegetable chopper\"]},\n{\"cat\": \"kitchen\", \"topic\": \"4 מציאות למטבח שעולות פחות מ-50 ש״ח ושימושיות כל יום\", \"query\": \"מוצרים זולים למטבח\", \"style\": \"מתחת ל־50 ש\\\"ח\", \"keywords\": [\"kitchen organizer cheap\", \"kitchen tools set\"]},\n{\"cat\": \"beauty\", \"topic\": \"4 מוצרי טיפוח שיעזרו לשגרת בוקר עמוסה במשפחה\", \"query\": \"שגרת בוקר מהירה\", \"style\": \"רשימת המלצות\", \"keywords\": [\"hair dryer diffuser\", \"facial cleansing brush\"]},\n{\"cat\": \"beauty\", \"topic\": \"איך מטפלים בעור יבש בחורף: מוצרים פשוטים שעושים הבדל בשגרה\", \"query\": \"עור יבש בחורף\", \"style\": \"פתרון לבעיה\", \"keywords\":"
+  }
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -783,49 +762,50 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261221-b6616",
-  "a-20261216-10106",
-  "a-20261217-1027ea",
-  "a-20261220-4d0a3",
   "a-20261217-74f3c",
-  "a-20261219-120218",
-  "a-20261222-176c3",
-  "ae-1005006848187940",
-  "a-20261215-a79aa",
-  "a-20261215-22c86",
-  "a-20261214-bd70b",
-  "a-20261217-dc0fe",
-  "a-20261219-a30cf",
-  "a-20261220-219fa",
-  "a-20261209-bffe",
-  "a-20261219-13a7d8",
-  "a-20261221-1488e5",
-  "a-20261218-dd246",
-  "a-20261218-17fd85",
-  "a-20261214-199abf",
-  "a-20261217-777de",
-  "a-20261208-2a18d",
-  "a-20261222-b867d",
-  "a-20261215-bb6eb",
-  "a-20261220-a2abe",
-  "a-20261212-6851b",
-  "a-20261214-e634a",
-  "a-20261214-58a2d",
-  "a-20261218-c6de0",
-  "ae-1005009582319690",
-  "a-20261215-60f9c",
   "a-20261220-52c07",
-  "a-20261219-6a644",
-  "a-20261213-36f3c",
+  "a-20261208-2a18d",
+  "a-20261214-bd70b",
+  "a-20261217-1027ea",
   "a-20261216-64097",
-  "a-20261213-10bb8a",
-  "a-20261220-6e93d",
-  "a-20261215-794f2",
+  "a-20261219-13a7d8",
   "a-20261221-771db",
+  "a-20261216-10106",
+  "a-20261218-c6de0",
+  "a-20261222-b867d",
   "a-20261218-10bdb2",
+  "a-20261219-a30cf",
+  "a-20261220-6e93d",
+  "a-20261221-b6616",
+  "a-20261220-219fa",
+  "a-20261220-4d0a3",
+  "a-20261218-17fd85",
+  "a-20261213-36f3c",
+  "a-20261219-120218",
+  "a-20261215-bb6eb",
+  "a-20261215-22c86",
+  "a-20261214-e634a",
+  "a-20261209-bffe",
+  "ae-1005006848187940",
+  "a-20261214-58a2d",
+  "a-20261212-6851b",
+  "a-20261221-1488e5",
+  "a-20261217-dc0fe",
+  "a-20261220-a2abe",
   "a-20261223-e9489",
+  "ae-1005009582319690",
+  "a-20261214-199abf",
+  "a-20261215-60f9c",
+  "a-20261224-377dc",
+  "a-20261218-dd246",
   "a-20261216-44758",
-  "a-20261224-377dc"
+  "a-20261213-10bb8a",
+  "a-20261215-794f2",
+  "a-20261217-777de",
+  "a-20261222-176c3",
+  "a-20261219-6a644",
+  "a-20261215-a79aa",
+  "a-20261224-24fb4"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
