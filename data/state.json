@@ -65,7 +65,8 @@
     "label maker tape",
     "desk drawer organizer tray",
     "mini whiteboard for kids",
-    "tablet holder for desk"
+    "tablet holder for desk",
+    "desk calendar wall"
    ]
   },
   "pets": {
@@ -137,7 +138,8 @@
     "dog bed washable",
     "pet grooming glove",
     "dog tug toy rope",
-    "cat laser toy"
+    "cat laser toy",
+    "pet door flap"
    ]
   },
   "sport": {
@@ -189,7 +191,10 @@
     "yoga mat",
     "insulated water bottle",
     "bike light",
-    "hiking backpack"
+    "hiking backpack",
+    "camping chair",
+    "jump rope",
+    "running belt"
    ]
   },
   "beauty": {
@@ -245,7 +250,10 @@
     "scalp massager",
     "heatless curls",
     "makeup mirror led",
-    "eyelash curler"
+    "eyelash curler",
+    "travel toiletry bag",
+    "bathroom storage rack",
+    "shower caddy organizer"
    ]
   },
   "car": {
@@ -315,7 +323,8 @@
     "car seat crevice storage",
     "car armrest console organizer",
     "car door pocket organizer",
-    "car windshield squeegee"
+    "car windshield squeegee",
+    "car ice scraper glove"
    ]
   },
   "kitchen": {
@@ -380,7 +389,10 @@
     "fruit peeler swivel",
     "measuring cups stackable set",
     "bread knife serrated",
-    "tea infuser strainer"
+    "tea infuser strainer",
+    "cutting board non slip",
+    "mandoline slicer adjustable",
+    "onion holder chopping"
    ]
   },
   "tools": {
@@ -414,48 +426,22 @@
     "tool bag canvas",
     "hole saw kit wood",
     "angle grinder disc set",
-    "pocket level magnetic"
+    "pocket level magnetic",
+    "mini socket wrench set",
+    "cordless hand drill",
+    "allen key set metric",
+    "shelf bracket heavy duty",
+    "silicone sealant gun",
+    "wire crimping tool",
+    "stainless steel screws kit",
+    "wall anchor drill set",
+    "ratchet screwdriver handle",
+    "small bench vise"
    ],
    "used": [
     "electric screwdriver",
     "precision screwdriver set",
-    "laser measure",
-    "tool box organizer",
-    "cordless glue gun",
-    "multimeter",
-    "wall mount bracket",
-    "drill bit set",
-    "stud finder",
-    "work gloves",
-    "magnetic pickup tool",
-    "adjustable wrench set",
-    "soldering iron kit",
-    "utility knife blades",
-    "impact driver bits",
-    "pipe wrench",
-    "wire stripper pliers",
-    "heat gun",
-    "caulk gun",
-    "cable tie gun",
-    "mini hand saw",
-    "rubber mallet hammer",
-    "plumber pipe cutter",
-    "tile grout tool",
-    "wood chisel set",
-    "mini clamp set",
-    "wall plug anchor kit",
-    "sandpaper sheet pack",
-    "thread repair tap set",
-    "tape measure pocket",
-    "hand planer tool",
-    "rotary tool attachments",
-    "tile cutter manual",
-    "paint roller extension",
-    "door hinge installation jig",
-    "wall stud spacer",
-    "tool bag canvas",
-    "hole saw kit wood",
-    "angle grinder disc set"
+    "laser measure"
    ]
   },
   "tech": {
@@ -510,7 +496,10 @@
     "bluetooth tracker",
     "mini projector",
     "mechanical keyboard",
-    "webcam"
+    "webcam",
+    "smart watch",
+    "led strip lights",
+    "electric milk frother"
    ]
   },
   "home": {
@@ -582,7 +571,11 @@
     "clothes hanger hooks",
     "drawer dividers insert",
     "shoe storage cabinet",
-    "bathroom corner shelf"
+    "bathroom corner shelf",
+    "magnetic fridge organizer",
+    "kitchen knife block holder",
+    "closet shelf divider",
+    "foldable laundry hamper"
    ]
   },
   "kids": {
@@ -635,7 +628,10 @@
     "kids puzzle",
     "bath toys",
     "kids art supplies",
-    "stem toys"
+    "stem toys",
+    "kids backpack",
+    "baby feeding",
+    "outdoor toys kids"
    ]
   },
   "baby": {
@@ -697,7 +693,10 @@
     "baby teething toy",
     "kids reusable snack container",
     "baby bath toy organizer",
-    "newborn swaddle blanket"
+    "newborn swaddle blanket",
+    "baby feeding spoon set",
+    "breast pump accessories",
+    "baby crib mobile"
    ]
   }
  },
@@ -715,14 +714,14 @@
  },
  "art_cat_last": {
   "kitchen": 1797917210,
-  "pets": 1797917210,
-  "car": 1797866672,
+  "pets": 1798089890,
+  "car": 1798089890,
   "sport": 1797830816,
   "kids": 1798003497,
   "tech": 1797744551,
   "beauty": 1797953152,
   "home": 1798003497,
-  "office": 1797607490,
+  "office": 1798089890,
   "tools": 1797953152,
   "baby": 1798003497
  },
@@ -746,40 +745,37 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-23 05:32 UTC",
+  "at": "2026-12-24 05:32 UTC",
   "products": 18,
   "by_category": {
-   "kitchen": 1,
+   "kitchen": 2,
    "home": 2,
-   "tools": 3,
-   "tech": 1,
-   "car": 3,
-   "kids": 2,
-   "baby": 0,
-   "beauty": 3,
-   "sport": 1,
-   "pets": 1,
+   "tools": 0,
+   "tech": 0,
+   "car": 1,
+   "kids": 3,
+   "baby": 2,
+   "beauty": 2,
+   "sport": 3,
+   "pets": 2,
    "office": 1
   },
   "articles": [
-   "עובש באמבטיה: איך מנקים ומונעים אותו בלי להתאמץ",
-   "מתנה לילד בן 8: 4 רעיונות למשחקי חשיבה ויצירה"
+   "איך לנקות פרווה מהבית: 5 פתרונות לבעלי חתולים",
+   "מנורת שולחן ללימודים: איך בוחרים נכון לשיעורי בית ולעבודה"
   ],
-  "coupons": 23,
+  "coupons": 24,
   "claude": {
-   "calls": 15,
-   "input": 34979,
-   "output": 24454,
+   "calls": 16,
+   "input": 35694,
+   "output": 22960,
    "batched": 14
   },
   "telegram": {
-   "sent": 6,
+   "sent": 7,
    "errors": []
   },
-  "last_bad_answer": {
-   "stop": "max_tokens",
-   "text": "ת\"], \"specs\": [\"כמות: 5 זוגות\", \"סוג: סיליקון, עיצוב C\", \"שימוש: הרמת ריסים\"], \"tip\": \"השאירו את הפדים על הריסים לפי הזמן המומלץ ואל תשאירו מעבר לכך.\", \"keywords\": [\"פדים סיליקון ריסים\", \"הרמת ריסים C\", \"פדים להרמת ריסים\"]}, {\"id\": \"1005004496036140\", \"title\": \"מסלסל שיער ללא חום עם מוט ורצועת ראש\", \"short\": \"מוט לסלסול שיער בלי מכשיר חם, שנשען על הלילה לתסרוקת גלית.\", \"desc\": \"מוט סלסול עם רצועת ראש שמאפשר לסלסל את השיער בלילה בלי חום או מכשיר חשמלי.\\n\\nמתאים למי שרוצה תסרוקת גלית ונוחה לאורך היום, בלי פגיעה מהחום.\", \"pros\": [\"ללא חום ובלי חשמל\", \"נוח לשינה\", \"מחיר נמוך\"], \"cons\": [\"התוצאה תלויה בסוג השיער ובזמן הלילה\", \"לשיער דק ייתכן שתוצאה תהיה פחות ברורה\"], \"specs\": [\"סוג: ללא חום\", \"שימוש: סלסול שיער\", \"כולל: רצועת ראש\"], \"tip\": \"הרטיבו מעט את השיער לפני הסלסול כדי לקבל תוצאה מחזיקה יותר.\", \"keywords\": [\"סלסול שיער ללא חום\", \"מוט סלסול שיער\", \"סלסול שיער בלילה\"]}, {\"id\": \"1005007901966995\", \"title\": \"סט סטיילינג 5 חלקים לסלסול שיער ללא חום\", \"short\": \"סט של 5 פריטים לסלסול ועיצוב שיער בלילה בלי חום, כולל מסרקים ותפסים.\", \"desc\": \"סט סטיילינג שכולל רצועות, תפסים ומסרק רחב שיניים לעיצוב שיער בלי מכשיר חם.\\n\\nהסט מתאים למי שרוצה פתרון מלא לסלסול בבית ובאופן נוח.\", \"pros\": [\"סט מלא ב-5 חלקים\", \"מתאים לשיער בלילה\", \"מסרק רחב שיניים\"], \"cons\": [\"לא כל החלקים דרושים לכולם\", \"יש להתאים לאורך ולעובי השיער\"], \"specs\": [\"כמות: 5 חלקים\", \"כולל: מסרק רחב שיניים\", \"שימוש: סלסול שיער ללא חום\"], \"tip\": \"מסרקו את השיער בעדינות לפני הלבשה כדי למנוע קשרים.\", \"keywords\": [\"סט סטיילינג שיער"
-  }
+  "last_bad_answer": null
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -787,48 +783,49 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261213-36f3c",
-  "a-20261217-777de",
-  "a-20261219-a30cf",
-  "a-20261220-52c07",
-  "a-20261214-58a2d",
-  "a-20261222-b867d",
-  "a-20261215-a79aa",
-  "a-20261219-120218",
-  "a-20261209-bffe",
-  "a-20261218-dd246",
-  "a-20261219-13a7d8",
-  "ae-1005009582319690",
-  "a-20261221-1488e5",
-  "a-20261214-e634a",
-  "a-20261221-771db",
-  "a-20261215-794f2",
-  "a-20261220-4d0a3",
-  "a-20261216-44758",
-  "a-20261216-64097",
-  "a-20261220-219fa",
-  "a-20261217-1027ea",
-  "a-20261217-dc0fe",
-  "a-20261217-74f3c",
-  "a-20261215-bb6eb",
+  "a-20261221-b6616",
   "a-20261216-10106",
-  "a-20261218-10bdb2",
+  "a-20261217-1027ea",
+  "a-20261220-4d0a3",
+  "a-20261217-74f3c",
+  "a-20261219-120218",
+  "a-20261222-176c3",
+  "ae-1005006848187940",
+  "a-20261215-a79aa",
   "a-20261215-22c86",
   "a-20261214-bd70b",
+  "a-20261217-dc0fe",
+  "a-20261219-a30cf",
+  "a-20261220-219fa",
+  "a-20261209-bffe",
+  "a-20261219-13a7d8",
+  "a-20261221-1488e5",
+  "a-20261218-dd246",
   "a-20261218-17fd85",
-  "a-20261215-60f9c",
-  "a-20261222-176c3",
-  "a-20261221-b6616",
-  "a-20261213-10bb8a",
-  "a-20261208-2a18d",
-  "a-20261218-c6de0",
-  "a-20261220-6e93d",
-  "a-20261220-a2abe",
   "a-20261214-199abf",
+  "a-20261217-777de",
+  "a-20261208-2a18d",
+  "a-20261222-b867d",
+  "a-20261215-bb6eb",
+  "a-20261220-a2abe",
   "a-20261212-6851b",
-  "ae-1005006848187940",
+  "a-20261214-e634a",
+  "a-20261214-58a2d",
+  "a-20261218-c6de0",
+  "ae-1005009582319690",
+  "a-20261215-60f9c",
+  "a-20261220-52c07",
   "a-20261219-6a644",
-  "a-20261223-e9489"
+  "a-20261213-36f3c",
+  "a-20261216-64097",
+  "a-20261213-10bb8a",
+  "a-20261220-6e93d",
+  "a-20261215-794f2",
+  "a-20261221-771db",
+  "a-20261218-10bdb2",
+  "a-20261223-e9489",
+  "a-20261216-44758",
+  "a-20261224-377dc"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
