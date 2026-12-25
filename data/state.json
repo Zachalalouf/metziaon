@@ -72,7 +72,12 @@
     "stapler set with staples",
     "highlighter pen set",
     "document scanner portable",
-    "eraser set for students"
+    "eraser set for students",
+    "reading ruler bookmark",
+    "ergonomic footrest under desk",
+    "desk cable clip set",
+    "magnetic pen tray for fridge",
+    "dual monitor arm clamp"
    ]
   },
   "pets": {
@@ -123,7 +128,8 @@
     "cat toys interactive",
     "pet grooming brush",
     "automatic pet feeder",
-    "dog poop bag holder"
+    "dog poop bag holder",
+    "cat scratcher"
    ]
   },
   "sport": {
@@ -182,7 +188,10 @@
     "hammock camping",
     "foldable camping table",
     "portable gas stove",
-    "sleeping bag liner"
+    "sleeping bag liner",
+    "trekking pole set",
+    "waterproof dry bag",
+    "headlamp rechargeable"
    ]
   },
   "beauty": {
@@ -247,7 +256,10 @@
     "facial steamer device",
     "cotton pads reusable",
     "hair straightener brush",
-    "silicone shower cap"
+    "silicone shower cap",
+    "electric foot file",
+    "face roller jade",
+    "under eye patches gel"
    ]
   },
   "car": {
@@ -296,7 +308,10 @@
    "used": [
     "car phone holder",
     "car seat organizer",
-    "car vacuum cleaner"
+    "car vacuum cleaner",
+    "dash cam",
+    "car charger fast",
+    "car trunk organizer"
    ]
   },
   "kitchen": {
@@ -369,7 +384,10 @@
     "pizza cutter wheel",
     "knife sharpener manual",
     "spatula heat resistant set",
-    "popcorn maker stovetop"
+    "popcorn maker stovetop",
+    "meat tenderizer mallet",
+    "vegetable steamer basket",
+    "egg cooker boiler"
    ]
   },
   "tools": {
@@ -422,7 +440,10 @@
     "tool box organizer",
     "cordless glue gun",
     "multimeter",
-    "wall mount bracket"
+    "wall mount bracket",
+    "drill bit set",
+    "stud finder",
+    "work gloves"
    ]
   },
   "tech": {
@@ -486,7 +507,10 @@
     "wall mounted phone charger",
     "adjustable laptop riser",
     "rechargeable mosquito zapper",
-    "under cabinet motion light"
+    "under cabinet motion light",
+    "silicone food storage bags",
+    "retractable hose nozzle",
+    "smart door lock"
    ]
   },
   "home": {
@@ -538,7 +562,8 @@
     "bathroom accessories",
     "led night light motion sensor",
     "cleaning brush set",
-    "vacuum storage bags"
+    "vacuum storage bags",
+    "shoe rack"
    ]
   },
   "kids": {
@@ -603,7 +628,12 @@
     "children's reading pillow",
     "toddler play mat",
     "kids chair set",
-    "sensory bin toys"
+    "sensory bin toys",
+    "kids wall stickers",
+    "kids bedroom organizer shelf",
+    "wooden toy storage cart",
+    "children's play tent indoor",
+    "kids sand and water table"
    ]
   },
   "baby": {
@@ -675,7 +705,9 @@
     "baby shoes soft sole",
     "baby bib waterproof",
     "baby pacifier clip",
-    "newborn onesie cotton"
+    "newborn onesie cotton",
+    "baby drool bib set",
+    "toddler backpack preschool"
    ]
   }
  },
@@ -693,16 +725,16 @@
  },
  "art_cat_last": {
   "kitchen": 1798176363,
-  "pets": 1798089890,
+  "pets": 1798212268,
   "car": 1798089890,
   "sport": 1798176363,
   "kids": 1798003497,
   "tech": 1797744551,
   "beauty": 1797953152,
-  "home": 1798003497,
+  "home": 1798212268,
   "office": 1798089890,
   "tools": 1798176363,
-  "baby": 1798003497
+  "baby": 1798212268
  },
  "style_i": 5,
  "topics_used": [
@@ -724,40 +756,42 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-25 06:22 UTC",
-  "products": 24,
+  "at": "2026-12-25 15:31 UTC",
+  "products": 20,
   "by_category": {
    "kitchen": 2,
    "home": 3,
-   "tools": 1,
-   "tech": 3,
+   "tools": 0,
+   "tech": 1,
    "car": 0,
    "kids": 3,
    "baby": 3,
    "beauty": 3,
-   "sport": 2,
-   "pets": 2,
-   "office": 2
+   "sport": 1,
+   "pets": 3,
+   "office": 1
   },
   "articles": [
-   "מקלחון נייד לקמפינג ולטיולים: מה כדאי לדעת לפני שקונים",
-   "מתקן לשקיות אשפה על דלת ארון: סוף לבלגן מתחת לכיור",
-   "מד מרחק לייזר: איך בוחרים ומה כדאי לקנות"
+   "מוצרים שחייבים בכל בית: 6 פריטים קטנים שעושים הבדל",
+   "שקיות לאחסון חלב אם: איך בוחרים ומה חשוב לדעת",
+   "ציוד לחיות מחמד מהאינטרנט: 6 מוצרים שווים להזמין"
   ],
   "coupons": 22,
   "claude": {
-   "calls": 15,
-   "input": 31701,
-   "output": 24315,
-   "batched": 13
+   "calls": 14,
+   "input": 30226,
+   "output": 26810,
+   "batched": 14
   },
   "telegram": {
    "sent": 8,
-   "errors": []
+   "errors": [
+    "sendPhoto: URLError(ConnectionResetError(104, 'Connection reset by peer'))"
+   ]
   },
   "last_bad_answer": {
    "stop": "max_tokens",
-   "text": "\"אקריליק עלול להישרט עם שימוש ארוך\", \"בדקו את המידות לפני ההזמנה\"], \"specs\": [\"חומר: אקריליק\", \"שימוש: אחסון פדים ומקלות אוזניים\"], \"tip\": \"מומלץ לנקות באופן קבוע כדי לשמור על השקיפות.\", \"keywords\": [\"ארגונית אקריליק\", \"מחזיק פדים\", \"קופסת מקלות אוזניים\"]}, {\"id\": \"1005007791746409\", \"title\": \"תיק אחסון נייד מכותנה עם רוכסן\", \"short\": \"תיק קטן וניתן לשימוש חוזר לאחסון חיתולים, פדים ומוצרי היגיינה בתנועה.\", \"desc\": \"תיק אחסון נייד עם רוכסן, עשוי כותנה, שנועד לשמור על חיתולים, פדים ומוצרי היגיינה מסודרים בתיק או בתיק החתול.\\n\\nניתן לשימוש חוזר ונוח לנשיאה בנסיעות או בבית.\", \"pros\": [\"ניתן לשימוש חוזר\", \"נוח לנשיאה\", \"רוכסן שמחזיק את התוכן במקום\"], \"cons\": [\"מומלץ לבדוק את המידות לפני ההזמנה\", \"כותנה דורשת שטיפה זהירה לשמירה על הצורה\"], \"specs\": [\"חומר: כותנה\", \"סוג: תיק אחסון עם רוכסן\"], \"tip\": \"מומלץ לשטוף בעדינות כדי לשמור על הרקמה והצורה.\", \"keywords\": [\"תיק אחסון לחיתולים\", \"תיק נייד לפדים\", \"ארגונית נסיעות לתינוקות\"]}, {\"id\": \"1005006967314881\", \"title\": \"מסלסל ויישר שיער 3 ב-1 עם יוני שלילי\", \"short\": \"מכשיר רב-שימושי שמשלב החלקה, סילסול ומברשת עיצוב לשיער.\", \"desc\": \"מכשיר 3 ב-1 שמשלב מחליק, מסלסל ומברשת עיצוב, עם טכנולוגיית יוני שלילי לשיער חלק ומבריק יותר.\\n\\nמתאים למי שרוצה לשנות סגנון מהר בלי לקנות כמה מכשירים.\", \"pros\": [\"משלב כמה פונקציות\", \"טכנולוגיית יוני שלילי\", \"מתאים לסילסול והחלקה\"], \"cons\": [\"מכשיר חם שדורש זהירות\", \"מומלץ לוודא תאימות למתח החשמל לפני הרכישה\"], \"specs\": [\"סוג: מסלסל ומחליק 3 ב-1\", \"תכונה: טכנולוגיית יוני שלילי\"], \"tip\": \"מומלץ להשתמש במוצר ה"
+   "text": "בהפחתת צבירת שאריות\", \"מתאים לכלבים בגדלים שונים\"], \"cons\": [\"אינו תחליף לצחצוח שיניים או לטיפול וטרינרי\", \"כדאי לפקח על הכלב בזמן הלעיסה\"], \"specs\": [\"סוג: צעצוע לעיסה\", \"שימוש: ניקוי שיניים\", \"מתאים ל: כלבים\"], \"tip\": \"שלבו את הצעצוע בשגרת צחצוח השיניים השבועית כדי להרגיל את הכלב לתהליך.\", \"keywords\": [\"צעצוע לניקוי שיניים לכלב\", \"צעצוע לעיסה לכלב\", \"טיפוח שיניים לכלבים\"]}, {\"id\": \"1005008908888887\", \"title\": \"משטח גירוד סיסל לחתולים עם מיטה\", \"short\": \"משטח סיסל לגירוד שמשמש גם כמיטה ומשחק לחתול.\", \"desc\": \"משטח גירוד מחומר סיסל, שמשלב פינת שינה ואזור משחק לחתול בתוך פריסה אחת.\\n\\nהסיסל מסייע לחתול לשחרר את הרצון לגרד ברהיטים, והצורה מזמינה אותו לשכב ולנוח.\", \"pros\": [\"משלב גירוד, שינה ומשחק\", \"חומר סיסל מתאים לגירוד\", \"שימוש חוזר\"], \"cons\": [\"השערה: סיסל עלול להתבלות עם הזמן ויש לבדוק מדי פעם\", \"הגודל והמידה כדאי לבדוק לפני רכישה\"], \"specs\": [\"חומר: סיסל\", \"שימוש: גירוד ושינה\", \"מתאים ל: חתולים\"], \"tip\": \"מקמו את המשטח ליד הרהיט שהחתול מגרד בו כדי להפנות אותו אליו.\", \"keywords\": [\"משטח גירוד לחתול\", \"מיטה לחתול עם גירוד\", \"סיסל לחתולים\"]}, {\"id\": \"1005012519499271\", \"title\": \"כדור לחיצה לחיות מחמד בעיצוב פוקימון\", \"short\": \"כדור לחיצה רך ועליז לחתולים וכלבים, מתאים למשחק קצר.\", \"desc\": \"כדור רך בגודל קטן בעיצוב פוקימון, שניתן ללחוץ ולשחק בו עם חיית המחמד.\\n\\nהוא מתאים למשחקים קצרים, ויכול לשמש גם ככדור כושר קל לכלב או לחתול.\", \"pros\": [\"גודל קטן וקל\", \"חומר רך וללחיצה\", \"מתאים למשחק קצר\"], \"cons\": [\"עלול להיות קטן מדי לכלבים גדולים\", \"כדאי לפקח על החיה כדי למנוע בליעת חלק"
   }
  },
  "telegram_test": {
@@ -766,51 +800,52 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261218-c6de0",
-  "a-20261224-377dc",
-  "a-20261214-bd70b",
-  "a-20261215-a79aa",
-  "a-20261217-777de",
-  "a-20261214-58a2d",
-  "a-20261217-1027ea",
-  "a-20261221-1488e5",
-  "a-20261219-a30cf",
-  "a-20261213-10bb8a",
-  "a-20261213-36f3c",
-  "a-20261219-120218",
-  "ae-1005006848187940",
-  "a-20261221-b6616",
-  "a-20261224-24fb4",
-  "a-20261214-199abf",
-  "a-20261215-bb6eb",
-  "a-20261217-dc0fe",
-  "a-20261220-6e93d",
-  "a-20261214-e634a",
-  "a-20261221-771db",
-  "a-20261215-22c86",
-  "a-20261220-a2abe",
-  "a-20261215-794f2",
-  "a-20261218-10bdb2",
-  "a-20261222-b867d",
   "a-20261212-6851b",
-  "a-20261220-219fa",
-  "ae-1005009582319690",
+  "a-20261215-a79aa",
   "a-20261220-4d0a3",
-  "a-20261216-64097",
-  "a-20261222-176c3",
-  "a-20261215-60f9c",
-  "a-20261219-6a644",
-  "a-20261209-bffe",
-  "a-20261216-44758",
-  "a-20261218-dd246",
-  "a-20261223-e9489",
   "a-20261220-52c07",
-  "a-20261216-10106",
-  "a-20261208-2a18d",
-  "a-20261217-74f3c",
+  "a-20261221-b6616",
+  "a-20261219-a30cf",
+  "a-20261219-120218",
+  "a-20261218-c6de0",
+  "a-20261220-6e93d",
+  "a-20261215-60f9c",
   "a-20261218-17fd85",
+  "a-20261224-377dc",
+  "a-20261221-771db",
+  "a-20261217-1027ea",
+  "a-20261222-b867d",
+  "a-20261216-44758",
+  "a-20261216-10106",
+  "a-20261218-10bdb2",
+  "a-20261224-24fb4",
+  "a-20261209-bffe",
+  "a-20261220-a2abe",
+  "a-20261217-dc0fe",
+  "a-20261214-199abf",
+  "a-20261217-777de",
+  "a-20261215-bb6eb",
+  "a-20261208-2a18d",
   "a-20261219-13a7d8",
-  "a-20261225-791b4"
+  "a-20261213-36f3c",
+  "a-20261216-64097",
+  "a-20261221-1488e5",
+  "a-20261219-6a644",
+  "ae-1005009582319690",
+  "a-20261214-bd70b",
+  "a-20261214-58a2d",
+  "a-20261218-dd246",
+  "a-20261225-791b4",
+  "a-20261222-176c3",
+  "a-20261217-74f3c",
+  "ae-1005006848187940",
+  "a-20261215-794f2",
+  "a-20261220-219fa",
+  "a-20261223-e9489",
+  "a-20261214-e634a",
+  "a-20261215-22c86",
+  "a-20261213-10bb8a",
+  "a-20261225-b5435"
  ],
  "reels_chat": 688784541,
  "demo_cats": [

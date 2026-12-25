@@ -24,7 +24,10 @@
   ],
   "style": "רשימת המלצות",
   "admin": true,
-  "from": "search-console"
+  "from": "search-console",
+  "tries": 1,
+  "done": 1798212660320,
+  "article": "a-20261225-113a4c"
  },
  {
   "cat": "sport",
@@ -91,7 +94,10 @@
   ],
   "style": "רשימת המלצות",
   "admin": true,
-  "from": "search-console"
+  "from": "search-console",
+  "tries": 1,
+  "done": 1798212660322,
+  "article": "a-20261225-b5435"
  },
  {
   "cat": "baby",
@@ -102,7 +108,10 @@
   ],
   "style": "מדריך בחירה",
   "admin": true,
-  "from": "search-console"
+  "from": "search-console",
+  "tries": 1,
+  "done": 1798212660321,
+  "article": "a-20261225-c2074"
  },
  {
   "cat": "kitchen",
