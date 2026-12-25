@@ -69,7 +69,10 @@
     "desk calendar wall",
     "pencil sharpener manual",
     "paper clip organizer",
-    "stapler set with staples"
+    "stapler set with staples",
+    "highlighter pen set",
+    "document scanner portable",
+    "eraser set for students"
    ]
   },
   "pets": {
@@ -117,7 +120,10 @@
    ],
    "used": [
     "dog harness",
-    "cat toys interactive"
+    "cat toys interactive",
+    "pet grooming brush",
+    "automatic pet feeder",
+    "dog poop bag holder"
    ]
   },
   "sport": {
@@ -175,7 +181,8 @@
     "running belt",
     "hammock camping",
     "foldable camping table",
-    "portable gas stove"
+    "portable gas stove",
+    "sleeping bag liner"
    ]
   },
   "beauty": {
@@ -237,7 +244,10 @@
     "shower caddy organizer",
     "nail clippers set",
     "hair dryer diffuser",
-    "facial steamer device"
+    "facial steamer device",
+    "cotton pads reusable",
+    "hair straightener brush",
+    "silicone shower cap"
    ]
   },
   "car": {
@@ -271,47 +281,22 @@
     "car bluetooth aux adapter",
     "car floor mat liner",
     "car trash can bin",
-    "car parking sensor kit"
+    "car parking sensor kit",
+    "car seat belt pad",
+    "magnetic car phone mount",
+    "car windshield sunshade foldable",
+    "car tire repair kit",
+    "car seat heater cushion",
+    "car headlight restoration kit",
+    "car trunk cargo hooks",
+    "car door lock cover",
+    "car engine start button cover",
+    "car wiper blade refill"
    ],
    "used": [
     "car phone holder",
     "car seat organizer",
-    "car vacuum cleaner",
-    "dash cam",
-    "car charger fast",
-    "car trunk organizer",
-    "tire inflator portable",
-    "car sun shade",
-    "car cleaning gel",
-    "backseat organizer kids",
-    "led car interior light",
-    "car windshield snow cover",
-    "car door edge guards",
-    "car seat gap filler",
-    "car steering wheel cover",
-    "car headrest hook",
-    "car air freshener vent clip",
-    "car emergency hammer tool",
-    "car cup holder expander",
-    "car license plate frame",
-    "car roof rack bag",
-    "car seat back protector",
-    "car door handle cover",
-    "car key fob case",
-    "car trunk net storage",
-    "car mirror blind spot",
-    "car tire pressure monitor",
-    "car window tint film",
-    "car interior storage box",
-    "car sunglasses holder clip",
-    "car seat crevice storage",
-    "car armrest console organizer",
-    "car door pocket organizer",
-    "car windshield squeegee",
-    "car ice scraper glove",
-    "car seat cushion lumbar",
-    "car bluetooth aux adapter",
-    "car floor mat liner"
+    "car vacuum cleaner"
    ]
   },
   "kitchen": {
@@ -383,7 +368,8 @@
     "salad spinner large",
     "pizza cutter wheel",
     "knife sharpener manual",
-    "spatula heat resistant set"
+    "spatula heat resistant set",
+    "popcorn maker stovetop"
    ]
   },
   "tools": {
@@ -435,7 +421,8 @@
     "laser measure",
     "tool box organizer",
     "cordless glue gun",
-    "multimeter"
+    "multimeter",
+    "wall mount bracket"
    ]
   },
   "tech": {
@@ -496,7 +483,10 @@
     "electric milk frother",
     "magnetic cable organizer",
     "portable neck fan",
-    "wall mounted phone charger"
+    "wall mounted phone charger",
+    "adjustable laptop riser",
+    "rechargeable mosquito zapper",
+    "under cabinet motion light"
    ]
   },
   "home": {
@@ -545,7 +535,10 @@
    "used": [
     "closet organizer",
     "drawer organizer",
-    "bathroom accessories"
+    "bathroom accessories",
+    "led night light motion sensor",
+    "cleaning brush set",
+    "vacuum storage bags"
    ]
   },
   "kids": {
@@ -606,7 +599,11 @@
     "toddler step stool",
     "kids drawing mat",
     "baby safety gate",
-    "kids night light"
+    "kids night light",
+    "children's reading pillow",
+    "toddler play mat",
+    "kids chair set",
+    "sensory bin toys"
    ]
   },
   "baby": {
@@ -675,7 +672,10 @@
     "toddler potty training seat",
     "baby sun hat",
     "kids rain boots",
-    "baby shoes soft sole"
+    "baby shoes soft sole",
+    "baby bib waterproof",
+    "baby pacifier clip",
+    "newborn onesie cotton"
    ]
   }
  },
@@ -692,16 +692,16 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1797917210,
+  "kitchen": 1798176363,
   "pets": 1798089890,
   "car": 1798089890,
-  "sport": 1797830816,
+  "sport": 1798176363,
   "kids": 1798003497,
   "tech": 1797744551,
   "beauty": 1797953152,
   "home": 1798003497,
   "office": 1798089890,
-  "tools": 1797953152,
+  "tools": 1798176363,
   "baby": 1798003497
  },
  "style_i": 5,
@@ -724,36 +724,40 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-24 15:30 UTC",
-  "products": 22,
+  "at": "2026-12-25 06:22 UTC",
+  "products": 24,
   "by_category": {
-   "kitchen": 1,
+   "kitchen": 2,
    "home": 3,
-   "tools": 2,
-   "tech": 1,
-   "car": 3,
-   "kids": 1,
-   "baby": 2,
+   "tools": 1,
+   "tech": 3,
+   "car": 0,
+   "kids": 3,
+   "baby": 3,
    "beauty": 3,
    "sport": 2,
    "pets": 2,
    "office": 2
   },
-  "articles": [],
-  "coupons": 24,
+  "articles": [
+   "מקלחון נייד לקמפינג ולטיולים: מה כדאי לדעת לפני שקונים",
+   "מתקן לשקיות אשפה על דלת ארון: סוף לבלגן מתחת לכיור",
+   "מד מרחק לייזר: איך בוחרים ומה כדאי לקנות"
+  ],
+  "coupons": 22,
   "claude": {
-   "calls": 14,
-   "input": 27456,
-   "output": 19306,
-   "batched": 11
+   "calls": 15,
+   "input": 31701,
+   "output": 24315,
+   "batched": 13
   },
   "telegram": {
-   "sent": 7,
+   "sent": 8,
    "errors": []
   },
   "last_bad_answer": {
    "stop": "max_tokens",
-   "text": "```json\n{\"articles\": [\n{\"cat\": \"tech\", \"topic\": \"5 גאדג'טים לבית חכם שמתחילים בקטן: מה כדאי לקנות קודם\", \"query\": \"גאדג'טים לבית חכם\", \"style\": \"רשימת המלצות\", \"keywords\": [\"smart home gadgets\", \"smart plug wifi\"]},\n{\"cat\": \"tech\", \"topic\": \"מתנה טכנולוגית לנער מתחת ל-100 ש״ח: 5 גאדג'טים שימושיים ליום יום\", \"query\": \"מתנה טכנולוגית לנער\", \"style\": \"רעיונות למתנה\", \"keywords\": [\"gadget teen gift\", \"usb desk accessories\"]},\n{\"cat\": \"sport\", \"topic\": \"5 מוצרים שחייבים לקחת לשטח או לחוף עם הילדים ביום אחד\", \"query\": \"ציוד לטיול בשטח עם ילדים\", \"style\": \"רשימת המלצות\", \"keywords\": [\"outdoor kids camping\", \"beach toys sand\"]},\n{\"cat\": \"kitchen\", \"topic\": \"5 מוצרים שחייבים בכל מטבח ישראלי ליום חול עמוס\", \"query\": \"כלים למטבח ליום עמוס\", \"style\": \"רשימת המלצות\", \"keywords\": [\"kitchen gadgets quick cooking\", \"vegetable chopper\"]},\n{\"cat\": \"kitchen\", \"topic\": \"4 מציאות למטבח שעולות פחות מ-50 ש״ח ושימושיות כל יום\", \"query\": \"מוצרים זולים למטבח\", \"style\": \"מתחת ל־50 ש\\\"ח\", \"keywords\": [\"kitchen organizer cheap\", \"kitchen tools set\"]},\n{\"cat\": \"beauty\", \"topic\": \"4 מוצרי טיפוח שיעזרו לשגרת בוקר עמוסה במשפחה\", \"query\": \"שגרת בוקר מהירה\", \"style\": \"רשימת המלצות\", \"keywords\": [\"hair dryer diffuser\", \"facial cleansing brush\"]},\n{\"cat\": \"beauty\", \"topic\": \"איך מטפלים בעור יבש בחורף: מוצרים פשוטים שעושים הבדל בשגרה\", \"query\": \"עור יבש בחורף\", \"style\": \"פתרון לבעיה\", \"keywords\":"
+   "text": "\"אקריליק עלול להישרט עם שימוש ארוך\", \"בדקו את המידות לפני ההזמנה\"], \"specs\": [\"חומר: אקריליק\", \"שימוש: אחסון פדים ומקלות אוזניים\"], \"tip\": \"מומלץ לנקות באופן קבוע כדי לשמור על השקיפות.\", \"keywords\": [\"ארגונית אקריליק\", \"מחזיק פדים\", \"קופסת מקלות אוזניים\"]}, {\"id\": \"1005007791746409\", \"title\": \"תיק אחסון נייד מכותנה עם רוכסן\", \"short\": \"תיק קטן וניתן לשימוש חוזר לאחסון חיתולים, פדים ומוצרי היגיינה בתנועה.\", \"desc\": \"תיק אחסון נייד עם רוכסן, עשוי כותנה, שנועד לשמור על חיתולים, פדים ומוצרי היגיינה מסודרים בתיק או בתיק החתול.\\n\\nניתן לשימוש חוזר ונוח לנשיאה בנסיעות או בבית.\", \"pros\": [\"ניתן לשימוש חוזר\", \"נוח לנשיאה\", \"רוכסן שמחזיק את התוכן במקום\"], \"cons\": [\"מומלץ לבדוק את המידות לפני ההזמנה\", \"כותנה דורשת שטיפה זהירה לשמירה על הצורה\"], \"specs\": [\"חומר: כותנה\", \"סוג: תיק אחסון עם רוכסן\"], \"tip\": \"מומלץ לשטוף בעדינות כדי לשמור על הרקמה והצורה.\", \"keywords\": [\"תיק אחסון לחיתולים\", \"תיק נייד לפדים\", \"ארגונית נסיעות לתינוקות\"]}, {\"id\": \"1005006967314881\", \"title\": \"מסלסל ויישר שיער 3 ב-1 עם יוני שלילי\", \"short\": \"מכשיר רב-שימושי שמשלב החלקה, סילסול ומברשת עיצוב לשיער.\", \"desc\": \"מכשיר 3 ב-1 שמשלב מחליק, מסלסל ומברשת עיצוב, עם טכנולוגיית יוני שלילי לשיער חלק ומבריק יותר.\\n\\nמתאים למי שרוצה לשנות סגנון מהר בלי לקנות כמה מכשירים.\", \"pros\": [\"משלב כמה פונקציות\", \"טכנולוגיית יוני שלילי\", \"מתאים לסילסול והחלקה\"], \"cons\": [\"מכשיר חם שדורש זהירות\", \"מומלץ לוודא תאימות למתח החשמל לפני הרכישה\"], \"specs\": [\"סוג: מסלסל ומחליק 3 ב-1\", \"תכונה: טכנולוגיית יוני שלילי\"], \"tip\": \"מומלץ להשתמש במוצר ה"
   }
  },
  "telegram_test": {
@@ -762,50 +766,51 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261217-74f3c",
-  "a-20261220-52c07",
-  "a-20261208-2a18d",
-  "a-20261214-bd70b",
-  "a-20261217-1027ea",
-  "a-20261216-64097",
-  "a-20261219-13a7d8",
-  "a-20261221-771db",
-  "a-20261216-10106",
   "a-20261218-c6de0",
-  "a-20261222-b867d",
-  "a-20261218-10bdb2",
+  "a-20261224-377dc",
+  "a-20261214-bd70b",
+  "a-20261215-a79aa",
+  "a-20261217-777de",
+  "a-20261214-58a2d",
+  "a-20261217-1027ea",
+  "a-20261221-1488e5",
   "a-20261219-a30cf",
-  "a-20261220-6e93d",
-  "a-20261221-b6616",
-  "a-20261220-219fa",
-  "a-20261220-4d0a3",
-  "a-20261218-17fd85",
+  "a-20261213-10bb8a",
   "a-20261213-36f3c",
   "a-20261219-120218",
-  "a-20261215-bb6eb",
-  "a-20261215-22c86",
-  "a-20261214-e634a",
-  "a-20261209-bffe",
   "ae-1005006848187940",
-  "a-20261214-58a2d",
-  "a-20261212-6851b",
-  "a-20261221-1488e5",
-  "a-20261217-dc0fe",
-  "a-20261220-a2abe",
-  "a-20261223-e9489",
-  "ae-1005009582319690",
+  "a-20261221-b6616",
+  "a-20261224-24fb4",
   "a-20261214-199abf",
-  "a-20261215-60f9c",
-  "a-20261224-377dc",
-  "a-20261218-dd246",
-  "a-20261216-44758",
-  "a-20261213-10bb8a",
+  "a-20261215-bb6eb",
+  "a-20261217-dc0fe",
+  "a-20261220-6e93d",
+  "a-20261214-e634a",
+  "a-20261221-771db",
+  "a-20261215-22c86",
+  "a-20261220-a2abe",
   "a-20261215-794f2",
-  "a-20261217-777de",
+  "a-20261218-10bdb2",
+  "a-20261222-b867d",
+  "a-20261212-6851b",
+  "a-20261220-219fa",
+  "ae-1005009582319690",
+  "a-20261220-4d0a3",
+  "a-20261216-64097",
   "a-20261222-176c3",
+  "a-20261215-60f9c",
   "a-20261219-6a644",
-  "a-20261215-a79aa",
-  "a-20261224-24fb4"
+  "a-20261209-bffe",
+  "a-20261216-44758",
+  "a-20261218-dd246",
+  "a-20261223-e9489",
+  "a-20261220-52c07",
+  "a-20261216-10106",
+  "a-20261208-2a18d",
+  "a-20261217-74f3c",
+  "a-20261218-17fd85",
+  "a-20261219-13a7d8",
+  "a-20261225-791b4"
  ],
  "reels_chat": 688784541,
  "demo_cats": [

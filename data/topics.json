@@ -9,7 +9,10 @@
   ],
   "style": "מדריך בחירה",
   "admin": true,
-  "from": "search-console"
+  "from": "search-console",
+  "tries": 1,
+  "done": 1798179738912,
+  "article": "a-20261225-791b4"
  },
  {
   "cat": "home",
@@ -33,7 +36,10 @@
   ],
   "style": "מדריך בחירה",
   "admin": true,
-  "from": "search-console"
+  "from": "search-console",
+  "tries": 1,
+  "done": 1798179738910,
+  "article": "a-20261225-137995"
  },
  {
   "cat": "baby",
@@ -69,7 +75,10 @@
   ],
   "style": "פתרון לבעיה",
   "admin": true,
-  "from": "search-console"
+  "from": "search-console",
+  "tries": 1,
+  "done": 1798179738911,
+  "article": "a-20261225-19184"
  },
  {
   "cat": "pets",
