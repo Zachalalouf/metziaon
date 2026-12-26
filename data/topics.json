@@ -69,7 +69,8 @@
   ],
   "style": "פתרון לבעיה",
   "admin": true,
-  "from": "search-console"
+  "from": "search-console",
+  "tries": 1
  },
  {
   "cat": "kitchen",

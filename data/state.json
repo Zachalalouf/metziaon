@@ -82,7 +82,8 @@
     "rolling file cart desk",
     "led clip reading light",
     "acrylic desk privacy screen",
-    "portable phone stand adjustable"
+    "portable phone stand adjustable",
+    "kids desk chair cushion"
    ]
   },
   "pets": {
@@ -137,7 +138,10 @@
     "cat scratcher",
     "pet hair remover",
     "dog water bottle portable",
-    "pet bed"
+    "pet bed",
+    "cat litter mat",
+    "pet water fountain",
+    "cat tree tower"
    ]
   },
   "sport": {
@@ -202,7 +206,10 @@
     "headlamp rechargeable",
     "picnic blanket waterproof",
     "camping cookware set",
-    "water filter portable"
+    "water filter portable",
+    "mosquito net camping",
+    "tactical flashlight",
+    "compass with lanyard"
    ]
   },
   "beauty": {
@@ -274,7 +281,10 @@
     "lip exfoliator scrub",
     "hair oil serum argan",
     "body brush exfoliating",
-    "toenail clipper stainless"
+    "toenail clipper stainless",
+    "beard trimmer mini",
+    "razor shaving stand",
+    "sunscreen spray lightweight"
    ]
   },
   "car": {
@@ -329,7 +339,8 @@
     "car trunk organizer",
     "tire inflator portable",
     "car sun shade",
-    "car cleaning gel"
+    "car cleaning gel",
+    "backseat organizer kids"
    ]
   },
   "kitchen": {
@@ -406,7 +417,8 @@
     "meat tenderizer mallet",
     "vegetable steamer basket",
     "egg cooker boiler",
-    "ice cube tray silicone"
+    "ice cube tray silicone",
+    "magnetic knife strip wall"
    ]
   },
   "tools": {
@@ -465,7 +477,10 @@
     "work gloves",
     "magnetic pickup tool",
     "adjustable wrench set",
-    "soldering iron kit"
+    "soldering iron kit",
+    "utility knife blades",
+    "impact driver bits",
+    "pipe wrench"
    ]
   },
   "tech": {
@@ -535,7 +550,10 @@
     "smart door lock",
     "digital kitchen scale",
     "bathroom shower head filter",
-    "car phone holder magnetic"
+    "car phone holder magnetic",
+    "wireless doorbell camera",
+    "led desk lamp usb",
+    "hand vacuum cleaner mini"
    ]
   },
   "home": {
@@ -591,7 +609,10 @@
     "shoe rack",
     "laundry accessories",
     "wall hooks adhesive",
-    "home decor lamp"
+    "home decor lamp",
+    "under sink organizer",
+    "magnetic spice rack",
+    "fridge storage bins"
    ]
   },
   "kids": {
@@ -662,7 +683,12 @@
     "wooden toy storage cart",
     "children's play tent indoor",
     "kids sand and water table",
-    "toddler ride on balance bike"
+    "toddler ride on balance bike",
+    "kids dress up costume set",
+    "baby crib mobile musical",
+    "kids table and chairs wood",
+    "children's rocking horse wooden",
+    "kids pretend kitchen set"
    ]
   },
   "baby": {
@@ -737,7 +763,12 @@
     "newborn onesie cotton",
     "baby drool bib set",
     "toddler backpack preschool",
-    "baby bottle cleaning brush"
+    "baby bottle cleaning brush",
+    "baby nursery night light",
+    "baby hooded towel bath",
+    "kids sippy cup spill-proof",
+    "baby sleeping wearable blanket",
+    "infant pacifier holder"
    ]
   }
  },
@@ -754,15 +785,15 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1798262726,
+  "kitchen": 1798298777,
   "pets": 1798212268,
-  "car": 1798089890,
+  "car": 1798298777,
   "sport": 1798176363,
   "kids": 1798262726,
   "tech": 1797744551,
   "beauty": 1797953152,
   "home": 1798212268,
-  "office": 1798089890,
+  "office": 1798298777,
   "tools": 1798176363,
   "baby": 1798262726
  },
@@ -786,30 +817,30 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-26 05:32 UTC",
-  "products": 22,
+  "at": "2026-12-26 15:32 UTC",
+  "products": 16,
   "by_category": {
-   "kitchen": 2,
+   "kitchen": 3,
    "home": 3,
-   "tools": 3,
+   "tools": 2,
    "tech": 1,
-   "car": 2,
-   "kids": 1,
-   "baby": 3,
+   "car": 0,
+   "kids": 2,
+   "baby": 2,
    "beauty": 1,
-   "sport": 3,
-   "pets": 2,
+   "sport": 0,
+   "pets": 1,
    "office": 1
   },
   "articles": [
-   "חותך צ'יפס: ככה מכינים צ'יפס ביתי בלי מאמץ",
-   "סנדלים לתינוקות: איך בוחרים סנדל ראשון לפעוט"
+   "מוצרים לרכב חובה: 5 פריטים מעשיים לכל נהג בישראל",
+   "מנורת שולחן לשיעורי בית: על מה להסתכל לפני שבוחרים"
   ],
-  "coupons": 21,
+  "coupons": 22,
   "claude": {
    "calls": 15,
-   "input": 34712,
-   "output": 29981,
+   "input": 34087,
+   "output": 24504,
    "batched": 14
   },
   "telegram": {
@@ -818,7 +849,7 @@
   },
   "last_bad_answer": {
    "stop": "max_tokens",
-   "text": " כדי שיהיה משהו מתאים לכל תקציב.\\n\\n## מתנה לילד סקרן שאוהב ניסויים\\n\\nאם הילד תמיד שואל \\\"איך זה עובד?\\\", סט דפי מגנט צבעוניים הוא נקודת פתיחה נחמדה. הם מיועדים לניסויים ולמשחקי מדע פשוטים, כך שאפשר לבדוק יחד מה נמשך, מה לא, ומה קורה כשמקרבים ומרחיקים. זו מתנה קטנה שמזמינה לשחק, לנחש ולבדוק.\\n\\n[[ae-1005005768494894]]\\n\\n## מתנה למשחק חושי ויצירתי בבית\\n\\nסט הכלים כולל מגרפות, מלקחיים וטפטפת, והוא נועד לניסויים ולמשחק חושי בבית. אפשר לשלב אותו עם חומרים שכבר יש אצלכם במטבח, ולתת לילד להעביר, למיין ולנסות בעצמו. הסט מפתח מוטוריקה עדינה, והוא מתאים כתוספת קטנה למתנה גדולה יותר או כמתנה לחבר בכיתה.\\n\\n[[ae-1005012652957386]]\\n\\n## מתנה שמשנה את החדר: שמיים זוהרים בתקרה\\n\\nלילדים שאוהבים לעצב את החדר שלהם, מדבקות כוכבים וכוכבי לכת זוהרים בחושך הן רעיון שמרגיש מיוחד. החבילה כוללת 849 יחידות, ומטרתה להפוך את תקרת החדר לשמיים מלאי כוכבים. הילד יכול לתכנן בעצמו איפה ימוקם כל כוכב, וכך המתנה הופכת גם לפרויקט יצירה.\\n\\n[[ae-1005006996621830]]\\n\\n## מתנה למשחק בחוץ: מכונית על שלט רחוק\\n\\nמכונית שטח עם שלט רחוק היא מתנה קלאסית לילד שאוהב לשחק בחוץ. היא דו-הנעה, מיועדת לשטח פתוח ומגיעה עם תאורת LED. כדאי להתחשב במקום שבו הילד ישחק, כי היא נועדה למשחק חוץ ולא לחדר צפוף.\\n\\n[[ae-1005006861703828]]\\n\\n## מתנה לילד אנרגטי שצריך להוציא קיטור\\n\\nשק אגרוף מתנפח בדמות דינוזאור נועד לתרגול תנועה ולמשחק פעיל. הוא מתאים לילד שקשה לו לשבת במקום, ואפשר להפוך אותו למשחק קצר בין שיעורי הבית לארוחת הערב. העיצוב של הדינוזאור מוסיף לו נגיעה משעשעת.\\n\\n[[ae-1005008558675942]]\\n\\n## שאלות נפוצות\\n\\nמה מתאים"
+   "text": "ועד לכיריים, למחבתות חלב ולסירים קטנים.\\n\\nהתיאור מציין שהוא ללא החלקה, כך שהכלים נשארים במקומם. הוא מתאים למי שרוצה את הכלים הקטנים והנפוצים בהישג יד.\\n\\n[[ae-1005013362234407]]\\n\\n## הארון עמוס בבקבוקים ותבלינים? מדף נשלף שמפנה מקום\\n\\nלפעמים הסירים לא מסתדרים כי הארון מלא בצנצנות, בשמנים ובתבלינים. המדף הזה הוא מגירה נשלפת מנירוסטה עם מסילות ומחיצות, שנועדה להפרדה של תבלינים ושמנים.\\n\\nכשהתבלינים מסודרים במגירה אחת, נשאר יותר מקום בארונות לסירים ולמחבתות. פתרון טוב למי שרוצה לסדר את המטבח כולו ולא רק את הכלים.\\n\\n[[ae-1005007485398468]]\\n\\n## רוצים לבשל בלי כלי נוסף? מעמד נירוסטה לאידוי בתוך הסיר\\n\\nבמטבח קטן כל כלי חדש הוא עוד דבר שצריך לשמור. המעמד הזה הוא עיגול מנירוסטה שמתאים לסירים ולסירי לחץ, ומיועד לאידוי ירקות ודגים.\\n\\nהוא משתמש בסיר שכבר יש לכם, ולכן הוא מוסיף יכולת בישול בלי להוסיף עוד סיר לארון.\\n\\n[[ae-1005005382790545]]\\n\\n## מחבת וסיר שצריך להתנהל איתם בנוחות: סט מרפקי סיליקון\\n\\nכלים נוחים ועמידים לחום הם חלק מהמטבח המסודר, והסט הזה כולל שני מרפקי סיליקון לא דביקים. לפי התיאור הם עמידים לחום ונוחים לשימוש עם מחבת וסיר.\\n\\nזו תוספת קטנה ופשוטה לציוד שכבר נמצא אצלכם על הכיריים.\\n\\n[[ae-1005008580048282]]\\n\\n## שאלות נפוצות\\n\\nאיזה מתלה סירים ומחבתות מתאים למטבח קטן? מתלה רב-קומתי הוא בדרך כלל הבחירה הטובה, כי הוא מנצל גובה ולא רוחב. אם הבעיה היא כלים קטנים ליד הכיריים, מתקן ייעודי לסירים קטנים ומחבתות חלב יכול להספיק.\\n\\nאיך מסדרים סירים ומחבתות כשאין מקום בארונות? מתחילים בלהוציא מהארון את מה שלא קשור לסירים, כמו תבלינים ושמנים, ולהעביר אותם למגירה נשלפת. אח"
   }
  },
  "telegram_test": {
@@ -827,53 +858,54 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261221-771db",
-  "a-20261220-4d0a3",
-  "a-20261219-13a7d8",
-  "a-20261212-6851b",
-  "a-20261225-791b4",
-  "a-20261216-64097",
-  "a-20261215-bb6eb",
-  "a-20261217-777de",
-  "a-20261221-1488e5",
-  "a-20261209-bffe",
-  "a-20261214-199abf",
-  "a-20261216-10106",
-  "a-20261219-120218",
-  "a-20261218-17fd85",
-  "a-20261225-b5435",
-  "a-20261216-44758",
-  "a-20261215-22c86",
-  "a-20261220-6e93d",
-  "a-20261217-1027ea",
-  "a-20261219-6a644",
-  "a-20261221-b6616",
-  "a-20261213-10bb8a",
-  "a-20261220-219fa",
-  "a-20261215-794f2",
-  "a-20261224-377dc",
-  "a-20261220-a2abe",
-  "a-20261214-bd70b",
-  "a-20261215-60f9c",
-  "a-20261224-24fb4",
-  "a-20261214-58a2d",
-  "a-20261214-e634a",
-  "ae-1005006848187940",
-  "a-20261215-a79aa",
-  "a-20261223-e9489",
-  "a-20261222-176c3",
-  "a-20261219-a30cf",
-  "a-20261208-2a18d",
-  "a-20261220-52c07",
-  "a-20261218-10bdb2",
-  "a-20261217-dc0fe",
-  "a-20261218-dd246",
-  "ae-1005009582319690",
-  "a-20261218-c6de0",
   "a-20261222-b867d",
+  "a-20261214-e634a",
+  "a-20261215-794f2",
+  "a-20261223-e9489",
+  "a-20261220-6e93d",
+  "a-20261214-bd70b",
+  "a-20261216-64097",
+  "a-20261225-b5435",
+  "ae-1005006848187940",
+  "ae-1005009582319690",
+  "a-20261220-219fa",
+  "a-20261217-dc0fe",
   "a-20261213-36f3c",
+  "a-20261222-176c3",
+  "a-20261219-6a644",
+  "a-20261215-22c86",
+  "a-20261221-771db",
+  "a-20261225-791b4",
+  "a-20261221-1488e5",
+  "a-20261219-13a7d8",
+  "a-20261217-777de",
+  "a-20261224-24fb4",
+  "a-20261209-bffe",
+  "a-20261220-4d0a3",
+  "a-20261219-120218",
+  "a-20261220-52c07",
   "a-20261217-74f3c",
-  "a-20261226-86979"
+  "a-20261219-a30cf",
+  "a-20261215-bb6eb",
+  "a-20261216-44758",
+  "a-20261213-10bb8a",
+  "a-20261218-10bdb2",
+  "a-20261214-199abf",
+  "a-20261212-6851b",
+  "a-20261218-dd246",
+  "a-20261215-a79aa",
+  "a-20261216-10106",
+  "a-20261217-1027ea",
+  "a-20261226-86979",
+  "a-20261215-60f9c",
+  "a-20261208-2a18d",
+  "a-20261221-b6616",
+  "a-20261224-377dc",
+  "a-20261214-58a2d",
+  "a-20261218-17fd85",
+  "a-20261218-c6de0",
+  "a-20261220-a2abe",
+  "a-20261226-5991d"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
