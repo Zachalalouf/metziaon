@@ -54,7 +54,10 @@
   ],
   "style": "מדריך בחירה",
   "admin": true,
-  "from": "search-console"
+  "from": "search-console",
+  "tries": 1,
+  "done": 1798263094383,
+  "article": "a-20261226-86979"
  },
  {
   "cat": "kitchen",
@@ -123,7 +126,10 @@
   ],
   "style": "פתרון לבעיה",
   "admin": true,
-  "from": "search-console"
+  "from": "search-console",
+  "tries": 1,
+  "done": 1798263094382,
+  "article": "a-20261226-2209"
  },
  {
   "cat": "car",

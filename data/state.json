@@ -77,7 +77,12 @@
     "ergonomic footrest under desk",
     "desk cable clip set",
     "magnetic pen tray for fridge",
-    "dual monitor arm clamp"
+    "dual monitor arm clamp",
+    "wooden desk tidy box",
+    "rolling file cart desk",
+    "led clip reading light",
+    "acrylic desk privacy screen",
+    "portable phone stand adjustable"
    ]
   },
   "pets": {
@@ -129,7 +134,10 @@
     "pet grooming brush",
     "automatic pet feeder",
     "dog poop bag holder",
-    "cat scratcher"
+    "cat scratcher",
+    "pet hair remover",
+    "dog water bottle portable",
+    "pet bed"
    ]
   },
   "sport": {
@@ -191,7 +199,10 @@
     "sleeping bag liner",
     "trekking pole set",
     "waterproof dry bag",
-    "headlamp rechargeable"
+    "headlamp rechargeable",
+    "picnic blanket waterproof",
+    "camping cookware set",
+    "water filter portable"
    ]
   },
   "beauty": {
@@ -259,7 +270,11 @@
     "silicone shower cap",
     "electric foot file",
     "face roller jade",
-    "under eye patches gel"
+    "under eye patches gel",
+    "lip exfoliator scrub",
+    "hair oil serum argan",
+    "body brush exfoliating",
+    "toenail clipper stainless"
    ]
   },
   "car": {
@@ -311,7 +326,10 @@
     "car vacuum cleaner",
     "dash cam",
     "car charger fast",
-    "car trunk organizer"
+    "car trunk organizer",
+    "tire inflator portable",
+    "car sun shade",
+    "car cleaning gel"
    ]
   },
   "kitchen": {
@@ -387,7 +405,8 @@
     "popcorn maker stovetop",
     "meat tenderizer mallet",
     "vegetable steamer basket",
-    "egg cooker boiler"
+    "egg cooker boiler",
+    "ice cube tray silicone"
    ]
   },
   "tools": {
@@ -443,7 +462,10 @@
     "wall mount bracket",
     "drill bit set",
     "stud finder",
-    "work gloves"
+    "work gloves",
+    "magnetic pickup tool",
+    "adjustable wrench set",
+    "soldering iron kit"
    ]
   },
   "tech": {
@@ -510,7 +532,10 @@
     "under cabinet motion light",
     "silicone food storage bags",
     "retractable hose nozzle",
-    "smart door lock"
+    "smart door lock",
+    "digital kitchen scale",
+    "bathroom shower head filter",
+    "car phone holder magnetic"
    ]
   },
   "home": {
@@ -563,7 +588,10 @@
     "led night light motion sensor",
     "cleaning brush set",
     "vacuum storage bags",
-    "shoe rack"
+    "shoe rack",
+    "laundry accessories",
+    "wall hooks adhesive",
+    "home decor lamp"
    ]
   },
   "kids": {
@@ -633,7 +661,8 @@
     "kids bedroom organizer shelf",
     "wooden toy storage cart",
     "children's play tent indoor",
-    "kids sand and water table"
+    "kids sand and water table",
+    "toddler ride on balance bike"
    ]
   },
   "baby": {
@@ -707,7 +736,8 @@
     "baby pacifier clip",
     "newborn onesie cotton",
     "baby drool bib set",
-    "toddler backpack preschool"
+    "toddler backpack preschool",
+    "baby bottle cleaning brush"
    ]
   }
  },
@@ -724,17 +754,17 @@
   "kids": 1796590937
  },
  "art_cat_last": {
-  "kitchen": 1798176363,
+  "kitchen": 1798262726,
   "pets": 1798212268,
   "car": 1798089890,
   "sport": 1798176363,
-  "kids": 1798003497,
+  "kids": 1798262726,
   "tech": 1797744551,
   "beauty": 1797953152,
   "home": 1798212268,
   "office": 1798089890,
   "tools": 1798176363,
-  "baby": 1798212268
+  "baby": 1798262726
  },
  "style_i": 5,
  "topics_used": [
@@ -756,42 +786,39 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-25 15:31 UTC",
-  "products": 20,
+  "at": "2026-12-26 05:32 UTC",
+  "products": 22,
   "by_category": {
    "kitchen": 2,
    "home": 3,
-   "tools": 0,
+   "tools": 3,
    "tech": 1,
-   "car": 0,
-   "kids": 3,
+   "car": 2,
+   "kids": 1,
    "baby": 3,
-   "beauty": 3,
-   "sport": 1,
-   "pets": 3,
+   "beauty": 1,
+   "sport": 3,
+   "pets": 2,
    "office": 1
   },
   "articles": [
-   "מוצרים שחייבים בכל בית: 6 פריטים קטנים שעושים הבדל",
-   "שקיות לאחסון חלב אם: איך בוחרים ומה חשוב לדעת",
-   "ציוד לחיות מחמד מהאינטרנט: 6 מוצרים שווים להזמין"
+   "חותך צ'יפס: ככה מכינים צ'יפס ביתי בלי מאמץ",
+   "סנדלים לתינוקות: איך בוחרים סנדל ראשון לפעוט"
   ],
-  "coupons": 22,
+  "coupons": 21,
   "claude": {
-   "calls": 14,
-   "input": 30226,
-   "output": 26810,
+   "calls": 15,
+   "input": 34712,
+   "output": 29981,
    "batched": 14
   },
   "telegram": {
    "sent": 8,
-   "errors": [
-    "sendPhoto: URLError(ConnectionResetError(104, 'Connection reset by peer'))"
-   ]
+   "errors": []
   },
   "last_bad_answer": {
    "stop": "max_tokens",
-   "text": "בהפחתת צבירת שאריות\", \"מתאים לכלבים בגדלים שונים\"], \"cons\": [\"אינו תחליף לצחצוח שיניים או לטיפול וטרינרי\", \"כדאי לפקח על הכלב בזמן הלעיסה\"], \"specs\": [\"סוג: צעצוע לעיסה\", \"שימוש: ניקוי שיניים\", \"מתאים ל: כלבים\"], \"tip\": \"שלבו את הצעצוע בשגרת צחצוח השיניים השבועית כדי להרגיל את הכלב לתהליך.\", \"keywords\": [\"צעצוע לניקוי שיניים לכלב\", \"צעצוע לעיסה לכלב\", \"טיפוח שיניים לכלבים\"]}, {\"id\": \"1005008908888887\", \"title\": \"משטח גירוד סיסל לחתולים עם מיטה\", \"short\": \"משטח סיסל לגירוד שמשמש גם כמיטה ומשחק לחתול.\", \"desc\": \"משטח גירוד מחומר סיסל, שמשלב פינת שינה ואזור משחק לחתול בתוך פריסה אחת.\\n\\nהסיסל מסייע לחתול לשחרר את הרצון לגרד ברהיטים, והצורה מזמינה אותו לשכב ולנוח.\", \"pros\": [\"משלב גירוד, שינה ומשחק\", \"חומר סיסל מתאים לגירוד\", \"שימוש חוזר\"], \"cons\": [\"השערה: סיסל עלול להתבלות עם הזמן ויש לבדוק מדי פעם\", \"הגודל והמידה כדאי לבדוק לפני רכישה\"], \"specs\": [\"חומר: סיסל\", \"שימוש: גירוד ושינה\", \"מתאים ל: חתולים\"], \"tip\": \"מקמו את המשטח ליד הרהיט שהחתול מגרד בו כדי להפנות אותו אליו.\", \"keywords\": [\"משטח גירוד לחתול\", \"מיטה לחתול עם גירוד\", \"סיסל לחתולים\"]}, {\"id\": \"1005012519499271\", \"title\": \"כדור לחיצה לחיות מחמד בעיצוב פוקימון\", \"short\": \"כדור לחיצה רך ועליז לחתולים וכלבים, מתאים למשחק קצר.\", \"desc\": \"כדור רך בגודל קטן בעיצוב פוקימון, שניתן ללחוץ ולשחק בו עם חיית המחמד.\\n\\nהוא מתאים למשחקים קצרים, ויכול לשמש גם ככדור כושר קל לכלב או לחתול.\", \"pros\": [\"גודל קטן וקל\", \"חומר רך וללחיצה\", \"מתאים למשחק קצר\"], \"cons\": [\"עלול להיות קטן מדי לכלבים גדולים\", \"כדאי לפקח על החיה כדי למנוע בליעת חלק"
+   "text": " כדי שיהיה משהו מתאים לכל תקציב.\\n\\n## מתנה לילד סקרן שאוהב ניסויים\\n\\nאם הילד תמיד שואל \\\"איך זה עובד?\\\", סט דפי מגנט צבעוניים הוא נקודת פתיחה נחמדה. הם מיועדים לניסויים ולמשחקי מדע פשוטים, כך שאפשר לבדוק יחד מה נמשך, מה לא, ומה קורה כשמקרבים ומרחיקים. זו מתנה קטנה שמזמינה לשחק, לנחש ולבדוק.\\n\\n[[ae-1005005768494894]]\\n\\n## מתנה למשחק חושי ויצירתי בבית\\n\\nסט הכלים כולל מגרפות, מלקחיים וטפטפת, והוא נועד לניסויים ולמשחק חושי בבית. אפשר לשלב אותו עם חומרים שכבר יש אצלכם במטבח, ולתת לילד להעביר, למיין ולנסות בעצמו. הסט מפתח מוטוריקה עדינה, והוא מתאים כתוספת קטנה למתנה גדולה יותר או כמתנה לחבר בכיתה.\\n\\n[[ae-1005012652957386]]\\n\\n## מתנה שמשנה את החדר: שמיים זוהרים בתקרה\\n\\nלילדים שאוהבים לעצב את החדר שלהם, מדבקות כוכבים וכוכבי לכת זוהרים בחושך הן רעיון שמרגיש מיוחד. החבילה כוללת 849 יחידות, ומטרתה להפוך את תקרת החדר לשמיים מלאי כוכבים. הילד יכול לתכנן בעצמו איפה ימוקם כל כוכב, וכך המתנה הופכת גם לפרויקט יצירה.\\n\\n[[ae-1005006996621830]]\\n\\n## מתנה למשחק בחוץ: מכונית על שלט רחוק\\n\\nמכונית שטח עם שלט רחוק היא מתנה קלאסית לילד שאוהב לשחק בחוץ. היא דו-הנעה, מיועדת לשטח פתוח ומגיעה עם תאורת LED. כדאי להתחשב במקום שבו הילד ישחק, כי היא נועדה למשחק חוץ ולא לחדר צפוף.\\n\\n[[ae-1005006861703828]]\\n\\n## מתנה לילד אנרגטי שצריך להוציא קיטור\\n\\nשק אגרוף מתנפח בדמות דינוזאור נועד לתרגול תנועה ולמשחק פעיל. הוא מתאים לילד שקשה לו לשבת במקום, ואפשר להפוך אותו למשחק קצר בין שיעורי הבית לארוחת הערב. העיצוב של הדינוזאור מוסיף לו נגיעה משעשעת.\\n\\n[[ae-1005008558675942]]\\n\\n## שאלות נפוצות\\n\\nמה מתאים"
   }
  },
  "telegram_test": {
@@ -800,52 +827,53 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261212-6851b",
-  "a-20261215-a79aa",
-  "a-20261220-4d0a3",
-  "a-20261220-52c07",
-  "a-20261221-b6616",
-  "a-20261219-a30cf",
-  "a-20261219-120218",
-  "a-20261218-c6de0",
-  "a-20261220-6e93d",
-  "a-20261215-60f9c",
-  "a-20261218-17fd85",
-  "a-20261224-377dc",
   "a-20261221-771db",
-  "a-20261217-1027ea",
-  "a-20261222-b867d",
-  "a-20261216-44758",
-  "a-20261216-10106",
-  "a-20261218-10bdb2",
-  "a-20261224-24fb4",
-  "a-20261209-bffe",
-  "a-20261220-a2abe",
-  "a-20261217-dc0fe",
-  "a-20261214-199abf",
-  "a-20261217-777de",
-  "a-20261215-bb6eb",
-  "a-20261208-2a18d",
+  "a-20261220-4d0a3",
   "a-20261219-13a7d8",
-  "a-20261213-36f3c",
-  "a-20261216-64097",
-  "a-20261221-1488e5",
-  "a-20261219-6a644",
-  "ae-1005009582319690",
-  "a-20261214-bd70b",
-  "a-20261214-58a2d",
-  "a-20261218-dd246",
+  "a-20261212-6851b",
   "a-20261225-791b4",
-  "a-20261222-176c3",
-  "a-20261217-74f3c",
-  "ae-1005006848187940",
-  "a-20261215-794f2",
-  "a-20261220-219fa",
-  "a-20261223-e9489",
-  "a-20261214-e634a",
+  "a-20261216-64097",
+  "a-20261215-bb6eb",
+  "a-20261217-777de",
+  "a-20261221-1488e5",
+  "a-20261209-bffe",
+  "a-20261214-199abf",
+  "a-20261216-10106",
+  "a-20261219-120218",
+  "a-20261218-17fd85",
+  "a-20261225-b5435",
+  "a-20261216-44758",
   "a-20261215-22c86",
+  "a-20261220-6e93d",
+  "a-20261217-1027ea",
+  "a-20261219-6a644",
+  "a-20261221-b6616",
   "a-20261213-10bb8a",
-  "a-20261225-b5435"
+  "a-20261220-219fa",
+  "a-20261215-794f2",
+  "a-20261224-377dc",
+  "a-20261220-a2abe",
+  "a-20261214-bd70b",
+  "a-20261215-60f9c",
+  "a-20261224-24fb4",
+  "a-20261214-58a2d",
+  "a-20261214-e634a",
+  "ae-1005006848187940",
+  "a-20261215-a79aa",
+  "a-20261223-e9489",
+  "a-20261222-176c3",
+  "a-20261219-a30cf",
+  "a-20261208-2a18d",
+  "a-20261220-52c07",
+  "a-20261218-10bdb2",
+  "a-20261217-dc0fe",
+  "a-20261218-dd246",
+  "ae-1005009582319690",
+  "a-20261218-c6de0",
+  "a-20261222-b867d",
+  "a-20261213-36f3c",
+  "a-20261217-74f3c",
+  "a-20261226-86979"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
