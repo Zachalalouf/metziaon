@@ -87,7 +87,10 @@
     "mini desk fan usb",
     "desk shelf for books",
     "pen organizer drawer insert",
-    "rechargeable led desk lamp"
+    "rechargeable led desk lamp",
+    "magnetic cable holder",
+    "desk lamp eye protection",
+    "cork board pin wall"
    ]
   },
   "pets": {
@@ -148,7 +151,8 @@
     "cat tree tower",
     "dog chew toy durable",
     "pet nail clipper",
-    "cat food storage container"
+    "cat food storage container",
+    "dog raincoat waterproof"
    ]
   },
   "sport": {
@@ -219,7 +223,10 @@
     "compass with lanyard",
     "emergency survival blanket",
     "folding shovel outdoor",
-    "paracord bracelet survival"
+    "paracord bracelet survival",
+    "fire starter kit",
+    "sun shade canopy",
+    "cooling towel sports"
    ]
   },
   "beauty": {
@@ -297,7 +304,10 @@
     "sunscreen spray lightweight",
     "pimple patch hydrocolloid",
     "hair roller set velcro",
-    "ear wax removal tool"
+    "ear wax removal tool",
+    "makeup remover towel",
+    "nail dust collector",
+    "face massage gua sha"
    ]
   },
   "car": {
@@ -356,7 +366,10 @@
     "backseat organizer kids",
     "led car interior light",
     "car windshield snow cover",
-    "car door edge guards"
+    "car door edge guards",
+    "car seat gap filler",
+    "car steering wheel cover",
+    "car headrest hook"
    ]
   },
   "kitchen": {
@@ -435,7 +448,12 @@
     "egg cooker boiler",
     "ice cube tray silicone",
     "magnetic knife strip wall",
-    "lemon squeezer manual"
+    "lemon squeezer manual",
+    "corn stripper kernel tool",
+    "pasta drying rack",
+    "under cabinet paper towel holder",
+    "butter dish with lid",
+    "pepper grinder manual"
    ]
   },
   "tools": {
@@ -498,7 +516,11 @@
     "utility knife blades",
     "impact driver bits",
     "pipe wrench",
-    "wire stripper pliers"
+    "wire stripper pliers",
+    "heat gun",
+    "caulk gun",
+    "cable tie gun",
+    "mini hand saw"
    ]
   },
   "tech": {
@@ -574,7 +596,8 @@
     "hand vacuum cleaner mini",
     "garlic press stainless steel",
     "drawer organizer bamboo",
-    "bluetooth shower speaker"
+    "bluetooth shower speaker",
+    "kitchen gadget egg separator"
    ]
   },
   "home": {
@@ -634,7 +657,10 @@
     "under sink organizer",
     "magnetic spice rack",
     "fridge storage bins",
-    "over door hanger"
+    "over door hanger",
+    "kitchen cabinet organizer",
+    "collapsible storage box",
+    "hanging toiletry bag"
    ]
   },
   "kids": {
@@ -715,7 +741,8 @@
     "toddler shape sorter box",
     "kids tool workbench set",
     "children's easel double sided",
-    "kids dinosaur figure set"
+    "kids dinosaur figure set",
+    "baby teether silicone toy"
    ]
   },
   "baby": {
@@ -764,7 +791,10 @@
    "used": [
     "diaper bag backpack",
     "silicone baby bib",
-    "baby nail trimmer electric"
+    "baby nail trimmer electric",
+    "stroller organizer bag",
+    "baby bath thermometer",
+    "baby bottle drying rack"
    ]
   }
  },
@@ -782,11 +812,11 @@
  },
  "art_cat_last": {
   "kitchen": 1798349233,
-  "pets": 1798212268,
+  "pets": 1798385294,
   "car": 1798298777,
   "sport": 1798176363,
-  "kids": 1798262726,
-  "tech": 1797744551,
+  "kids": 1798385294,
+  "tech": 1798385294,
   "beauty": 1797953152,
   "home": 1798349233,
   "office": 1798298777,
@@ -813,38 +843,39 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-27 05:33 UTC",
-  "products": 18,
+  "at": "2026-12-27 15:35 UTC",
+  "products": 25,
   "by_category": {
-   "kitchen": 1,
-   "home": 2,
-   "tools": 1,
-   "tech": 1,
-   "car": 3,
-   "kids": 2,
-   "baby": 1,
+   "kitchen": 2,
+   "home": 3,
+   "tools": 3,
+   "tech": 3,
+   "car": 2,
+   "kids": 3,
+   "baby": 0,
    "beauty": 3,
-   "sport": 0,
+   "sport": 3,
    "pets": 2,
-   "office": 2
+   "office": 1
   },
   "articles": [
-   "מתלה סירים ומחבתות: 3 פתרונות אחסון למטבח קטן",
-   "איך מנקים שיער כלב מהספה: השיטות והכלים שחוסכים שאיבה",
-   "סט כלי עבודה בסיסי לבית: מה באמת צריך לתיקונים קטנים"
+   "4 מוצרים לרכב שחייבים: הרשימה הקצרה והמעשית"
   ],
   "coupons": 24,
   "claude": {
-   "calls": 16,
-   "input": 34370,
-   "output": 22933,
+   "calls": 15,
+   "input": 34377,
+   "output": 26537,
    "batched": 14
   },
   "telegram": {
    "sent": 8,
    "errors": []
   },
-  "last_bad_answer": null
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "ר למעבר.\\n\\n[[ae-1005007540031517]]\\n\\n## רולר לשיער של כלבים וחתולים: לריהוט ולבדים נוספים\\n\\nאם יש בבית יותר מספה אחת, או גם חתול, רולר נוסף שימושי להחזיק בכל חדר. הוא מיועד להסרת שיער של כלבים וחתולים מבד וריהוט בתנועה אחת. כך אפשר לעבור על הספה ועל שאר הריהוט בלי לטרוח, ובלי להתחיל כל פעם מחדש.\\n\\n[[ae-1005012993927464]]\\n\\n## מברשת יד קטנה: לשיער שנשאר בפינות ובבגדים\\n\\nאחרי המעבר הראשון תמיד נשאר שיער במקומות שקשה להגיע אליהם. מברשת נייד קטנה מתאימה בדיוק לזה. לפי התיאור היא מסירה שיער מספות, מסוודרים ובגדים, והיא קטנה מספיק כדי לשאת בתיק או לשמור ליד הספה. לפני שיוצאים מהבית אפשר לעבור איתה על הבגדים.\\n\\n[[ae-1005007169642822]]\\n\\n## כדור כביסה לאיסוף שיער: כשהשיער מגיע למכונה\\n\\nשיער של כלב נדבק גם לבגדים ולבדים שנכנסים למכונת הכביסה. כדור הכביסה דמוי הפרח הוא כדור עם רשת שקולט שיער ומוך של חיות מחמד במהלך הכביסה. אפשר להכניס אותו למכונה יחד עם הכביסה ולצמצם את השיער שנשאר על הבגדים, כך שפחות שיער חוזר אל הספה.\\n\\n[[ae-1005006967356701]]\\n\\n## שאלות נפוצות\\n\\nמה הדרך המהירה ביותר להוריד שיער של כלב מהספה? רולר לשימוש חוזר. עוברים איתו על הספה בתנועות ארוכות לכיוון אחד, ואחר כך מטפלים בפינות עם מברשת קטנה.\\n\\nכל כמה זמן כדאי לנקות את הספה משיער? אם הכלב עולה על הספה בקביעות, מעבר קצר עם רולר אחת לכמה ימים קל יותר מניקוי יסודי אחרי שהשיער הצטבר. אין כלל קבוע, כדאי להתאים את התדירות לכמות השיער בבית.\\n\\nאפשר לנקות שיער של כלב גם מהבגדים? כן. מברשת קטנה או רולר עוזרים לפני היציאה מהבית, וכדור כביסה עם רשת עוזר לאסוף שיער במכונה, לפי התיאור שלו.\\n\\nטיפ לסיום: שמרו רולר אחד"
+  }
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -852,55 +883,56 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261222-176c3",
-  "a-20261221-1488e5",
-  "a-20261214-e634a",
-  "a-20261219-a30cf",
-  "a-20261213-10bb8a",
-  "ae-1005009582319690",
-  "a-20261220-6e93d",
-  "a-20261223-e9489",
-  "a-20261221-771db",
-  "a-20261225-791b4",
-  "a-20261222-b867d",
-  "a-20261225-b5435",
-  "ae-1005006848187940",
   "a-20261220-219fa",
-  "a-20261217-74f3c",
-  "a-20261221-b6616",
-  "a-20261224-377dc",
-  "a-20261219-6a644",
-  "a-20261220-4d0a3",
-  "a-20261219-13a7d8",
-  "a-20261220-52c07",
-  "a-20261212-6851b",
-  "a-20261218-17fd85",
-  "a-20261215-bb6eb",
-  "a-20261214-199abf",
-  "a-20261215-22c86",
+  "a-20261224-24fb4",
   "a-20261220-a2abe",
-  "a-20261219-120218",
-  "a-20261214-bd70b",
-  "a-20261217-dc0fe",
-  "a-20261216-64097",
+  "a-20261215-794f2",
+  "a-20261217-777de",
+  "ae-1005009582319690",
+  "a-20261219-6a644",
+  "a-20261223-e9489",
   "a-20261208-2a18d",
+  "a-20261215-a79aa",
+  "a-20261212-6851b",
+  "a-20261225-791b4",
+  "a-20261224-377dc",
+  "ae-1005006848187940",
+  "a-20261225-b5435",
+  "a-20261213-36f3c",
+  "a-20261216-64097",
+  "a-20261221-771db",
+  "a-20261218-17fd85",
+  "a-20261215-22c86",
+  "a-20261214-bd70b",
+  "a-20261218-c6de0",
+  "a-20261219-13a7d8",
+  "a-20261221-1488e5",
+  "a-20261209-bffe",
+  "a-20261220-6e93d",
+  "a-20261220-52c07",
+  "a-20261215-bb6eb",
+  "a-20261226-5991d",
+  "a-20261227-9317e",
+  "a-20261215-60f9c",
+  "a-20261216-10106",
+  "a-20261219-120218",
+  "a-20261221-b6616",
+  "a-20261222-176c3",
   "a-20261218-dd246",
   "a-20261216-44758",
-  "a-20261217-777de",
-  "a-20261224-24fb4",
-  "a-20261215-a79aa",
+  "a-20261220-4d0a3",
   "a-20261226-86979",
-  "a-20261215-794f2",
-  "a-20261218-c6de0",
-  "a-20261218-10bdb2",
-  "a-20261213-36f3c",
-  "a-20261217-1027ea",
-  "a-20261209-bffe",
-  "a-20261226-5991d",
-  "a-20261216-10106",
+  "a-20261213-10bb8a",
+  "a-20261217-74f3c",
   "a-20261214-58a2d",
-  "a-20261215-60f9c",
-  "a-20261227-9317e"
+  "a-20261214-e634a",
+  "a-20261219-a30cf",
+  "a-20261217-1027ea",
+  "a-20261214-199abf",
+  "a-20261218-10bdb2",
+  "a-20261222-b867d",
+  "a-20261217-dc0fe",
+  "a-20261227-86419"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
