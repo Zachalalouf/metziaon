@@ -70,7 +70,9 @@
   "style": "פתרון לבעיה",
   "admin": true,
   "from": "search-console",
-  "tries": 1
+  "tries": 2,
+  "done": 1798349605829,
+  "article": "a-20261227-96a0c"
  },
  {
   "cat": "kitchen",
