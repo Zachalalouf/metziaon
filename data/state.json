@@ -90,7 +90,8 @@
     "rechargeable led desk lamp",
     "magnetic cable holder",
     "desk lamp eye protection",
-    "cork board pin wall"
+    "cork board pin wall",
+    "laptop lap desk bed"
    ]
   },
   "pets": {
@@ -152,7 +153,10 @@
     "dog chew toy durable",
     "pet nail clipper",
     "cat food storage container",
-    "dog raincoat waterproof"
+    "dog raincoat waterproof",
+    "pet carrier backpack",
+    "cat litter scoop",
+    "dog leash retractable"
    ]
   },
   "sport": {
@@ -226,7 +230,10 @@
     "paracord bracelet survival",
     "fire starter kit",
     "sun shade canopy",
-    "cooling towel sports"
+    "cooling towel sports",
+    "ankle support brace",
+    "trail running gaiters",
+    "bicycle repair tool kit"
    ]
   },
   "beauty": {
@@ -307,7 +314,10 @@
     "ear wax removal tool",
     "makeup remover towel",
     "nail dust collector",
-    "face massage gua sha"
+    "face massage gua sha",
+    "hair bonnet silk sleep",
+    "eyebrow trimmer women",
+    "blackhead remover vacuum"
    ]
   },
   "car": {
@@ -369,7 +379,8 @@
     "car door edge guards",
     "car seat gap filler",
     "car steering wheel cover",
-    "car headrest hook"
+    "car headrest hook",
+    "car air freshener vent clip"
    ]
   },
   "kitchen": {
@@ -453,7 +464,11 @@
     "pasta drying rack",
     "under cabinet paper towel holder",
     "butter dish with lid",
-    "pepper grinder manual"
+    "pepper grinder manual",
+    "kitchen timer magnetic",
+    "tortilla press cast iron",
+    "jar opener silicone grip",
+    "tomato slicer tool"
    ]
   },
   "tools": {
@@ -520,7 +535,10 @@
     "heat gun",
     "caulk gun",
     "cable tie gun",
-    "mini hand saw"
+    "mini hand saw",
+    "rubber mallet hammer",
+    "plumber pipe cutter",
+    "tile grout tool"
    ]
   },
   "tech": {
@@ -597,7 +615,10 @@
     "garlic press stainless steel",
     "drawer organizer bamboo",
     "bluetooth shower speaker",
-    "kitchen gadget egg separator"
+    "kitchen gadget egg separator",
+    "reusable silicone ice cube tray",
+    "magnetic fridge organizer shelf",
+    "led motion sensor night light"
    ]
   },
   "home": {
@@ -660,7 +681,10 @@
     "over door hanger",
     "kitchen cabinet organizer",
     "collapsible storage box",
-    "hanging toiletry bag"
+    "hanging toiletry bag",
+    "bed under storage",
+    "cable management box",
+    "pantry storage container"
    ]
   },
   "kids": {
@@ -742,7 +766,12 @@
     "kids tool workbench set",
     "children's easel double sided",
     "kids dinosaur figure set",
-    "baby teether silicone toy"
+    "baby teether silicone toy",
+    "kids cleaning toy set",
+    "toddler stacking cups",
+    "kids craft beads kit",
+    "children's alphabet flash cards",
+    "kids ride on scooter"
    ]
   },
   "baby": {
@@ -794,7 +823,9 @@
     "baby nail trimmer electric",
     "stroller organizer bag",
     "baby bath thermometer",
-    "baby bottle drying rack"
+    "baby bottle drying rack",
+    "portable changing pad",
+    "baby food freezer tray"
    ]
   }
  },
@@ -813,15 +844,15 @@
  "art_cat_last": {
   "kitchen": 1798349233,
   "pets": 1798385294,
-  "car": 1798298777,
+  "car": 1798435733,
   "sport": 1798176363,
   "kids": 1798385294,
   "tech": 1798385294,
   "beauty": 1797953152,
   "home": 1798349233,
-  "office": 1798298777,
+  "office": 1798435733,
   "tools": 1798349233,
-  "baby": 1798262726
+  "baby": 1798435733
  },
  "style_i": 5,
  "topics_used": [
@@ -843,29 +874,29 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-27 15:35 UTC",
-  "products": 25,
+  "at": "2026-12-28 05:35 UTC",
+  "products": 23,
   "by_category": {
-   "kitchen": 2,
-   "home": 3,
+   "kitchen": 3,
+   "home": 1,
    "tools": 3,
-   "tech": 3,
+   "tech": 1,
    "car": 2,
-   "kids": 3,
-   "baby": 0,
-   "beauty": 3,
+   "kids": 2,
+   "baby": 3,
+   "beauty": 2,
    "sport": 3,
    "pets": 2,
    "office": 1
   },
   "articles": [
-   "4 מוצרים לרכב שחייבים: הרשימה הקצרה והמעשית"
+   "ייבוש כביסה בחדר תינוק: איך לא לתפוס מקום"
   ],
-  "coupons": 24,
+  "coupons": 25,
   "claude": {
    "calls": 15,
-   "input": 34377,
-   "output": 26537,
+   "input": 34061,
+   "output": 23448,
    "batched": 14
   },
   "telegram": {
@@ -874,7 +905,7 @@
   },
   "last_bad_answer": {
    "stop": "max_tokens",
-   "text": "ר למעבר.\\n\\n[[ae-1005007540031517]]\\n\\n## רולר לשיער של כלבים וחתולים: לריהוט ולבדים נוספים\\n\\nאם יש בבית יותר מספה אחת, או גם חתול, רולר נוסף שימושי להחזיק בכל חדר. הוא מיועד להסרת שיער של כלבים וחתולים מבד וריהוט בתנועה אחת. כך אפשר לעבור על הספה ועל שאר הריהוט בלי לטרוח, ובלי להתחיל כל פעם מחדש.\\n\\n[[ae-1005012993927464]]\\n\\n## מברשת יד קטנה: לשיער שנשאר בפינות ובבגדים\\n\\nאחרי המעבר הראשון תמיד נשאר שיער במקומות שקשה להגיע אליהם. מברשת נייד קטנה מתאימה בדיוק לזה. לפי התיאור היא מסירה שיער מספות, מסוודרים ובגדים, והיא קטנה מספיק כדי לשאת בתיק או לשמור ליד הספה. לפני שיוצאים מהבית אפשר לעבור איתה על הבגדים.\\n\\n[[ae-1005007169642822]]\\n\\n## כדור כביסה לאיסוף שיער: כשהשיער מגיע למכונה\\n\\nשיער של כלב נדבק גם לבגדים ולבדים שנכנסים למכונת הכביסה. כדור הכביסה דמוי הפרח הוא כדור עם רשת שקולט שיער ומוך של חיות מחמד במהלך הכביסה. אפשר להכניס אותו למכונה יחד עם הכביסה ולצמצם את השיער שנשאר על הבגדים, כך שפחות שיער חוזר אל הספה.\\n\\n[[ae-1005006967356701]]\\n\\n## שאלות נפוצות\\n\\nמה הדרך המהירה ביותר להוריד שיער של כלב מהספה? רולר לשימוש חוזר. עוברים איתו על הספה בתנועות ארוכות לכיוון אחד, ואחר כך מטפלים בפינות עם מברשת קטנה.\\n\\nכל כמה זמן כדאי לנקות את הספה משיער? אם הכלב עולה על הספה בקביעות, מעבר קצר עם רולר אחת לכמה ימים קל יותר מניקוי יסודי אחרי שהשיער הצטבר. אין כלל קבוע, כדאי להתאים את התדירות לכמות השיער בבית.\\n\\nאפשר לנקות שיער של כלב גם מהבגדים? כן. מברשת קטנה או רולר עוזרים לפני היציאה מהבית, וכדור כביסה עם רשת עוזר לאסוף שיער במכונה, לפי התיאור שלו.\\n\\nטיפ לסיום: שמרו רולר אחד"
+   "text": "29984807]]\\n\\n## איפה שמים את המעיל בנסיעה? ווי מושב למשענת הראש\\n\\nבחורף יש מעילים, ואיתם שקיות ותיקים שמתגלגלים על המושב האחורי. שני ווים קטנים שנתלים על משענת הראש מאפשרים לתלות תיק יד, שקית או מעיל, כך שהכול נשאר במקומו ולא נופל בפנייה.\\n\\n[[ae-1005012374528306]]\\n\\n## בלגן בתא המטען: תיק ארגון מבד רך\\n\\nמטרייה, חפצים קטנים ושאר דברים שמצטברים ברכב מעדיפים לגור במקום אחד. תיק האחסון הגדול לתא המטען מיועד לסידור חפצים ולפסולת קטנה, והוא עשוי בד רך, כך שקל לשים אותו בפינה ולהוציא כשצריך.\\n\\n[[ae-1005007171243200]]\\n\\n## נוהגים בערב? נורות LED לתאורה פנימית\\n\\nכשחשוך כבר בשעות אחר הצהריים, תאורה בתא הנוסעים נעשית חלק מהשגרה. אלו נורות LED מסוג 194 / W5W לתאורה פנימית וצדדית. לפני שמזמינים, כדאי לבדוק מה הסוג המתאים לרכב שלכם ולהשוות לנורה הקיימת.\\n\\n[[ae-1005010759507570]]\\n\\n## שיחות בנסיעה: מתאם בלוטות׳ לרכב עם AUX\\n\\nבימי גשם וכביש רטוב עדיף שהידיים יישארו על ההגה. המתאם הזה הופך מערכת רכב ישנה לאלחוטית, כולל מיקרופון לשיחות. הוא מתחבר דרך כניסת AUX, אז כדאי לוודא שיש כזו ברכב.\\n\\n[[ae-1005010759507570]]\\n\\n## שאלות נפוצות\\n\\n**אילו מוצרים לרכב חורף באמת שווה לקנות?** כאלה שפותרים בעיה יומיומית: ניקוי השמשה, סדר בתא הנוסעים ובתא המטען, ונוחות בנסיעה. אין צורך בהרבה פריטים, אלא בכאלה שתשתמשו בהם בפועל.\\n\\n**האם צריך לבדוק התאמה לפני שמזמינים?** כן, בעיקר בנורות ובמתאם הבלוטות׳. בנורות בודקים את הסוג של הרכב, ובמתאם בודקים שיש כניסת AUX.\\n\\n**מתי כדאי להזמין מראש?** עדיף לא לחכות ליום הקר הראשון. משלוחים מחו״ל לוקחים זמן, ולכן כדאי להזמין בתחילת העונה ולבדוק את זמן המשלוח ב"
   }
  },
  "telegram_test": {
@@ -883,56 +914,57 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261220-219fa",
-  "a-20261224-24fb4",
-  "a-20261220-a2abe",
   "a-20261215-794f2",
-  "a-20261217-777de",
-  "ae-1005009582319690",
-  "a-20261219-6a644",
-  "a-20261223-e9489",
-  "a-20261208-2a18d",
-  "a-20261215-a79aa",
-  "a-20261212-6851b",
-  "a-20261225-791b4",
-  "a-20261224-377dc",
-  "ae-1005006848187940",
-  "a-20261225-b5435",
-  "a-20261213-36f3c",
-  "a-20261216-64097",
-  "a-20261221-771db",
-  "a-20261218-17fd85",
-  "a-20261215-22c86",
-  "a-20261214-bd70b",
-  "a-20261218-c6de0",
-  "a-20261219-13a7d8",
-  "a-20261221-1488e5",
-  "a-20261209-bffe",
-  "a-20261220-6e93d",
-  "a-20261220-52c07",
-  "a-20261215-bb6eb",
-  "a-20261226-5991d",
-  "a-20261227-9317e",
-  "a-20261215-60f9c",
-  "a-20261216-10106",
-  "a-20261219-120218",
-  "a-20261221-b6616",
-  "a-20261222-176c3",
-  "a-20261218-dd246",
   "a-20261216-44758",
+  "a-20261221-771db",
+  "a-20261223-e9489",
+  "a-20261209-bffe",
   "a-20261220-4d0a3",
+  "a-20261220-52c07",
   "a-20261226-86979",
-  "a-20261213-10bb8a",
+  "a-20261214-bd70b",
+  "a-20261218-dd246",
+  "a-20261225-b5435",
+  "a-20261216-10106",
   "a-20261217-74f3c",
-  "a-20261214-58a2d",
-  "a-20261214-e634a",
-  "a-20261219-a30cf",
-  "a-20261217-1027ea",
+  "a-20261224-24fb4",
+  "a-20261218-c6de0",
+  "a-20261221-1488e5",
+  "ae-1005006848187940",
   "a-20261214-199abf",
-  "a-20261218-10bdb2",
+  "a-20261224-377dc",
+  "a-20261226-5991d",
+  "a-20261213-10bb8a",
+  "a-20261215-a79aa",
+  "a-20261216-64097",
+  "a-20261219-a30cf",
+  "a-20261215-22c86",
+  "a-20261219-120218",
+  "a-20261217-777de",
+  "a-20261220-a2abe",
+  "a-20261225-791b4",
+  "a-20261215-60f9c",
+  "a-20261221-b6616",
+  "a-20261219-13a7d8",
+  "a-20261208-2a18d",
+  "a-20261222-176c3",
+  "ae-1005009582319690",
+  "a-20261220-219fa",
+  "a-20261213-36f3c",
+  "a-20261219-6a644",
+  "a-20261212-6851b",
+  "a-20261218-17fd85",
+  "a-20261214-58a2d",
   "a-20261222-b867d",
   "a-20261217-dc0fe",
-  "a-20261227-86419"
+  "a-20261217-1027ea",
+  "a-20261227-86419",
+  "a-20261218-10bdb2",
+  "a-20261215-bb6eb",
+  "a-20261227-9317e",
+  "a-20261214-e634a",
+  "a-20261220-6e93d",
+  "a-20261228-3ca46"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
