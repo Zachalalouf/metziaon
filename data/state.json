@@ -49,7 +49,8 @@
     "cable management",
     "planner notebook",
     "pencil case",
-    "monitor light bar"
+    "monitor light bar",
+    "ergonomic mouse"
    ]
   },
   "pets": {
@@ -118,7 +119,10 @@
     "pet hair roller",
     "pet stain remover spray",
     "dog ear cleaning wipes",
-    "cat water fountain filter"
+    "cat water fountain filter",
+    "dog car seat cover",
+    "pet hair vacuum attachment",
+    "cat litter box liner"
    ]
   },
   "sport": {
@@ -199,7 +203,10 @@
     "outdoor cooling neck fan",
     "camping solar power bank",
     "hiking trekking shoes waterproof",
-    "outdoor first aid kit"
+    "outdoor first aid kit",
+    "camping mosquito repellent device",
+    "folding camping stool lightweight",
+    "fishing tackle box set"
    ]
   },
   "beauty": {
@@ -289,7 +296,12 @@
     "lash serum growth",
     "hair scalp scrubber",
     "face ice roller cooling",
-    "retractable makeup brush"
+    "retractable makeup brush",
+    "waterproof mascara dupe",
+    "hair ionic straightener comb",
+    "skin tone corrector cream",
+    "magnetic eyelash kit",
+    "foot callus remover pumice"
    ]
   },
   "car": {
@@ -358,7 +370,10 @@
     "car license plate frame",
     "car roof rack bag",
     "car seat back protector",
-    "car door handle cover"
+    "car door handle cover",
+    "car key fob case",
+    "car trunk net storage",
+    "car mirror blind spot"
    ]
   },
   "kitchen": {
@@ -450,7 +465,11 @@
     "herb stripper leaves",
     "pot strainer colander",
     "bottle opener wall mounted",
-    "sushi mat rolling"
+    "sushi mat rolling",
+    "cookie cutter set stainless",
+    "dough scraper bench",
+    "ladle soup serving",
+    "cheese grater box"
    ]
   },
   "tools": {
@@ -524,7 +543,10 @@
     "wood chisel set",
     "mini clamp set",
     "wall plug anchor kit",
-    "sandpaper sheet pack"
+    "sandpaper sheet pack",
+    "thread repair tap set",
+    "tape measure pocket",
+    "hand planer tool"
    ]
   },
   "tech": {
@@ -611,7 +633,9 @@
     "portable hand held blender",
     "wall mounted towel rack",
     "rechargeable led bicycle light",
-    "mini label printer"
+    "mini label printer",
+    "rechargeable tooth cleaner",
+    "solar garden lights"
    ]
   },
   "home": {
@@ -681,7 +705,10 @@
     "corner shelf rack",
     "dish drying rack",
     "bathroom shower caddy",
-    "fabric storage bins"
+    "fabric storage bins",
+    "bedside caddy organizer",
+    "rolling utility cart",
+    "kitchen utensil holder"
    ]
   },
   "kids": {
@@ -772,7 +799,10 @@
     "toddler sensory fidget toys",
     "kids plush stuffed animal",
     "children's water bottle",
-    "kids swim float toy"
+    "kids swim float toy",
+    "baby activity gym",
+    "kids magnetic drawing board",
+    "toddler bath toy organizer"
    ]
   },
   "baby": {
@@ -832,7 +862,8 @@
     "nursing cover",
     "baby bottle warmer portable",
     "baby wipes dispenser",
-    "pregnancy belly support belt"
+    "pregnancy belly support belt",
+    "baby monitor camera"
    ]
   }
  },
@@ -854,12 +885,12 @@
   "car": 1798435733,
   "sport": 1798471576,
   "kids": 1798522536,
-  "tech": 1798385294,
+  "tech": 1798557890,
   "beauty": 1797953152,
   "home": 1798471576,
-  "office": 1798435733,
+  "office": 1798557890,
   "tools": 1798522536,
-  "baby": 1798435733
+  "baby": 1798557890
  },
  "style_i": 5,
  "topics_used": [
@@ -881,39 +912,37 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-29 05:42 UTC",
-  "products": 19,
+  "at": "2026-12-29 15:37 UTC",
+  "products": 21,
   "by_category": {
-   "kitchen": 3,
+   "kitchen": 1,
    "home": 1,
    "tools": 2,
-   "tech": 2,
+   "tech": 3,
    "car": 2,
-   "kids": 1,
+   "kids": 2,
    "baby": 2,
-   "beauty": 2,
+   "beauty": 3,
    "sport": 2,
-   "pets": 1,
+   "pets": 2,
    "office": 1
   },
   "articles": [
-   "סט כלים לבית: מה באמת צריך כדי לתקן בלי לאבד ברגים"
+   "מתקן ייבוש כביסה לחדר תינוק: פתרונות שלא תופסים מקום",
+   "מתנה לנער טכנולוגית עד 100 ש״ח: 4 גאדג׳טים שימושיים"
   ],
   "coupons": 25,
   "claude": {
    "calls": 15,
-   "input": 34389,
-   "output": 24191,
+   "input": 33826,
+   "output": 23174,
    "batched": 14
   },
   "telegram": {
    "sent": 6,
    "errors": []
   },
-  "last_bad_answer": {
-   "stop": "max_tokens",
-   "text": "\\nלא כל ילד אוהב לבנות לפי הוראות. לחלק מהילדים כיף יותר להמציא מהראש, ולכן סט בלוקים עם 141 חלקים קטנים ומגוונים נותן להם חומר גלם לדמיון. הוא מיועד לבנייה יצירתית, ואפשר להפוך אותו לבית, רכב או כל דבר אחר שיעלה על דעתם.\\n\\n[[ae-1005011653819687]]\\n\\n## מתנה שגם לומדים ממנה: שעון ללימוד שעות ודקות\\n\\nקריאת שעון היא מיומנות שילדים רבים מתחזקים בגילאים האלה. השעון המונטסורי הוא משחק חינוכי ללימוד קריאת שעון בדרך משחקית. אפשר לתרגל איתו שעות ודקות בלי תחושה של שיעורי בית, וזו מתנה שההורים בדרך כלל שמחים לקבל בעצמם.\\n\\n[[ae-1005007038123752]]\\n\\n## מתנה לילד שאוהב לספר סיפורים: פיגורינות חיות ודינוזאורים\\n\\nסט פיגורינות מיניאטוריות של אריה, כריש, סוס ודינוזאורים מתאים למשחק דמיוני. ילדים יכולים להקים עולם שלם על השטיח, להמציא עלילות ולהפגיש חיות שלא היו נפגשות בטבע. זו מתנה פשוטה שמזמינה משחק ארוך, ובלי מסך.\\n\\n[[ae-1005012524062219]]\\n\\n## שאלות נפוצות\\n\\nמה כדאי לקנות כמתנה לילד בן 8? כדאי לבחור לפי מה שהוא אוהב לעשות. מי שנהנה להרכיב יתחבר לערכת בנייה, מי שאוהב להמציא ימצא עניין בבלוקים או בפיגורינות, ומי שמסקרן אותו ללמוד דברים חדשים יכול ליהנות משעון משחקי.\\n\\nאיך יודעים אם משחק חשיבה מתאים לילד? שימו לב מה הוא עושה בזמן החופשי. אם הוא מפרק, בונה או מסדר דברים, סביר שיאהב משחק שדורש מחשבה. אם הוא מעדיף משחק דמיוני, סט דמויות יתאים לו יותר מערכה עם הוראות.\\n\\nאפשר להזמין מתנות כאלה מאליאקספרס? בהחלט, אבל כדאי להזמין זמן מראש ולבדוק בעמוד המוצר את פרטי המשלוח העדכניים, כך שהמתנה תגיע בזמן ליום ההולדת.\\n\\nטיפ קטן לסיום: אפשר לשלב שניים מהרעיונות, למשל בלוקים לצד פיגורינות, ולק"
-  }
+  "last_bad_answer": null
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -921,59 +950,60 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261216-10106",
-  "a-20261221-771db",
-  "a-20261220-a2abe",
-  "a-20261227-96a0c",
-  "a-20261221-1488e5",
-  "a-20261220-52c07",
-  "a-20261212-6851b",
-  "a-20261227-9317e",
-  "a-20261215-794f2",
   "a-20261219-120218",
-  "a-20261215-60f9c",
+  "a-20261220-219fa",
+  "a-20261226-5991d",
+  "a-20261223-e9489",
   "a-20261221-b6616",
-  "a-20261219-13a7d8",
-  "a-20261217-74f3c",
-  "a-20261217-dc0fe",
-  "a-20261214-58a2d",
-  "a-20261214-bd70b",
-  "a-20261214-e634a",
-  "a-20261228-3ca46",
-  "a-20261217-777de",
-  "a-20261213-36f3c",
-  "a-20261218-10bdb2",
-  "a-20261216-44758",
+  "a-20261218-dd246",
+  "a-20261215-bb6eb",
   "a-20261220-4d0a3",
-  "a-20261208-2a18d",
+  "a-20261215-a79aa",
+  "a-20261225-791b4",
+  "a-20261220-6e93d",
+  "a-20261216-44758",
+  "a-20261224-377dc",
   "ae-1005009582319690",
+  "a-20261221-771db",
+  "a-20261221-1488e5",
+  "a-20261227-9317e",
+  "a-20261227-96a0c",
+  "a-20261214-58a2d",
+  "a-20261218-10bdb2",
   "a-20261222-b867d",
+  "a-20261219-13a7d8",
+  "a-20261213-36f3c",
   "a-20261213-10bb8a",
   "a-20261217-1027ea",
-  "a-20261224-377dc",
-  "a-20261215-bb6eb",
-  "a-20261220-219fa",
-  "a-20261218-c6de0",
-  "a-20261225-791b4",
-  "a-20261215-a79aa",
-  "a-20261209-bffe",
-  "a-20261218-17fd85",
-  "ae-1005006848187940",
-  "a-20261226-86979",
-  "a-20261220-6e93d",
-  "a-20261225-b5435",
-  "a-20261223-e9489",
-  "a-20261219-a30cf",
-  "a-20261214-199abf",
+  "a-20261217-777de",
   "a-20261215-22c86",
-  "a-20261216-64097",
-  "a-20261219-6a644",
   "a-20261227-86419",
-  "a-20261218-dd246",
+  "a-20261229-a8c0c",
+  "a-20261228-3ca46",
   "a-20261222-176c3",
   "a-20261224-24fb4",
-  "a-20261226-5991d",
-  "a-20261229-a8c0c"
+  "a-20261212-6851b",
+  "a-20261226-86979",
+  "a-20261219-6a644",
+  "a-20261214-bd70b",
+  "a-20261209-bffe",
+  "a-20261225-b5435",
+  "a-20261214-e634a",
+  "a-20261208-2a18d",
+  "a-20261214-199abf",
+  "a-20261219-a30cf",
+  "a-20261218-17fd85",
+  "a-20261217-dc0fe",
+  "a-20261215-794f2",
+  "a-20261216-64097",
+  "a-20261217-74f3c",
+  "a-20261220-a2abe",
+  "a-20261218-c6de0",
+  "a-20261220-52c07",
+  "a-20261215-60f9c",
+  "a-20261216-10106",
+  "ae-1005006848187940",
+  "a-20261229-96a3a"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
