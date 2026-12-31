@@ -56,7 +56,8 @@
     "school backpack",
     "mini whiteboard for kids",
     "tablet holder for desk",
-    "desk calendar wall"
+    "desk calendar wall",
+    "pencil sharpener manual"
    ]
   },
   "pets": {
@@ -133,7 +134,10 @@
     "pet paw cleaner cup",
     "cat hammock radiator bed",
     "dog training treat pouch",
-    "pet bowl slow feeder"
+    "pet bowl slow feeder",
+    "cat window perch",
+    "dog bed washable",
+    "pet grooming glove"
    ]
   },
   "sport": {
@@ -223,7 +227,10 @@
     "outdoor drinking water pouch",
     "reflective safety vest cycling",
     "pocket multitool knife",
-    "mini air pump bicycle"
+    "mini air pump bicycle",
+    "bike phone mount holder",
+    "dry bag phone case",
+    "camping lantern solar"
    ]
   },
   "beauty": {
@@ -275,7 +282,10 @@
     "nail art kit",
     "facial cleansing brush",
     "makeup organizer",
-    "hair clips"
+    "hair clips",
+    "scalp massager",
+    "heatless curls",
+    "makeup mirror led"
    ]
   },
   "car": {
@@ -351,7 +361,10 @@
     "car tire pressure monitor",
     "car window tint film",
     "car interior storage box",
-    "car sunglasses holder clip"
+    "car sunglasses holder clip",
+    "car seat crevice storage",
+    "car armrest console organizer",
+    "car door pocket organizer"
    ]
   },
   "kitchen": {
@@ -401,7 +414,10 @@
     "kitchen gadgets",
     "kitchen organizer",
     "coffee accessories",
-    "silicone kitchen utensils"
+    "silicone kitchen utensils",
+    "vegetable chopper",
+    "spice rack",
+    "baking tools"
    ]
   },
   "tools": {
@@ -483,7 +499,10 @@
     "tile cutter manual",
     "paint roller extension",
     "door hinge installation jig",
-    "wall stud spacer"
+    "wall stud spacer",
+    "tool bag canvas",
+    "hole saw kit wood",
+    "angle grinder disc set"
    ]
   },
   "tech": {
@@ -578,7 +597,8 @@
     "magnetic phone wall mount",
     "usb car vacuum cleaner",
     "reusable cling wrap",
-    "smart fridge thermometer"
+    "smart fridge thermometer",
+    "foldable laptop table bed"
    ]
   },
   "home": {
@@ -655,7 +675,11 @@
     "wardrobe hanging organizer",
     "garbage bag dispenser",
     "wall mounted towel rack",
-    "stackable pantry bins"
+    "stackable pantry bins",
+    "lazy susan turntable",
+    "clothes hanger hooks",
+    "drawer dividers insert",
+    "shoe storage cabinet"
    ]
   },
   "kids": {
@@ -705,7 +729,10 @@
     "montessori toys",
     "magnetic building tiles",
     "lcd drawing tablet kids",
-    "kids puzzle"
+    "kids puzzle",
+    "bath toys",
+    "kids art supplies",
+    "stem toys"
    ]
   },
   "baby": {
@@ -774,7 +801,9 @@
     "baby milk powder dispenser",
     "toddler silicone plate set",
     "baby crib bedding set",
-    "baby teething toy"
+    "baby teething toy",
+    "kids reusable snack container",
+    "baby bath toy organizer"
    ]
   }
  },
@@ -796,12 +825,12 @@
   "car": 1798608364,
   "sport": 1798471576,
   "kids": 1798644367,
-  "tech": 1798557890,
+  "tech": 1798695116,
   "beauty": 1797953152,
   "home": 1798608364,
-  "office": 1798557890,
+  "office": 1798695116,
   "tools": 1798644367,
-  "baby": 1798557890
+  "baby": 1798695116
  },
  "style_i": 5,
  "topics_used": [
@@ -823,36 +852,39 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-30 15:33 UTC",
-  "products": 22,
+  "at": "2026-12-31 05:38 UTC",
+  "products": 14,
   "by_category": {
-   "kitchen": 2,
-   "home": 3,
-   "tools": 2,
+   "kitchen": 0,
+   "home": 2,
+   "tools": 1,
    "tech": 1,
    "car": 2,
    "kids": 3,
-   "baby": 2,
+   "baby": 1,
    "beauty": 1,
-   "sport": 2,
+   "sport": 1,
    "pets": 2,
-   "office": 2
+   "office": 0
   },
   "articles": [
-   "ניקוי פרווה מהספה: 3 כלים שעוזרים בלי להתייאש"
+   "מה לקנות לתינוק חדש: מדריך להנקה ובקבוקים"
   ],
-  "coupons": 26,
+  "coupons": 19,
   "claude": {
    "calls": 15,
-   "input": 34408,
-   "output": 23989,
+   "input": 34698,
+   "output": 23455,
    "batched": 14
   },
   "telegram": {
-   "sent": 6,
+   "sent": 8,
    "errors": []
   },
-  "last_bad_answer": null
+  "last_bad_answer": {
+   "stop": "max_tokens",
+   "text": "אפשר להציץ ולראות מה קורה. חשוב לבדוק שהטלפון שלכם תומך באחד התקנים האלה, כדי ליהנות מהטעינה המהירה.\\n\\n[[ae-1005009460615143]]\\n\\n## איך מסדרים כבלים ברכב בלי בלגן\\n\\nטלפון, מטען, אוזניות וכבל ניווט: אחרי כמה שעות בדרך יש ברכב קורקינט של כבלים. כבל שנופל לרגליים או נתקע בהילוכים הוא מטרד מיותר, ובנסיעה ארוכה זה מצטבר.\\n\\nהרצועות האלה הן ווי ולולאה מניילון, ניתנות לכוונון ולשימוש חוזר. אפשר לאסוף איתן כבל עודף, לקבץ כמה כבלים יחד ולפרק אותם שוב בקלות כשצריך. הן שחורות, ולכן משתלבות בצורה לא בולטת בפנים הרכב.\\n\\n[[ae-1005012658869743]]\\n\\n## איך מכינים שייקים ומשקאות בדרך\\n\\nמי שנוסע הרבה שעות ורוצה לשתות שייקה, לערבב אבקת חלבון או להקציף משקה לא חייב לחכות לתחנה עם מטבחון. מטרפה קטנה ונטענת יכולה לעשות את העבודה.\\n\\nהמטרפה הזאת נטענת ב-USB, כך שאפשר לטעון אותה מהמטען ברכב או מכל מקור USB אחר. היא מיועדת להקצפה ולערבוב משקאות, והיא קטנה ונוחה לשימוש בכל מקום. כדאי להביא איתה בקבוק או כוס עם מכסה, ולשטוף אותה בסוף הנסיעה.\\n\\n[[ae-1005011624283438]]\\n\\n## איך בוחרים גאדג׳טים לרכב: כמה כללים פשוטים\\n\\n- התחילו ממה שאתם באמת צריכים בנסיעה, לא ממה שנראה מגניב.\\n- בדקו שהמוצר מתאים למכשירים שלכם, למשל שהטלפון תומך בטעינה מהירה.\\n- העדיפו פריטים קטנים ופשוטים שאפשר להשאיר ברכב בלי להפריע.\\n- זכרו שהזמנה מחו\\\"ל לוקחת זמן, ולכן כדאי להזמין הרבה לפני היציאה לדרך.\\n\\n## שאלות נפוצות\\n\\nאילו גאדג׳טים לרכב הכי חשובים לנסיעה ארוכה? מטען רכב אמין הוא הבסיס, כי הטלפון משמש לניווט ולבידור. אחריו מגיע סדר: דרך לארגן כבלים, ואם זה מתאים לכם, גם משהו שמאפשר להכין משקה בדרך.\\n\\nאיך יודעים שמטען רכ"
+  }
  },
  "telegram_test": {
   "at": "2026-12-09 21:08 UTC",
@@ -860,62 +892,63 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261222-176c3",
-  "a-20261220-52c07",
-  "a-20261227-86419",
-  "a-20261220-6e93d",
-  "a-20261221-771db",
-  "a-20261214-199abf",
-  "a-20261214-58a2d",
-  "a-20261230-2f05b",
-  "a-20261214-e634a",
-  "a-20261215-a79aa",
-  "a-20261215-794f2",
-  "a-20261213-10bb8a",
-  "a-20261218-10bdb2",
-  "a-20261224-24fb4",
-  "a-20261219-6a644",
+  "a-20261208-2a18d",
   "a-20261209-bffe",
-  "ae-1005006848187940",
-  "a-20261219-120218",
-  "a-20261213-36f3c",
   "a-20261224-377dc",
+  "a-20261220-a2abe",
+  "a-20261227-9317e",
+  "a-20261217-1027ea",
+  "a-20261230-3c9f9",
+  "a-20261218-10bdb2",
+  "a-20261221-771db",
+  "a-20261220-52c07",
   "a-20261219-a30cf",
+  "a-20261229-96a3a",
+  "a-20261215-794f2",
+  "a-20261217-74f3c",
+  "a-20261218-17fd85",
+  "a-20261219-120218",
+  "a-20261216-44758",
+  "a-20261215-22c86",
+  "a-20261219-6a644",
+  "a-20261222-176c3",
+  "a-20261213-36f3c",
+  "a-20261218-c6de0",
+  "a-20261214-58a2d",
+  "a-20261215-bb6eb",
+  "a-20261215-a79aa",
   "a-20261217-777de",
+  "a-20261215-60f9c",
+  "a-20261225-791b4",
+  "a-20261220-4d0a3",
+  "a-20261217-dc0fe",
+  "a-20261216-64097",
+  "a-20261227-86419",
+  "ae-1005006848187940",
+  "a-20261214-e634a",
   "a-20261219-13a7d8",
+  "a-20261218-dd246",
   "a-20261214-bd70b",
-  "a-20261221-1488e5",
+  "a-20261225-b5435",
+  "a-20261220-6e93d",
+  "a-20261221-b6616",
+  "ae-1005009582319690",
+  "a-20261214-199abf",
+  "a-20261230-2f05b",
   "a-20261227-96a0c",
   "a-20261220-219fa",
-  "a-20261226-86979",
-  "ae-1005009582319690",
-  "a-20261225-b5435",
-  "a-20261218-17fd85",
-  "a-20261223-e9489",
-  "a-20261229-96a3a",
-  "a-20261226-5991d",
-  "a-20261218-c6de0",
+  "a-20261221-1488e5",
   "a-20261228-3ca46",
-  "a-20261215-60f9c",
-  "a-20261216-44758",
-  "a-20261215-bb6eb",
-  "a-20261220-a2abe",
-  "a-20261220-4d0a3",
-  "a-20261217-1027ea",
-  "a-20261215-22c86",
-  "a-20261229-a8c0c",
   "a-20261216-10106",
-  "a-20261227-9317e",
   "a-20261222-b867d",
-  "a-20261217-74f3c",
-  "a-20261208-2a18d",
-  "a-20261221-b6616",
+  "a-20261226-86979",
+  "a-20261223-e9489",
+  "a-20261213-10bb8a",
+  "a-20261226-5991d",
+  "a-20261229-a8c0c",
   "a-20261212-6851b",
-  "a-20261216-64097",
-  "a-20261217-dc0fe",
-  "a-20261218-dd246",
-  "a-20261225-791b4",
-  "a-20261230-3c9f9"
+  "a-20261224-24fb4",
+  "a-20261231-37537"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
