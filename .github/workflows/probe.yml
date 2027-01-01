@@ -5,8 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          V=4000205678378
-          for u in "http://video-offline-sg.aliexpress-media.com/internalPullVideo?appKey=ae_sg@aefeedsg&videoId=$V" "https://video-offline-us.aliexpress-media.com/internalPullVideo?appKey=ae_sg@aefeedsg&videoId=$V" "https://video-offline.aliexpress-media.com/internalPullVideo?appKey=ae_sg@aefeedsg&videoId=$V" "https://video.aliexpress-media.com/"; do
-            curl -s -o /tmp/v -w "RESULT code=%{http_code} size=%{size_download} time=%{time_total} connect=%{time_connect} redirect=%{redirect_url} $u\n" --max-time 25 -A "Mozilla/5.0" "$u" || echo "RESULT curl failed $? $u"
+          for id in 1005007011405828 1005006678217266; do
+            for u in "https://www.aliexpress.com/item/$id.html" "https://m.aliexpress.com/item/$id.html" "https://he.aliexpress.com/item/$id.html"; do
+              curl -s -L --max-time 25 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36" -H "Accept-Language: en-US" -o /tmp/p.html -w "RESULT code=%{http_code} size=%{size_download} $u\n" "$u" || echo "RESULT fail $u"
+              grep -oE 'https?:[\\/]+video[a-z0-9.-]*aliexpress-media\.com[^"'"'"' ]{0,200}' /tmp/p.html | head -3 | sed 's/^/RESULT vid /'
+              grep -oE '"videoUid":"[^"]+"|"videoId":"?[0-9]+' /tmp/p.html | head -3 | sed 's/^/RESULT key /'
+              grep -c "captcha\|punish" /tmp/p.html | sed 's/^/RESULT captcha /'
+            done
           done
-          nc -zvw 10 33.17.175.86 443 2>&1 | sed 's/^/RESULT nc /' || true
