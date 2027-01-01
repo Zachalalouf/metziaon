@@ -5,8 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for u in "https://video-offline-sg.aliexpress-media.com/internalPullVideo?appKey=ae_sg@aefeedsg&videoId=5000118732023" "https://video-offline-sg.aliexpress-media.com/internalPullVideo?appKey=ae_sg@aefeedsg&videoId=4000205678378"; do
-            curl -s -o /tmp/v.mp4 -w "code=%{http_code} size=%{size_download} time=%{time_total} ip=%{remote_ip} redirect=%{redirect_url}\n" -L --max-time 60 -A "Mozilla/5.0" "$u" || echo "curl failed $?"
+          V=4000205678378
+          for u in "http://video-offline-sg.aliexpress-media.com/internalPullVideo?appKey=ae_sg@aefeedsg&videoId=$V" "https://video-offline-us.aliexpress-media.com/internalPullVideo?appKey=ae_sg@aefeedsg&videoId=$V" "https://video-offline.aliexpress-media.com/internalPullVideo?appKey=ae_sg@aefeedsg&videoId=$V" "https://video.aliexpress-media.com/"; do
+            curl -s -o /tmp/v -w "RESULT code=%{http_code} size=%{size_download} time=%{time_total} connect=%{time_connect} redirect=%{redirect_url} $u\n" --max-time 25 -A "Mozilla/5.0" "$u" || echo "RESULT curl failed $? $u"
           done
-          getent hosts video-offline-sg.aliexpress-media.com || true
-          curl -s -o /dev/null -w "ae home %{http_code} %{time_total}\n" --max-time 20 https://www.aliexpress.com/ || true
+          nc -zvw 10 33.17.175.86 443 2>&1 | sed 's/^/RESULT nc /' || true
