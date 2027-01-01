@@ -60,7 +60,11 @@
     "pencil sharpener manual",
     "paper clip organizer",
     "stapler set with staples",
-    "highlighter pen set"
+    "highlighter pen set",
+    "document scanner portable",
+    "eraser set for students",
+    "reading ruler bookmark",
+    "ergonomic footrest under desk"
    ]
   },
   "pets": {
@@ -143,21 +147,12 @@
     "pet grooming glove",
     "dog tug toy rope",
     "cat laser toy",
-    "pet door flap"
+    "pet door flap",
+    "dog bandana cotton"
    ]
   },
   "sport": {
    "extra": [
-    "foldable camping table",
-    "portable gas stove",
-    "sleeping bag liner",
-    "trekking pole set",
-    "waterproof dry bag",
-    "headlamp rechargeable",
-    "picnic blanket waterproof",
-    "camping cookware set",
-    "water filter portable",
-    "mosquito net camping",
     "tactical flashlight",
     "compass with lanyard",
     "emergency survival blanket",
@@ -187,59 +182,22 @@
     "camping lantern solar",
     "portable fan rechargeable outdoor",
     "hiking stick cork",
-    "wind resistant lighter outdoor"
+    "wind resistant lighter outdoor",
+    "outdoor backpack rain cover",
+    "camping cooler bag insulated",
+    "telescopic hiking pole cork",
+    "tent stake pegs heavy duty",
+    "camp pillow inflatable travel",
+    "bike lock cable combination",
+    "hiking socks merino wool",
+    "outdoor cooking grill tripod",
+    "sports wristband sweat absorbing",
+    "beach tent sun protection"
    ],
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat",
-    "insulated water bottle",
-    "bike light",
-    "hiking backpack",
-    "camping chair",
-    "jump rope",
-    "running belt",
-    "hammock camping",
-    "foldable camping table",
-    "portable gas stove",
-    "sleeping bag liner",
-    "trekking pole set",
-    "waterproof dry bag",
-    "headlamp rechargeable",
-    "picnic blanket waterproof",
-    "camping cookware set",
-    "water filter portable",
-    "mosquito net camping",
-    "tactical flashlight",
-    "compass with lanyard",
-    "emergency survival blanket",
-    "folding shovel outdoor",
-    "paracord bracelet survival",
-    "fire starter kit",
-    "sun shade canopy",
-    "cooling towel sports",
-    "ankle support brace",
-    "trail running gaiters",
-    "bicycle repair tool kit",
-    "outdoor cooling neck fan",
-    "camping solar power bank",
-    "hiking trekking shoes waterproof",
-    "outdoor first aid kit",
-    "camping mosquito repellent device",
-    "folding camping stool lightweight",
-    "fishing tackle box set",
-    "swimming goggles anti fog",
-    "climbing carabiner set",
-    "outdoor drinking water pouch",
-    "reflective safety vest cycling",
-    "pocket multitool knife",
-    "mini air pump bicycle",
-    "bike phone mount holder",
-    "dry bag phone case",
-    "camping lantern solar",
-    "portable fan rechargeable outdoor",
-    "hiking stick cork",
-    "wind resistant lighter outdoor"
+    "yoga mat"
    ]
   },
   "beauty": {
@@ -297,7 +255,11 @@
     "makeup mirror led",
     "eyelash curler",
     "face roller jade",
-    "under eye patches gel"
+    "under eye patches gel",
+    "lip exfoliator scrub",
+    "hair oil serum argan",
+    "body brush exfoliating",
+    "toenail clipper stainless"
    ]
   },
   "car": {
@@ -377,7 +339,10 @@
     "car seat crevice storage",
     "car armrest console organizer",
     "car door pocket organizer",
-    "car windshield squeegee"
+    "car windshield squeegee",
+    "car ice scraper glove",
+    "car seat cushion lumbar",
+    "car bluetooth aux adapter"
    ]
   },
   "kitchen": {
@@ -431,7 +396,10 @@
     "vegetable chopper",
     "spice rack",
     "baking tools",
-    "food storage containers"
+    "food storage containers",
+    "kitchen scale digital",
+    "oil sprayer bottle",
+    "mandoline slicer adjustable"
    ]
   },
   "tools": {
@@ -519,7 +487,8 @@
     "angle grinder disc set",
     "pocket level magnetic",
     "mini socket wrench set",
-    "cordless hand drill"
+    "cordless hand drill",
+    "allen key set metric"
    ]
   },
   "tech": {
@@ -568,7 +537,10 @@
    "used": [
     "wireless earbuds",
     "power bank",
-    "usb c charger gan"
+    "usb c charger gan",
+    "phone stand",
+    "smart plug",
+    "bluetooth tracker"
    ]
   },
   "home": {
@@ -650,7 +622,11 @@
     "clothes hanger hooks",
     "drawer dividers insert",
     "shoe storage cabinet",
-    "bathroom corner shelf"
+    "bathroom corner shelf",
+    "magnetic fridge organizer",
+    "kitchen knife block holder",
+    "closet shelf divider",
+    "foldable laundry hamper"
    ]
   },
   "kids": {
@@ -706,7 +682,8 @@
     "stem toys",
     "kids backpack",
     "baby feeding",
-    "outdoor toys kids"
+    "outdoor toys kids",
+    "kids bedroom organizer shelf"
    ]
   },
   "baby": {
@@ -780,7 +757,10 @@
     "baby bath toy organizer",
     "newborn swaddle blanket",
     "baby feeding spoon set",
-    "breast pump accessories"
+    "breast pump accessories",
+    "baby crib mobile",
+    "toddler potty training seat",
+    "baby sun hat"
    ]
   }
  },
@@ -798,15 +778,15 @@
  },
  "art_cat_last": {
   "kitchen": 1798730716,
-  "pets": 1798644367,
+  "pets": 1798781550,
   "car": 1798730716,
   "sport": 1798471576,
-  "kids": 1798644367,
+  "kids": 1798781550,
   "tech": 1798695116,
   "beauty": 1797953152,
   "home": 1798730716,
   "office": 1798695116,
-  "tools": 1798644367,
+  "tools": 1798781550,
   "baby": 1798695116
  },
  "style_i": 5,
@@ -829,34 +809,33 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2026-12-31 15:32 UTC",
-  "products": 21,
+  "at": "2027-01-01 05:39 UTC",
+  "products": 18,
   "by_category": {
    "kitchen": 1,
-   "home": 1,
-   "tools": 2,
+   "home": 2,
+   "tools": 0,
    "tech": 1,
-   "car": 1,
+   "car": 2,
    "kids": 3,
-   "baby": 2,
-   "beauty": 3,
-   "sport": 2,
-   "pets": 3,
+   "baby": 3,
+   "beauty": 2,
+   "sport": 1,
+   "pets": 1,
    "office": 2
   },
   "articles": [
-   "איך מנקים חול ברכב בלי מכונת שטיפה: השלבים ו-3 עזרים",
-   "4 מוצרי מטבח זולים ושימושיים מתחת ל־50 ש\"ח"
+   "איך מנקים פרווה מהספה: 3 כלים שבאמת עוזרים"
   ],
-  "coupons": 19,
+  "coupons": 21,
   "claude": {
    "calls": 16,
-   "input": 35591,
-   "output": 23956,
+   "input": 34559,
+   "output": 24870,
    "batched": 14
   },
   "telegram": {
-   "sent": 7,
+   "sent": 8,
    "errors": []
   },
   "last_bad_answer": null
@@ -867,64 +846,65 @@
   "errors": []
  },
  "reels_done": [
-  "a-20261220-219fa",
-  "a-20261219-13a7d8",
-  "a-20261216-64097",
-  "a-20261220-6e93d",
-  "a-20261220-a2abe",
-  "ae-1005006848187940",
-  "a-20261216-44758",
-  "a-20261223-e9489",
-  "a-20261226-5991d",
-  "a-20261228-3ca46",
-  "a-20261213-10bb8a",
-  "a-20261219-6a644",
-  "a-20261214-e634a",
+  "a-20261231-163b45",
   "a-20261222-176c3",
-  "a-20261230-3c9f9",
-  "a-20261229-96a3a",
-  "a-20261216-10106",
+  "a-20261227-86419",
   "a-20261220-52c07",
-  "a-20261212-6851b",
-  "a-20261215-bb6eb",
-  "a-20261229-a8c0c",
-  "a-20261221-b6616",
-  "a-20261217-dc0fe",
-  "a-20261219-120218",
-  "a-20261227-96a0c",
-  "a-20261230-2f05b",
-  "a-20261221-1488e5",
-  "a-20261231-37537",
   "a-20261209-bffe",
-  "a-20261226-86979",
-  "a-20261220-4d0a3",
-  "a-20261215-a79aa",
-  "a-20261214-199abf",
-  "a-20261225-b5435",
+  "a-20261230-3c9f9",
+  "a-20261224-377dc",
+  "a-20261216-64097",
+  "a-20261212-6851b",
   "a-20261224-24fb4",
-  "a-20261219-a30cf",
-  "a-20261227-9317e",
-  "a-20261222-b867d",
-  "a-20261218-10bdb2",
-  "a-20261218-dd246",
-  "a-20261214-58a2d",
-  "a-20261215-60f9c",
-  "a-20261218-c6de0",
-  "a-20261215-794f2",
-  "a-20261214-bd70b",
+  "a-20261219-13a7d8",
+  "a-20261225-791b4",
+  "a-20261216-10106",
   "a-20261217-777de",
   "a-20261221-771db",
-  "a-20261227-86419",
-  "a-20261208-2a18d",
-  "ae-1005009582319690",
-  "a-20261224-377dc",
-  "a-20261225-791b4",
   "a-20261217-1027ea",
+  "a-20261213-10bb8a",
+  "a-20261216-44758",
+  "a-20261229-a8c0c",
+  "a-20261228-3ca46",
   "a-20261213-36f3c",
-  "a-20261218-17fd85",
-  "a-20261217-74f3c",
+  "a-20261208-2a18d",
+  "a-20261214-e634a",
+  "a-20261227-96a0c",
+  "a-20261226-86979",
+  "a-20261219-120218",
+  "a-20261218-10bdb2",
+  "a-20261229-96a3a",
+  "a-20261220-4d0a3",
+  "a-20261215-60f9c",
+  "ae-1005006848187940",
+  "a-20261214-bd70b",
+  "a-20261227-9317e",
+  "a-20261215-a79aa",
+  "a-20261218-c6de0",
+  "ae-1005009582319690",
+  "a-20261220-6e93d",
+  "a-20261214-58a2d",
+  "a-20261220-a2abe",
+  "a-20261221-1488e5",
   "a-20261215-22c86",
-  "a-20261231-163b45"
+  "a-20261215-bb6eb",
+  "a-20261221-b6616",
+  "a-20261226-5991d",
+  "a-20261215-794f2",
+  "a-20261217-dc0fe",
+  "a-20261231-37537",
+  "a-20261220-219fa",
+  "a-20261230-2f05b",
+  "a-20261218-17fd85",
+  "a-20261222-b867d",
+  "a-20261219-a30cf",
+  "a-20261225-b5435",
+  "a-20261218-dd246",
+  "a-20261219-6a644",
+  "a-20261214-199abf",
+  "a-20261217-74f3c",
+  "a-20261223-e9489",
+  "a-20270101-17566c"
  ],
  "reels_chat": 688784541,
  "demo_cats": [
