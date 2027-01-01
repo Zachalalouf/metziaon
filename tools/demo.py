@@ -406,11 +406,28 @@ def probe(path):
     return float((info.get("format") or {}).get("duration") or 0), st.get("width", 0), st.get("height", 0)
 
 
+def video_urls(url):
+    """The API's internalPullVideo address stopped answering (Jan 2027); the same video is served publicly at
+    video.aliexpress-media.com/play/... by its videoId. Try that first, the original after."""
+    import re as _re
+    m = _re.search(r"videoId=(\d+)", url)
+    out = [f"https://video.aliexpress-media.com/play/u/ae_sg_item/1/p/1/e/6/t/10301/{m.group(1)}.mp4"] if m else []
+    return out + [url]
+
+
 def download(url, path):
-    req = urllib.request.Request(url, headers={"User-Agent": R.UA})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        path.write_bytes(r.read())
-    return path
+    last = None
+    for u in video_urls(url):
+        try:
+            req = urllib.request.Request(u, headers={"User-Agent": R.UA})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                data = r.read()
+            if len(data) > 50000:
+                path.write_bytes(data)
+                return path
+        except Exception as e:
+            last = e
+    raise RuntimeError(f"video not reachable: {last}")
 
 
 def plan(dur):
