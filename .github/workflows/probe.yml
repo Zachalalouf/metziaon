@@ -4,12 +4,9 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - run: |
-          for id in 1005007011405828 1005006678217266; do
-            for u in "https://www.aliexpress.com/item/$id.html" "https://m.aliexpress.com/item/$id.html" "https://he.aliexpress.com/item/$id.html"; do
-              curl -s -L --max-time 25 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36" -H "Accept-Language: en-US" -o /tmp/p.html -w "RESULT code=%{http_code} size=%{size_download} $u\n" "$u" || echo "RESULT fail $u"
-              grep -oE 'https?:[\\/]+video[a-z0-9.-]*aliexpress-media\.com[^"'"'"' ]{0,200}' /tmp/p.html | head -3 | sed 's/^/RESULT vid /'
-              grep -oE '"videoUid":"[^"]+"|"videoId":"?[0-9]+' /tmp/p.html | head -3 | sed 's/^/RESULT key /'
-              grep -c "captcha\|punish" /tmp/p.html | sed 's/^/RESULT captcha /'
-            done
-          done
+      - uses: actions/checkout@v4
+      - run: python tools/probe_video.py
+        env:
+          ALI_APP_KEY: ${{ secrets.ALI_APP_KEY }}
+          ALI_APP_SECRET: ${{ secrets.ALI_APP_SECRET }}
+          ALI_TRACKING_ID: ${{ secrets.ALI_TRACKING_ID }}
