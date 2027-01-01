@@ -41,7 +41,7 @@ EDGE_CROP = "crop=iw*0.88:ih*0.80:iw*0.06:ih*0.07"
 SUBTITLES = False
 VID_TOP, VID_BOTTOM = (330, 1150) if SUBTITLES else (330, SAFE_BOTTOM - 30)
 CAP_TOP = 1180
-MAX_PER_PRODUCT, MIN_PER_PRODUCT = 12.0, 7.0
+MAX_PER_PRODUCT, MIN_PER_PRODUCT = 10.0, 7.0
 PER_VIDEO = 3  # three products per video, all solving the same problem
 MIN_CLARITY = int(os.environ.get("MIN_CLARITY") or 8)  # a product is shown only if its video makes it clear what it does and why it is good
 
@@ -81,6 +81,10 @@ def with_videos(products):
     return out
 
 
+CHOSEN_TYPE = {}  # index in the last choose_set call -> kind of product
+PRODUCT_TYPE = {}  # product id -> kind of product, for this run
+
+
 def choose_set(titles, theme, want):
     """Indices of up to `want` products for one video: they fit the theme, suit a broad audience (nothing made for
     one car or phone model), and no two are the same kind of product. None if the call fails."""
@@ -99,15 +103,19 @@ def choose_set(titles, theme, want):
 - אין שני מוצרים מאותו סוג או לאותו איבר/שימוש: לא שתי מנורות, לא שני מברגים, לא גרביים יחד עם מחממי רגליים
   (שניהם "לרגליים"), ולא שני כלים שעושים את אותה פעולה (מברשת לניקוז, נחש לניקוז ווו לשיער – כולם "ניקוז", אחד בלבד).
   שלושה מוצרים שונים שכל אחד פותר חלק אחר של אותה בעיה. לכל מוצר כתוב את הסוג הרחב שלו במילה אחת או שתיים (למשל "לרגליים", "תאורה", "ניקוי רכב").
+- לכל סוג מותר להוסיף מוצר גיבוי אחד מאותו סוג (עם אותה מילת סוג בדיוק), למקרה שהסרטון של הראשון לא טוב.
 החזר JSON בלבד, מהמושך ביותר: {{"items": [{{"id": 0, "type": "..."}}]}}""", max_tokens=1500, effort="low")
-        out, types = [], set()
+        first, backup, count = [], [], {}
         for it in data["items"]:
             i, kind = int(it["id"]), str(it.get("type", "")).strip()
-            if 0 <= i < len(titles) and kind not in types and i not in out:
-                out.append(i)
-                types.add(kind)
-        print("chosen:", [(i, t) for i, t in zip(out, [it.get("type") for it in data["items"]])])
-        return out[:want]
+            if not (0 <= i < len(titles)) or i in first or i in backup or count.get(kind, 0) >= 2:
+                continue
+            (first if not count.get(kind) else backup).append(i)
+            count[kind] = count.get(kind, 0) + 1
+            CHOSEN_TYPE[i] = kind
+        out = (first + backup)[:want]
+        print("chosen:", [(i, CHOSEN_TYPE.get(i)) for i in out])
+        return out
     except Exception as e:
         print("choosing the set failed:", e)
         return None
@@ -170,6 +178,8 @@ def scout(cat_id, keywords, products, want=10, theme="", exclude=()):
     raws = raws[:30]
     idx = choose_set([str(r.get("product_title", "")) for r in raws], theme or cat_id, want)
     picked = [raws[i] for i in idx] if idx else raws[:want]
+    for i in idx or []:
+        PRODUCT_TYPE["ae-" + str(raws[i]["product_id"])] = CHOSEN_TYPE.get(i)
     print(f"scout {cat_id}: {len(raws)} with video; picked", [(r['_kw'], orders(r)) for r in picked])
     out, new = [], []
     for r in picked:
@@ -540,9 +550,13 @@ def make_demo(cands, tmp, hook=None, chosen=False):
         theme = script([x["p"] for x in prepared[:PER_VIDEO]]).get("hook", "")
     # the most appealing first; each product has to pass the clarity test, the next one takes its place if not
     accepted, used = [], []
+    kinds = set()
     for x in prepared:
         if len(accepted) >= PER_VIDEO:
             break
+        kind = PRODUCT_TYPE.get(x["p"]["id"])
+        if kind and kind in kinds:  # a backup whose first choice already made it in
+            continue
         m = manual.get(x["p"]["id"])
         if isinstance(m, dict):
             x["name"], m = m.get("name"), m.get("lines")
@@ -556,6 +570,8 @@ def make_demo(cands, tmp, hook=None, chosen=False):
             if timed:
                 used.append(timed[0]["text"])
             accepted.append(x)
+            if kind:
+                kinds.add(kind)
     if len(accepted) < 3:
         raise RuntimeError("fewer than three products with a clear video")
     prepared = accepted
