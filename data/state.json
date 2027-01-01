@@ -64,7 +64,8 @@
     "document scanner portable",
     "eraser set for students",
     "reading ruler bookmark",
-    "ergonomic footrest under desk"
+    "ergonomic footrest under desk",
+    "desk cable clip set"
    ]
   },
   "pets": {
@@ -148,7 +149,11 @@
     "dog tug toy rope",
     "cat laser toy",
     "pet door flap",
-    "dog bandana cotton"
+    "dog bandana cotton",
+    "cat litter tray with lid",
+    "pet paw balm",
+    "dog bowl stainless steel",
+    "cat bed heated"
    ]
   },
   "sport": {
@@ -197,7 +202,10 @@
    "used": [
     "camping lantern",
     "resistance bands",
-    "yoga mat"
+    "yoga mat",
+    "insulated water bottle",
+    "bike light",
+    "hiking backpack"
    ]
   },
   "beauty": {
@@ -259,7 +267,10 @@
     "lip exfoliator scrub",
     "hair oil serum argan",
     "body brush exfoliating",
-    "toenail clipper stainless"
+    "toenail clipper stainless",
+    "beard trimmer mini",
+    "razor shaving stand",
+    "sunscreen spray lightweight"
    ]
   },
   "car": {
@@ -342,7 +353,10 @@
     "car windshield squeegee",
     "car ice scraper glove",
     "car seat cushion lumbar",
-    "car bluetooth aux adapter"
+    "car bluetooth aux adapter",
+    "car floor mat liner",
+    "car trash can bin",
+    "car parking sensor kit"
    ]
   },
   "kitchen": {
@@ -399,7 +413,12 @@
     "food storage containers",
     "kitchen scale digital",
     "oil sprayer bottle",
-    "mandoline slicer adjustable"
+    "mandoline slicer adjustable",
+    "onion holder chopping",
+    "salad spinner large",
+    "pizza cutter wheel",
+    "knife sharpener manual",
+    "spatula heat resistant set"
    ]
   },
   "tools": {
@@ -488,7 +507,10 @@
     "pocket level magnetic",
     "mini socket wrench set",
     "cordless hand drill",
-    "allen key set metric"
+    "allen key set metric",
+    "shelf bracket heavy duty",
+    "silicone sealant gun",
+    "wire crimping tool"
    ]
   },
   "tech": {
@@ -540,7 +562,8 @@
     "usb c charger gan",
     "phone stand",
     "smart plug",
-    "bluetooth tracker"
+    "bluetooth tracker",
+    "mini projector"
    ]
   },
   "home": {
@@ -626,7 +649,10 @@
     "magnetic fridge organizer",
     "kitchen knife block holder",
     "closet shelf divider",
-    "foldable laundry hamper"
+    "foldable laundry hamper",
+    "vacuum sealed bags",
+    "under bed storage bag",
+    "magnetic soap dish wall"
    ]
   },
   "kids": {
@@ -683,7 +709,12 @@
     "kids backpack",
     "baby feeding",
     "outdoor toys kids",
-    "kids bedroom organizer shelf"
+    "kids bedroom organizer shelf",
+    "wooden toy storage cart",
+    "children's play tent indoor",
+    "kids sand and water table",
+    "toddler ride on balance bike",
+    "kids dress up costume set"
    ]
   },
   "baby": {
@@ -760,7 +791,10 @@
     "breast pump accessories",
     "baby crib mobile",
     "toddler potty training seat",
-    "baby sun hat"
+    "baby sun hat",
+    "kids rain boots",
+    "baby shoes soft sole",
+    "baby bib waterproof"
    ]
   }
  },
@@ -782,12 +816,12 @@
   "car": 1798730716,
   "sport": 1798471576,
   "kids": 1798781550,
-  "tech": 1798695116,
+  "tech": 1798817156,
   "beauty": 1797953152,
   "home": 1798730716,
-  "office": 1798695116,
+  "office": 1798817156,
   "tools": 1798781550,
-  "baby": 1798695116
+  "baby": 1798817156
  },
  "style_i": 5,
  "topics_used": [
@@ -809,29 +843,29 @@
   "code_mini_spend": "4.9"
  },
  "last_run": {
-  "at": "2027-01-01 05:39 UTC",
-  "products": 18,
+  "at": "2027-01-01 15:51 UTC",
+  "products": 17,
   "by_category": {
    "kitchen": 1,
-   "home": 2,
-   "tools": 0,
-   "tech": 1,
+   "home": 0,
+   "tools": 1,
+   "tech": 0,
    "car": 2,
-   "kids": 3,
-   "baby": 3,
-   "beauty": 2,
-   "sport": 1,
-   "pets": 1,
+   "kids": 2,
+   "baby": 1,
+   "beauty": 3,
+   "sport": 2,
+   "pets": 3,
    "office": 2
   },
   "articles": [
-   "איך מנקים פרווה מהספה: 3 כלים שבאמת עוזרים"
+   "ייבוש כביסה בחדר תינוק בלי שהכול יתפוס את החדר"
   ],
-  "coupons": 21,
+  "coupons": 20,
   "claude": {
-   "calls": 16,
-   "input": 34559,
-   "output": 24870,
+   "calls": 15,
+   "input": 33308,
+   "output": 24041,
    "batched": 14
   },
   "telegram": {
@@ -908,7 +942,6 @@
  ],
  "reels_chat": 688784541,
  "demo_cats": [
-  "tech",
   "car",
   "tech",
   "tech",
@@ -925,94 +958,98 @@
   "home",
   "kitchen",
   "kitchen",
+  "home",
   "home",
   "home",
   "home"
  ],
  "demo_done": [
-  "ae-1005010348983315",
-  "ae-1005006860726664",
+  "ae-1005006814680693",
+  "ae-1005005396965361",
+  "ae-1005008264033678",
+  "ae-1005010390536286",
+  "ae-1005007169816517",
+  "ae-1005013393554064",
   "ae-1005005681571906",
+  "ae-1005007967449868",
+  "ae-1005005087340254",
+  "ae-1005012061920624",
+  "ae-1005005642344316",
+  "ae-1005006332093484",
+  "ae-1005007010466285",
+  "ae-1005006966239894",
+  "ae-1005006904443831",
   "ae-1005006039957583",
-  "ae-1005007010635226",
-  "ae-1005004745207435",
-  "ae-1005006162277905",
+  "ae-1005006996371486",
+  "ae-1005007494156372",
+  "ae-1005010706689647",
+  "ae-1005007450342264",
+  "ae-1005005570781785",
+  "ae-1005005736991218",
+  "ae-1005006076318004",
+  "ae-1005006309147985",
+  "ae-1005010572891033",
+  "ae-1005007015934963",
+  "ae-1005012986640557",
+  "ae-1005007421297144",
+  "ae-1005009580229891",
+  "ae-1005010285349929",
+  "ae-1005010036924898",
+  "ae-1005008615035958",
+  "ae-1005006994791021",
   "ae-1005008248128257",
   "ae-1005010653475287",
-  "ae-1005005087340254",
-  "ae-1005006332093484",
-  "ae-1005006265108997",
-  "ae-1005005203204200",
-  "ae-1005006904656312",
-  "ae-1005005396965361",
-  "ae-1005010253584563",
-  "ae-1005010572891033",
-  "ae-1005008615035958",
-  "ae-1005008264033678",
-  "ae-1005012598157301",
-  "ae-1005006782990459",
-  "ae-1005007010466285",
-  "ae-1005010037280520",
-  "ae-1005006966134930",
-  "ae-1005008144842594",
-  "ae-1005006861041383",
-  "ae-1005010036924898",
-  "ae-1005006539688504",
-  "ae-1005006163680038",
-  "ae-1005009628449420",
-  "ae-1005006669112295",
-  "ae-1005006814680693",
-  "ae-1005010706689647",
-  "ae-1005005870721617",
-  "ae-1005005642344316",
-  "ae-1005006584396380",
-  "ae-1005010285349929",
-  "ae-1005006997094664",
-  "ae-1005007015934963",
-  "ae-1005007494156372",
-  "ae-1005006994791021",
-  "ae-1005012061920624",
-  "ae-1005007038620096",
-  "ae-1005006187413518",
-  "ae-1005005736991218",
-  "ae-1005005834845944",
-  "ae-1005007243417752",
-  "ae-1005009580229891",
-  "ae-1005006904443831",
-  "ae-1005007421297144",
-  "ae-1005007010494253",
   "ae-4001080505030",
-  "ae-1005010390536286",
-  "ae-1005007010559314",
-  "ae-1005004962839540",
-  "ae-1005007494883994",
-  "ae-1005006904735405",
-  "ae-1005009862399973",
-  "ae-1005013255515310",
-  "ae-1005013393476170",
-  "ae-1005006309147985",
-  "ae-1005007011405828",
-  "ae-1005005570781785",
-  "ae-1005006727776201",
-  "ae-1005006996371486",
-  "ae-1005006966239894",
-  "ae-1005013332002516",
-  "ae-1005006966251590",
-  "ae-1005006677990838",
-  "ae-1005012986640557",
-  "ae-1005005451129385",
-  "ae-1005006076318004",
-  "ae-1005009460426916",
-  "ae-1005012218285498",
-  "ae-1005006025572712",
-  "ae-1005007967449868",
-  "ae-1005003615336628",
-  "ae-1005006816128436",
-  "ae-1005007900338828",
-  "ae-1005010487402233",
-  "ae-1005005238156287",
+  "ae-1005006669112295",
+  "ae-1005009628449420",
   "ae-1005007038567261",
-  "ae-1005007169816517"
+  "ae-1005007494883994",
+  "ae-1005013255515310",
+  "ae-1005008144842594",
+  "ae-1005006025572712",
+  "ae-1005006727776201",
+  "ae-1005010037280520",
+  "ae-1005010253584563",
+  "ae-1005007011405828",
+  "ae-1005012218285498",
+  "ae-1005004745207435",
+  "ae-1005007243417752",
+  "ae-1005010348983315",
+  "ae-1005013393476170",
+  "ae-1005007010635226",
+  "ae-1005006997094664",
+  "ae-1005007038620096",
+  "ae-1005013332002516",
+  "ae-1005007010494253",
+  "ae-1005006966134930",
+  "ae-1005006162277905",
+  "ae-1005006187413518",
+  "ae-1005006860726664",
+  "ae-1005007010559314",
+  "ae-1005009862399973",
+  "ae-1005007900338828",
+  "ae-1005006782990459",
+  "ae-1005003615336628",
+  "ae-1005005451129385",
+  "ae-1005006163680038",
+  "ae-1005006904656312",
+  "ae-1005006966251590",
+  "ae-1005006816128436",
+  "ae-1005013381003176",
+  "ae-1005006904735405",
+  "ae-1005004962839540",
+  "ae-1005006677990838",
+  "ae-1005005203204200",
+  "ae-1005006265108997",
+  "ae-1005010487402233",
+  "ae-1005009460426916",
+  "ae-1005006539688504",
+  "ae-1005006861041383",
+  "ae-1005005834845944",
+  "ae-1005005870721617",
+  "ae-1005005238156287",
+  "ae-1005006584396380",
+  "ae-1005012598157301"
  ],
  "demo_themes": [
   "מכינים סלט בחצי מהזמן",
@@ -1024,6 +1061,8 @@
   "המקלחת נקייה בלי לקרצף",
   "ככה מחזירים לבגדים מראה חדש",
   "הכביסה מתקפלת ומסתדרת לבד",
-  "לנקות חלונות בלי לסכן את עצמכם"
+  "לנקות חלונות בלי לסכן את עצמכם",
+  "כל הפינות שהשואב לא מגיע אליהן",
+  "הארון מכיל פי שניים"
  ]
 }
