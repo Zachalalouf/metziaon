@@ -88,8 +88,10 @@ jobs:
         run: |
           sudo apt-get install -y -qq libraqm0 libfribidi0 > /dev/null 2>&1 || true
           which ffmpeg > /dev/null || sudo apt-get install -y -qq ffmpeg > /dev/null
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng > /dev/null 2>&1 || true
           pip install -q Pillow
-          python tools/reels.py --send
+          # one demo video per run (two a day): three products that solve the same problem, from the sellers' videos
+          python -u tools/demo.py --auto --count 1 --send
 
       # the latest videos also go to the "reels" branch (replaced each time), easy to open from a phone
       - name: הסרטונים האחרונים לענף reels

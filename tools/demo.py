@@ -41,8 +41,8 @@ EDGE_CROP = "crop=iw*0.88:ih*0.80:iw*0.06:ih*0.07"
 SUBTITLES = False
 VID_TOP, VID_BOTTOM = (330, 1150) if SUBTITLES else (330, SAFE_BOTTOM - 30)
 CAP_TOP = 1180
-MAX_PER_PRODUCT, MIN_PER_PRODUCT = 10.0, 6.0
-PER_VIDEO = 5
+MAX_PER_PRODUCT, MIN_PER_PRODUCT = 12.0, 7.0
+PER_VIDEO = 3  # three products per video, all solving the same problem
 MIN_CLARITY = int(os.environ.get("MIN_CLARITY") or 8)  # a product is shown only if its video makes it clear what it does and why it is good
 
 
@@ -888,35 +888,56 @@ def main():
     ap.add_argument("--ids", default="", help="products for one video, comma separated")
     ap.add_argument("--send", action="store_true")
     ap.add_argument("--hook", default="", help="the opening line, instead of a written one")
+    ap.add_argument("--auto", action="store_true", help="the next theme from data/video_themes.json")
     ap.add_argument("--search", default="", help='a trend theme: "cat|keyword, keyword, ..."')
     a = ap.parse_args()
     products = json.loads((ROOT / "data/products.json").read_text("utf-8"))
     state_f = ROOT / "data/state.json"
     state = json.loads(state_f.read_text("utf-8")) if state_f.exists() else {}
     done = set(state.get("demo_done", []))
-    if a.search:
+    if a.auto:
+        # the next themes that were not used lately; up to two tries per video (cheap searches, a few looks each)
+        themes = json.loads((ROOT / "data/video_themes.json").read_text("utf-8"))
+        recent = state.get("demo_themes", [])[-16:]
+        order = sorted(range(len(themes)), key=lambda i: (themes[i]["hook"] in recent, recent.index(themes[i]["hook"]) if themes[i]["hook"] in recent else -1))
+        groups, tries = [], 0
+        for i in order:
+            if len(groups) >= a.count + 1 or tries >= a.count + 3:  # one spare theme, in case a video fails
+                break
+            th = themes[i]
+            tries += 1
+            found = scout(th["cat"], th["keywords"], products, theme=th["hook"], exclude=done)
+            if len(found) >= 3:
+                groups.append((found, th["hook"]))
+            else:
+                print("theme skipped (too few products with video):", th["hook"])
+            state.setdefault("demo_themes", []).append(th["hook"])
+        (ROOT / "data/products.json").write_text(json.dumps(products, ensure_ascii=False, indent=1), "utf-8")
+    elif a.search:
         cat_id, kws = a.search.split("|", 1)
         repeat = cat_id.strip().endswith("!")  # "tech!|..." may use products shown in earlier videos
         found = scout(cat_id.strip().rstrip("!"), [k.strip() for k in kws.split(",") if k.strip()], products, theme=a.hook,
                       exclude=() if repeat else done)
         (ROOT / "data/products.json").write_text(json.dumps(products, ensure_ascii=False, indent=1), "utf-8")
-        groups = [found] if len(found) >= 3 else []
+        groups = [(found, a.hook)] if len(found) >= 3 else []
         if not groups:
             print("scout: fewer than 3 usable products")
     elif a.ids:
         want = a.ids.split(",")
         cands = with_videos([p for p in products if p["id"] in want])
-        groups = [[p for w in want for p in cands if p["id"] == w]]
+        groups = [([p for w in want for p in cands if p["id"] == w], a.hook)]
     else:
-        groups = pick_pairs(with_videos(products), a.count, done, state.get("demo_cats", [])[-3:])
+        groups = [(g, a.hook) for g in pick_pairs(with_videos(products), a.count, done, state.get("demo_cats", [])[-3:])]
     chat = os.environ.get("TELEGRAM_REELS_CHAT") or state.get("reels_chat")
-    for items in groups:
-        if len(items) < 1:
+    made = 0
+    for items, hook in groups:
+        if len(items) < 1 or made >= max(1, a.count):
             continue
         tmp = Path(tempfile.mkdtemp(prefix="demo-"))
         try:
-            out, items = make_demo(items, tmp, a.hook or None, chosen=bool(a.search or a.ids))
+            out, items = make_demo(items, tmp, hook or None, chosen=bool(a.search or a.ids or a.auto))
             print("made", out, f"{out.stat().st_size // 1024} KB", round(probe(out)[0], 1), "s")
+            made += 1
             done.update(p["id"] for p in items)
             state.setdefault("demo_cats", []).append(items[0]["cat"])
             if a.send and chat:
@@ -930,6 +951,7 @@ def main():
             shutil.rmtree(tmp, ignore_errors=True)
     state["demo_done"] = list(done)[-400:]
     state["demo_cats"] = state.get("demo_cats", [])[-20:]
+    state["demo_themes"] = state.get("demo_themes", [])[-40:]
     state_f.write_text(json.dumps(state, ensure_ascii=False, indent=1), "utf-8")
 
 

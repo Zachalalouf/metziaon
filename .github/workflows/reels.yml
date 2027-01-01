@@ -15,6 +15,9 @@ on:
       demo:
         description: "סרטוני הדגמה מהסרטונים של המוכרים: כמה (0 = לא)"
         default: "0"
+      auto:
+        description: "סרטוני הדגמה אוטומטיים לפי נושאים (כמה, 0 = לא)"
+        default: "0"
       demo_ids:
         description: "סרטון הדגמה ממוצרים מסוימים (מזהים מופרדים בפסיק)"
         default: ""
@@ -56,6 +59,7 @@ jobs:
           ARTICLES: ${{ github.event.inputs.articles }}
           DEMO: ${{ github.event.inputs.demo }}
           DEMO_IDS: ${{ github.event.inputs.demo_ids }}
+          AUTO: ${{ github.event.inputs.auto }}
           HOOK: ${{ github.event.inputs.hook }}
           DEMO_SEARCH: ${{ github.event.inputs.demo_search }}
           MIN_CLARITY: ${{ github.event.inputs.clarity }}
@@ -69,7 +73,10 @@ jobs:
             REQ=$(head -1 trigger/reels.txt | tr -cd 'a-z0-9=,-')
             case "$REQ" in articles=*) ARTICLES="${REQ#articles=}";; count=*) COUNT="${REQ#count=}";; demo=*) DEMO="${REQ#demo=}";; esac
           fi
-          if [ -n "$DEMO_SEARCH" ]; then
+          if [ "${AUTO:-0}" != "0" ]; then
+            sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng > /dev/null 2>&1 || true
+            python -u tools/demo.py --auto --count "$AUTO" --send
+          elif [ -n "$DEMO_SEARCH" ]; then
             sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-chi-sim tesseract-ocr-eng > /dev/null 2>&1 || true
             python -u tools/demo.py --search "$DEMO_SEARCH" --hook "$HOOK" --send
           elif [ -n "$DEMO_IDS" ]; then
